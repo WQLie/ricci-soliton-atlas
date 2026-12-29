@@ -1,0 +1,100 @@
+.calc {
+  container-type: inline-size;
+  color: #1b322e;
+  background: #fdfcf7;
+  border: 1px solid #d3dbd5;
+  border-radius: 8px;
+  padding: clamp(12px, 3vw, 25px);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+.calc *, .calc *::before, .calc *::after { box-sizing: border-box; }
+.calc .calc-head, .calc .calc-controls label, .calc .calc-slider, .calc dl > div,
+.calc .calc-ramp, .calc .calc-points {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.calc .calc-head { margin-bottom: 18px; }
+.calc .calc-head h3 {
+  font: 400 clamp(21px, 3vw, 26px)/1.15 Georgia, "Songti SC", serif;
+  text-transform: none;
+  letter-spacing: -.015em;
+  margin: 0;
+  color: inherit;
+}
+.calc .calc-layout { display: grid; gap: 20px; align-items: center; }
+.calc .calc-data, .calc .calc-figure { min-width: 0; }
+.calc .calc-figure {
+  padding: 12px;
+  background: #f1f5ee;
+  border: 1px solid #e0e7dc;
+  border-radius: 5px;
+  text-align: center;
+}
+.calc svg { display: block; margin: auto; width: 100%; max-width: 320px; }
+.calc .calc-map { cursor: crosshair; max-width: 282px; }
+.calc svg text {
+  font: 11px system-ui, sans-serif;
+  fill: #49615a;
+  text-anchor: middle;
+  user-select: none;
+}
+.calc .calc-ramp, .calc output, .calc dd { font-variant-numeric: tabular-nums; }
+.calc .calc-ramp {
+  max-width: 245px;
+  margin: 0 auto;
+  font-size: 12px;
+  color: #435b54;
+}
+.calc .calc-ramp i {
+  flex: 1;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg,#176455,#95b998,#edc16c);
+}
+.calc .calc-position, .calc .calc-equation {
+  display: block;
+  font: 17px/1.4 Georgia, serif;
+  color: #114d40;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.calc .calc-points { justify-content: center; gap: 5px; }
+.calc button, .calc select {
+  background: #fffefa;
+  border: 1px solid #c3d3ca;
+  border-radius: 5px;
+  color: #176455;
+  font: 500 13px/1.5 system-ui, sans-serif;
+  cursor: pointer;
+  padding: 6px 9px;
+}
+.calc .calc-points button { padding: 4px 6px; font-size: 12px; }
+.calc button:hover, .calc select:hover { color: #103f36; border-color: #176455; background: #e4eee7; }
+.calc :focus-visible { outline: 2px solid #176455; outline-offset: 3px; }
+.calc .calc-slider, .calc .calc-controls label { font-size: 13px; font-weight: 500; }
+.calc .calc-slider output { color: #176455; font-size: 16px; }
+.calc input[type=range] { width: 100%; accent-color: #176455; margin: 4px 0 8px; cursor: pointer; }
+.calc dl { margin: 14px 0 0; display: block; }
+.calc dl > div {
+  border-top: 1px solid #d3dbd5;
+  padding: 9px 0;
+  gap: 4px 10px;
+}
+.calc dl dt { color: #435b54; font-size: 13px; font-weight: 400; }
+.calc dl dd { margin: 0 0 0 auto; font-weight: 500; font-size: 15px; color: #183b32; }
+.calc details, .calc .calc-note { margin: 18px 0 0; border-top: 1px solid #d3dbd5; padding-top: 13px; }
+.calc summary, .calc a { color: #176455; cursor: pointer; }
+.calc summary { font-weight: 500; }
+.calc a { text-decoration: underline; text-underline-offset: 3px; }
+.calc .calc-figure p, .calc details p, .calc .calc-note {
+  color: #49615a;
+  font: 13px/1.65 system-ui,sans-serif;
+}
+.calc .calc-figure p { font-size: 12px; margin: 9px auto 0; max-width: 290px; }
+.calc details p { margin: 12px 0; }
+@container (min-width: 570px) {
+  .calc .calc-layout { grid-template-columns: .95fr 1.05fr; gap: clamp(16px, 4cqw, 36px); }
+}
