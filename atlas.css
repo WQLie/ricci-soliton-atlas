@@ -200,3 +200,57 @@ tbody td{min-width:220px}
  .contents,.also{display:none}
 }
 
+
+.directory{font-size:16px;margin-top:14px}
+.scope li{margin:10px 0}
+.item .space,.item .dim,.facts>div,.facts dd,.gridwrap,.lab,.lab pre,.prose pre{overflow:auto;max-width:100%;min-width:0}
+.item .space,.item .dim{scrollbar-width:thin;padding:2px 0}
+.heading.nofigure{display:block}
+.heading.nofigure h1{overflow-wrap:anywhere}
+.heading.nofigure h1 .katex{font-size:1em}
+.facts>div:first-child{flex:1 1 30%}
+.facts dd{padding:2px 0;overflow-wrap:anywhere}
+.research dd,.heading p,.prose,.comparison td,.comparison th{overflow-wrap:anywhere;min-width:0}
+.research .katex,.heading .katex,.prose .katex,.comparison .katex{font-size:1.02em}
+.research dd>.katex,.heading p>.katex,.text p>.katex,.comparison td>.katex,.prose p>.katex,.scope .katex{max-width:100%;display:inline-block;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding-block:1px;scrollbar-width:thin}
+.facts .katex{font-size:1.02em}
+.proof.full{margin:21px 0}
+#add{max-width:330px}
+.fbar{gap:10px;margin:20px 0 10px;flex-wrap:wrap}
+.fbar input{width:172px}
+.gridwrap{position:relative}
+.poly{font-variant-numeric:tabular-nums}
+.poly th,.poly td{font-size:16px;text-align:right;padding:7px 6px;min-width:0;width:auto;white-space:nowrap}
+.poly th:first-child{position:sticky;left:0;background:white;text-align:left;min-width:0;width:auto;z-index:2}
+.poly tr:hover td{background:#f4f6fa}
+.lab{border-block:1px solid #aaa;padding:12px 0;margin:25px 0}
+.lab .breadcrumb{margin:2px 0 10px}
+.labform{display:flex;flex-wrap:wrap;gap:16px}
+.labform input{width:76px}
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin:10px 0}
+.values>div{display:block;margin:0;border-bottom:1px solid #ddd;padding:6px 0}
+.values dt{font-weight:normal;font-size:16px}
+.values dd{margin:0;font-variant-numeric:tabular-nums}
+.muted,button:disabled{color:#666}
+button:disabled{cursor:default;text-decoration:none}
+nav{flex-wrap:wrap}
+@media(min-width:651px){
+ .row{grid-template-columns:minmax(0,1fr) 26% 13% 10% 9%;gap:9px}
+ .item .space{font-size:16px}
+ .item .dim{font-size:16px}
+}
+@media(max-width:650px){
+ .facts>div:first-child{grid-column:span 2}
+ .comparebar select,#add{max-width:100%}
+ .fbar select{max-width:100%}
+ .directory{font-size:14px}
+ .item .space{max-width:calc(100% - 2em)}
+ .item .dim{max-width:100%}
+ .values{gap:0 12px}
+ nav{column-gap:8px;row-gap:6px;justify-content:center}
+}
+@media(max-width:390px){
+ nav{font-size:13px}
+ .values{grid-template-columns:1fr}
+}
+

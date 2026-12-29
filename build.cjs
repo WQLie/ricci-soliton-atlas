@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n').trim();
 const css=['katex.css','calculator.css','atlas.css'].map(read).join('\n');
-const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','atlas.js']
+const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','models.js','census-compact.js','census-open.js','census-real.js','registry.js','polytope.js','fano.js','atlas.js']
   .map(f=>'\n/* '+f+' */\n'+read(f).replace(/<\/script/gi,'<\\/script')).join('\n;\n');
 const license=read('KATEX-LICENSE.txt');
 const html=`<!doctype html>
@@ -29,6 +29,7 @@ ${css}
 <script>
 window.ATLAS_DATA=[];
 window.ATLAS_FACTS=[];
+window.CENSUS=[];
 ${js}
 </script>
 </body>

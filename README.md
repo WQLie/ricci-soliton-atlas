@@ -2,40 +2,50 @@
 
 *by [Wen-Qi Li](https://wqlie.github.io/)*
 
-[Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/)
+[Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-## Scope
+The bilingual catalogue has 86 shrinker entries and six steady or expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. The scope is smooth complete gradient solitons. The count of entries is not a count of isometry classes.
 
-The first edition contains twelve examples and families of complete gradient Ricci solitons. It is a growing selection. Each entry describes the normalization, geometry, stability results or related rigidity statements, and sources. English and Chinese are available throughout.
+Search by name, geometry or author. Select up to three entries to compare. Numbered references belong to the individual entry or column. A missing value means no result is supplied here. It does not imply a vanishing invariant or an open problem.
 
-Choose **Compare** on up to three entries. Open an entry for its formulas, references and any available interactive computations. The catalogue and individual computations can be downloaded as JSON.
-
-Filter by Ricci curvature, geometry at infinity and type of stability result. These filters can overlap. Read each statement for its operator, perturbation space and hypotheses. Numbered references are local to the entry or column. A missing property means the atlas makes no assertion about it.
-
-- [FIK and BCCD, spectrum and stability](https://wqlie.github.io/ricci-soliton-atlas/#compare/fik,bccd/stability)
-- [Weighted mean scalar curvature on BCCD](https://wqlie.github.io/ricci-soliton-atlas/#bccd/mean)
-- [Function spectrum on a round cylinder](https://wqlie.github.io/ricci-soliton-atlas/#round-cylinder/spectrum)
-
-## Local use
-
-Open `index.html` in a browser. The site uses relative paths and bundled KaTeX 0.16.22 with embedded fonts. This file contains all scripts, styles, data and math fonts. No network access or server is needed for browsing and computation. Reference links open externally.
+- [FIK and BCCD, instability and kernel](https://wqlie.github.io/ricci-soliton-atlas/#compare/fik,bccd/deformation)
+- [Projective space and products of spheres](https://wqlie.github.io/ricci-soliton-atlas/#compare/complex-projective,sphere-product/deformation)
+- [Index conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/index)
+- [A toric threefold](https://wqlie.github.io/ricci-soliton-atlas/#fano/MM-2.35)
 
 ## Scientific conventions
 
-The soliton equation is $\mathrm{Ric}+\nabla^2 f=\lambda g$ with $\lambda=1/2,0,-1/2$ in the shrinking, steady and expanding cases. Each steady model specifies its own scale. Dimensions are real unless otherwise stated.
+The equation is $\mathrm{Ric}+\nabla^2 f=\lambda g$ with $\lambda=1/2,0,-1/2$ for shrinking, steady and expanding solitons. Each steady model specifies its scale. The main catalogue uses real dimensions, the toric tables use complex dimensions.
 
-The text distinguishes linear stability, dynamical stability, rigidity and information about individual modes. Illustrations appear on individual pages. Captions distinguish schematic drawings from plots and models. Numerical values are floating-point approximations.
+For shrinkers the default index counts positive directions for $\Delta_f+2\mathrm{Rm}$ on symmetric tensors satisfying $\mathrm{div}_f h=0$ and weighted orthogonality to Ricci. Nullity counts the kernel on that slice. Full tensor counts, test-space lower bounds, integrability obstructions and nonlinear stability are distinct. In the noncompact case read the domain and hypotheses in the entry.
 
-## Source files
+## Toric calculations
 
-Run `node build.cjs` after changing any source file. Commit the updated source and the regenerated `index.html` together. GitHub Pages serves the project from the main branch.
+The compact toric table covers the following **isomorphism classes**, including products, under the [Wang–Zhu existence theorem](https://maths-people.anu.edu.au/~wang/publications/2-AdvMath2004.pdf).
 
-- `shrink.js` and `solitons.js` hold the bilingual records. Each localized field is an English–Chinese pair. Keep IDs and URL slugs stable when editing.
-- `properties.js` contains the geometric results and references indexed by entry ID. Each field has English text, Chinese text and a list of one-based indices into the local sources. Inline mathematics is delimited by dollar signs.
-- `invariants.js` computes shrinker densities, weighted means and dimensions of selected function eigenspaces. The comparison table and catalogue export use the sphere dimension k = 3 for the round cylinder.
-- `atlas.js` and `atlas.css` drive navigation, search, filtering, comparisons and export.
-- `figures.js` draws the parametric illustrations.
-- `calculator.js` and `calculator.css` handle the interactive computations.
-- `toric.js` computes the weighted moments of the two compact toric surfaces. Run `node toric.js` to reproduce the default results without a browser. The discrete barycentre residual is not an error bound.
-- `katex.min.js`, `katex.css` and `KATEX-LICENSE.txt` provide the local math renderer and its license.
+| Complex dimension | All | Kähler–Einstein | Non-Einstein |
+| --- | ---: | ---: | ---: |
+| 2 | 5 | 3 | 2 |
+| 3 | 18 | 5 | 13 |
+| 4 | 124 | 12 | 112 |
+| 5 | 866 | 23 | 843 |
+| 6 | 7,622 | 51 | 7,571 |
+| Total | 8,635 | 94 | 8,541 |
+
+The five surfaces use the standard fans. Threefold identifiers follow [Fanography](https://fanography.info/toric/) and the [Graded Ring Database](https://www.grdb.co.uk/forms/toricsmooth). Fourfolds through sixfolds retain the identifiers from the [Øbro–Paffenholz archives](https://polymake.org/polytopes/paffenholz/www/fano.html), files `fano-v4d.tgz` through `fano-v6d.tgz`. See [Øbro's enumeration](https://arxiv.org/abs/0704.0049). Higher dimensions are covered by the general theorem without individual numerical tables.
+
+The rows of $A$ are primitive inward normals of the anticanonical polytope $P=\{x:Ax\ge-\mathbf1\}$ for $g/2$. The code triangulates $P$, computes its degree and ordinary first moment, solves the weighted barycentre equation and evaluates the density, entropy and scalar curvature statistics. See [Hall](https://arxiv.org/abs/0902.2805) and [Hall–Murphy](https://arxiv.org/abs/1008.1023). The degree is $m!\mathrm{Vol}(P)$ in lattice measure. At each torus fixed point the primitive edge basis determines the Ricci eigenvalues. A sign test at vertices alone cannot establish global positivity.
+
+Each packed row of `fano.js` consists of an ID, indices into the common list of normals, degree, Euler characteristic, KE flag, density, maximum scalar curvature, weighted mean scalar curvature, extreme Ricci eigenvalues at fixed points, even Betti numbers and a nullity lower bound where supplied. Values are rounded for the table. Each detail page recomputes from the normals at orders 55 and 72. The barycentre residual and order difference are diagnostics, not rigorous error bounds. JSON export is available both for a filtered table and for individual entries.
+
+## Local use and verification
+
+Open `index.html` in a browser. It includes all data, scripts and KaTeX 0.16.22 with embedded fonts. External references need internet access. No package installation is required.
+
+- `node build.cjs` regenerates the self-contained page. Commit it alongside source changes.
+- `node verify.cjs` reconstructs all 8,635 polytopes from the normals and checks the tabulated data with an order-40 calculation. To split the work, run `node verify.cjs i 4` for each integer i from 0 through 3.
+- `node toric.js` evaluates the original independent surface integrations.
+- `shrink.js`, `solitons.js` and `properties.js` hold the initial bilingual entries. `models.js` and the three `census-*.js` files contain the extended catalogue. `registry.js` joins them and supplies deformation data.
+- `polytope.js`, `invariants.js`, `calculator.js` and `toric.js` contain numerical routines. `atlas.js` handles navigation, filtering, comparisons, numerical displays and export. `figures.js` draws the illustrations.
+- `katex.min.js`, `katex.css` and `KATEX-LICENSE.txt` provide the local math renderer and license.
 
