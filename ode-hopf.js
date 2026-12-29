@@ -3,8 +3,8 @@
 (()=>{
 const t=String.raw, eq=s=>[s,s],add=window.AtlasODE.add;
 const criterion=[
- t`For any smooth scalar branch $Q$ with a finite end limit, the exact infimum and supremum are the least and greatest of $Q(0),Q(\infty)$ and the values at interior zeros of $Q'$. A limit alone need not be attained. For the scalar curvature use $R'=2f'\rho_s$, for a diagonal Ricci value $\rho_i=\lambda-f'H_i$ use $\rho_i'=-f''H_i-f'H_i'$. For ordered eigenvalues also include crossings. At simple eigenvalues the characteristic polynomial and its partial distance derivative vanish together at stationary points. These tests still require solving for the profile.`,
- t`若光滑标量分支 $Q$ 有有限末端极限，则在 $Q(0),Q(\infty)$ 和内点 $Q'=0$ 处的函数值中取最小、最大，即得下确界、上确界。仅由末端极限给出的界未必达到。标量曲率用 $R'=2f'\rho_s$，对角 Ricci 值 $\rho_i=\lambda-f'H_i$ 用 $\rho_i'=-f''H_i-f'H_i'$。排序后的特征值还要计入交点。简单特征值驻点处特征多项式和它对距离的偏导同时为零。以上判据仍需解出相应剖面。`];
+ t`For any smooth scalar branch $Q$ with a finite end limit, the exact infimum and supremum are the least and greatest of $Q(0),Q(\infty)$ and the values at interior zeros of $Q'$. A limit alone need not be attained. For the scalar curvature use $R'=2f'\rho_s$, for a diagonal Ricci value $\rho_i=\lambda-f'H_i$ use $\rho_i'=-f''H_i-f'H_i'$. For ordered eigenvalues also include crossings. At simple eigenvalues the characteristic polynomial and its partial distance derivative vanish together at stationary points. Apply this test along each radial ray. Global bounds also require taking infima and suprema over base points and, for sectional curvature, over two-planes. The profile still has to be determined.`,
+ t`若光滑标量分支 $Q$ 有有限末端极限，则在 $Q(0),Q(\infty)$ 和内点 $Q'=0$ 处的函数值中取最小、最大，即得下确界、上确界。仅由末端极限给出的界未必达到。标量曲率用 $R'=2f'\rho_s$，对角 Ricci 值 $\rho_i=\lambda-f'H_i$ 用 $\rho_i'=-f''H_i-f'H_i'$。排序后的特征值还要计入交点。简单特征值驻点处特征多项式和它对距离的偏导同时为零。以上判据逐条径向射线使用，仍需求解剖面。求全局上下确界还须遍历底空间各点，截面曲率还须遍历各二平面。`];
 add('appleton-steady-four appleton-steady-bundle appleton-steady-nut stolarski-steady wink-line-expander wink-sphere-line wink-many-fano wink-lpp',(put,ref,slug,r)=>{
  const nut=slug==='appleton-steady-nut',ap=slug.startsWith('appleton'),st=slug==='stolarski-steady',expand=['wink-line-expander','wink-sphere-line'].includes(slug);
  const name=ap?'Appleton':st?'Stolarski':'Wink';
@@ -42,8 +42,8 @@ add('appleton-steady-four appleton-steady-bundle appleton-steady-nut stolarski-s
   bolt+t` 将奇偶级数代入轨道方程。除子处的混合块特征值是 $-\sigma_i\pm |q_i|/(2B_i^2)$，大者为正当且仅当 $|q_i|>\mu_i-\lambda B_i^2$。法向与底方向构成的坐标平面均为负曲率，除子内蕴标量曲率正，故有正曲率平面。`,[],eq(t`$\mathrm{spec}\,M_i(0)=-\sigma_i\pm |q_i|/(2B_i^2)$`));
   r.signs.sectional=r.signs.operator='mixed';
  }
- const bound=expand?t`$n=2+\sum_i d_i,\ R(0)=-n/2-2F,\ \rho_s(0)=\rho_0(0)=-1/2-F,\ \rho_i(0)=-1/2$.`:nut?t`$0<R\le-2mF$`:t`$0<R\le -2F=1$`;
- put('odeRange',bound+' '+(expand?'The normal Ricci sign changes at the parameter −1/2 and the bolt scalar sign at −n/4. ':'The steady identity gives the stated maximum at the critical orbit. ')+criterion[0],bound+(expand?' 法向 Ricci 符号的参数阈值为 −1/2，奇异轨道标量曲率的阈值为 −n/4。':' 稳态恒等式给出临界轨道处的最大值。')+criterion[1],[],eq(bound));
+ const bound=expand?t`$n=2+\sum_i d_i,\ R(0)=-n/2-2F,\ \rho_s(0)=\rho_0(0)=-1/2-F,\ \rho_i(0)=-1/2$.`:nut?t`$0<R\le-2mF$`:t`$0<R\le -2F$`;
+ put('odeRange',bound+(expand?' The normal Ricci sign changes at the parameter −1/2 and the bolt scalar sign at −n/4. ':'. The maximum occurs at the critical orbit. '+(nut?'':t`Normalizing $R(0)=1$ fixes $F=-1/2$. `))+criterion[0],bound+(expand?' 法向 Ricci 符号的参数阈值为 −1/2，奇异轨道标量曲率的阈值为 −n/4。':' 最大值在临界轨道处取得。'+(nut?'':t`归一化为 $R(0)=1$ 时，$F=-1/2$。`))+criterion[1],[],eq(bound));
  if(expand){
   const end=t`$a/s\to c_0>0,\ b_i/s\to c_i>0,\ a'\to c_0,\ b_i'\to c_i,\ \xi/s\to1/2$. $s t_i\to T_i=q_i c_0/(2c_i^2)$, $s^2D_i\to0$, $s^2V_i\to T_i^2-1$. $P_j=\lim s^2r_j-(n-2)$, $s^4U_j\to2P_j$, $s^2\rho_j\to P_j$, $s^2R\to P_0+\sum_i d_iP_i$.`;
   const ode=t`$U_j'+(\xi-H_j)U_j=H_j(H_j^2-\sum_l d_lH_l^2-r_j)-r_j'$`;

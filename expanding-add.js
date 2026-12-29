@@ -103,7 +103,6 @@ for(const [i,slug,en,zh,space,measure,label] of [
  i===110?[r`In upper half-plane coordinates $(x,y)$ the measure is supported on $y=1$. The atlas reverses the sign of the paper’s field.`,r`使用上半平面坐标 $(x,y)$，初始测度支撑在 $y=1$ 上。本站向量场与原文符号相反。`]:
  [r`Push $e^x dx\otimes\delta_0$ forward by $F_\beta(x,\theta)=(x,\theta+\beta x)$ with $\beta>0$${i===112?', then fill the puncture with zero mass':''}. The atlas reverses the sign of the paper’s field.`,r`取 $\beta>0$，将 $e^x dx\otimes\delta_0$ 由 $F_\beta(x,\theta)=(x,\theta+\beta x)$ 推前${i===112?'，再补入零质量的原点':''}。本站向量场与原文符号相反。`],
  measure,[pt],{
- scalar:proj(r`The trace gives $R=-1-\operatorname{div}X=2K$.`,r`取迹得 $R=-1-\operatorname{div}X=2K$。`),
  rigidity:proj('The transverse atom gives a singular initial measure. The gradient models in Theorem 5.1 all have absolutely continuous initial measures, so this example is non-gradient.','横向点质量使初始测度奇异。定理 5.1 中各梯度模型的初始测度均绝对连续，故此例非梯度。'),
  use:proj('The atom may be replaced by any nonzero transverse Radon measure. The non-gradient test above is for the atom.','原子可换为任意非零横向 Radon 测度。上述非梯度判定针对所取原子。')
  },{gradient:false,kahler:true,keywords:'non-gradient surface measure spiral'});

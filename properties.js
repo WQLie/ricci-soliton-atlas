@@ -93,8 +93,8 @@ window.ATLAS_FACTS.push(
           raw`$R>0$, with unweighted mean $2$. Since $R+|\nabla f|^2=2+f$ for the stated potential, the maximum is $2-2c\approx2.86949533$ at $(-1,-1)$.`,
           raw`$R>0$，普通体积平均值为 $2$。按所列势函数有 $R+|\nabla f|^2=2+f$，故最大值为 $2-2c\approx2.86949533$，在 $(-1,-1)$ 处取得。`,[1,2]],
         ricci:[
-          raw`At the maximum of $f$, the soliton equation implies $\operatorname{Ric}\ge g/2$. This pointwise bound alone gives no global sign.`,
-          raw`在 $f$ 的最大值点，由孤立子方程可得 $\operatorname{Ric}\ge g/2$。这一点态估计不能判定全局符号。`,[1,2]],
+          raw`Positive at the five torus fixed points. Put $A=(1-c)/2$, $B=(1+c)/2$. At $(-1,-1)$ the pair is $(A,A)$, at $(\pm1,\mp1)$ it is $(A,B)$, and at $(0,1),(1,0)$ it is $(B,1/2)$. Each entry counts twice over the reals. The atlas calculation uses $(1-c(u_1+u_2))/2$ for each primitive outgoing edge $u$. The moment $\int_{-2}^1 s(2-|s|)e^{-ts}\,ds$ decreases from $4-e-4e^{-2}>0$ at $t=-1$ to $-2/3$ at $t=0$, so its zero satisfies $-1<c<0$. These tests leave the global sign undecided.`,
+          raw`五个环面不动点处均正定。令 $A=(1-c)/2$、$B=(1+c)/2$。在 $(-1,-1)$ 处为 $(A,A)$，在 $(\pm1,\mp1)$ 处为 $(A,B)$，在 $(0,1),(1,0)$ 处为 $(B,1/2)$，各项实重数均为二。本站按每条出边的本原方向 $u$ 计算 $(1-c(u_1+u_2))/2$。一阶矩 $\int_{-2}^1s(2-|s|)e^{-ts}\,ds$ 从 $t=-1$ 时的 $4-e-4e^{-2}>0$ 严格递减至 $t=0$ 时的 $-2/3$，故零点 $-1<c<0$。不动点数据尚不能判定全局符号。`,[1,2]],
         sectional,
         volume:[
           raw`$\operatorname{Vol}_g M=56\pi^2$, from $(4\pi)^2$ times the area $7/2$ of the anticanonical pentagon.`,

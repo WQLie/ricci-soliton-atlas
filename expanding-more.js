@@ -94,7 +94,6 @@ const g1=ref('Ganguly · Steinness and Complete Expanding Kähler–Ricci Solito
 const g2=ref('Ganguly · Nontrivial Expanding Kähler–Ricci Solitons and Automorphism Groups of Stein Domains · Corollary 1.4 and Theorem 1.9 · preprint','2611.31020');
 const gOpts={gradient:false,status:'preprint',kahler:true,keywords:'Stein domain holomorphic vector field positive closed current Kähler'};
 const gFields={
- scalar:q('Tracing the real equation gives $R=-m+2\\operatorname{div}_gY$ in complex dimension $m$.','复维为 $m$ 时，实方程取迹得 $R=-m+2\\operatorname{div}_gY$。'),
  ricci:q('The solution is non-Einstein. The construction uses a complete real holomorphic field and does not assume a gradient presentation.','解为非 Einstein 度量。构造使用完备实全纯向量场，未假设梯度表示。')
 };
 const gEq='\\mathrm{Ric}(\\omega)+\\omega/2=\\mathcal L_Y\\omega,\\qquad X=-2Y';

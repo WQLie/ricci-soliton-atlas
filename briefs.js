@@ -13,7 +13,6 @@ const unstable=['Linearly unstable','线性不稳定'];
 const noKernel={index:zero,nullity:zero,integrability:['Vacuous','无非零方向可检验'],infinitesimal:['Rigid modulo gauge','模规范无穷小刚性']};
 const uniqueK=['Unique on the fixed complex surface up to automorphisms','固定复曲面后模全纯自同构唯一'];
 const discrete=['Discrete weighted tensor spectrum','加权张量谱离散'];
-const eigenOne=['Function eigenvalue $1$','函数特征值 $1$'];
 const gap=['Positive weighted tensor gap','加权张量谱隙为正'];
 const exponential=['Exponential convergence in DeTurck gauge for admissible perturbations','符合条件的扰动在 DeTurck 规范下指数收敛'];
 for(const slug of ['sphere','spherical-space-form','gaussian-shrinker','fik']){
@@ -38,7 +37,7 @@ set('round-cylinder',{
  integrability:['All nonzero essential modes obstructed in the rigidity topology','在刚性定理的拓扑下所有非零本质模态均受阻'],
  rigidity:['Strong rigidity','强刚性'],use:['Uniqueness of cylindrical Type I tangents on closed manifolds','闭流形上 I 型圆柱切流的唯一性']
 });
-set('koiso-cao wang-zhu bccd',{rigidity:uniqueK,spectrum:eigenOne});
+set('koiso-cao wang-zhu bccd',{rigidity:uniqueK});
 set('koiso-cao wang-zhu',{stability:unstable,integrability:['Only fixed-complex-structure Kähler families controlled','仅控制固定复结构下的 Kähler 族']});
 set('koiso-cao',{index:bound(1),use:['Invariant Yamabe problem','不变 Yamabe 问题']});
 set('wang-zhu',{index:bound(2),use:['Numerical approximation on the pentagon','五边形上的数值逼近']});
@@ -105,7 +104,7 @@ set('ak-einstein-fiber',{
 });
 
 // Einstein models, products and quotients.
-set('positive-einstein fano-ke page clw toric-einstein-four bohm sasakian nearly-kahler homogeneous double-bundles',{
+set('positive-einstein',{
  spectrum:['Scalar test for conformal modes with $0<\\sigma<1$','以 $0<\\sigma<1$ 的函数特征值检验共形方向']
 });
 set('positive-einstein',{index:['TT and scalar contributions for nonspherical metrics','非球面情形的 TT 与函数谱贡献'],nullity:['TT kernel and scalar modes at $1$ for $n>2$','$n>2$ 时计 TT 核与特征值 $1$ 的函数模态']});
@@ -125,7 +124,7 @@ set('sphere-product',{
 set('fano-ke',{index:bound('h^{1,1}-1'),integrability:['Tangents to smooth Kähler–Einstein families integrate','光滑 Kähler–Einstein 族的切向可积']});
 for(let d=1;d<=6;d++){
  const k=4*(5-d),slug='del-pezzo-'+d;
- set(slug,{spectrum:rows['fano-ke'].spectrum,index:bound(9-d),stability:unstable});
+ set(slug,{index:bound(9-d),stability:unstable});
  if(d<5)set(slug,{nullity:bound(k),integrability:[k+' real parameters in a marked Einstein family','带标记的 Einstein 族有 '+k+' 个实参数']});
 }
 set('del-pezzo-6',{nullity:bound(2)});

@@ -14,7 +14,7 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  if(plus) refs.push(ref('H. Chi · Theorem 1.8','https://arxiv.org/pdf/2411.00581#page=5'));
  const en=exp?'The expanding family has conical ends.':acp?'The cigar-paraboloid branch has a limiting circle of positive radius.': 'The steady paraboloid branch has a nonround Einstein limit after rescaling the orbits.';
  const zh=exp?'膨胀族具有锥型末端。':acp?'雪茄乘抛物型分支的圆半径趋于正数。':'稳态抛物型分支的轨道重标度后趋于非圆 Einstein 度量。';
- const note=line?(acp?t` $k=1,2,\ 0<\theta<\pi$.`:t` $k\ge3$ (AP).`):'';
+ const note=line?(acp?t` $k=1,2,\ 0<\theta<\pi$.`:t` Jensen AP, $k\ge3,\ 0<\theta<\pi,\ s_4=\alpha_{k,\theta}>0,\ s_5=0$.`):'';
  put('odeSource',author+' · '+en+note+(plus?t` Theorem 1.8 gives positive sectional curvature for sufficiently small $s_1>0$ near Bryant.`:''),
  author+' · '+zh+note+(plus?t` 定理 1.8 给出 Bryant 附近充分小的 $s_1>0$ 对应的正截面曲率结论。`:''),refs,eq(author+' · '+type));
  const lam=exp?t`-1/2`:'0';
@@ -56,7 +56,7 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  const boltZh=point?'':t` 奇异轨道处 $U_c(0)<0$，水平截面曲率为正，故截面与算子均有正负两种符号。`;
  if(exp){
  const end=t`$a_i/s,\ a_i'\to\ell_i>0,\ \xi/s\to1/2$. $D_i=r_i(\ell)-(n-2)$. $s^4 U_i\to2D_i,\ s^4\rho_s\to2\sum d_iD_i,\ s^2\rho_i\to D_i,\ s^2R\to\sum d_iD_i$.`;
- put('odeEnd',t`For a conical profile assume ${end} The tangential block of $s^2 B$ tends to the link curvature operator minus the identity. All other blocks tend to zero.`,
+ put('odeEnd',t`Assume the first three limits for a conical profile. The remaining limits follow from the radial equations. ${end} The tangential block of $s^2 B$ tends to the link curvature operator minus the identity. All other blocks tend to zero.`,
  t`若锥型剖面满足下列首组极限，则其后各式成立。${end} $s^2 B$ 的切向块趋于截链曲率算子减去恒等算子，其他块趋于零。`,[],eq(t`$s^2\rho_i\to D_i$`));
  put('odeRange',t`The tip scalar sign is the sign of $-n/2-(d+1)F$. At infinity nonzero $D_i$ and $\sum d_iD_i$ determine the corresponding signs. Opposite endpoint signs force an interior zero.${boltEn} For global scalar extrema compare the tip and zero limit with every interior value at $f'\rho_s=0$. For orbit Ricci use $f''H_i+f'H_i'=0$. No general count of these roots is assumed.`,
  t`起点标量曲率由 $-n/2-(d+1)F$ 定号。末端由非零的 $D_i$ 和 $\sum d_iD_i$ 判定相应符号。两端异号则内点必有零点。${boltZh} 标量曲率全局界需比较起点、末端极限零及全部内点 $f'\rho_s=0$ 处的值。轨道 Ricci 的驻点满足 $f''H_i+f'H_i'=0$。未假定根的数目。`,[],eq(t`$R'=2f'\rho_s$`));
@@ -81,8 +81,8 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  const ratio=spin?t`$z\le1$`:t`$w,z\le1$`;
  const conc=t`$f'''+\xi f''=\mathrm{tr}(S^2)f',\ F<0$`;
  const deriv=t`$H_i''+\xi H_i'=r_i'-\xi'H_i$`;
- put('odeProof',t`${dif} For any squared ratio $y=(a_i/a_j)^2$, $(\log y)''+\xi(\log y)'=2(r_i-r_j)$. The displayed differences exclude an interior maximum above one, so ${ratio} by the two ends.`+(line?t` If $z(0)>1$, then $\sigma_b>\sigma_c$, forcing just such a maximum.`:'')+t` Thus $r_i>0$ and the integrating factor gives $H_i>0$. From ${conc}, the same argument gives $f''<0$ by continuation. Hence $R'<0$. For growing radii, $sr_i\to L/2$ by the orbit equation and linear growth of $a_i^2$ in $s$. Apply integrating factors to the equation for $H_i$ and then to ${deriv}, using $\xi'=-\mathrm{tr}(S^2)$ to obtain the radial limits.`,
- t`${dif} 对任意平方比 $y=(a_i/a_j)^2$ 有 $(\log y)''+\xi(\log y)'=2(r_i-r_j)$。上式排除了大于一的内点极大值，结合两端得到 ${ratio}。`+(line?t` 若 $z(0)>1$，则 $\sigma_b>\sigma_c$，必出现这样的内点极大值。`:'')+t` 故 $r_i>0$，用积分因子得 $H_i>0$。又因 ${conc}，同法延拓得 $f''<0$，故 $R'<0$。对增长半径，由轨道方程和 $a_i^2$ 关于 $s$ 的线性增长知 $sr_i\to L/2$。依次对 $H_i$ 方程和 ${deriv} 使用积分因子，并用 $\xi'=-\mathrm{tr}(S^2)$，即得径向极限。`,[],eq(t`$r_i>0,\ H_i>0,\ f''<0$`));
+ put('odeProof',t`${dif} For any squared ratio $y=(a_i/a_j)^2$, $(\log y)''+\xi(\log y)'=2(r_i-r_j)$. The displayed differences exclude an interior maximum above one, so ${ratio} by the two ends.`+(line?t` If $z(0)>1$, then $\sigma_b>\sigma_c$, forcing just such a maximum.`:'')+t` Thus $r_i>0$ and the integrating factor gives $H_i>0$. From ${conc}, the same argument gives $f''<0$ by continuation. Hence $R'<0$. For growing radii the orbit formulas and $a_i^2/s\to\ell_i^2>0$ give a finite $A_i=\lim sr_i$. Since $\xi\to L>0$, the integrating factor for $H_i$ gives $sH_i\to A_i/L$. Integrating $H_i$ yields $\lim\log a_i/\log s=A_i/L=1/2$. Substitution into the differentiated orbit formulas gives $s^2 r_i'\to-A_i$.`+(acp?t` For the bounded circle, $s^2r_a\to LP$ gives $s^2H_a\to P$, hence $s^3r_a'\to-2LP$.`:'')+t` Apply the integrating factor again to ${deriv}, using $\xi'=-\mathrm{tr}(S^2)$ to obtain the radial limits.`,
+ t`${dif} 对任意平方比 $y=(a_i/a_j)^2$ 有 $(\log y)''+\xi(\log y)'=2(r_i-r_j)$。上式排除了大于一的内点极大值，结合两端得到 ${ratio}。`+(line?t` 若 $z(0)>1$，则 $\sigma_b>\sigma_c$，必出现这样的内点极大值。`:'')+t` 故 $r_i>0$，用积分因子得 $H_i>0$。又因 ${conc}，同法延拓得 $f''<0$，故 $R'<0$。对增长因子，由轨道公式及 $a_i^2/s\to\ell_i^2>0$ 知 $A_i=\lim sr_i$ 存在且有限。因 $\xi\to L>0$，用积分因子得 $sH_i\to A_i/L$。积分 $H_i$ 得 $\lim\log a_i/\log s=A_i/L=1/2$。代入微分后的轨道公式得 $s^2 r_i'\to-A_i$。`+(acp?t` 对有界圆方向，由 $s^2r_a\to LP$ 得 $s^2H_a\to P$，继而 $s^3r_a'\to-2LP$。`:'')+t` 再对 ${deriv} 使用积分因子，并用 $\xi'=-\mathrm{tr}(S^2)$，即得径向极限。`,[],eq(t`$r_i>0,\ H_i>0,\ f''<0$`));
  }
 });
 })();

@@ -16,9 +16,11 @@ function ein(d){
  const F={
  scalar:[r`$R=${a}$ everywhere, $|\operatorname{Ric}|^2=n/4$.`,r`恒有 $R=${a}$、$|\operatorname{Ric}|^2=n/4$。`,[]],
  ricci:[r`All $n$ eigenvalues are $1/2$. The normalized potential is $F=n/2$.`,r`全部 $n$ 个特征值均为 $1/2$，归一化势为 $F=n/2$。`,[]],
+ ...(d.slug==='positive-einstein'?{
  volume:[r`$\operatorname{Vol}(g)=(2\lambda_0)^{n/2}\operatorname{Vol}(g_0)$ if $\operatorname{Ric}(g_0)=\lambda_0g_0$.`,r`若 $\operatorname{Ric}(g_0)=\lambda_0 g_0$，则 $\operatorname{Vol}(g)=(2\lambda_0)^{n/2}\operatorname{Vol}(g_0)$。`,[]],
  entropy:[r`$\Theta=(4\pi e)^{-n/2}\operatorname{Vol}(g)$ and $\nu=\log\Theta$.`,r`$\Theta=(4\pi e)^{-n/2}\operatorname{Vol}(g)$，$\nu=\log\Theta$。`,[]],
  spectrum:[r`On functions $-\Delta_f=-\Delta$. Any nonconstant eigenfunction with eigenvalue $\sigma<1$ gives a positive conformal direction modulo gauge unless its Hessian is pure trace.`,r`函数算子 $-\Delta_f=-\Delta$。非常数本征函数若满足 $\sigma<1$ 且 Hessian 不为纯迹，则给出一个模规范的正变分方向。`,[d.sources.length+1]],
+ }:{}),
  ...d.fields};
  add({group:'einstein',year:'—',fits:'2+',dim:'n≥2',symmetry:'—',kahler:null,compact:true,ric:'positive',
  metric:[r`Rescale a positive Einstein metric to Einstein constant $1/2$ and take a constant potential.`,r`将正 Einstein 度量归一化到 Einstein 常数 $1/2$，取常势。`],

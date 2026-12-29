@@ -40,6 +40,7 @@ window.AtlasODE=(()=>{
     if(brief)(window.AtlasBriefs[slug]??={})[k]=brief;
    }
    init(put,ref,slug,r);
+   models.get(slug).recordedBy='Wen-Qi Li';
   }
  }
  return {keys,terms,add};

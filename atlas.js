@@ -136,17 +136,6 @@ function prepareFacts(){
   const r=facts(d);
   for(const field of Object.values(r.fields))if(field.length>3)field.splice(2,field.length-2,[...new Set(field.slice(2).flat())]);
   if(Object.hasOwn(window.AtlasSupplements,d.slug))Object.assign(r.fields,window.AtlasSupplements[d.slug]);
-  if(['SH03','SH04','SH05','SH06'].includes(d.id)){
-   const eig=[
-    String.raw`The centered potential $u=f-\langle f\rangle_f$ is a nonzero function eigenmode, $-\Delta_f u=u$. This follows from $R+\Delta f=2$ and $R+|\nabla f|^2=f+\mathrm{const}$.`,
-    String.raw`将势函数中心化得 $u=f-\langle f\rangle_f$。由 $R+\Delta f=2$ 与 $R+|\nabla f|^2=f+\mathrm{const}$，可知它是满足 $-\Delta_f u=u$ 的非零函数特征模态。`
-   ];
-   if(d.id==='SH05')r.fields.functionSpectrum=[...eig,[]];
-   else {
-    const prev=r.fields.spectrum;
-    r.fields.spectrum=[eig[0]+(prev?' '+prev[0]:''),eig[1]+(prev?prev[1]:''),prev?prev[2]:[]];
-   }
-  }
   if(['SH01','SH02','SH05','SH06'].includes(d.id)){
     const n=r.sources.push(d.id==='SH06'?noTable:chi);
     if(d.id==='SH01')r.fields.entropy=[
@@ -257,7 +246,7 @@ function propertySections(d,r,preview=false){
    const calculation=fieldRows(d,r,AtlasODE.keys.filter(k=>k!=='odeSource'),preview);
    if(source||calculation){
     body+=`<div class="ode"><h3>${tr('Curvature from the ODE','由 ODE 计算曲率')}</h3>${source}`;
-    if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong> · ${tr('Recomputed from the metric or equations above. No claim of priority.','由上述度量或方程复算，不主张首创。')}</p>${calculation}`;
+    if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong>${d.recordedBy?' · '+tr('Entered by ','录入者 ')+esc(d.recordedBy):''}</p>${calculation}`;
     body+='</div>';
    }
    if(!preview){
@@ -266,6 +255,7 @@ function propertySections(d,r,preview=false){
    }
   }
   if(id==='asymptotics'&&!d.compact){
+   if(r.end==='cone')extra=notes('cone',tr('Cone formulas','锥端公式'));
    const avr=d.avr||volumeRatio[d.id];
    if(avr&&(!r.fields.volume||d.avr))body+=`<dl class="research entries"><div id="field-avr"><dt>${tr('Asymptotic volume ratio','渐近体积比')}</dt><dd>${math(avr)}</dd></div></dl>`;
   }
@@ -399,6 +389,10 @@ function fromAddress(){
  f.q=p.get('q')||'';f.list=p.get('list')==='1';
  filtersVisible=filterCount()!==0;
 }
+function submissionNotice(){
+ const email='51255500054@stu.ecnu.edu.cn';
+ return `<p class="submission">${tr('If you have an example you would like to see in the atlas, please email me at','如有希望收录的例子，欢迎直接发邮件给我。')} <a href="mailto:${email}" style="overflow-wrap:anywhere">${email}</a>${zh?'':'.'}</p>`;
+}
 function directory(){
  return `<div class="shelves">${types.slice(1).map(type=>{
  const set=data.filter(d=>d.type===type);
@@ -408,6 +402,7 @@ function directory(){
   return n?`<li><a href="${classLink(type,key)}">${t(name)}</a><span>${n}</span></li>`:'';
  }).join('')}</ul></section>`
  }).join('')}</div>
+ ${submissionNotice()}
  <div class="resources"><h2>${tr('Tables and references','数据与文献')}</h2>
  <ul><li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a> <span>${tr('8,635 isomorphism classes in complex dimensions 2–6','复维数 2–6，共 8,635 个同构类')}</span></li>
  <li><a href="#notes/curvature">${tr('Curvature conditions','曲率条件')}</a> <span>${tr('Signs, scalar ranges and isotropic curvature','曲率符号、标量曲率值域与迷向曲率')}</span></li>
@@ -470,9 +465,9 @@ function results(replace=false){
  if(!list){resultList=[];$('#results').innerHTML=directory();return}
  const parts=f.q.trim().split(/\s+/).map(norm);
  const rows=data.filter(d=>(f.type==='all'||d.type===f.type)&&(!f.group||familyOf(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
-   (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic))&&
+   (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic)||!!flagsFor(facts(d),f.topic,false))&&
    signKeys.every(k=>!f[k]||signValue(facts(d),k)===f[k]||(k.startsWith('pic')&&f[k]==='atleast'&&['weak','strict'].includes(signValue(facts(d),k))))&&(!f.ric||facts(d).ric===f.ric||(f.ric==='semipositive'&&['positive','nonnegative','flat'].includes(facts(d).ric)))&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
-   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.creditDate,d.status,statusName(d),d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
+   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.recordedBy,d.creditDate,d.status,statusName(d),d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
  if(f.q.trim()){
   const priority=d=>Number(!norm([d.slug,...d.name].join(' ')).includes(norm(f.q)));
   rows.sort((a,b)=>priority(a)-priority(b));
@@ -521,7 +516,7 @@ function detail(d){
  ${picture?`<figure><canvas id="drawing" aria-hidden="true"></canvas><figcaption>${caption(d)}</figcaption></figure>`:''}</section>
  <section class="text handbook">
  ${contents(d.slug,[first,...pages,last])}
- ${sectionTitle(first)}
+ ${sectionTitle(first,d.type==='shrinking'&&!pages.some(p=>p.id==='limits')?` <a class="how" href="#notes/limits">${tr('Tangent flow','无穷远切流')}</a>`:'')}
  <dl class="facts">${properties().map(([k,v])=>`<div><dt>${k}</dt><dd>${v(d)}</dd></div>`).join('')}</dl>
  <div id="field-metric"><p>${textMath(t(d.metric))}</p>${d.formula?`<div class="eq">${math(d.formula,true)}</div>`:''}</div>
  ${d.compact?fieldRows(d,facts(d),['volume'],false):''}
@@ -606,17 +601,22 @@ function notes(){
  $('#main').innerHTML=`<div class="reader prose">${back()}<h1>${methods()}</h1>
  ${scopeText()}
  <h2 id="field-credits">${tr('Submitting examples and giving credit','例子投稿与构造者署名')}</h2>
- <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. The site byline identifies the maintainer.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。站点署名表示维护者。')}</p>
+ ${submissionNotice()}
+ <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. “Entered by” credits the person who recorded the calculations. Atlas derivations are presented without any claim of priority.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。“录入者”指将计算结果整理入库的人。本站推导不主张首创。')}</p>
  <p>${tr('An unpublished construction can be listed with permission and cited by its entry link. The date records communication to the atlas. The verification label records whether an independent check has been reported. Neither establishes priority or peer review.','未发表的构造经授权可收录，并可引用条目链接。来稿日期记录向本站提供材料的时间，核验标签记录是否已有独立检查。两者均不裁定优先权，也不代表同行评审。')}</p>
  <p>${tr('Use private correspondence for confidential material. The repository and its history are public. Editor drafts are stored locally in the current browser.','保密材料请通过私人通信交给维护者。仓库及其历史公开，录入草稿保存在当前浏览器。')} <a href="https://wqlie.github.io/">Wen-Qi Li</a> · <a href="#admin">${tr('Entry editor','录入后台')}</a></p>
- <h2>${tr('Normalization','归一化')}</h2>
+ <h2 id="field-normalization">${tr('Normalization','归一化')}</h2>
  <div class="eq">${math(String.raw`\operatorname{Ric}_g+\tfrac12\mathcal L_X g=\lambda g.`,true)}</div>
  <p>${tr('The label “Vector field” records a general presentation. It does not rule out a gradient presentation of the same metric. For a gradient soliton take X = ∇f.','“一般向量场”指文中采用的表示，同一度量也可能存在梯度表示。梯度孤立子取 X = ∇f。')} <a href="https://arxiv.org/pdf/0908.2006#page=1">Cao, §1</a></p>
  <div class="eq">${math(String.raw`\operatorname{Ric}_g+\nabla^2_g f=\lambda g,\qquad R+\Delta_g f=n\lambda`,true)}</div>
  <p>${tr('The dimension n is real. We use λ = 1/2 for shrinkers, 0 for steady solitons, and −1/2 for expanders. Each steady entry specifies its own scale. The potential is defined up to an additive constant. R is scalar curvature, with R = 2K on a surface.','n 表示实维数。收缩型、稳态、膨胀型分别取 λ = 1/2、0、−1/2。稳态的尺度在各条目中给出。势函数允许相差加法常数。R 为标量曲率，在曲面上 R = 2K。')}</p>
+ <div class="eq">${math(String.raw`\Delta_f R=2\lambda R-2|\operatorname{Ric}|^2,\qquad R+|\nabla f|^2-2\lambda f=\mathrm{const}.`,true)}</div>
+ <p>${tr('On a compact gradient shrinker the unweighted average of R is n/2. The Ricci tensor is at least g/2 at a maximum of f and at most g/2 at a minimum. For a nonconstant normalized shrinker potential F, the centered potential is an eigenfunction.','紧梯度收缩子的标量曲率按体积平均为 n/2。在势函数最大值点有 Ric ≥ g/2，在最小值点有 Ric ≤ g/2。收缩子的归一化势 F 非常数时，中心化后给出特征函数。')}</p>
+ <div class="eq">${math(String.raw`u=F-n/2,\qquad -\Delta_f u=u,\qquad F=R+|\nabla f|^2.`,true)}</div>
+ <p>${tr('For a general soliton, R + div X = nλ. If the associated expanding flow is complete for all positive times, the scalar estimate from time ε to time 1 gives R ≥ −n/2 as ε tends to zero.','一般孤立子满足 R + div X = nλ。若膨胀流在所有正时间上完备，从 ε 到时刻 1 使用标量曲率下界并令 ε 趋于零，得 R ≥ −n/2。')} <a href="https://arxiv.org/abs/0706.3081">B.-L. Chen</a></p>
  <p>${tr('Symmetry denotes a group preserving the example. The Kähler column refers to the indicated metric and dimension. For the round cylinders, the sphere factor must be two-dimensional and the Euclidean factor even-dimensional to give a Kähler product.','对称群列出保持该例子的一组对称变换。Kähler 一项针对给定度量与维数。圆柱的球面因子为二维且欧氏因子为偶数维时，乘积度量为 Kähler 度量。')}</p>
  ${Curvature.notes(tr,math,textMath)}
- <h2>${tr('Volume and density','体积与密度')}</h2>
+ <h2 id="field-density">${tr('Volume and density','体积与密度')}</h2>
  <p>${tr('Write V(r) for the volume of a geodesic ball and ωₙ for the volume of the Euclidean unit ball. On a noncompact model we record the asymptotic volume ratio when the limit exists.','V(r) 表示测地球体积，ωₙ 表示欧氏单位球的体积。对非紧例子，在极限存在时列出渐近体积比。')}</p>
  <div class="eq">${math(String.raw`\mathrm{AVR}=\lim_{r\to\infty}\frac{V(r)}{\omega_n r^n}.`,true)}</div>
  <p>${tr('On a shrinker we fix the additive constant in the potential for the central density by taking F = R + |∇f|². This differs from the displayed f by a constant. The normalized weighted mean is unchanged by that shift. In the FIK metric formula, F instead denotes the radial metric coefficient.','计算收缩子的中心密度时，取 F = R + |∇f|² 固定势函数的加法常数。F 与条目中的 f 只相差常数，归一化加权平均值不受这一平移影响。FIK 度量公式中的 F 另指径向度量系数。')}</p>
@@ -679,7 +679,7 @@ function route(keep=false){
    if(!same||keep)detail(d);
   }else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
    if(keep||!target||$('.handbook[data-row]')?.dataset.row!==target)fanopage(target);
-   if(topic&&$('.handbook[data-row]')){jumpTo(topic);return}
+   if(topic&&$('.handbook[data-row]')){if(topic==='limits')location.hash='notes/limits';else jumpTo(topic);return}
   }else catalogue();
  window.scrollTo(0,scroll);
  if((d||page==='notes')&&target){
@@ -690,6 +690,18 @@ function jumpTo(key,d){
  const field=k=>document.getElementById('field-'+k);
  if(d&&key==='growth')key=field('volume')?'volume':'section-entropy';
  if(d&&key==='deformations'&&!field(key))key=field('section-stability')?'section-stability':field('section-spectrum')?'section-spectrum':'applications';
+ if(d&&!field(key)&&!field('section-'+key)){
+  const related={scalar:['range','odeRicci','odeRange'],range:['odeRange','odeBounds'],ricci:['odeRicci','odeRicciSigns'],operator:['odeOperator'],volume:['avr'],spectrum:['tensorSpectrum','functionSpectrum'],functionSpectrum:['spectrum']};
+  const next=Object.hasOwn(related,key)&&related[key].find(field);
+  if(next)key=next;
+  else {
+   const note=d.type==='shrinking'&&['tangent','flim','limitMeasure','uniqueLimit','limits'].includes(key)?'limits':
+    facts(d).end==='cone'&&['cone','scalarEnd','sectionalEnd','ricciEnd','operatorEnd'].includes(key)?'cone':
+    d.type==='shrinking'&&['entropy','volume','density'].includes(key)?'density':
+    ['scalar','ricci','range','functionSpectrum'].includes(key)?'normalization':'';
+   if(note){location.hash='notes/'+note;return}
+  }
+ }
  const node=field(key)||field('section-'+key);
  if(!node)return;
  const disclosure=node.matches('details')?node:node.querySelector('dd>details.answer');
@@ -793,12 +805,12 @@ function fanopage(target){
   const previous=FANO.indexOf(row);
   const linkKey=i=>FANO[(previous+i+FANO.length)%FANO.length];
   const link=i=>`<a href="#fano/${fkey(linkKey(i))}">${linkKey(i)[0]}</a>`;
-  const groups=handbook().filter(s=>['geometry','curvature','limits','entropy','stability','sources'].includes(s.id)||s.id==='deformations'&&v.ke);
+  const groups=handbook().filter(s=>['geometry','curvature','entropy','stability','sources'].includes(s.id)||s.id==='deformations'&&v.ke);
   const chapter=(key,note)=>sectionTitle(groups.find(s=>s.id===key),note?` <a class="how" href="#notes/${note}">${methods()}</a>`:'');
   $('#main').innerHTML=`<article class="reader prose handbook" data-row="${fkey(row)}"><div class="breadcrumb"><a href="#fano">${label}</a><button id="raw">JSON</button></div>
   <h1>${id}</h1><p><a href="#${slug}">${displayTitle(get(slug))}</a> · ${v.ke?'Kähler–Einstein':tr('Non-Einstein shrinker','非 Einstein 收缩子')}</p>
   ${contents('fano/'+fkey(row),groups)}
-  ${chapter('geometry')}
+  ${sectionTitle(groups.find(s=>s.id==='geometry'),` <a class="how" href="#notes/limits">${tr('Tangent flow','无穷远切流')}</a>`)}
   ${resultsDL([[tr('Complex dimension','复维数'),v.d],[tr('Picard rank','Picard 数'),v.rho],[tr('Euler characteristic','Euler 示性数'),v.chi],[tr('Degree','反典范次数')+' D',v.D],[tr('Volume','体积'),num(v.volume,11)],[tr('Potential vector','势函数系数向量'),'('+v.c.map(x=>Math.abs(x)<1e-12?'0':num(x,10)).join(', ')+')'],[tr('Even Betti numbers','偶数阶 Betti 数'),tFix.bettiEven.join(', ')],[tr('Odd Betti numbers','奇数阶 Betti 数'),'0']])}
   <details class="proof full"><summary>${tr('Facet normals and vertices','面法向量与顶点')}</summary><pre>A\n${A.map(v=>v.join('  ')).join('\n')}\n\nP\n${v.vertices.map(v=>v.join('  ')).join('\n')}</pre></details>
   ${chapter('curvature','curvature')}
@@ -808,8 +820,6 @@ function fanopage(target){
   <p>${tr('Each eigenvalue in the last column occurs twice in the real tangent space. A negative value detects a negative direction. Positivity at all vertices does not decide the global sign.','末列每个特征值按实维数计有两重。负值可以检出负方向。全部顶点均为正仍不足以断言整体正性。')}</p>
   <div class="gridwrap"><table class="poly"><thead><tr><th>${tr('Vertex','顶点')}</th><th>R</th><th>${tr('Ricci eigenvalues','Ricci 特征值')}</th></tr></thead><tbody>${tFix.fixed.map((f,i)=>`<tr><th>(${v.vertices[i].join(', ')})</th><td>${num(f.R,9)}</td><td>${f.ric.map(x=>num(x,9)).join(', ')}</td></tr>`).join('')}</tbody></table></div></details>
   
-  ${chapter('limits','limits')}
-  <p>${tr('The same smooth compact shrinker with its normalized soliton measure. The limit is unique up to isometry.','仍为该光滑紧收缩子，配归一化孤立子测度，在等距意义下唯一。')}</p>
   ${chapter('entropy')}
   ${resultsDL([['Θ',num(v.density,11)],['ν',num(v.nu,11)]])}
   ${chapter('stability','index')}

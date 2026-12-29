@@ -1499,8 +1499,8 @@ window.ATLAS_FACTS.push(
           raw`$R>0$, with unweighted mean $2$. Since $R+|\nabla f|^2=2+f$ for the stated potential, the maximum is $2-2c\approx2.86949533$ at $(-1,-1)$.`,
           raw`$R>0$，普通体积平均值为 $2$。按所列势函数有 $R+|\nabla f|^2=2+f$，故最大值为 $2-2c\approx2.86949533$，在 $(-1,-1)$ 处取得。`,[1,2]],
         ricci:[
-          raw`At the maximum of $f$, the soliton equation implies $\operatorname{Ric}\ge g/2$. This pointwise bound alone gives no global sign.`,
-          raw`在 $f$ 的最大值点，由孤立子方程可得 $\operatorname{Ric}\ge g/2$。这一点态估计不能判定全局符号。`,[1,2]],
+          raw`Positive at the five torus fixed points. Put $A=(1-c)/2$, $B=(1+c)/2$. At $(-1,-1)$ the pair is $(A,A)$, at $(\pm1,\mp1)$ it is $(A,B)$, and at $(0,1),(1,0)$ it is $(B,1/2)$. Each entry counts twice over the reals. The atlas calculation uses $(1-c(u_1+u_2))/2$ for each primitive outgoing edge $u$. The moment $\int_{-2}^1 s(2-|s|)e^{-ts}\,ds$ decreases from $4-e-4e^{-2}>0$ at $t=-1$ to $-2/3$ at $t=0$, so its zero satisfies $-1<c<0$. These tests leave the global sign undecided.`,
+          raw`五个环面不动点处均正定。令 $A=(1-c)/2$、$B=(1+c)/2$。在 $(-1,-1)$ 处为 $(A,A)$，在 $(\pm1,\mp1)$ 处为 $(A,B)$，在 $(0,1),(1,0)$ 处为 $(B,1/2)$，各项实重数均为二。本站按每条出边的本原方向 $u$ 计算 $(1-c(u_1+u_2))/2$。一阶矩 $\int_{-2}^1s(2-|s|)e^{-ts}\,ds$ 从 $t=-1$ 时的 $4-e-4e^{-2}>0$ 严格递减至 $t=0$ 时的 $-2/3$，故零点 $-1<c<0$。不动点数据尚不能判定全局符号。`,[1,2]],
         sectional,
         volume:[
           raw`$\operatorname{Vol}_g M=56\pi^2$, from $(4\pi)^2$ times the area $7/2$ of the anticanonical pentagon.`,
@@ -1875,9 +1875,11 @@ function ein(d){
  const F={
  scalar:[r`$R=${a}$ everywhere, $|\operatorname{Ric}|^2=n/4$.`,r`恒有 $R=${a}$、$|\operatorname{Ric}|^2=n/4$。`,[]],
  ricci:[r`All $n$ eigenvalues are $1/2$. The normalized potential is $F=n/2$.`,r`全部 $n$ 个特征值均为 $1/2$，归一化势为 $F=n/2$。`,[]],
+ ...(d.slug==='positive-einstein'?{
  volume:[r`$\operatorname{Vol}(g)=(2\lambda_0)^{n/2}\operatorname{Vol}(g_0)$ if $\operatorname{Ric}(g_0)=\lambda_0g_0$.`,r`若 $\operatorname{Ric}(g_0)=\lambda_0 g_0$，则 $\operatorname{Vol}(g)=(2\lambda_0)^{n/2}\operatorname{Vol}(g_0)$。`,[]],
  entropy:[r`$\Theta=(4\pi e)^{-n/2}\operatorname{Vol}(g)$ and $\nu=\log\Theta$.`,r`$\Theta=(4\pi e)^{-n/2}\operatorname{Vol}(g)$，$\nu=\log\Theta$。`,[]],
  spectrum:[r`On functions $-\Delta_f=-\Delta$. Any nonconstant eigenfunction with eigenvalue $\sigma<1$ gives a positive conformal direction modulo gauge unless its Hessian is pure trace.`,r`函数算子 $-\Delta_f=-\Delta$。非常数本征函数若满足 $\sigma<1$ 且 Hessian 不为纯迹，则给出一个模规范的正变分方向。`,[d.sources.length+1]],
+ }:{}),
  ...d.fields};
  add({group:'einstein',year:'—',fits:'2+',dim:'n≥2',symmetry:'—',kahler:null,compact:true,ric:'positive',
  metric:[r`Rescale a positive Einstein metric to Einstein constant $1/2$ and take a constant potential.`,r`将正 Einstein 度量归一化到 Einstein 常数 $1/2$，取常势。`],
@@ -2961,7 +2963,6 @@ for(const d of window.CENSUS){
 for(const r of records){
  const d=data.find(v=>v.id===r.id);
  if(d.type!=='shrinking')continue;
- if(!r.fields.entropy&&d.group!=='pending')r.fields.entropy=[raw`Use the potential $F=R+|\nabla f|^2$ in $\Theta=(4\pi)^{-n/2}\int e^{-F}dV$. No model-specific numerical value is given here.`,raw`以 $F=R+|\nabla f|^2$ 计算 $\Theta=(4\pi)^{-n/2}\int e^{-F}dV$。此条未给出该模型的专门数值。`,[]];
  if(r.fields.index)r.fields.index[2]??=[];
 }
 data.sort((a,b)=>group.indexOf(a.group)-group.indexOf(b.group));
@@ -3348,7 +3349,6 @@ for(const [i,slug,en,zh,space,measure,label] of [
  i===110?[r`In upper half-plane coordinates $(x,y)$ the measure is supported on $y=1$. The atlas reverses the sign of the paper’s field.`,r`使用上半平面坐标 $(x,y)$，初始测度支撑在 $y=1$ 上。本站向量场与原文符号相反。`]:
  [r`Push $e^x dx\otimes\delta_0$ forward by $F_\beta(x,\theta)=(x,\theta+\beta x)$ with $\beta>0$${i===112?', then fill the puncture with zero mass':''}. The atlas reverses the sign of the paper’s field.`,r`取 $\beta>0$，将 $e^x dx\otimes\delta_0$ 由 $F_\beta(x,\theta)=(x,\theta+\beta x)$ 推前${i===112?'，再补入零质量的原点':''}。本站向量场与原文符号相反。`],
  measure,[pt],{
- scalar:proj(r`The trace gives $R=-1-\operatorname{div}X=2K$.`,r`取迹得 $R=-1-\operatorname{div}X=2K$。`),
  rigidity:proj('The transverse atom gives a singular initial measure. The gradient models in Theorem 5.1 all have absolutely continuous initial measures, so this example is non-gradient.','横向点质量使初始测度奇异。定理 5.1 中各梯度模型的初始测度均绝对连续，故此例非梯度。'),
  use:proj('The atom may be replaced by any nonzero transverse Radon measure. The non-gradient test above is for the atom.','原子可换为任意非零横向 Radon 测度。上述非梯度判定针对所取原子。')
  },{gradient:false,kahler:true,keywords:'non-gradient surface measure spiral'});
@@ -3881,7 +3881,6 @@ const g1=ref('Ganguly · Steinness and Complete Expanding Kähler–Ricci Solito
 const g2=ref('Ganguly · Nontrivial Expanding Kähler–Ricci Solitons and Automorphism Groups of Stein Domains · Corollary 1.4 and Theorem 1.9 · preprint','2611.31020');
 const gOpts={gradient:false,status:'preprint',kahler:true,keywords:'Stein domain holomorphic vector field positive closed current Kähler'};
 const gFields={
- scalar:q('Tracing the real equation gives $R=-m+2\\operatorname{div}_gY$ in complex dimension $m$.','复维为 $m$ 时，实方程取迹得 $R=-m+2\\operatorname{div}_gY$。'),
  ricci:q('The solution is non-Einstein. The construction uses a complete real holomorphic field and does not assume a gradient presentation.','解为非 Einstein 度量。构造使用完备实全纯向量场，未假设梯度表示。')
 };
 const gEq='\\mathrm{Ric}(\\omega)+\\omega/2=\\mathcal L_Y\\omega,\\qquad X=-2Y';
@@ -4337,22 +4336,18 @@ function enhance(d,r){
   if(s==='fik')exact(t`$R(M)=(0,2-\sqrt{2}]$`);
   if(is('fik-p2-1 fik-p2-2 fik-higher'))exact(t`$R(M)=(0,m-2k\mu]$`);
   if(s==='wang-zhu'){
-   both('range',t`$0<R_{\min}<2<R_{\max}=2-2c\simeq2.86949533$`);
+   both('range',t`$0<R_{\min}\le 2+c<2<R_{\max}=2-2c\simeq2.86949533$`);
    sign.precision='partial';
   }
   if(s==='bccd'){
    field('range',t`$0<\inf R\le 1\le\sup R<\infty$ by positivity and $R\to1$.`,t`由正性及 $R\to1$ 得 $0<\inf R\le 1\le\sup R<\infty$。`);
    sign.precision='bounds';
   }
-  if(d.compact&&!ein&&!f.range){
-   field('range',t`$0<R_{\min}\le n/2\le R_{\max}$. The average is $n/2$ by the trace equation. Both inequalities about the average are strict for a non-Einstein shrinker.`,t`$0<R_{\min}\le n/2\le R_{\max}$。迹方程给出平均值 $n/2$，非 Einstein 时平均值严格介于两极值之间。`);
-   sign.precision='bounds';
-  }
   if(ac&&!f.range){
    field('range',t`$R(M)=(0,R_{\max}]$. The maximum is attained since $R>0$ and $R\to0$. Its value is not evaluated here.`,t`$R(M)=(0,R_{\max}]$。由 $R>0$ 及 $R\to0$ 知最大值可达，此处未计算上端点。`);
    sign.precision='partial';
   }
-  if(!f.range&&!product){
+  if(!f.range&&!product&&!d.compact){
    field('range',hasFlat?t`$0\le R\le C_m$ in complex dimension $m$.`:t`$0<R\le C_m$ in complex dimension $m$.`,hasFlat?t`复维 $m$ 时有 $0\le R\le C_m$。`:t`复维 $m$ 时有 $0<R\le C_m$。`);
    sign.precision='bounds';
   }
@@ -4360,8 +4355,6 @@ function enhance(d,r){
    field('range',s==='direct-products'?t`The sum of the factor ranges, $\{\sum_i u_i:u_i\in R_i(M_i)\}$.`:t`$R(M/\Gamma)=R(M)$ by local isometry and surjectivity.`,s==='direct-products'?t`各因子值域的集合和 $\{\sum_i u_i:u_i\in R_i(M_i)\}$。`:t`由满的局部等距映射，$R(M/\Gamma)=R(M)$。`);
    sign.precision='partial';
   }
-  if(!f.scalar)field('scalar',hasFlat?t`$R\ge0$ with equality only in the flat case.`:t`$R>0$, $\Delta_fR=R-2|\mathrm{Ric}|^2$.`,hasFlat?t`$R\ge0$，只有平坦情形可取等号。`:t`$R>0$，$\Delta_fR=R-2|\mathrm{Ric}|^2$。`,zhang);
-  if(!f.ricci&&d.compact)field('ricci',t`At a maximum of $f$, $\mathrm{Ric}\ge g/2$. At a minimum, $\mathrm{Ric}\le g/2$.`,t`在 $f$ 的最大值点 $\mathrm{Ric}\ge g/2$，在最小值点 $\mathrm{Ric}\le g/2$。`);
   if(cyl){
    both('cone',s==='round-cylinder'?t`$\mathbb R^{n-k}$`:s==='twisted-cylinder'?t`$\mathbb R^q/\rho(\Gamma)$`:t`$\mathbb R^q$`);
    field('scalarEnd','Constant on the whole space.','全空间上为常数。');
@@ -4415,11 +4408,6 @@ function enhance(d,r){
    both('scalarEnd',t`$r^2R=2-\sqrt2$`);
    both('ricciEnd',t`$r^4\lambda_-=-b/2,\quad r^2\lambda_+\to b/\sqrt2$`);
   }
-  field('tangent','The canonical shrinking flow returns to this shrinker after parabolic rescaling, modulo its soliton diffeomorphisms.','标准收缩流作抛物缩放后，经孤立子微分同胚拉回，仍为本收缩子。');
-  const bounded=d.compact||ac||cyl||s==='bccd';
-  field('flim',(bounded?'':'Under bounded curvature on compact time intervals, ')+'the backward limit on negative times is the same smooth shrinking flow with its normalized soliton measures. See the rescaling argument in Conventions.',(bounded?'':'若各紧时间区间上曲率有界，')+'负时间上的反向极限为原光滑收缩流，配归一化孤立子测度。缩放论证见约定。',bam);
-  field('limitMeasure',t`At $t=-1$, $d\nu=e^{-f}dV_g/\int_M e^{-f}dV_g$.`,t`在 $t=-1$ 时，$d\nu=e^{-f}dV_g/\int_M e^{-f}dV_g$。`);
-  if(bounded)field('uniqueLimit','Unique up to measured flow isometry.','在带测度流等距意义下唯一。');
  }
  if(steady){
   const newer=/^ST2\d\d$/.test(d.id);
@@ -4436,7 +4424,6 @@ function enhance(d,r){
    if(f.range)sign.precision='exact';
   }else if(grad&&!newer){
    sign.scalar='positive';
-   field('scalar',t`$R+|\nabla f|^2=C$, $\Delta_f R=-2|\mathrm{Ric}|^2$. Nonnegativity and the strong minimum principle give positivity in the non-Ricci-flat case.`,t`$R+|\nabla f|^2=C$，$\Delta_fR=-2|\mathrm{Ric}|^2$。非负性与强极小值原理给出非 Ricci 平坦情形下的严格正性。`,zhang);
    if(is('hamilton-cigar steady-cigar-line'))exact('$R(M)=(0,4]$');
    else if(s==='cao-steady')exact('$R(M)=(0,4m]$');
    else if(is('bryant steady-bryant-product lai-sector lai-noncollapsed chan-lai-lee kahler-flying-wing cao-steady-canonical appleton-steady-four appleton-steady-bundle stolarski-steady wink-hp wink-twistor wink-cayley'))exact('$R(M)=(0,1]$');
@@ -4589,25 +4576,10 @@ function enhance(d,r){
    field('range','A singleton consisting of a negative constant. Its numerical value is not recorded.','值域为负常数组成的单点集。此处未给出该常数的数值。');
    sign.precision='partial';
   }
-  if(!f.range&&!grad){
-   field('range',t`On the complete associated flow for $t>0$, apply $R(t)\ge -n/[2(t-\epsilon)]$ at $t=1$ and let $\epsilon\downarrow0$. Thus $R\ge -n/2$.`,t`在 $t>0$ 的完备伴随流上取 $t=1$，将 $R(t)\ge -n/[2(t-\epsilon)]$ 中的 $\epsilon$ 送至零即得 $R\ge -n/2$。`,ref('S. Zhang · On a sharp volume estimate for gradient Ricci solitons · Corollary 2.2','0909.0716#page=8'));
-   sign.precision='bounds';
-  }
-  if(!f.range&&grad){
-   sign.precision='bounds';
-   field('range',t`$R\ge -n/2$. Equality anywhere forces $\mathrm{Ric}=-g/2$. This is a universal lower bound.`,t`通用下界为 $R\ge -n/2$。任一点取等号即迫使 $\mathrm{Ric}=-g/2$。`,zhang);
-  }
-  if(!f.scalar&&grad)both('scalar',t`$R=-n/2-\Delta f,\qquad\Delta_f R=-R-2|\mathrm{Ric}|^2$`);
  }
  if(ac&&!is('pic1-cone-expander schulze-simon-expander opposite-cones-product')){
   if(is('narrow-cone-surface wide-cone-surface')){
    field('cone',t`Flat cone of angle $2\pi c$.`,t`锥角为 $2\pi c$ 的平坦锥。`);
-  }else{
-   field('cone',t`Write the asymptotic metric as $ds^2+s^2h$ on $C(Y)$. The following link formulas apply along $C^2$-convergent annuli in the rescaled end.`,t`将渐近度量记为 $C(Y)$ 上的 $ds^2+s^2h$。下面的截面公式沿缩放后 $C^2$ 收敛的环域成立。`);
-   both('scalarEnd',t`$s^2R\to R_h-(n-1)(n-2)$`);
-   both('ricciEnd',t`$s^2\mathrm{Ric}^{\sharp}\to 0\oplus(\mathrm{Ric}_h^{\sharp}-(n-2)I)$`);
-   both('sectionalEnd',t`$s^2K_{\rm rad}\to0,\quad s^2K_{\rm tan}(\sigma)\to K_h(\sigma)-1$`);
-   both('operatorEnd',t`$s^2\mathcal R\to 0\oplus(\mathcal R_h-I)$`);
   }
  }
  if(steady&&d.family==='ricciflat'){
@@ -4634,8 +4606,6 @@ function enhance(d,r){
  if(steady&&s.startsWith('schafer-')&&r.end==='cylinder'&&f.tangent){
   f.tangent=[t`For the original cylindrical scale $R+|\nabla f|^2=4$. `+f.tangent[0],t`此处回到原圆柱尺度 $R+|\nabla f|^2=4$。`+f.tangent[1],f.tangent[2]];
  }
- if(!f.scalar&&steady&&grad)both('scalar',t`$R+|\nabla f|^2=C,\qquad\Delta_f R=-2|\mathrm{Ric}|^2$`);
- if(!f.scalar&&expand&&!grad)both('scalar',t`$R=-n/2-\operatorname{div}X$`);
  if(d.dim==='3'){
    sign.pic='na';
    sign.pic1=r.ric==='positive'?'strict':r.ric==='nonnegative'||r.ric==='flat'?'weak':['mixed','negative','nonpositive'].includes(r.ric)?'fails':'unlisted';
@@ -4654,10 +4624,7 @@ function enhance(d,r){
   if(sign.sectional==='mixed'||sign.sectional==='negative')sign.pic2='fails';
   if(d.kahler&&!f.pic&&d.dim!=='2')field('pic',t`For complex dimension at least two, a unitary four-frame gives an isotropic zero, excluding strict PIC.`,t`复维至少为二时，酉四标架给出零迷向曲率，排除严格 PIC。`);
  }
- if(r.ric==='semipositive')both('ricci',t`$\mathrm{Ric}\ge0$`);
  if(d.kahler)field('operator',t`In complex dimension $m\ge2$ the real $(2,0)+(0,2)$ subspace is in the kernel, so $\dim\ker\mathcal R\ge m(m-1)$.`,t`复维 $m\ge2$ 时，实 $(2,0)+(0,2)$ 子空间在核内，故 $\dim\ker\mathcal R\ge m(m-1)$。`);
- if(!f.operator&&sign.operator==='mixed')field('operator','The Rayleigh quotient has both signs.','Rayleigh 商有正负两种取值。');
- if(r.ric==='positive'&&!f.ricci)both('ricci',t`$\mathrm{Ric}>0$`);
 }
 function notes(tr,math,textMath){
  const p=(a,b)=>`<p>${textMath(tr(a,b))}</p>`;
@@ -4665,6 +4632,10 @@ function notes(tr,math,textMath){
  return `<h2 id="field-curvature">${tr('Curvature conditions','曲率条件')}</h2>`+
  p(t`The curvature operator acts on real two-forms, with $\langle\mathcal R(e_i\wedge e_j),e_i\wedge e_j\rangle=K_{ij}$ and $\operatorname{tr}\mathcal R=R/2$. Both signs means that both occur on the model, possibly at different points. Labels apply only in dimensions where the condition is defined. A missing label means that no classification is recorded.`,t`曲率算子作用于实二形式，约定 $\langle\mathcal R(e_i\wedge e_j),e_i\wedge e_j\rangle=K_{ij}$，$\operatorname{tr}\mathcal R=R/2$。正负兼有指在同一模型上两种符号均出现，可发生在不同点。标签只用于相应条件有定义的维数。缺少标签表示本站未收录判断。`)+
  p(t`A scalar range is the image $R(M)$ at the stated scale. Open ends are not attained. Bounds and partially known endpoints have separate labels. For a smooth conical end, the formulas are in rescaled orthonormal frames. The first block is radial and the second is tangent to the link $(Y,h)$.`,t`标量曲率值域是所给尺度下的像集 $R(M)$。开端点表示不可达。估计与部分已知的端点另行标注。光滑渐近锥的公式均在缩放正交标架下给出，第一块为径向，第二块为锥截面 $(Y,h)$ 的切向。`)+
+ `<h3 id="field-cone">${tr('Curvature on a conical end','渐近锥端的曲率')}</h3>`+
+ p(t`Suppose the rescaled annuli converge in $C^2$ to $ds^2+s^2h$ away from the vertex. For a fixed limiting plane $\sigma$ tangent to the link, the cone formulas give`,t`设缩放后的环域在锥顶外以 $C^2$ 收敛到 $ds^2+s^2h$。对极限中切于锥截面的平面 $\sigma$，由锥度量曲率公式得`)+
+ eq(t`s^2R\to R_h-(n-1)(n-2),\qquad s^2\mathrm{Ric}^{\sharp}\to 0\oplus(\mathrm{Ric}_h^{\sharp}-(n-2)I).`)+
+ eq(t`s^2K_{\rm rad}\to0,\quad s^2K_{\rm tan}(\sigma)\to K_h(\sigma)-1,\quad s^2\mathcal R\to 0\oplus(\mathcal R_h-I).`)+
  `<h3>${tr('Isotropic curvature','迷向曲率')}</h3>`+
  p(t`For $n\ge4$, test every orthonormal four-frame against the expression below.`,t`当 $n\ge4$ 时，对每个正交单位四标架检验下列表达式。`)+
  eq(t`I(a,b)=K_{13}+a^2 K_{14}+b^2 K_{23}+a^2 b^2 K_{24}-2abR_{1234}.`)+
@@ -4683,8 +4654,10 @@ function notes(tr,math,textMath){
  eq(t`g_i(t)=T_i^{-1}g(t_0+T_i t),\qquad \nu^i_t=\nu_{p,t_0;\,t_0+T_i t}.`)+
  p(t`Bamler’s $\mathbb F$ convergence compares slice measures and the conjugate heat kernels between times in a common correspondence. A pointed spatial limit alone gives no such conclusion. For instance the Bryant soliton has a ray as its spatial cone and a shrinking round cylinder as its backward tangent flow. For expanders the initial cone at $t\downarrow0$ belongs to the forward problem. A particular rescaled sequence, uniqueness across sequences and collapse are separate questions.`,
  t`Bamler 的 $\mathbb F$ 收敛在共同对应空间内比较切片测度及不同时刻之间的共轭热核。仅有带点空间极限无法得出这一结论。例如 Bryant 孤立子的空间切锥是射线，无穷远切流是圆收缩柱面。膨胀子在 $t\downarrow0$ 的初始锥属于正向问题。特定序列的极限、不同序列间的唯一性及塌缩性应分别判断。`)+
+ p(t`For the canonical flow of a smooth connected complete gradient shrinker with bounded curvature on compact negative time intervals, the backward limit is the same shrinking flow up to measured flow isometry. At $t=-1$ its probability measure is`,t`对于光滑、连通、完备的梯度收缩子，若标准流在负时间的每个紧子区间上曲率有界，反向极限在带测度流等距意义下唯一，仍是原收缩流。其在 $t=-1$ 的概率测度为`)+
+ eq(t`d\nu_{-1}=\frac{e^{-f}\,dV_g}{\int_M e^{-f}\,dV_g}.`)+
  p(t`For a smooth shrinker with bounded curvature on compact time intervals, compare the conjugate kernel from a fixed point at time $-1$ with the normalized soliton measures. Their initial $W_1$ distance is finite and cannot increase backwards. Scaling distances by $T^{-1/2}$ makes the difference vanish. The identity correspondence compares both heat kernels on the same flow. Self-similarity identifies the rescaled soliton pairs, and the time shift $1/T$ disappears on negative compact intervals. This gives the measured limit in the shrinker entries.`,
- t`光滑收缩流在各紧时间区间上曲率有界时，将 $-1$ 时刻某点出发的共轭热核与归一化孤立子测度比较。起始 $W_1$ 距离有限，向过去不增。距离乘 $T^{-1/2}$ 后差异趋零。同一条流上可用恒等对应比较各点的转移热核。自相似性将缩放后的孤立子流对等距识别，时间平移 $1/T$ 在负时间紧区间上消失。这给出收缩子各条目所用的带测度极限。`)+
+ t`光滑收缩流在各紧时间区间上曲率有界时，将 $-1$ 时刻某点出发的共轭热核与归一化孤立子测度比较。起始 $W_1$ 距离有限，向过去不增。距离乘 $T^{-1/2}$ 后差异趋零。同一条流上可用恒等对应比较各点的转移热核。自相似性将缩放后的孤立子流对等距识别，时间平移 $1/T$ 在负时间紧区间上消失。`)+
  p(t`When Assumption B of Chan–Ma–Zhang holds, smooth convergence about reduced-distance centers identifies the corresponding $\mathbb F$-limit on the indicated intervals. For a noncollapsed $\mathbb F$-limit metric soliton, the regular part is a shrinking soliton. The scalar lower bound in their study of these limits requires the non-Ricci-flat case. These results do not classify collapsed limits.`,t`满足 Chan–Ma–Zhang 的假设 B 时，约化距离中心附近的光滑收敛能识别相应时间区间的 $\mathbb F$ 极限。非塌缩 $\mathbb F$ 极限度量孤立子的正则部分满足收缩子方程。他们给出的标量曲率正下界要求非 Ricci 平坦。这些结论不涵盖塌缩极限的分类。`)+
  `<h3>${tr('Static Ricci-flat limits','静止 Ricci 平坦流的极限')}</h3>`+
  p(t`Atlas deduction for the listed conical and circle-fibred Ricci-flat ends. Scale volume by a constant to give the unit ball mass one. Smooth conical asymptotics give pointed measured convergence to the cone. For the two ends with circle fibres of asymptotically constant length over Euclidean three-space, integration over the fibres instead gives the three-dimensional Euclidean measure up to normalization. The compact core has vanishing normalized mass.`,t`图谱推导，适用于所列圆锥端及圆纤维端的 Ricci 平坦度量。将体积归一化使单位球质量为一。光滑渐近锥给出到相应锥的带点测度收敛。对三维欧氏底上圆纤维渐近等长的两个模型，沿纤维积分得三维欧氏测度的常数倍。紧核心归一化后的质量趋零。`)+
@@ -13509,7 +13482,6 @@ const unstable=['Linearly unstable','线性不稳定'];
 const noKernel={index:zero,nullity:zero,integrability:['Vacuous','无非零方向可检验'],infinitesimal:['Rigid modulo gauge','模规范无穷小刚性']};
 const uniqueK=['Unique on the fixed complex surface up to automorphisms','固定复曲面后模全纯自同构唯一'];
 const discrete=['Discrete weighted tensor spectrum','加权张量谱离散'];
-const eigenOne=['Function eigenvalue $1$','函数特征值 $1$'];
 const gap=['Positive weighted tensor gap','加权张量谱隙为正'];
 const exponential=['Exponential convergence in DeTurck gauge for admissible perturbations','符合条件的扰动在 DeTurck 规范下指数收敛'];
 for(const slug of ['sphere','spherical-space-form','gaussian-shrinker','fik']){
@@ -13534,7 +13506,7 @@ set('round-cylinder',{
  integrability:['All nonzero essential modes obstructed in the rigidity topology','在刚性定理的拓扑下所有非零本质模态均受阻'],
  rigidity:['Strong rigidity','强刚性'],use:['Uniqueness of cylindrical Type I tangents on closed manifolds','闭流形上 I 型圆柱切流的唯一性']
 });
-set('koiso-cao wang-zhu bccd',{rigidity:uniqueK,spectrum:eigenOne});
+set('koiso-cao wang-zhu bccd',{rigidity:uniqueK});
 set('koiso-cao wang-zhu',{stability:unstable,integrability:['Only fixed-complex-structure Kähler families controlled','仅控制固定复结构下的 Kähler 族']});
 set('koiso-cao',{index:bound(1),use:['Invariant Yamabe problem','不变 Yamabe 问题']});
 set('wang-zhu',{index:bound(2),use:['Numerical approximation on the pentagon','五边形上的数值逼近']});
@@ -13601,7 +13573,7 @@ set('ak-einstein-fiber',{
 });
 
 // Einstein models, products and quotients.
-set('positive-einstein fano-ke page clw toric-einstein-four bohm sasakian nearly-kahler homogeneous double-bundles',{
+set('positive-einstein',{
  spectrum:['Scalar test for conformal modes with $0<\\sigma<1$','以 $0<\\sigma<1$ 的函数特征值检验共形方向']
 });
 set('positive-einstein',{index:['TT and scalar contributions for nonspherical metrics','非球面情形的 TT 与函数谱贡献'],nullity:['TT kernel and scalar modes at $1$ for $n>2$','$n>2$ 时计 TT 核与特征值 $1$ 的函数模态']});
@@ -13621,7 +13593,7 @@ set('sphere-product',{
 set('fano-ke',{index:bound('h^{1,1}-1'),integrability:['Tangents to smooth Kähler–Einstein families integrate','光滑 Kähler–Einstein 族的切向可积']});
 for(let d=1;d<=6;d++){
  const k=4*(5-d),slug='del-pezzo-'+d;
- set(slug,{spectrum:rows['fano-ke'].spectrum,index:bound(9-d),stability:unstable});
+ set(slug,{index:bound(9-d),stability:unstable});
  if(d<5)set(slug,{nullity:bound(k),integrability:[k+' real parameters in a marked Einstein family','带标记的 Einstein 族有 '+k+' 个实参数']});
 }
 set('del-pezzo-6',{nullity:bound(2)});
@@ -13722,6 +13694,7 @@ window.AtlasODE=(()=>{
     if(brief)(window.AtlasBriefs[slug]??={})[k]=brief;
    }
    init(put,ref,slug,r);
+   models.get(slug).recordedBy='Wen-Qi Li';
   }
  }
  return {keys,terms,add};
@@ -14243,7 +14216,7 @@ window.AtlasODE.add('positive-warped-expander ricci-flat-link-expander negative-
  const tr=t`$\rho_i=U_i+\mu_i/a_i^2-(d_i-1)H_i^2+\sum_{j\ne i}d_j W_{ij}$.`;
  put('odeProof',t`The shape operator is scalar on each factor. The radial equation gives $U_i$, the Gauss equation gives $V,W$, and the Codazzi cross terms vanish. Tracing gives ${tr} Orthogonal projection of a simple two-form into a factor stays simple or zero. The sectional value is thus a convex combination of the stated values. Extremal planes exist in the individual blocks and the Grassmannian is connected.`,
  t`各因子上的形算子是标量，径向方程给出 $U_i$，Gauss 方程给出 $V,W$，Codazzi 交叉项消失。取迹得 ${tr} 简单二形式投影到单个因子后仍简单或为零，故截面曲率是上述各值的凸组合。各块都有平面实现端点，再用 Grassmann 流形的连通性。`,[],['Gauss equation and a trace check','Gauss 方程与收缩核查']);
- const tip=t`$j>1,\ b_j=a_j(0)>0,\ \sigma_j=(\mu_j/b_j^2-\lambda)/(d+1)$, $\kappa=(\lambda-f''(0)+\sum_{j>1}d_j\sigma_j)/d$. $a_1=s-\kappa s^3/6+O(s^5)$, $a_j=b_j(1+\sigma_js^2/2+O(s^4))$. $U_1,V_{1,1}=\kappa+O(s^2)$, $U_j,W_{1j}=-\sigma_j+O(s^2)$, $V_{j,\theta}=\theta/b_j^2+O(s^2)$, $W_{ij}=-\sigma_i\sigma_js^2+O(s^4)$ $(1<i<j)$.`;
+ const tip=t`$j>1,\ b_j=a_j(0)>0,\ \sigma_j=(\mu_j/b_j^2-\lambda)/(d+1)$, $\kappa=(\lambda-f''(0)+\sum_{j>1}d_j\sigma_j)/d$. $a_1=s-\kappa s^3/6+O(s^5)$, $a_j=b_j(1+\sigma_js^2/2+O(s^4))$. $U_1=\kappa+O(s^2)$, $V_{1,1}=\kappa+O(s^2)\ (d\ge2)$, $U_j,W_{1j}=-\sigma_j+O(s^2)$, $V_{j,\theta}=\theta/b_j^2+O(s^2)$, $W_{ij}=-\sigma_i\sigma_js^2+O(s^4)$ $(1<i<j)$.`;
  put('odeTip',tip+t` Insert the smooth odd and even expansions into the orbit and radial equations. The radial Ricci eigenvalue at the bolt is $\lambda-f''(0)$, the noncollapsing tangential values are $\lambda$.`,
  tip+t` 将光滑奇偶展开代入轨道和径向方程。奇异轨道处径向 Ricci 特征值为 $\lambda-f''(0)$，非塌缩因子切向为 $\lambda$。`,[],eq(t`$W_{1j}(0)=-\sigma_j$`));
 
@@ -14254,11 +14227,12 @@ window.AtlasODE.add('positive-warped-expander ricci-flat-link-expander negative-
   put('odeEnd',end+cir+t` Use ${proof} A forcing asymptotic to a nonzero constant times a power of s gives that same power divided by L by the integrating factor and l’Hôpital’s rule. Apply this first to $H_i$ and then to $H_i'$ to get $H_i'\sim-1/(2s^2)$. If $\theta=0$ then $V_{i,0}\sim-1/(4s^2)$.`,
   end+cir+t` 由 ${proof} 若右端渐近于非零常数乘 s 的幂，由积分因子和洛必达法则，解渐近于该项除以 L。依次作用于 $H_i$ 和 $H_i'$，得到 $H_i'\sim-1/(2s^2)$。若 $\theta=0$ 则 $V_{i,0}\sim-1/(4s^2)$。`,[],eq(t`$R\sim D\sqrt C/(2s)$`));
  }else{
-  const end=t`$a_i/s\to c_i>0,\ a_i'\to c_i,\ \xi/s\to-\lambda$. $D_i=\mu_i/c_i^2-(n-2)$. $s^4U_i\to-D_i/\lambda$, $s^2W_{ij}\to-1$, $s^2V_{i,\theta}\to\theta/c_i^2-1$. $s^4\rho_s\to-\sum d_iD_i/\lambda$, $s^2\rho_i\to D_i$, $s^2R\to\sum d_iD_i$.`;
+  const cond=t`$a_i/s\to c_i>0,\ a_i'\to c_i,\ \xi/s\to-\lambda$`;
+  const end=t`$D_i=\mu_i/c_i^2-(n-2),\ \mathcal A=\sum d_iD_i$. $s^4U_i\to-D_i/\lambda$, $s^2W_{ij}\to-1$, $s^2V_{i,\theta}\to\theta/c_i^2-1$. $s^4\rho_s\to-\mathcal A/\lambda$, $s^2\rho_i\to D_i$, $s^2R\to\mathcal A$.`;
   const proof=t`$U_i'+(\xi-H_i)U_i=H_i(\mu_i/a_i^2+H_i^2-\sum_jd_jH_j^2)$.`;
-  const cond=['',''];
-  put('odeEnd',cond[0]+t`Assume a differentiably conical end with ${end} Differentiating the orbit equation gives ${proof} The right side is $(D_i+o(1))/s^3$. With integrating factor $P=\exp\int(\xi-H_i)ds$, compare the integral with $P/s^4$ using the ratio of their derivatives. Integrate from a fixed radius for expanders and from infinity for shrinkers, where $PU_i\to0$ by the ODE. A zero limit gives no sign for the next term.`,
-  cond[1]+t`在满足如下条件的可微锥端有 ${end} 对轨道方程求导得 ${proof} 右端为 $(D_i+o(1))/s^3$。取积分因子 $P=\exp\int(\xi-H_i)ds$，将积分与 $P/s^4$ 比较，用导数之比求极限。膨胀子从固定半径积分，收缩子从无穷远反向积分，此时由方程有 $PU_i\to0$。若极限为零，不由此判断下一阶符号。`,[],eq(t`$s^4U_i\to-D_i/\lambda,\quad s^2W_{ij}\to-1$`));
+
+  put('odeEnd',t`On a conical end assume ${cond}. Then ${end} Differentiating the orbit equation gives ${proof} The right side is $(D_i+o(1))/s^3$. With integrating factor $P=\exp\int(\xi-H_i)ds$, compare the integral with $P/s^4$ using the ratio of their derivatives. Integrate from a fixed radius for expanders and from infinity for shrinkers, where $PU_i\to0$ by the ODE. A zero limit gives no sign for the next term.`,
+  t`设锥端满足 ${cond}。则 ${end} 对轨道方程求导得 ${proof} 右端为 $(D_i+o(1))/s^3$。取积分因子 $P=\exp\int(\xi-H_i)ds$，将积分与 $P/s^4$ 比较，用导数之比求极限。膨胀子从固定半径积分，收缩子从无穷远反向积分，此时由方程有 $PU_i\to0$。若极限为零，不由此判断下一阶符号。`,[],eq(t`$s^4U_i\to-D_i/\lambda,\quad s^2W_{ij}\to-1$`));
  }
 });
 })();
@@ -14279,21 +14253,23 @@ window.AtlasODE.add(expand+' '+ak+' '+steady,(put,ref,slug,r)=>{
  const akex=slug==='angenent-knopf-expander',neg=slug==='negative-warped-expander';
  const tiny=slug==='s1-r3-expander'||slug==='s2-r2-expander';
  const src=r.fields.odeSource,all=[...src[2]];
+ const analytic=ref('B. Kotschwar · A local version of Bando’s theorem · Corollary 1.3','https://arxiv.org/pdf/1111.0355#page=2');
  const maxmin=t`$0,\ Q(0),\ \{Q(s):s>0,\ Q'(s)=0\}$.`;
  put('odeExtrema',t`${roots} For each decaying branch $Q$ take the outer bounds of ${maxmin} Zero at infinity alone is not attained. Use intrinsic spectral extrema for $\theta$ for the operator and sectional extrema for planes. Take outer extrema across blocks. For fixed intrinsic values or closed factors each nonzero extremum is attained. If both signs occur a compact interval contains both extrema. Nonconstant analytic profiles have finitely many stationary radii there, including the even extension at the bolt.`,
- t`${roots} 对衰减到零的每条分支 $Q$，在下列集合中取上下确界 ${maxmin} 若零仅为无穷远极限则该端点不取到。算子取各底因子的谱两端，截面则取内蕴截面极值，再跨块取最外端。固定内蕴值或底因子闭时，非零极值必在有限半径取得。若正负兼有，极值点落在某个紧区间内。剖面在奇异轨道处偶延拓后仍解析，故非常值分支在该区间只有有限个驻点。`,[],['Critical equations for every curvature block','各曲率分支的全局极值方程']);
+ t`${roots} 对衰减到零的每条分支 $Q$，在下列集合中取上下确界 ${maxmin} 若零仅为无穷远极限则该端点不取到。算子取各底因子的谱两端，截面则取内蕴截面极值，再跨块取最外端。固定内蕴值或底因子闭时，非零极值必在有限半径取得。若正负兼有，极值点落在某个紧区间内。剖面在奇异轨道处偶延拓后仍解析，故非常值分支在该区间只有有限个驻点。`,[analytic],['Critical equations for every curvature block','各曲率分支的全局极值方程']);
 
- const ic=st?[t`At the bolt take two normal and two tangent vectors in factor $j$. Their isotropic curvature is $-4\sigma_j<0$.`,t`在奇异轨道取两个法向和同一个正 Einstein 因子 $j$ 内两个切向，迷向曲率为 $-4\sigma_j<0$。`]:[t`On a growing conical end take two vectors from each of two factors. Their isotropic curvature is $4W_{ij}<0$ far out. If only one factor has dimension at least two, use two of its vectors against a circle and the radial vector, giving $2(W_{ij}+U_i)<0$. For circles only use three circles and the radial vector. Codazzi terms vanish.`,t`在递增分支的锥端取两个不同因子各两个正交向量，充分远处迷向曲率为 $4W_{ij}<0$。若仅一个因子维数至少二，取其中两向量与圆周、径向配对，得 $2(W_{ij}+U_i)<0$。若只有圆周则取三个圆周和径向。Codazzi 混合项为零。`];
+ const ic=st||neg?[t`On the growing branch take two normal vectors at the bolt, then two tangent vectors in a surviving factor $j$ of dimension at least two. Their isotropic curvature is $-4\sigma_j<0$.`,t`递增分支上，在奇异轨道取两个法向，再取同一个维数至少二的保留因子 $j$ 内两个切向，迷向曲率为 $-4\sigma_j<0$。`]:[t`On a growing conical end take two vectors from each of two factors. Their isotropic curvature is $4W_{ij}<0$ far out. If only one factor has dimension at least two, use two of its vectors against a circle and the radial vector, giving $2(W_{ij}+U_i)<0$. For circles only use three circles and the radial vector. Codazzi terms vanish.`,t`在递增分支的锥端取两个不同因子各两个正交向量，充分远处迷向曲率为 $4W_{ij}<0$。若仅一个因子维数至少二，取其中两向量与圆周、径向配对，得 $2(W_{ij}+U_i)<0$。若只有圆周则取三个圆周和径向。Codazzi 混合项为零。`];
  r.fields.pic=['Atlas derivation. '+ic[0],'本站推导。'+ic[1],[]];
  if(neg){
   const x=r.fields.infinity;
   r.fields.infinity=[x[0]+' For strictly growing radii the atlas calculation below also gives linear asymptotics with negative Einstein factors.',x[1]+' 本站在参数范围栏另证，严格递增支含负 Einstein 因子时也有线性渐近。',x[2]];
  }
- if(!neg)r.signs.pic=r.signs.pic1=r.signs.pic2='fails';
+ r.signs.pic=r.signs.pic1=r.signs.pic2='fails';
  if(sh){
   const maxima=t`$r=R(0)=n/2-(d+1)f''(0)$, $R_{\max}=\max(\{r\}\cup\{R(s):s>0,\ f'\rho_s=0\})$.`;
-  put('odeSigns',t`${maxima} Since $\mathcal A=\lim s^2R>0$, $\rho_s\sim-2\mathcal A/s^4$, $f'\sim s/2$, the tail is strictly decreasing. Only finitely many candidates remain. The range is $(0,R_{\max}]$. The bolt test $R''(0)=2f''(0)(1/2-f''(0))$ is local. A number requires a specific shooting solution.`,
-  t`${maxima} 因 $\mathcal A=\lim s^2R>0$，$\rho_s\sim-2\mathcal A/s^4$ 且 $f'\sim s/2$，末端严格递减，候选值仅有限个。值域为 $(0,R_{\max}]$。奇异轨道上 $R''(0)=2f''(0)(1/2-f''(0))$，此符号仅作局部判断。具体数值需要给定打靶分支。`,[],['Finite scalar extremum test','标量极值候选仅有限个']);
+  const lower=ref('Chow, Lu & Yang · A lower bound for the scalar curvature of noncompact nonflat Ricci shrinkers · Theorem 1','https://arxiv.org/pdf/1102.0548');
+  put('odeSigns',t`${maxima} Chow–Lu–Yang give the lower bound implying $\mathcal A=\sum d_i D_i=\lim s^2R>0$. Since $\rho_s\sim-2\mathcal A/s^4$, $f'\sim s/2$, the tail is strictly decreasing. Only finitely many candidates remain. The range is $(0,R_{\max}]$. The bolt test $R''(0)=2f''(0)(1/2-f''(0))$ is local. A number requires a specific shooting solution.`,
+  t`${maxima} 由 Chow–Lu–Yang 的下界知 $\mathcal A=\sum d_i D_i=\lim s^2R>0$。因 $\rho_s\sim-2\mathcal A/s^4$ 且 $f'\sim s/2$，末端严格递减，候选值仅有限个。值域为 $(0,R_{\max}]$。奇异轨道上 $R''(0)=2f''(0)(1/2-f''(0))$，此符号仅作局部判断。具体数值需要给定打靶分支。`,[lower,analytic],['Finite scalar extremum test','标量极值候选仅有限个']);
   return;
  }
  if(st){
@@ -14305,7 +14281,9 @@ window.AtlasODE.add(expand+' '+ak+' '+steady,(put,ref,slug,r)=>{
 
  all.push(ref('Bamler & Chen · Theorem 2.3 and Lemma 3.19','https://arxiv.org/pdf/2305.03154#page=26'));
  if(!akex)all.push(ref('Nienhaus & Wink · Theorem A and Proposition 4.7','https://arxiv.org/pdf/2307.16683#page=9'));
- r.fields.odeSource=[src[0]+' Bamler and Chen prove nonnegativity from the cone under their asymptotic hypotheses and note the dimension extension. The calculation below checks the threshold directly.',src[1]+'Bamler 与 Chen 在其渐近假设下从锥的非负标量曲率推出解的非负性，并说明论证适用于二以上各维。下文独立核验临界情形。',[...new Set(all)]];
+ if(neg)all.push(ref('Nienhaus & Wink · Section 1 and Remark 1.1','https://arxiv.org/pdf/2307.16683#page=4'));
+ const split=neg?[t` Nienhaus and Wink take $\mu_j/b_j^2>-1/2$ for the surviving factors. At equality the corresponding factor splits off with constant radius.`,t`Nienhaus 与 Wink 对保留因子取 $\mu_j/b_j^2>-1/2$，等号时该因子以常半径分裂。`]:['',''];
+ r.fields.odeSource=[src[0]+' Bamler and Chen prove nonnegativity from the cone under their asymptotic hypotheses and note the dimension extension. The calculation below checks the threshold directly.'+split[0],src[1]+'Bamler 与 Chen 在其渐近假设下从锥的非负标量曲率推出解的非负性，并说明论证适用于二以上各维。下文独立核验临界情形。'+split[1],[...new Set(all)]];
  const extra=akex?t` $\mathcal A=0$.`:tiny?t` $\mathcal A=2/B^2-6$ $(B=\lim b/s)$.`:slug==='ricci-flat-link-expander'?t` $\mathcal A=d(d-1)/c_1^2-(n-1)(n-2)$.`:'';
  const scalar=[t`${criterion}${extra} On the growing branch, if $\mathcal A\ge0$ then $R$ decreases strictly from $r$ to zero. If $\mathcal A<0$ and $r>0$ there is exactly one sign change, from positive to negative. If $r\le0$, necessarily $\mathcal A<0$, and $R<0$ for $s>0$. Equality $r=0$ gives a zero only at the bolt.`,
  t`${criterion}${extra} 对所有半径递增的分支，若 $\mathcal A\ge0$ 则 $R$ 自 $r$ 严格递减趋零。若 $\mathcal A<0$ 且 $r>0$，恰好一次从正变负。若 $r\le0$ 则必有 $\mathcal A<0$，且 $s>0$ 时 $R<0$。等号 $r=0$ 仅在奇异轨道为零。`];
@@ -14316,14 +14294,19 @@ window.AtlasODE.add(expand+' '+ak+' '+steady,(put,ref,slug,r)=>{
  const range=[t`For $\mathcal A\ge0$ the range is $(0,r]$. For $\mathcal A<0$ put ${compactRange} The range is $[m_*,r]$ if $r\ge0$, and $[m_*,0)$ otherwise. The list is finite since $\rho_s\sim 2\mathcal A/s^4<0$ on the tail and the profiles extend analytically across the bolt. At the bolt $R''(0)=-2u(u-1/2)$. Thus $1/2<u<n/(2(d+1))$ forces a negative minimum away from the bolt.`,
  t`若 $\mathcal A\ge0$ 则值域为 $(0,r]$。若 $\mathcal A<0$，置 ${compactRange} 当 $r\ge0$ 时值域为 $[m_*,r]$，否则为 $[m_*,0)$。因末端 $\rho_s\sim2\mathcal A/s^4<0$，剖面在奇异轨道可解析延拓，候选表有限。由 $R''(0)=-2u(u-1/2)$，特别地 $1/2<u<n/(2(d+1))$ 时负的最小值必在内部取得。`];
  r.fields.odeRange=[...range,[]]; AtlasBriefs[slug].odeRange=eq(akex?t`$0<R\le (d+1)u-n/2$`:t`$\sup R=\max(0,r)$`);
- r.fields.range=['Atlas derivation. '+scalar[0]+' '+range[0],'本站推导。'+scalar[1]+range[1],[]];
- AtlasBriefs[slug].range=eq(short);
+ const summary=t`$d=d_1,\ r=-(d+1)f''(0)-n/2=R(0)$`;
+ const signTest=akex?t`$\mathcal A=0$`:tiny?t`$\mathcal A=2/B^2-6,\ B=\lim b(s)/s$`:t`$\mathcal A=\lim s^2R$`;
+ const concise=akex?[t`$R(M)=(0,r]$ with strict radial decrease.`,t`$R(M)=(0,r]$，沿径向严格递减。`]:
+  [t`If $\mathcal A\ge0$, $R(M)=(0,r]$. Otherwise the minimum $m_*<0$ is attained and $R(M)=[m_*,r]$ for $r\ge0$, $[m_*,0)$ for $r<0$.`,
+   t`若 $\mathcal A\ge0$，则 $R(M)=(0,r]$。否则最小值 $m_*<0$ 可达，$r\ge0$ 时值域为 $[m_*,r]$，$r<0$ 时为 $[m_*,0)$。`];
+ r.fields.range=[t`Atlas calculation on the growing branch. ${summary}, ${signTest}. ${concise[0]}`,t`本站推导，限递增分支。${summary}，${signTest}。${concise[1]}`,[]];
+ AtlasBriefs[slug].range=eq(akex?t`$R(M)=(0,-(d+1)f''(0)-n/2]$`:short);
  r.signs.precision=akex?'exact':'partial'; r.signs.scalar=akex?'positive':'other';
  if(akex){r.signs.sectional=r.signs.operator='mixed';r.ric='mixed'}
  else{r.signs.sectional=r.signs.operator='other';r.ric='other'}
 
- put('odeParameters',t`All tests use $u>0$ and $T_j(0)>-1/2$ for $j>1$. The latter condition is $b_j^2>-2\mu_j$ for a negative factor. At equality that radius is constant by the integrated orbit equation and uniqueness. Below the threshold the radius decreases until breakdown. Indeed $\xi'\le1/2$ and $w=-a_j'>0$ satisfies $w'\ge(c-w^2)/a_j-C(1+s)w$ for some $c,C>0$. For small $\delta>0$ this derivative is uniformly positive below $\delta/(1+s)$, so eventually $w\ge\delta/(1+s)$, impossible for an everywhere positive radius. On the growing branch, $H_i>0$ by integrating $H_i'+\xi H_i=T_i+1/2$. The equation for $v$ gives $v,v'>0$. If $v$ stayed bounded then $H_i,\xi$ would be bounded off the bolt by damping, and $v''+\xi v'\ge v/2$ would force linear growth. Thus $v\to\infty$, $H_i\to0$, $\xi'\to1/2$. The forcing for $H_i$ is bounded above and away from zero, so $H_i$ is comparable to $1/s$. Hence all radii diverge, $\xi=s/2+O(1)$ and $sH_i\to1$. Then $T_i=O(s^{-3/2})$ and the same integrating factor applied to $H_i-1/s$ gives $O(s^{-2})$. Integration gives positive finite slopes. These arguments also justify the stated end limits for a growing negative factor.`,
- t`判据使用 $u>0$ 和 $T_j(0)>-1/2$（$j>1$）。负因子即要求 $b_j^2>-2\mu_j$。等号由积分形式的轨道方程及唯一性给出常半径。低于阈值则半径持续减小。事实上 $\xi'\le1/2$，$w=-a_j'>0$ 满足 $w'\ge(c-w^2)/a_j-C(1+s)w$，其中 $c,C>0$。取充分小的 $\delta>0$，在 $\delta/(1+s)$ 以下导数有一致正下界，故最终 $w\ge\delta/(1+s)$，与全程正半径矛盾。递增分支由 $H_i'+\xi H_i=T_i+1/2$ 得 $H_i>0$，由 $v$ 的方程得 $v,v'>0$。若 $v$ 有界，则离开奇异轨道后由阻尼知 $H_i,\xi$ 有界，$v''+\xi v'\ge v/2$ 又迫使至少线性增长。故 $v\to\infty$，$H_i\to0$，$\xi'\to1/2$。因强迫项有正的上下界，$H_i$ 与 $1/s$ 同阶，故所有半径发散，$\xi=s/2+O(1)$，$sH_i\to1$。继而 $T_i=O(s^{-3/2})$，对 $H_i-1/s$ 用同一积分因子得 $O(s^{-2})$，积分给出有限正斜率。由此负因子的递增分支也满足所列末端极限。`,[],eq(t`$u>0,\quad\mu_j/b_j^2>-1/2\ (j>1)$`));
+ put('odeParameters',t`All tests use $u>0$ and $T_j(0)>-1/2$ for $j>1$. The latter condition is $b_j^2>-2\mu_j$ for a negative factor. An equality factor contributes the constant $-d_j/2$ to scalar curvature and is excluded from the conical tests. Below the threshold the radius decreases until breakdown. Indeed $\xi'\le1/2$ and $w=-a_j'>0$ satisfies $w'\ge(c-w^2)/a_j-C(1+s)w$ for some $c,C>0$. For small $\delta>0$ this derivative is uniformly positive below $\delta/(1+s)$, so eventually $w\ge\delta/(1+s)$, impossible for an everywhere positive radius. On the growing branch, $H_i>0$ by integrating $H_i'+\xi H_i=T_i+1/2$. The equation for $v$ gives $v,v'>0$. If $v$ stayed bounded then $H_i,\xi$ would be bounded off the bolt by damping, and $v''+\xi v'\ge v/2$ would force linear growth. Thus $v\to\infty$, $H_i\to0$, $\xi'\to1/2$. The forcing for $H_i$ is bounded above and away from zero, so $H_i$ is comparable to $1/s$. Hence all radii diverge, $\xi=s/2+O(1)$ and $sH_i\to1$. Then $T_i=O(s^{-3/2})$ and the same integrating factor applied to $H_i-1/s$ gives $O(s^{-2})$. Integration gives positive finite slopes.`,
+ t`判据使用 $u>0$ 和 $T_j(0)>-1/2$（$j>1$）。负因子即要求 $b_j^2>-2\mu_j$。等号因子给标量曲率增加常数 $-d_j/2$，不适用下列锥端判据。低于阈值则半径持续减小。事实上 $\xi'\le1/2$，$w=-a_j'>0$ 满足 $w'\ge(c-w^2)/a_j-C(1+s)w$，其中 $c,C>0$。取充分小的 $\delta>0$，在 $\delta/(1+s)$ 以下导数有一致正下界，故最终 $w\ge\delta/(1+s)$，与全程正半径矛盾。递增分支由 $H_i'+\xi H_i=T_i+1/2$ 得 $H_i>0$，由 $v$ 的方程得 $v,v'>0$。若 $v$ 有界，则离开奇异轨道后由阻尼知 $H_i,\xi$ 有界，$v''+\xi v'\ge v/2$ 又迫使至少线性增长。故 $v\to\infty$，$H_i\to0$，$\xi'\to1/2$。因强迫项有正的上下界，$H_i$ 与 $1/s$ 同阶，故所有半径发散，$\xi=s/2+O(1)$，$sH_i\to1$。继而 $T_i=O(s^{-3/2})$，对 $H_i-1/s$ 用同一积分因子得 $O(s^{-2})$，积分给出有限正斜率。`,[],eq(t`$u>0,\quad\mu_j/b_j^2>-1/2\ (j>1)$`));
 
  put('odeRicciSigns',t`${estimates} The right hand side for $P_0$ is positive by $T_j>-1/2$ for $j>1$ and $H^2\ge S$. Its integrating factor vanishes like $s^{2d+1}$, killing the initial pole. Thus $P_0>0$. In a noncollapsing factor with $\mu_i\le0$ the Ricci eigenvalue is negative for $s>0$. For a collapsing circle $\rho_1(0)=u-1/2$ and the strictly decreasing weighted eigenvalue is eventually negative. Thus when $u>1/2$ it crosses zero exactly once. Every noncollapsing factor has minimum Ricci eigenvalue $-1/2$ at the bolt and at least one sign change if $D_i>0$. All mixed planes are negative off the bolt. For $\theta>0$ in a noncollapsing factor the exact maximum of $V_{i,\theta}$ is $\theta/b_i^2$. For $\theta\le0$ this block is strictly negative off the bolt.`,
  t`${estimates} 由 $j>1$ 时 $T_j>-1/2$ 及 $H^2\ge S$ 知 $P_0$ 方程右端为正，积分因子在零点按 $s^{2d+1}$ 消失，故 $P_0>0$。非塌缩因子若 $\mu_i\le0$ 则其切向 Ricci 特征值在 $s>0$ 时为负。若塌缩因子是圆，则 $\rho_1(0)=u-1/2$，加权特征值严格下降且末端为负，故 $u>1/2$ 时仅变号一次。每个非塌缩因子的 Ricci 最小值为奇异轨道处的 $-1/2$，若 $D_i>0$ 则至少变号一次。主轨道上因子间混合截面均负。非塌缩因子若 $\theta>0$，则 $V_{i,\theta}$ 的全局最大值为 $\theta/b_i^2$，若 $\theta\le0$ 则奇异轨道外严格负。`,[],['Ricci signs and exact extrema in the individual factors','各因子的 Ricci 符号与精确端点']);
@@ -14357,29 +14340,28 @@ AtlasODE.add(models,(put,ref,slug,r)=>{
  const proof=t`$\bar V_i=\mu_i/[(d_i-1)a_i^2]-H_i^2$. $U_i'=(d_i-1)H_i(\bar V_i-U_i)+\sum_{j\ne i}d_j H_j(W_{ij}-U_i)-vU_i$. $V_{i,\theta}'=2H_i(U_i-V_{i,\theta})$, $W_{ij}'=H_j(U_i-W_{ij})+H_i(U_j-W_{ij})$.`;
  const special=circle?t`$\sigma_2=1/6,\ \kappa=(u-1/3)/2$.`:two?t`$\sigma_2=(b_2^{-2}+1/2)/2,\ \kappa=u+b_2^{-2}$.`:
  flat?t`$\sigma=1/[2(d+1)],\ e=n-d-1,\ \kappa=(u+(e-d-1)\sigma)/d>-\sigma$.`:'';
- const result=circle?t`$\inf K=-1/6,\ \sup K=\max\{0,(u-1/3)/2\}$`:two?t`$-\sigma_2\le K\le u+b_2^{-2}$`:t`$\inf K=\inf E,\quad\sup K=\sup E$`;
- const options=circle?['The lower endpoint is attained. For u below one third the upper endpoint is approached only at infinity. At or above one third the upper endpoint is attained on the singular orbit.','下端取到。若 u 小于三分之一，上端仅在无穷远逼近。等于或大于三分之一时上端在奇异轨道取到。']:
- two?['Both bounds are attained at the singular orbit.','上下界均在奇异轨道取到。']:
- flat?[t`If every remaining factor is flat, $m=-\sigma$ and $M=\max(0,\kappa)$. For a nonflat Ricci-flat factor retain its intrinsic extrema in $E$.`,t`若其余因子均平坦，$m=-\sigma$ 且 $M=\max(0,\kappa)$。若 Ricci 平坦因子不平坦，须在 $E$ 中保留其内蕴极值。`]:['',''];
- put('odeBounds',t`Growing branch. ${data} Let $\Theta_j$ be all intrinsic sectional values of $g_j$, empty for dimension one. Then ${sharp} These are the sharp global sectional bounds. All intermediate values occur on a connected model. Taking the intrinsic curvature operator spectra instead gives the two global spectral bounds by the same formula. The spectrum need not fill the interval. ${special} ${options[0]}`,
- t`限半径递增分支。${data} 令 $\Theta_j$ 为 $g_j$ 的全部内蕴截面曲率值，一维时为空集。则 ${sharp} 这就是全局截面曲率的精确上下界。连通情形下两界之间的所有值均能取到。将 $\Theta_j$ 改为内蕴曲率算子谱的并集，同一公式即给出全局谱的两端。谱未必填满整个区间。${special} ${options[1]}`,[],eq(result));
- put('odeBarrier',t`Write $v=-f'$. The Gauss and radial equations give ${proof} Omit the first term for $d_i=1$. The average $\bar V_i$ is the normalized trace on internal two-forms, also the average of the coordinate sectional values. Every right side is a sum of nonnegative multiples of differences toward other block values or zero. At fixed factor points one may keep just the two extreme intrinsic values. On $[\epsilon,L]$ the largest of these branches and zero cannot increase, and the smallest cannot decrease, by the one-sided derivative at a maximizing or minimizing branch. Let $\epsilon\downarrow0$. The initial values are precisely the listed bolt values, and zero is a limit on the end. This proves sharpness without assuming a sign on the intrinsic factors.`,
- t`写 $v=-f'$。由 Gauss 方程和径向方程得 ${proof} 若 $d_i=1$，省去首项。$\bar V_i$ 为内部二形式块的归一化迹，也等于正交标架中各坐标截面曲率的平均。每个右端都是指向其他分支或零的差值乘非负系数再求和。固定底因子的点，只需保留内蕴值的两个端点。在 $[\epsilon,L]$ 上考察达到极值的分支的单侧导数可知，连同零一起取最大值则不增，取最小值则不减。令 $\epsilon\downarrow0$，初值正是所列奇异轨道的值，零又是末端极限。由此得到精确界，无须假设内蕴曲率的符号。`,[],['Invariant interval for the coupled curvature equations','曲率方程组保持区间的证明']);
-
- const att=t`$m<0$, $M=0\iff\kappa\le0$ and $\sup\Theta_j\le0$ for every nonempty block.`;
- put('odeAttain',t`For closed factors the lower bound and any positive upper bound occur on the singular orbit. ${att} In that case zero is attained there exactly when $\kappa=0$, an intrinsic value is zero or there are at least two noncollapsing factors. Otherwise all initial blocks are strictly negative. They stay negative at finite positive radius by the scalar integrating factor for each equation. Use this test for sectional values and operator eigenvalues separately.`,
- t`闭因子情形下，下界和任何正的上界均在奇异轨道取到。总有 $m<0$。$M=0$ 当且仅当 $\kappa\le0$ 且每个非空块满足 $\sup\Theta_j\le0$。此时能在奇异轨道取到零当且仅当 $\kappa=0$、某个内蕴值为零或至少有两个非塌缩因子。否则所有初值严格为负，对每个方程取积分因子可知在有限正半径上仍严格为负。截面与算子谱要分别应用该判据。`,[],['Signs and attained endpoints for closed factors','闭因子的符号与端点取值']);
- const short=circle||two?eq(result):['Sharp bounds from the singular orbit and zero','由奇异轨道与零确定精确界'];
+ const result=circle?t`$\inf K=-1/6,\ \sup K=\max\{0,(u-1/3)/2\}$`:two?t`$K\in[-\sigma_2,u+b_2^{-2}]$`:t`$\inf K=m,\quad\sup K=M$`;
+ const options=circle?[t`The upper bound occurs exactly when $-f''(0)\ge1/3$.`,t`上界能达到当且仅当 $-f''(0)\ge1/3$。`]:
+ two?['Both endpoints occur.','两端均取到。']:
+ flat?[t`If the remaining factors are flat, $m=-\sigma,\ M=\max(0,\kappa)$. A nonflat Ricci-flat factor contributes its own values.`,t`若其余因子都平坦，则 $m=-\sigma,\ M=\max(0,\kappa)$。非平坦 Ricci 平坦因子仍须计入其内蕴值。`]:['',''];
+ put('odeBounds',t`On the strictly growing branch, ${data} Let $\Theta_j$ denote all sectional values of $g_j$, empty in dimension one. Then ${sharp} These are the sharp global sectional bounds. A connected model realizes every intermediate value. Using the intrinsic operator spectra for $\Theta_j$ instead gives the sharp spectral bounds. The spectrum need not fill the interval. ${special} ${options[0]}`,
+ t`限半径严格递增分支。${data} 令 $\Theta_j$ 为 $g_j$ 的全部内蕴截面曲率值，一维时为空集。则 ${sharp} 这就是全局截面曲率的精确上下界。连通情形下两界之间的所有值均能取到。将 $\Theta_j$ 改为内蕴曲率算子谱的并集，同一公式即给出全局谱的两端。谱未必填满整个区间。${special} ${options[1]}`,[],eq(result));
+ put('odeBarrier',t`Write $v=-f'$. The Gauss and radial equations give ${proof} For $d_i=1$ omit $\bar V_i$ and its term. Otherwise $\bar V_i$ averages the internal eigenvalues or the coordinate sectional values. At fixed factor points keep only the two intrinsic extremes. Since $v,H_i>0$, on $[\epsilon,L]$ the largest branch including zero cannot increase and the smallest cannot decrease. Let $\epsilon\downarrow0$. The initial blocks together with the end limit zero give $E$.`,
+ t`写 $v=-f'$。由 Gauss 方程和径向方程得 ${proof} 若 $d_i=1$，省去 $\bar V_i$ 及相应项。否则 $\bar V_i$ 为内部块特征值的平均，也等于正交标架中各坐标截面曲率的平均。固定底因子的点，只需保留内蕴值的两个端点。因 $v,H_i>0$，在 $[\epsilon,L]$ 上取各分支与零的最大值则不增，取最小值则不减。令 $\epsilon\downarrow0$，初始分块连同末端极限零给出 $E$。`,[],['Invariant interval for the curvature equations','曲率方程组保持区间的证明']);
+ put('odeAttain',t`Every sectional value and every operator eigenvalue lies strictly between its bounds for $s>0$. At an interior endpoint the branch derivative vanishes. For $V$ or $W$ this forces a radial block $U_i$ at the same endpoint. But $-vU_i$ points strictly inward at any nonzero endpoint. At an upper bound of zero the term with $W_{ij}<0$ forces $U_i'<0$ since there are at least two factors. For closed factors $m<0$ and any $M>0$ are attained at the singular orbit. If $M=0$, zero occurs precisely when $\kappa=0$, an intrinsic value is zero or there are at least two noncollapsing factors.`,
+ t`在 $s>0$ 处，截面曲率与算子特征值均严格位于各自两界之间。若在内点取到端值，分支导数必为零。对 $V$ 或 $W$，这将迫使某个径向块 $U_i$ 取同一端值。若端值非零，$-vU_i$ 严格指向区间内部。若上界为零，因至少有两个因子，$W_{ij}<0$ 的项迫使 $U_i'<0$。闭因子时，负下界 $m$ 与任意正上界 $M$ 均在奇异轨道达到。若 $M=0$，则取到零当且仅当 $\kappa=0$、某个内蕴值为零或至少有两个非塌缩因子。`,[],['Endpoints occur only at the singular orbit','仅奇异轨道可能达到端点']);
  for(const key of ['sectional','operator']){
   const op=key==='operator',old=r.fields[key]||['','',[]];
-  const brief=op?circle||two?eq(result.replaceAll('K','\\operatorname{spec}\\mathcal R')):short:short;
-  const text=[t`Atlas derivation on the growing branch. ${data} Use the intrinsic ${op?'operator spectra':'sectional values'} for $\Theta_j$. ${sharp} ${special} ${options[0]}`,t`本站推导，限递增分支。${data} 取 $\Theta_j$ 为各因子的内蕴${op?'曲率算子谱':'截面曲率值'}。${sharp} ${special} ${options[1]}`];
-  r.fields[key]=[old[0]+' '+text[0],old[1]+' '+text[1],old[2]];
-  AtlasBriefs[slug][key]=brief;
+  const formula=circle?t`$m=-1/6,\ M=\max\{0,(-f''(0)-1/3)/2\}$`:
+   two?t`$m=-(b(0)^{-2}+1/2)/2,\ M=b(0)^{-2}-f''(0)$`:
+   t`$m=\min(0,\inf Q|_{s=0}),\ M=\max(0,\sup Q|_{s=0})$`;
+  const subject=op?['the curvature operator eigenvalues','曲率算子特征值']:['sectional curvature','截面曲率'];
+  const text=[t`Atlas calculation on the growing branch. For ${subject[0]} $Q$ the sharp bounds are ${formula}. Only the singular orbit can attain them. ${circle?options[0]:''}`,
+   t`本站推导。递增分支上，${subject[1]} $Q$ 的精确上下界为 ${formula}。仅奇异轨道可能取到端值。${circle?options[1]:''}`];
+  r.fields[key]=[(old[0]+' '+text[0]).trim(),(old[1]+' '+text[1]).trim(),old[2]];
+  AtlasBriefs[slug][key]=circle||two?eq(formula):['Sharp bounds from the singular orbit and zero','由奇异轨道与零确定精确界'];
  }
- if(!neg&&!flat&&!circle){
-  r.signs.sectional=r.signs.operator='mixed';
- }
+ if(!neg&&!flat&&!circle)r.signs.sectional=r.signs.operator='mixed';
 });
 })();
 ;
@@ -14425,7 +14407,7 @@ window.AtlasODE.add([...compact,...shrink,...steady,...expand,'futaki-wang-expan
  t`以 $x$ 为动量坐标，$s$ 为距离，撇号对 $x$ 求导。${ode} ${par} ${coord[1]} ${general?'':split} ${init}`+(S?t` 积分上端取无穷时值为零。`:''),[],eq(t`$F'+(P'/P-\alpha)F=r-\lambda x$`));
  const ric=t`$m=1+\sum_i d_i$. $\rho_0=\lambda-\alpha F'$, $\rho_i=\lambda-\alpha Fh_i$, $R=2m\lambda-2\alpha(r-\lambda x+\alpha F)$, $R'=2\alpha\rho_0$, $|\mathrm{Ric}|^2=2\rho_0^2+2\sum d_i\rho_i^2$.`;
  put('odeRicci',ric+t` The normal complex line and the horizontal eigenspaces have real multiplicities $2$ and $2d_i$. The Hessian follows from the orbit scale derivatives.`,ric+t` 径向复直线和各水平子空间的实重数为 $2,2d_i$。Hessian 由轨道尺度的导数给出。`,[],eq(t`$\rho_0=\lambda-\alpha F',\quad\rho_i=\lambda-\alpha Fh_i$`));
- const bc=t`$A=-F''$, $B_{0i}=-(Fh_i)'$, $B_{ij}=-Fh_ih_j\ (0<i<j)$.`;
+ const bc=t`$A=-F''$, $B_{0i}=-(Fh_i)'$`+(general?'.':t`, $B_{ij}=-Fh_ih_j\ (0<i<j)$.`);
  if(!general){
   const spec=t`$d_0=1,\ M_{00}=A,\ M_{ii}=p_i/\beta_i-(d_i+1)Fh_i^2,\ M_{ij}=\sqrt{d_i d_j} B_{ij}\ (i<j)$.`;
   const pr=t`$B_{ij}^{[2d_id_j]}$ $(0\le i<j)$, $(\eta/\beta_i-Fh_i^2)$ $(i>0)$, $\mathrm{spec}(M)$, $0^{[m(m-1)]}$.`;
@@ -14500,8 +14482,8 @@ window.AtlasODE.add([...compact,...shrink,...steady,...expand,'futaki-wang-expan
   a+t` 若 $\kappa\ge mL$，则 $\rho_0>0$，$R(M)=(0,R_0]$。若 $u\le1/2$，则零截面外 $\rho_0<0$，$R(M)=[R_0,0)$。其余情形 $\rho_0$ 在 $F'=L$ 处由正变负且仅一次，此处标量曲率取全局最小值，上确界为 $\max(R_0,0)$，当且仅当 $R_0\ge0$ 时取到。${flag} 在 $x>0$ 上底方向起初为负，当且仅当 $C>Lv$ 时过零一次。射影方向在 $u\le1/2$ 时为负；在 $u>1/2$ 时起初为正，当且仅当 $C<0$ 时过零一次。${ext[1]}`,[],['Three parameter regimes on the radial branch','径向分支的三个参数区间']);
   const next=t`$D=(m-1)(mL-\kappa)/u^2$.`;
   const critE=t`$D=0,\ k>1:\ [x^{-2}]F=-(L/u)\sum_j(t_j-J/(m-1))^2<0$. $D=0,\ k=1:\ W=Lv(1-e^{-ux}(v/(x+v))^h)$.`;
-  put('odeProof',t`${conc} If a component of $F''>0$ starts in the interior, $Z\ge0$ there. If it starts at zero then $w_1>1/x\ge T_3$. The variance in the second identity is nonnegative, so $Z$ stays positive and the component must extend to infinity. Thus $F'$ can only decrease then increase, allowing one phase to be absent. For the expansion below ${next} At equality substitution gives ${critE} Here brackets extract a coefficient. Therefore $D\le0$ gives eventual strict concavity and $W'>0$ everywhere. For $D>0$, $W'$ approaches zero from below, so its sign pattern follows from its initial value. The stated Ricci tests follow from $W(0)=0$, $W(\infty)=C$, and $C<Lv$ whenever $D>0$. Finally $R'=-2u\rho_0$.`,
-  t`${conc} 若 $F''>0$ 的连通区间始于内点，该处 $Z\ge0$；若始于零，则 $w_1>1/x\ge T_3$。第二式的方差非负，故 $Z$ 保持正，该区间必延至无穷。于是 $F'$ 只能先减后增，允许其中一段为空。在下述展开中 ${next} 临界情形代回得 ${critE} 方括号表示取相应系数。因此 $D\le0$ 时末端严格凹，$W'$ 全程为正。若 $D>0$，则 $W'$ 从负侧趋零，结合初值即得其符号变化。由 $W(0)=0$、$W(\infty)=C$ 及 $D>0$ 时 $C<Lv$ 即得其余 Ricci 判据。最后用 $R'=-2u\rho_0$。`,[],['Critical parameter and the first nonzero end term','临界参数与末端首个非零项']);
+  put('odeProof',t`${conc} If a component of $F''>0$ starts in the interior, $Z\ge0$ there. If it starts at zero then $w_1>1/x\ge T_3$. The variance in the second identity is nonnegative, so $Z$ stays positive and the component must extend to infinity. Thus $F'$ can only decrease then increase, allowing one phase to be absent. For the expansion below ${next} At equality substitution gives ${critE} Here brackets extract a coefficient. Therefore $D\le0$ gives eventual strict concavity and $W'>0$ everywhere. For $D>0$, $W'$ approaches zero from below, so its sign pattern follows from its initial value. At $u=1/2$, $W'(0)=0$ and $W''(0)=-2h/[(k+1)v]<0$. Compare $W(0)=0$ and $W(\infty)=C$ with the two thresholds $0,Lv$. If $D>0$, then $C<hLv/(m-1)\le Lv$. At $W=Lv$ the profile equation gives $W'=u(C-Lv)-(k-1)Lv/x<0$, ruling out first contact from below. Finally $R'=-2u\rho_0$.`,
+  t`${conc} 若 $F''>0$ 的连通区间始于内点，该处 $Z\ge0$；若始于零，则 $w_1>1/x\ge T_3$。第二式的方差非负，故 $Z$ 保持正，该区间必延至无穷。于是 $F'$ 只能先减后增，允许其中一段为空。在下述展开中 ${next} 临界情形代回得 ${critE} 方括号表示取相应系数。因此 $D\le0$ 时末端严格凹，$W'$ 全程为正。若 $D>0$，则 $W'$ 从负侧趋零，结合初值即得其符号变化。当 $u=1/2$ 时，$W'(0)=0$ 且 $W''(0)=-2h/[(k+1)v]<0$。将 $W(0)=0$、$W(\infty)=C$ 与阈值 $0,Lv$ 比较。若 $D>0$，则 $C<hLv/(m-1)\le Lv$。在 $W=Lv$ 处，由剖面方程得 $W'=u(C-Lv)-(k-1)Lv/x<0$，故不可能首次从下方触及该值。最后用 $R'=-2u\rho_0$。`,[],['Critical parameter and the first nonzero end term','临界参数与末端首个非零项']);
  }
  if(cusp){
   const small=MR?t`$F=x^2/[2(d+2)]+O(x^3)$, $A\to-1/(d+2)$, $B_{01}\to-1/[2(d+2)]$.`:t`$F=x^2/4+O(x^3)$, $A\to-1/2$, $B_{01}\sim-x/(2\delta)$.`;
@@ -14524,8 +14506,8 @@ window.AtlasODE.add([...compact,...shrink,...steady,...expand,'futaki-wang-expan
 (()=>{
 const t=String.raw, eq=s=>[s,s],add=window.AtlasODE.add;
 const criterion=[
- t`For any smooth scalar branch $Q$ with a finite end limit, the exact infimum and supremum are the least and greatest of $Q(0),Q(\infty)$ and the values at interior zeros of $Q'$. A limit alone need not be attained. For the scalar curvature use $R'=2f'\rho_s$, for a diagonal Ricci value $\rho_i=\lambda-f'H_i$ use $\rho_i'=-f''H_i-f'H_i'$. For ordered eigenvalues also include crossings. At simple eigenvalues the characteristic polynomial and its partial distance derivative vanish together at stationary points. These tests still require solving for the profile.`,
- t`若光滑标量分支 $Q$ 有有限末端极限，则在 $Q(0),Q(\infty)$ 和内点 $Q'=0$ 处的函数值中取最小、最大，即得下确界、上确界。仅由末端极限给出的界未必达到。标量曲率用 $R'=2f'\rho_s$，对角 Ricci 值 $\rho_i=\lambda-f'H_i$ 用 $\rho_i'=-f''H_i-f'H_i'$。排序后的特征值还要计入交点。简单特征值驻点处特征多项式和它对距离的偏导同时为零。以上判据仍需解出相应剖面。`];
+ t`For any smooth scalar branch $Q$ with a finite end limit, the exact infimum and supremum are the least and greatest of $Q(0),Q(\infty)$ and the values at interior zeros of $Q'$. A limit alone need not be attained. For the scalar curvature use $R'=2f'\rho_s$, for a diagonal Ricci value $\rho_i=\lambda-f'H_i$ use $\rho_i'=-f''H_i-f'H_i'$. For ordered eigenvalues also include crossings. At simple eigenvalues the characteristic polynomial and its partial distance derivative vanish together at stationary points. Apply this test along each radial ray. Global bounds also require taking infima and suprema over base points and, for sectional curvature, over two-planes. The profile still has to be determined.`,
+ t`若光滑标量分支 $Q$ 有有限末端极限，则在 $Q(0),Q(\infty)$ 和内点 $Q'=0$ 处的函数值中取最小、最大，即得下确界、上确界。仅由末端极限给出的界未必达到。标量曲率用 $R'=2f'\rho_s$，对角 Ricci 值 $\rho_i=\lambda-f'H_i$ 用 $\rho_i'=-f''H_i-f'H_i'$。排序后的特征值还要计入交点。简单特征值驻点处特征多项式和它对距离的偏导同时为零。以上判据逐条径向射线使用，仍需求解剖面。求全局上下确界还须遍历底空间各点，截面曲率还须遍历各二平面。`];
 add('appleton-steady-four appleton-steady-bundle appleton-steady-nut stolarski-steady wink-line-expander wink-sphere-line wink-many-fano wink-lpp',(put,ref,slug,r)=>{
  const nut=slug==='appleton-steady-nut',ap=slug.startsWith('appleton'),st=slug==='stolarski-steady',expand=['wink-line-expander','wink-sphere-line'].includes(slug);
  const name=ap?'Appleton':st?'Stolarski':'Wink';
@@ -14563,8 +14545,8 @@ add('appleton-steady-four appleton-steady-bundle appleton-steady-nut stolarski-s
   bolt+t` 将奇偶级数代入轨道方程。除子处的混合块特征值是 $-\sigma_i\pm |q_i|/(2B_i^2)$，大者为正当且仅当 $|q_i|>\mu_i-\lambda B_i^2$。法向与底方向构成的坐标平面均为负曲率，除子内蕴标量曲率正，故有正曲率平面。`,[],eq(t`$\mathrm{spec}\,M_i(0)=-\sigma_i\pm |q_i|/(2B_i^2)$`));
   r.signs.sectional=r.signs.operator='mixed';
  }
- const bound=expand?t`$n=2+\sum_i d_i,\ R(0)=-n/2-2F,\ \rho_s(0)=\rho_0(0)=-1/2-F,\ \rho_i(0)=-1/2$.`:nut?t`$0<R\le-2mF$`:t`$0<R\le -2F=1$`;
- put('odeRange',bound+' '+(expand?'The normal Ricci sign changes at the parameter −1/2 and the bolt scalar sign at −n/4. ':'The steady identity gives the stated maximum at the critical orbit. ')+criterion[0],bound+(expand?' 法向 Ricci 符号的参数阈值为 −1/2，奇异轨道标量曲率的阈值为 −n/4。':' 稳态恒等式给出临界轨道处的最大值。')+criterion[1],[],eq(bound));
+ const bound=expand?t`$n=2+\sum_i d_i,\ R(0)=-n/2-2F,\ \rho_s(0)=\rho_0(0)=-1/2-F,\ \rho_i(0)=-1/2$.`:nut?t`$0<R\le-2mF$`:t`$0<R\le -2F$`;
+ put('odeRange',bound+(expand?' The normal Ricci sign changes at the parameter −1/2 and the bolt scalar sign at −n/4. ':'. The maximum occurs at the critical orbit. '+(nut?'':t`Normalizing $R(0)=1$ fixes $F=-1/2$. `))+criterion[0],bound+(expand?' 法向 Ricci 符号的参数阈值为 −1/2，奇异轨道标量曲率的阈值为 −n/4。':' 最大值在临界轨道处取得。'+(nut?'':t`归一化为 $R(0)=1$ 时，$F=-1/2$。`))+criterion[1],[],eq(bound));
  if(expand){
   const end=t`$a/s\to c_0>0,\ b_i/s\to c_i>0,\ a'\to c_0,\ b_i'\to c_i,\ \xi/s\to1/2$. $s t_i\to T_i=q_i c_0/(2c_i^2)$, $s^2D_i\to0$, $s^2V_i\to T_i^2-1$. $P_j=\lim s^2r_j-(n-2)$, $s^4U_j\to2P_j$, $s^2\rho_j\to P_j$, $s^2R\to P_0+\sum_i d_iP_i$.`;
   const ode=t`$U_j'+(\xi-H_j)U_j=H_j(H_j^2-\sum_l d_lH_l^2-r_j)-r_j'$`;
@@ -14675,8 +14657,8 @@ add('buttsworth-steady donovan-r4 donovan-line',(put,ref,slug,r)=>{
    const values=t`$R\in(-na,R_0)$, $\rho_N\in(-a,0)$, $\rho_d\in(-a,d-a)$`;
    const form=t`$q=-y'/y^2$, $q'=(a-q)/y-(a\tau-q^2)y$`;
    const proof=t`$\rho_N=-\tau(a-q)y^2$, $\rho_d=-a+d[1-(\tau-q)y^2]$, $K(N,e_d)=d(q-d)y^2$`;
-   put('odeRange',t`Exact open ranges for $d>0$ are ${values}. Each increases strictly. For $d=0$, $\rho_d=-a$ and $K(N,e_d)=0$. For $0<d<a$ the radial curvature changes from negative to positive exactly once. For $d\ge a$ it is negative with range $(-d^2/\tau,0)$. A tangential plane fixed in the transported frame has limiting values $K_0-\det(D|_{\rm plane})$ and $K_0$, increasing unless the compression is singular.`,
-    t`当 $d>0$ 时精确值域为 ${values}，各量均严格递增。若 $d=0$，则 $\rho_d=-a$，$K(N,e_d)=0$。当 $0<d<a$，径向截面曲率恰由负变正一次。当 $d\ge a$ 时始终为负，值域为 $(-d^2/\tau,0)$。在搬运标架中固定切向平面，其曲率从 $K_0-\det(D|_{\rm plane})$ 增至 $K_0$，压缩矩阵奇异时为常数。`,[],eq(t`$-n/2<R<R_0<0$`));
+   put('odeRange',t`Exact open ranges for $d>0$ are ${values}. Each increases strictly. For $d=0$, $\rho_d=-a$ and $K(N,e_d)=0$. For $0<d<a$ the radial curvature changes from negative to positive exactly once. For $d\ge a$ it is negative with range $(-d^2/\tau,0)$. A tangential plane fixed in the transported frame has limiting values $K_0-\det(D|_{\rm plane})/\tau$ and $K_0$, increasing unless the compression is singular.`,
+    t`当 $d>0$ 时精确值域为 ${values}，各量均严格递增。若 $d=0$，则 $\rho_d=-a$，$K(N,e_d)=0$。当 $0<d<a$，径向截面曲率恰由负变正一次。当 $d\ge a$ 时始终为负，值域为 $(-d^2/\tau,0)$。在搬运标架中固定切向平面，其曲率从 $K_0-\det(D|_{\rm plane})/\tau$ 增至 $K_0$，压缩矩阵奇异时为常数。`,[],eq(t`$-n/2<R<R_0<0$`));
    put('odeProof',t`The outgoing unstable direction decreases $y$ below $1/\sqrt\tau$. At $y'=0$ one has $y''=-w'y<0$ there, and $y'=1$ at $y=0$. Thus $y$ decreases to zero. Set ${form}. Since $\tau\ge a$, the barrier $q=a$ gives $0<q<a$. At any stationary point $q''=-2(a\tau-q^2)y'>0$. Starting at limit zero, $q$ increases to $a$ by its equation. Finally ${proof}.`,
     t`不稳定流出方向使 $y$ 从 $1/\sqrt\tau$ 下降。其下方的正区间内若 $y'=0$ 则 $y''=-w'y<0$，而 $y=0$ 时 $y'=1$，故 $y$ 严格降至零。设 ${form}。由 $\tau\ge a$ 及屏障 $q=a$ 得 $0<q<a$。在任意驻点 $q''=-2(a\tau-q^2)y'>0$，故 $q$ 从极限零严格递增，由方程其极限为 $a$。代回得 ${proof}。`,[],eq(t`$0<q=-y'/y^2<a$`));
    put('odeEnd',t`As $s\to+\infty$, $y\sim1/(as)$, so $s^2 K(N,e_d)\to d(a-d)/a^2$. The curvature operator tends to $0\oplus\mathcal R_0$ in the transported frame.`,
@@ -14794,7 +14776,7 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  if(plus) refs.push(ref('H. Chi · Theorem 1.8','https://arxiv.org/pdf/2411.00581#page=5'));
  const en=exp?'The expanding family has conical ends.':acp?'The cigar-paraboloid branch has a limiting circle of positive radius.': 'The steady paraboloid branch has a nonround Einstein limit after rescaling the orbits.';
  const zh=exp?'膨胀族具有锥型末端。':acp?'雪茄乘抛物型分支的圆半径趋于正数。':'稳态抛物型分支的轨道重标度后趋于非圆 Einstein 度量。';
- const note=line?(acp?t` $k=1,2,\ 0<\theta<\pi$.`:t` $k\ge3$ (AP).`):'';
+ const note=line?(acp?t` $k=1,2,\ 0<\theta<\pi$.`:t` Jensen AP, $k\ge3,\ 0<\theta<\pi,\ s_4=\alpha_{k,\theta}>0,\ s_5=0$.`):'';
  put('odeSource',author+' · '+en+note+(plus?t` Theorem 1.8 gives positive sectional curvature for sufficiently small $s_1>0$ near Bryant.`:''),
  author+' · '+zh+note+(plus?t` 定理 1.8 给出 Bryant 附近充分小的 $s_1>0$ 对应的正截面曲率结论。`:''),refs,eq(author+' · '+type));
  const lam=exp?t`-1/2`:'0';
@@ -14836,7 +14818,7 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  const boltZh=point?'':t` 奇异轨道处 $U_c(0)<0$，水平截面曲率为正，故截面与算子均有正负两种符号。`;
  if(exp){
  const end=t`$a_i/s,\ a_i'\to\ell_i>0,\ \xi/s\to1/2$. $D_i=r_i(\ell)-(n-2)$. $s^4 U_i\to2D_i,\ s^4\rho_s\to2\sum d_iD_i,\ s^2\rho_i\to D_i,\ s^2R\to\sum d_iD_i$.`;
- put('odeEnd',t`For a conical profile assume ${end} The tangential block of $s^2 B$ tends to the link curvature operator minus the identity. All other blocks tend to zero.`,
+ put('odeEnd',t`Assume the first three limits for a conical profile. The remaining limits follow from the radial equations. ${end} The tangential block of $s^2 B$ tends to the link curvature operator minus the identity. All other blocks tend to zero.`,
  t`若锥型剖面满足下列首组极限，则其后各式成立。${end} $s^2 B$ 的切向块趋于截链曲率算子减去恒等算子，其他块趋于零。`,[],eq(t`$s^2\rho_i\to D_i$`));
  put('odeRange',t`The tip scalar sign is the sign of $-n/2-(d+1)F$. At infinity nonzero $D_i$ and $\sum d_iD_i$ determine the corresponding signs. Opposite endpoint signs force an interior zero.${boltEn} For global scalar extrema compare the tip and zero limit with every interior value at $f'\rho_s=0$. For orbit Ricci use $f''H_i+f'H_i'=0$. No general count of these roots is assumed.`,
  t`起点标量曲率由 $-n/2-(d+1)F$ 定号。末端由非零的 $D_i$ 和 $\sum d_iD_i$ 判定相应符号。两端异号则内点必有零点。${boltZh} 标量曲率全局界需比较起点、末端极限零及全部内点 $f'\rho_s=0$ 处的值。轨道 Ricci 的驻点满足 $f''H_i+f'H_i'=0$。未假定根的数目。`,[],eq(t`$R'=2f'\rho_s$`));
@@ -14861,8 +14843,8 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  const ratio=spin?t`$z\le1$`:t`$w,z\le1$`;
  const conc=t`$f'''+\xi f''=\mathrm{tr}(S^2)f',\ F<0$`;
  const deriv=t`$H_i''+\xi H_i'=r_i'-\xi'H_i$`;
- put('odeProof',t`${dif} For any squared ratio $y=(a_i/a_j)^2$, $(\log y)''+\xi(\log y)'=2(r_i-r_j)$. The displayed differences exclude an interior maximum above one, so ${ratio} by the two ends.`+(line?t` If $z(0)>1$, then $\sigma_b>\sigma_c$, forcing just such a maximum.`:'')+t` Thus $r_i>0$ and the integrating factor gives $H_i>0$. From ${conc}, the same argument gives $f''<0$ by continuation. Hence $R'<0$. For growing radii, $sr_i\to L/2$ by the orbit equation and linear growth of $a_i^2$ in $s$. Apply integrating factors to the equation for $H_i$ and then to ${deriv}, using $\xi'=-\mathrm{tr}(S^2)$ to obtain the radial limits.`,
- t`${dif} 对任意平方比 $y=(a_i/a_j)^2$ 有 $(\log y)''+\xi(\log y)'=2(r_i-r_j)$。上式排除了大于一的内点极大值，结合两端得到 ${ratio}。`+(line?t` 若 $z(0)>1$，则 $\sigma_b>\sigma_c$，必出现这样的内点极大值。`:'')+t` 故 $r_i>0$，用积分因子得 $H_i>0$。又因 ${conc}，同法延拓得 $f''<0$，故 $R'<0$。对增长半径，由轨道方程和 $a_i^2$ 关于 $s$ 的线性增长知 $sr_i\to L/2$。依次对 $H_i$ 方程和 ${deriv} 使用积分因子，并用 $\xi'=-\mathrm{tr}(S^2)$，即得径向极限。`,[],eq(t`$r_i>0,\ H_i>0,\ f''<0$`));
+ put('odeProof',t`${dif} For any squared ratio $y=(a_i/a_j)^2$, $(\log y)''+\xi(\log y)'=2(r_i-r_j)$. The displayed differences exclude an interior maximum above one, so ${ratio} by the two ends.`+(line?t` If $z(0)>1$, then $\sigma_b>\sigma_c$, forcing just such a maximum.`:'')+t` Thus $r_i>0$ and the integrating factor gives $H_i>0$. From ${conc}, the same argument gives $f''<0$ by continuation. Hence $R'<0$. For growing radii the orbit formulas and $a_i^2/s\to\ell_i^2>0$ give a finite $A_i=\lim sr_i$. Since $\xi\to L>0$, the integrating factor for $H_i$ gives $sH_i\to A_i/L$. Integrating $H_i$ yields $\lim\log a_i/\log s=A_i/L=1/2$. Substitution into the differentiated orbit formulas gives $s^2 r_i'\to-A_i$.`+(acp?t` For the bounded circle, $s^2r_a\to LP$ gives $s^2H_a\to P$, hence $s^3r_a'\to-2LP$.`:'')+t` Apply the integrating factor again to ${deriv}, using $\xi'=-\mathrm{tr}(S^2)$ to obtain the radial limits.`,
+ t`${dif} 对任意平方比 $y=(a_i/a_j)^2$ 有 $(\log y)''+\xi(\log y)'=2(r_i-r_j)$。上式排除了大于一的内点极大值，结合两端得到 ${ratio}。`+(line?t` 若 $z(0)>1$，则 $\sigma_b>\sigma_c$，必出现这样的内点极大值。`:'')+t` 故 $r_i>0$，用积分因子得 $H_i>0$。又因 ${conc}，同法延拓得 $f''<0$，故 $R'<0$。对增长因子，由轨道公式及 $a_i^2/s\to\ell_i^2>0$ 知 $A_i=\lim sr_i$ 存在且有限。因 $\xi\to L>0$，用积分因子得 $sH_i\to A_i/L$。积分 $H_i$ 得 $\lim\log a_i/\log s=A_i/L=1/2$。代入微分后的轨道公式得 $s^2 r_i'\to-A_i$。`+(acp?t` 对有界圆方向，由 $s^2r_a\to LP$ 得 $s^2H_a\to P$，继而 $s^3r_a'\to-2LP$。`:'')+t` 再对 ${deriv} 使用积分因子，并用 $\xi'=-\mathrm{tr}(S^2)$，即得径向极限。`,[],eq(t`$r_i>0,\ H_i>0,\ f''<0$`));
  }
 });
 })();
@@ -15127,21 +15109,35 @@ const tests={
 };
 AtlasODE.add(Object.keys(tests).join(' '),(put,ref,slug,r)=>{
  const [example,lo,hi]=tests[slug],f4=slug==='pasquier-f4';
+ const bn=slug==='pasquier-bn',cn=slug==='pasquier-cn';
  const result=t`$${example?example+':\\quad ':''}(R_{\min},R_{\max})\approx(${lo},${hi})$`;
- put('odeSource','Delgove gives the invariant soliton and the weighted moment condition. The interval and Duistermaat–Heckman density above use Hwang, Kim and Park, `3. Their greatest Ricci lower bound is a different invariant from the minimum eigenvalue of this soliton.',
- 'Delgove 给出不变孤立子与带权矩条件。上栏区间和 Duistermaat–Heckman 密度采用 Hwang、Kim 和 Park 第 3 节的参数。他们计算的最大 Ricci 下界与此孤立子的 Ricci 最小特征值是两个不同的不变量。',[1,2],eq('Delgove · Hwang–Kim–Park'));
+ put('odeSource','Delgove gives existence, the invariant metric and the moment condition in Theorems 1.1 and 2.7 and Propositions 3.2–3.4. The interval and Duistermaat–Heckman density follow Hwang, Kim and Park, §3. Their greatest Ricci lower bound is a different invariant from the minimum Ricci eigenvalue here.',
+ 'Delgove 的定理 1.1、2.7 和命题 3.2–3.4 给出存在性、不变度量和带权矩条件。区间和 Duistermaat–Heckman 密度采用 Hwang、Kim 和 Park 第 3 节的参数。他们计算的最大 Ricci 下界与此孤立子的 Ricci 最小特征值是两个不同的不变量。',[1,2],eq('Delgove · Hwang–Kim–Park'));
  const sys=t`$[-a,b],\ N=\dim_{\mathbb C}X,\ D=\mathrm{const}\prod_{j=1}^{N-1} L_j,\ h_j=L_j'/L_j$. $f=ct+\mathrm{const},\ F=|\nabla t|_g^2,\ (De^{-ct} F)'=-tDe^{-ct}$. $F(t)=-e^{ct}D(t)^{-1}\int_{-a}^t x D(x)e^{-cx}\,dx$.`;
- put('odeSystem',sys+t` Use the centered moment coordinate above. The affine root lengths $L_j$ are the linear factors with multiplicities, padding by constants. In the rank-one invariant ansatz the soliton potential is affine in the moment. The normalized soliton identity gives $\Delta_f f=-f+\mathrm{const}$ and the weighted mean of $t$ vanishes. Taking divergence in the measure $D\,dt$ yields the ODE. The integral has one sign inside.`,
- sys+t` 采用上栏的中心化矩坐标。仿射根长度 $L_j$ 即按重数列出的线性因子，不足以常数补齐。秩一不变构造中势函数对矩坐标为仿射。由归一化孤立子恒等式 $\Delta_f f=-f+\mathrm{const}$ 及 $t$ 的加权均值为零，在测度 $D\,dt$ 下取散度得此方程。内部积分保持同号。`,[],eq(t`$(De^{-ct} F)'=-tDe^{-ct}$`));
+ put('odeSystem',sys+t` Use the centered moment coordinate above. The affine factors $L_j$ include multiplicities and constant factors. The rank-one potential is affine with $c\ne0$ since these manifolds admit no Kähler–Einstein metric. Thus $\Delta_f f=-f+\mathrm{const}$ and the zero weighted mean of $t$ give $\Delta_f t=-t$. Taking divergence in the measure $De^{-ct}dt$ yields the equation.`,
+ sys+t` 采用上栏中心化矩坐标。仿射因子 $L_j$ 按重数计，含常数因子。秩一不变势函数对矩坐标为仿射。这些流形不存在 Kähler–Einstein 度量，故 $c\ne0$。由 $\Delta_f f=-f+\mathrm{const}$ 和 $t$ 的加权均值为零得 $\Delta_f t=-t$，再对测度 $De^{-ct}dt$ 取散度。`,[],eq(t`$(De^{-ct} F)'=-tDe^{-ct}$`));
  const ri=t`$\rho_0=(1-cF')/2,\quad \rho_j=(1-cFh_j)/2,\quad R=N+ct-c^2F$.`;
  put('odeRicci',ri+t` Each complex line counts twice. In arc length $dt/ds=\sqrt F$. The moment-circle length is proportional to $\sqrt F$ and the other squared orbit lengths to $L_j$. Indeed the invariant two-form pairs opposite root vectors by the moment evaluated on their bracket. The complex structure identifies the two real directions. Taking logarithmic derivatives gives the Hessian eigenvalues.`,
  ri+t` 每条复直线按实重数二计。弧长满足 $dt/ds=\sqrt F$。矩圆周长与 $\sqrt F$ 成正比，其余轨道长度平方与 $L_j$ 成正比。因不变二形式在相反根向量上的值由矩映射作用于其括号给出，复结构将两实方向配对。对轨道长度取对数导数即得 Hessian 特征值。`,[],eq(t`$R=N+ct-c^2F$`));
  const bound=t`$\bigcup_{p\in X}\operatorname{spec}\mathrm{Ric}^{\sharp}_p=[(1-|c|)/2,(1+|c|)/2]$.`;
  const why=t`$F\le\min(t+a,b-t),\ |Fh_j|\le1,\ -1\le F'\le1$.`;
- put('odeRicciSigns',bound+t` Concavity gives ${why} The normal eigenvalue covers the interval. These conclusions concern the given constants, with the displayed parameter choice for variable families. The density moment is strictly decreasing as a function of $c$. Its signs at $\pm1$ give`+(f4?t` $c>1$, so Ricci takes both signs.`:t` $|c|<1$, so Ricci is positive.`),
- bound+t` 由凹性得 ${why} 法向特征值已遍历全区间。以下符号对可变族限于上栏给定的样本参数。带权一阶矩关于 $c$ 严格递减，在 $\pm1$ 处判号得`+(f4?t` $c>1$，故 Ricci 正负兼有。`:t` $|c|<1$，故 Ricci 正定。`),[],example?eq(t`$${example}:\ \mathrm{Ric}>0$`):eq(f4?t`$c>1$`:t`$\mathrm{Ric}>0$`));
+ const signs=bn?[t`Ricci is positive for $3\le n\le5$ and takes both signs for $n\ge6$.`,t`$3\le n\le5$ 时 Ricci 正定，$n\ge6$ 时正负兼有。`]:
+  f4?[t`$c>1$, so Ricci takes both signs.`,t`$c>1$，故 Ricci 正负兼有。`]:
+  [t`$|c|<1$, so Ricci is positive.`,t`$|c|<1$，故 Ricci 正定。`];
+ const signBrief=bn?eq(t`$\mathrm{Ric}>0\iff n\le5$`):eq(f4?t`$c>1$`:t`$\mathrm{Ric}>0$`);
+ const momentTest=(bn||cn)?['','']:[' The first moment is strictly decreasing in the weight parameter. Testing it at $-1$ and $1$ gives the stated sign.',' 一阶矩随权参数严格递减，在 $-1$ 和 $1$ 处判号即得。'];
+ put('odeRicciSigns',bound+t` Concavity gives ${why} The normal eigenvalue covers this interval. ${signs[0]}${momentTest[0]}`,
+  bound+t` 由凹性得 ${why} 法向特征值已遍历全区间。${signs[1]}${momentTest[1]}`,[],signBrief);
+ if(bn||cn){
+  const avg=t`$D=(a+t)^{a-1}(b-t)^{b-1}W$, $q=(a+t)(b-t)$, $d\nu=qDe^{-ct}dt$. $c=\int(\log W)'\,d\nu/\int d\nu$.`;
+  const test=bn?t`$W=(2n+2+t)^{n(n-1)/2}$, $\frac{n(n-1)}{4(n+2)}<c<\frac{n(n-1)}{2(n+2)}$.`:
+   t`$W=(a+2b-t)^{a-1}$, $-(a-1)/(a+b)<c<0$.`;
+  const rest=bn?[t` For $n=5,6$ the strictly decreasing moment $\int tDe^{-ct}dt$ at $c=1$ is negative and positive respectively.`,t` 对余下的 $n=5,6$，严格递减的一阶矩 $\int tDe^{-ct}dt$ 在 $c=1$ 处分别为负、正。`]:['',''];
+  put('odeThreshold',avg+t` Integrate $(qDe^{-ct})'$ and use the vanishing first moment. Bounding the logarithmic derivative gives ${test}${rest[0]}`,
+   avg+t` 对 $(qDe^{-ct})'$ 积分并使用一阶矩为零即得此加权平均式。取对数导数的上下界得 ${test}${rest[1]}`,[],eq(test));
+ }
  const ends=t`$F(-a)=F(b)=0,\ F'(-a)=1,\ F'(b)=-1$. $R(-a)=N-ac,\ R(b)=N+bc$.`;
- put('odeTip',ends+t` The density vanishes to orders $a-1,b-1$ respectively. Insert the Taylor expansions in the integral, using the vanishing moment on the right.`,ends+t` 密度在两端分别按 $a-1,b-1$ 阶消失。代入积分式展开，右端使用全区间一阶矩为零。`,[],eq(t`$R(-a)=N-ac,\ R(b)=N+bc$`));
+ put('odeTip',ends+t` Expand the integral using the density orders $a-1,b-1$ and the vanishing moment at the right. For a factor vanishing at the left or right endpoint, $Fh_j$ tends to $1$ or $-1$ respectively. Otherwise it tends to zero.`,ends+t` 密度在两端按 $a-1,b-1$ 阶消失，展开积分时在右端用全区间一阶矩为零。若 $L_j$ 在左端或右端消失，则 $Fh_j$ 在该端的极限分别为 $1$ 或 $-1$。因子不消失时极限为零。`,[],eq(t`$R(-a)=N-ac,\ R(b)=N+bc$`));
 
  const range=[t`$R''=-c^2F''>0$ in the interior, up to isolated zeros. Both extrema occur at endpoints if $|c|\le1$. Otherwise the minimum occurs at the unique solution of $F'=1/c$ and the maximum is the larger endpoint value. Numerical evaluation gives ${result}.`,t`内部除可能的孤立零点外有 $R''=-c^2F''>0$。若 $|c|\le1$，两个极值均在端点取得。否则最小值在 $F'=1/c$ 的唯一解处取得，最大值为两个端点值中较大者。数值代入得 ${result}。`];
  put('odeRange',...range,[],eq(result));
@@ -15152,9 +15148,9 @@ AtlasODE.add(Object.keys(tests).join(' '),(put,ref,slug,r)=>{
  put('odePlanes',K+t` These are the radial planes with the moment circle or a root direction, by the Jacobi equation for the stated lengths. The first is nonnegative. Full sectional extrema and all operator eigenvalues require additional orbit curvature data.`,
  K+t` 由所列长度的 Jacobi 方程得到径向与矩圆或各根方向的截面值，第一项非负。任意截面的全局极值与完整算子谱还需轨道曲率数据。`,[],eq(t`$K_{s0}=-F''/2$`));
  r.fields.range=['Atlas derivation. '+ri+' '+range[0],'本站推导。'+ri+range[1],[]];
- r.fields.ricci=['Atlas derivation. '+bound,'本站推导。'+bound,[]];
- AtlasBriefs[slug].range=eq(result);AtlasBriefs[slug].ricci=eq(t`$\min\operatorname{spec}\mathrm{Ric}^{\sharp}=(1-|c|)/2$`);
- if(!example)r.ric=f4?'mixed':'positive';
+ r.fields.ricci=['Atlas derivation. '+bound+' '+signs[0],'本站推导。'+bound+signs[1],[]];
+ AtlasBriefs[slug].range=eq(result);AtlasBriefs[slug].ricci=bn?signBrief:eq(t`$\min\operatorname{spec}\mathrm{Ric}^{\sharp}=(1-|c|)/2$`);
+ r.ric=bn?'other':f4?'mixed':'positive';
 });
 })();
 ;
@@ -15296,11 +15292,11 @@ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const paired=(a,b)=>[a||b,b||a];
 const safeRef=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
 function extract(d){
- if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',submittedBy:'',creditDate:'',review:'',permission:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
+ if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',recordedBy:'',submittedBy:'',creditDate:'',review:'',permission:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
  const r=record.get(d.id);
  // A few legacy statements supplied each citation in its own array.
  const fields=Object.fromEntries(Object.entries(r.fields).map(([k,x])=>[k,x.length>3?[x[0],x[1],[...new Set(x.slice(2).flat())]]:x]));
- return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',submittedBy:d.submittedBy||'',creditDate:d.creditDate||'',review:d.review||'',permission:d.permission||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
+ return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',recordedBy:d.recordedBy||'',submittedBy:d.submittedBy||'',creditDate:d.creditDate||'',review:d.review||'',permission:d.permission||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
 }
 function validate(slug,b,preview=false){
  const check=(v,a,z)=>{if(!v)throw Error(tr(a,z))};
@@ -15310,6 +15306,7 @@ function validate(slug,b,preview=false){
  for(const [k,v] of Object.entries(b.signs))check(signKeys.includes(k)&&Object.hasOwn(scales[k],v),'Invalid curvature label','曲率分类值无效');
  check(b.name[0]&&b.dim&&b.spaceTex&&b.summary[0],'Supply a name, real dimension, manifold and short description.','请填写名称、实维数、流形与简介。');
  check(!b.fits||/^[1-9]\d*(?:(?:,[1-9]\d*)*|\+(?:even|odd|four|4|3mod4)?)$/.test(b.fits),'Use a dimension rule such as 4, 4,6 or 4+even.','筛选维数可填 4、4,6 或 4+even 等。');
+ check(b.recordedBy==null||typeof b.recordedBy==='string','Check the name of the person entering the calculations.','请核对计算结果录入者的姓名。');
  const shared=b.status==='unpublished'||b.submittedBy||b.creditDate||b.review||b.permission;
  if(shared){
   check(typeof b.authors==='string'&&b.authors.trim()&&b.authors!=='—','Give the construction credit agreed with the authors.','请按约定填写构造者署名。');
@@ -15470,6 +15467,7 @@ function open(target){
  <summary>${esc(title)}</summary>${before[id]||''}${keys.filter(k=>!AtlasODE.keys.includes(k)).map(property).join('')}
  ${id==='curvature'?`<details class="ode" id="ed-ode"><summary>${tr('Curvature from the ODE','由 ODE 计算曲率')}</summary>
  <p class="note">${tr('Give the published inputs and references in Literature. Use the remaining fields for the atlas calculation. Include the scale and distinguish exact bounds from approximations.','把已有结论及文献序号填在“文献已有”中。其余各栏为本站推导，请注明尺度，区分精确界与近似值。')}</p>
+ ${simple('recordedBy',tr('Calculations entered by · optional','计算结果录入者 · 选填'),'')}
  ${AtlasODE.keys.map(property).join('')}</details>`:''}</details>`).join('')}
  <div class="submit"><div class="actions">
  <button type="button" id="publish-link" class="primary">${tr('Review on GitHub','前往 GitHub 确认')}</button>
@@ -15506,7 +15504,7 @@ function open(target){
  }
  function list(){
   const q=$('lookup').value.toLowerCase();
-  $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors,z.submittedBy].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
+  $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors,z.submittedBy,z.recordedBy].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
   if(q)$('entrypick').selectedIndex=0;
  }
  list();$('lookup').oninput=list;
@@ -15558,7 +15556,7 @@ function open(target){
    if(v!=='unlisted')next.signs[k]=v;
   }
   for(const k of ['name','summary','metric'])next[k]=pair(k);
-  for(const k of ['type','family','year','authors','submittedBy','creditDate','review','permission','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
+  for(const k of ['type','family','year','authors','recordedBy','submittedBy','creditDate','review','permission','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
   for(const k of ['compact','kahler','gradient'])next[k]=triVal(read(k));
   if(next.type==='shrinking'){
    if(next.status==='candidate')next.family='pending';
@@ -15787,17 +15785,6 @@ function prepareFacts(){
   const r=facts(d);
   for(const field of Object.values(r.fields))if(field.length>3)field.splice(2,field.length-2,[...new Set(field.slice(2).flat())]);
   if(Object.hasOwn(window.AtlasSupplements,d.slug))Object.assign(r.fields,window.AtlasSupplements[d.slug]);
-  if(['SH03','SH04','SH05','SH06'].includes(d.id)){
-   const eig=[
-    String.raw`The centered potential $u=f-\langle f\rangle_f$ is a nonzero function eigenmode, $-\Delta_f u=u$. This follows from $R+\Delta f=2$ and $R+|\nabla f|^2=f+\mathrm{const}$.`,
-    String.raw`将势函数中心化得 $u=f-\langle f\rangle_f$。由 $R+\Delta f=2$ 与 $R+|\nabla f|^2=f+\mathrm{const}$，可知它是满足 $-\Delta_f u=u$ 的非零函数特征模态。`
-   ];
-   if(d.id==='SH05')r.fields.functionSpectrum=[...eig,[]];
-   else {
-    const prev=r.fields.spectrum;
-    r.fields.spectrum=[eig[0]+(prev?' '+prev[0]:''),eig[1]+(prev?prev[1]:''),prev?prev[2]:[]];
-   }
-  }
   if(['SH01','SH02','SH05','SH06'].includes(d.id)){
     const n=r.sources.push(d.id==='SH06'?noTable:chi);
     if(d.id==='SH01')r.fields.entropy=[
@@ -15908,7 +15895,7 @@ function propertySections(d,r,preview=false){
    const calculation=fieldRows(d,r,AtlasODE.keys.filter(k=>k!=='odeSource'),preview);
    if(source||calculation){
     body+=`<div class="ode"><h3>${tr('Curvature from the ODE','由 ODE 计算曲率')}</h3>${source}`;
-    if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong> · ${tr('Recomputed from the metric or equations above. No claim of priority.','由上述度量或方程复算，不主张首创。')}</p>${calculation}`;
+    if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong>${d.recordedBy?' · '+tr('Entered by ','录入者 ')+esc(d.recordedBy):''}</p>${calculation}`;
     body+='</div>';
    }
    if(!preview){
@@ -15917,6 +15904,7 @@ function propertySections(d,r,preview=false){
    }
   }
   if(id==='asymptotics'&&!d.compact){
+   if(r.end==='cone')extra=notes('cone',tr('Cone formulas','锥端公式'));
    const avr=d.avr||volumeRatio[d.id];
    if(avr&&(!r.fields.volume||d.avr))body+=`<dl class="research entries"><div id="field-avr"><dt>${tr('Asymptotic volume ratio','渐近体积比')}</dt><dd>${math(avr)}</dd></div></dl>`;
   }
@@ -16050,6 +16038,10 @@ function fromAddress(){
  f.q=p.get('q')||'';f.list=p.get('list')==='1';
  filtersVisible=filterCount()!==0;
 }
+function submissionNotice(){
+ const email='51255500054@stu.ecnu.edu.cn';
+ return `<p class="submission">${tr('If you have an example you would like to see in the atlas, please email me at','如有希望收录的例子，欢迎直接发邮件给我。')} <a href="mailto:${email}" style="overflow-wrap:anywhere">${email}</a>${zh?'':'.'}</p>`;
+}
 function directory(){
  return `<div class="shelves">${types.slice(1).map(type=>{
  const set=data.filter(d=>d.type===type);
@@ -16059,6 +16051,7 @@ function directory(){
   return n?`<li><a href="${classLink(type,key)}">${t(name)}</a><span>${n}</span></li>`:'';
  }).join('')}</ul></section>`
  }).join('')}</div>
+ ${submissionNotice()}
  <div class="resources"><h2>${tr('Tables and references','数据与文献')}</h2>
  <ul><li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a> <span>${tr('8,635 isomorphism classes in complex dimensions 2–6','复维数 2–6，共 8,635 个同构类')}</span></li>
  <li><a href="#notes/curvature">${tr('Curvature conditions','曲率条件')}</a> <span>${tr('Signs, scalar ranges and isotropic curvature','曲率符号、标量曲率值域与迷向曲率')}</span></li>
@@ -16121,9 +16114,9 @@ function results(replace=false){
  if(!list){resultList=[];$('#results').innerHTML=directory();return}
  const parts=f.q.trim().split(/\s+/).map(norm);
  const rows=data.filter(d=>(f.type==='all'||d.type===f.type)&&(!f.group||familyOf(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
-   (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic))&&
+   (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic)||!!flagsFor(facts(d),f.topic,false))&&
    signKeys.every(k=>!f[k]||signValue(facts(d),k)===f[k]||(k.startsWith('pic')&&f[k]==='atleast'&&['weak','strict'].includes(signValue(facts(d),k))))&&(!f.ric||facts(d).ric===f.ric||(f.ric==='semipositive'&&['positive','nonnegative','flat'].includes(facts(d).ric)))&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
-   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.creditDate,d.status,statusName(d),d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
+   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.recordedBy,d.creditDate,d.status,statusName(d),d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
  if(f.q.trim()){
   const priority=d=>Number(!norm([d.slug,...d.name].join(' ')).includes(norm(f.q)));
   rows.sort((a,b)=>priority(a)-priority(b));
@@ -16172,7 +16165,7 @@ function detail(d){
  ${picture?`<figure><canvas id="drawing" aria-hidden="true"></canvas><figcaption>${caption(d)}</figcaption></figure>`:''}</section>
  <section class="text handbook">
  ${contents(d.slug,[first,...pages,last])}
- ${sectionTitle(first)}
+ ${sectionTitle(first,d.type==='shrinking'&&!pages.some(p=>p.id==='limits')?` <a class="how" href="#notes/limits">${tr('Tangent flow','无穷远切流')}</a>`:'')}
  <dl class="facts">${properties().map(([k,v])=>`<div><dt>${k}</dt><dd>${v(d)}</dd></div>`).join('')}</dl>
  <div id="field-metric"><p>${textMath(t(d.metric))}</p>${d.formula?`<div class="eq">${math(d.formula,true)}</div>`:''}</div>
  ${d.compact?fieldRows(d,facts(d),['volume'],false):''}
@@ -16257,17 +16250,22 @@ function notes(){
  $('#main').innerHTML=`<div class="reader prose">${back()}<h1>${methods()}</h1>
  ${scopeText()}
  <h2 id="field-credits">${tr('Submitting examples and giving credit','例子投稿与构造者署名')}</h2>
- <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. The site byline identifies the maintainer.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。站点署名表示维护者。')}</p>
+ ${submissionNotice()}
+ <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. “Entered by” credits the person who recorded the calculations. Atlas derivations are presented without any claim of priority.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。“录入者”指将计算结果整理入库的人。本站推导不主张首创。')}</p>
  <p>${tr('An unpublished construction can be listed with permission and cited by its entry link. The date records communication to the atlas. The verification label records whether an independent check has been reported. Neither establishes priority or peer review.','未发表的构造经授权可收录，并可引用条目链接。来稿日期记录向本站提供材料的时间，核验标签记录是否已有独立检查。两者均不裁定优先权，也不代表同行评审。')}</p>
  <p>${tr('Use private correspondence for confidential material. The repository and its history are public. Editor drafts are stored locally in the current browser.','保密材料请通过私人通信交给维护者。仓库及其历史公开，录入草稿保存在当前浏览器。')} <a href="https://wqlie.github.io/">Wen-Qi Li</a> · <a href="#admin">${tr('Entry editor','录入后台')}</a></p>
- <h2>${tr('Normalization','归一化')}</h2>
+ <h2 id="field-normalization">${tr('Normalization','归一化')}</h2>
  <div class="eq">${math(String.raw`\operatorname{Ric}_g+\tfrac12\mathcal L_X g=\lambda g.`,true)}</div>
  <p>${tr('The label “Vector field” records a general presentation. It does not rule out a gradient presentation of the same metric. For a gradient soliton take X = ∇f.','“一般向量场”指文中采用的表示，同一度量也可能存在梯度表示。梯度孤立子取 X = ∇f。')} <a href="https://arxiv.org/pdf/0908.2006#page=1">Cao, §1</a></p>
  <div class="eq">${math(String.raw`\operatorname{Ric}_g+\nabla^2_g f=\lambda g,\qquad R+\Delta_g f=n\lambda`,true)}</div>
  <p>${tr('The dimension n is real. We use λ = 1/2 for shrinkers, 0 for steady solitons, and −1/2 for expanders. Each steady entry specifies its own scale. The potential is defined up to an additive constant. R is scalar curvature, with R = 2K on a surface.','n 表示实维数。收缩型、稳态、膨胀型分别取 λ = 1/2、0、−1/2。稳态的尺度在各条目中给出。势函数允许相差加法常数。R 为标量曲率，在曲面上 R = 2K。')}</p>
+ <div class="eq">${math(String.raw`\Delta_f R=2\lambda R-2|\operatorname{Ric}|^2,\qquad R+|\nabla f|^2-2\lambda f=\mathrm{const}.`,true)}</div>
+ <p>${tr('On a compact gradient shrinker the unweighted average of R is n/2. The Ricci tensor is at least g/2 at a maximum of f and at most g/2 at a minimum. For a nonconstant normalized shrinker potential F, the centered potential is an eigenfunction.','紧梯度收缩子的标量曲率按体积平均为 n/2。在势函数最大值点有 Ric ≥ g/2，在最小值点有 Ric ≤ g/2。收缩子的归一化势 F 非常数时，中心化后给出特征函数。')}</p>
+ <div class="eq">${math(String.raw`u=F-n/2,\qquad -\Delta_f u=u,\qquad F=R+|\nabla f|^2.`,true)}</div>
+ <p>${tr('For a general soliton, R + div X = nλ. If the associated expanding flow is complete for all positive times, the scalar estimate from time ε to time 1 gives R ≥ −n/2 as ε tends to zero.','一般孤立子满足 R + div X = nλ。若膨胀流在所有正时间上完备，从 ε 到时刻 1 使用标量曲率下界并令 ε 趋于零，得 R ≥ −n/2。')} <a href="https://arxiv.org/abs/0706.3081">B.-L. Chen</a></p>
  <p>${tr('Symmetry denotes a group preserving the example. The Kähler column refers to the indicated metric and dimension. For the round cylinders, the sphere factor must be two-dimensional and the Euclidean factor even-dimensional to give a Kähler product.','对称群列出保持该例子的一组对称变换。Kähler 一项针对给定度量与维数。圆柱的球面因子为二维且欧氏因子为偶数维时，乘积度量为 Kähler 度量。')}</p>
  ${Curvature.notes(tr,math,textMath)}
- <h2>${tr('Volume and density','体积与密度')}</h2>
+ <h2 id="field-density">${tr('Volume and density','体积与密度')}</h2>
  <p>${tr('Write V(r) for the volume of a geodesic ball and ωₙ for the volume of the Euclidean unit ball. On a noncompact model we record the asymptotic volume ratio when the limit exists.','V(r) 表示测地球体积，ωₙ 表示欧氏单位球的体积。对非紧例子，在极限存在时列出渐近体积比。')}</p>
  <div class="eq">${math(String.raw`\mathrm{AVR}=\lim_{r\to\infty}\frac{V(r)}{\omega_n r^n}.`,true)}</div>
  <p>${tr('On a shrinker we fix the additive constant in the potential for the central density by taking F = R + |∇f|². This differs from the displayed f by a constant. The normalized weighted mean is unchanged by that shift. In the FIK metric formula, F instead denotes the radial metric coefficient.','计算收缩子的中心密度时，取 F = R + |∇f|² 固定势函数的加法常数。F 与条目中的 f 只相差常数，归一化加权平均值不受这一平移影响。FIK 度量公式中的 F 另指径向度量系数。')}</p>
@@ -16330,7 +16328,7 @@ function route(keep=false){
    if(!same||keep)detail(d);
   }else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
    if(keep||!target||$('.handbook[data-row]')?.dataset.row!==target)fanopage(target);
-   if(topic&&$('.handbook[data-row]')){jumpTo(topic);return}
+   if(topic&&$('.handbook[data-row]')){if(topic==='limits')location.hash='notes/limits';else jumpTo(topic);return}
   }else catalogue();
  window.scrollTo(0,scroll);
  if((d||page==='notes')&&target){
@@ -16341,6 +16339,18 @@ function jumpTo(key,d){
  const field=k=>document.getElementById('field-'+k);
  if(d&&key==='growth')key=field('volume')?'volume':'section-entropy';
  if(d&&key==='deformations'&&!field(key))key=field('section-stability')?'section-stability':field('section-spectrum')?'section-spectrum':'applications';
+ if(d&&!field(key)&&!field('section-'+key)){
+  const related={scalar:['range','odeRicci','odeRange'],range:['odeRange','odeBounds'],ricci:['odeRicci','odeRicciSigns'],operator:['odeOperator'],volume:['avr'],spectrum:['tensorSpectrum','functionSpectrum'],functionSpectrum:['spectrum']};
+  const next=Object.hasOwn(related,key)&&related[key].find(field);
+  if(next)key=next;
+  else {
+   const note=d.type==='shrinking'&&['tangent','flim','limitMeasure','uniqueLimit','limits'].includes(key)?'limits':
+    facts(d).end==='cone'&&['cone','scalarEnd','sectionalEnd','ricciEnd','operatorEnd'].includes(key)?'cone':
+    d.type==='shrinking'&&['entropy','volume','density'].includes(key)?'density':
+    ['scalar','ricci','range','functionSpectrum'].includes(key)?'normalization':'';
+   if(note){location.hash='notes/'+note;return}
+  }
+ }
  const node=field(key)||field('section-'+key);
  if(!node)return;
  const disclosure=node.matches('details')?node:node.querySelector('dd>details.answer');
@@ -16444,12 +16454,12 @@ function fanopage(target){
   const previous=FANO.indexOf(row);
   const linkKey=i=>FANO[(previous+i+FANO.length)%FANO.length];
   const link=i=>`<a href="#fano/${fkey(linkKey(i))}">${linkKey(i)[0]}</a>`;
-  const groups=handbook().filter(s=>['geometry','curvature','limits','entropy','stability','sources'].includes(s.id)||s.id==='deformations'&&v.ke);
+  const groups=handbook().filter(s=>['geometry','curvature','entropy','stability','sources'].includes(s.id)||s.id==='deformations'&&v.ke);
   const chapter=(key,note)=>sectionTitle(groups.find(s=>s.id===key),note?` <a class="how" href="#notes/${note}">${methods()}</a>`:'');
   $('#main').innerHTML=`<article class="reader prose handbook" data-row="${fkey(row)}"><div class="breadcrumb"><a href="#fano">${label}</a><button id="raw">JSON</button></div>
   <h1>${id}</h1><p><a href="#${slug}">${displayTitle(get(slug))}</a> · ${v.ke?'Kähler–Einstein':tr('Non-Einstein shrinker','非 Einstein 收缩子')}</p>
   ${contents('fano/'+fkey(row),groups)}
-  ${chapter('geometry')}
+  ${sectionTitle(groups.find(s=>s.id==='geometry'),` <a class="how" href="#notes/limits">${tr('Tangent flow','无穷远切流')}</a>`)}
   ${resultsDL([[tr('Complex dimension','复维数'),v.d],[tr('Picard rank','Picard 数'),v.rho],[tr('Euler characteristic','Euler 示性数'),v.chi],[tr('Degree','反典范次数')+' D',v.D],[tr('Volume','体积'),num(v.volume,11)],[tr('Potential vector','势函数系数向量'),'('+v.c.map(x=>Math.abs(x)<1e-12?'0':num(x,10)).join(', ')+')'],[tr('Even Betti numbers','偶数阶 Betti 数'),tFix.bettiEven.join(', ')],[tr('Odd Betti numbers','奇数阶 Betti 数'),'0']])}
   <details class="proof full"><summary>${tr('Facet normals and vertices','面法向量与顶点')}</summary><pre>A\n${A.map(v=>v.join('  ')).join('\n')}\n\nP\n${v.vertices.map(v=>v.join('  ')).join('\n')}</pre></details>
   ${chapter('curvature','curvature')}
@@ -16459,8 +16469,6 @@ function fanopage(target){
   <p>${tr('Each eigenvalue in the last column occurs twice in the real tangent space. A negative value detects a negative direction. Positivity at all vertices does not decide the global sign.','末列每个特征值按实维数计有两重。负值可以检出负方向。全部顶点均为正仍不足以断言整体正性。')}</p>
   <div class="gridwrap"><table class="poly"><thead><tr><th>${tr('Vertex','顶点')}</th><th>R</th><th>${tr('Ricci eigenvalues','Ricci 特征值')}</th></tr></thead><tbody>${tFix.fixed.map((f,i)=>`<tr><th>(${v.vertices[i].join(', ')})</th><td>${num(f.R,9)}</td><td>${f.ric.map(x=>num(x,9)).join(', ')}</td></tr>`).join('')}</tbody></table></div></details>
   
-  ${chapter('limits','limits')}
-  <p>${tr('The same smooth compact shrinker with its normalized soliton measure. The limit is unique up to isometry.','仍为该光滑紧收缩子，配归一化孤立子测度，在等距意义下唯一。')}</p>
   ${chapter('entropy')}
   ${resultsDL([['Θ',num(v.density,11)],['ν',num(v.nu,11)]])}
   ${chapter('stability','index')}

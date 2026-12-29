@@ -40,7 +40,7 @@ window.AtlasODE.add('positive-warped-expander ricci-flat-link-expander negative-
  const tr=t`$\rho_i=U_i+\mu_i/a_i^2-(d_i-1)H_i^2+\sum_{j\ne i}d_j W_{ij}$.`;
  put('odeProof',t`The shape operator is scalar on each factor. The radial equation gives $U_i$, the Gauss equation gives $V,W$, and the Codazzi cross terms vanish. Tracing gives ${tr} Orthogonal projection of a simple two-form into a factor stays simple or zero. The sectional value is thus a convex combination of the stated values. Extremal planes exist in the individual blocks and the Grassmannian is connected.`,
  t`各因子上的形算子是标量，径向方程给出 $U_i$，Gauss 方程给出 $V,W$，Codazzi 交叉项消失。取迹得 ${tr} 简单二形式投影到单个因子后仍简单或为零，故截面曲率是上述各值的凸组合。各块都有平面实现端点，再用 Grassmann 流形的连通性。`,[],['Gauss equation and a trace check','Gauss 方程与收缩核查']);
- const tip=t`$j>1,\ b_j=a_j(0)>0,\ \sigma_j=(\mu_j/b_j^2-\lambda)/(d+1)$, $\kappa=(\lambda-f''(0)+\sum_{j>1}d_j\sigma_j)/d$. $a_1=s-\kappa s^3/6+O(s^5)$, $a_j=b_j(1+\sigma_js^2/2+O(s^4))$. $U_1,V_{1,1}=\kappa+O(s^2)$, $U_j,W_{1j}=-\sigma_j+O(s^2)$, $V_{j,\theta}=\theta/b_j^2+O(s^2)$, $W_{ij}=-\sigma_i\sigma_js^2+O(s^4)$ $(1<i<j)$.`;
+ const tip=t`$j>1,\ b_j=a_j(0)>0,\ \sigma_j=(\mu_j/b_j^2-\lambda)/(d+1)$, $\kappa=(\lambda-f''(0)+\sum_{j>1}d_j\sigma_j)/d$. $a_1=s-\kappa s^3/6+O(s^5)$, $a_j=b_j(1+\sigma_js^2/2+O(s^4))$. $U_1=\kappa+O(s^2)$, $V_{1,1}=\kappa+O(s^2)\ (d\ge2)$, $U_j,W_{1j}=-\sigma_j+O(s^2)$, $V_{j,\theta}=\theta/b_j^2+O(s^2)$, $W_{ij}=-\sigma_i\sigma_js^2+O(s^4)$ $(1<i<j)$.`;
  put('odeTip',tip+t` Insert the smooth odd and even expansions into the orbit and radial equations. The radial Ricci eigenvalue at the bolt is $\lambda-f''(0)$, the noncollapsing tangential values are $\lambda$.`,
  tip+t` 将光滑奇偶展开代入轨道和径向方程。奇异轨道处径向 Ricci 特征值为 $\lambda-f''(0)$，非塌缩因子切向为 $\lambda$。`,[],eq(t`$W_{1j}(0)=-\sigma_j$`));
 
@@ -51,11 +51,12 @@ window.AtlasODE.add('positive-warped-expander ricci-flat-link-expander negative-
   put('odeEnd',end+cir+t` Use ${proof} A forcing asymptotic to a nonzero constant times a power of s gives that same power divided by L by the integrating factor and l’Hôpital’s rule. Apply this first to $H_i$ and then to $H_i'$ to get $H_i'\sim-1/(2s^2)$. If $\theta=0$ then $V_{i,0}\sim-1/(4s^2)$.`,
   end+cir+t` 由 ${proof} 若右端渐近于非零常数乘 s 的幂，由积分因子和洛必达法则，解渐近于该项除以 L。依次作用于 $H_i$ 和 $H_i'$，得到 $H_i'\sim-1/(2s^2)$。若 $\theta=0$ 则 $V_{i,0}\sim-1/(4s^2)$。`,[],eq(t`$R\sim D\sqrt C/(2s)$`));
  }else{
-  const end=t`$a_i/s\to c_i>0,\ a_i'\to c_i,\ \xi/s\to-\lambda$. $D_i=\mu_i/c_i^2-(n-2)$. $s^4U_i\to-D_i/\lambda$, $s^2W_{ij}\to-1$, $s^2V_{i,\theta}\to\theta/c_i^2-1$. $s^4\rho_s\to-\sum d_iD_i/\lambda$, $s^2\rho_i\to D_i$, $s^2R\to\sum d_iD_i$.`;
+  const cond=t`$a_i/s\to c_i>0,\ a_i'\to c_i,\ \xi/s\to-\lambda$`;
+  const end=t`$D_i=\mu_i/c_i^2-(n-2),\ \mathcal A=\sum d_iD_i$. $s^4U_i\to-D_i/\lambda$, $s^2W_{ij}\to-1$, $s^2V_{i,\theta}\to\theta/c_i^2-1$. $s^4\rho_s\to-\mathcal A/\lambda$, $s^2\rho_i\to D_i$, $s^2R\to\mathcal A$.`;
   const proof=t`$U_i'+(\xi-H_i)U_i=H_i(\mu_i/a_i^2+H_i^2-\sum_jd_jH_j^2)$.`;
-  const cond=['',''];
-  put('odeEnd',cond[0]+t`Assume a differentiably conical end with ${end} Differentiating the orbit equation gives ${proof} The right side is $(D_i+o(1))/s^3$. With integrating factor $P=\exp\int(\xi-H_i)ds$, compare the integral with $P/s^4$ using the ratio of their derivatives. Integrate from a fixed radius for expanders and from infinity for shrinkers, where $PU_i\to0$ by the ODE. A zero limit gives no sign for the next term.`,
-  cond[1]+t`在满足如下条件的可微锥端有 ${end} 对轨道方程求导得 ${proof} 右端为 $(D_i+o(1))/s^3$。取积分因子 $P=\exp\int(\xi-H_i)ds$，将积分与 $P/s^4$ 比较，用导数之比求极限。膨胀子从固定半径积分，收缩子从无穷远反向积分，此时由方程有 $PU_i\to0$。若极限为零，不由此判断下一阶符号。`,[],eq(t`$s^4U_i\to-D_i/\lambda,\quad s^2W_{ij}\to-1$`));
+
+  put('odeEnd',t`On a conical end assume ${cond}. Then ${end} Differentiating the orbit equation gives ${proof} The right side is $(D_i+o(1))/s^3$. With integrating factor $P=\exp\int(\xi-H_i)ds$, compare the integral with $P/s^4$ using the ratio of their derivatives. Integrate from a fixed radius for expanders and from infinity for shrinkers, where $PU_i\to0$ by the ODE. A zero limit gives no sign for the next term.`,
+  t`设锥端满足 ${cond}。则 ${end} 对轨道方程求导得 ${proof} 右端为 $(D_i+o(1))/s^3$。取积分因子 $P=\exp\int(\xi-H_i)ds$，将积分与 $P/s^4$ 比较，用导数之比求极限。膨胀子从固定半径积分，收缩子从无穷远反向积分，此时由方程有 $PU_i\to0$。若极限为零，不由此判断下一阶符号。`,[],eq(t`$s^4U_i\to-D_i/\lambda,\quad s^2W_{ij}\to-1$`));
  }
 });
 })();

@@ -15,13 +15,15 @@ Search by name, geometry or author. Select up to three entries to compare. Numbe
 
 ## Submitted examples
 
+To suggest an example, please email [Wen-Qi Li](mailto:51255500054@stu.ecnu.edu.cn) with the proposed credits and what may appear online.
+
 [Credit policy](https://wqlie.github.io/ricci-soliton-atlas/#notes/credits) · [Entry editor](https://wqlie.github.io/ricci-soliton-atlas/#admin)
 
 Use **Constructed by** for the agreed credit, including co-constructors in order. Under **Submission and attribution** the submitter, communication date and independent verification can be recorded separately. Choose **Unpublished construction** for a permitted communication without a paper. This allows an empty bibliography and adds a suggested citation. Confirm permission last. The form resets it on edits or draft restoration. Local drafts are stored in the browser. The repository and its history are public. Keep correspondence, permission records and confidential drafts out of the repository.
 
 ## Reading an entry
 
-The [FIK entry](https://wqlie.github.io/ricci-soliton-atlas/#fik/section-spectrum) illustrates the ten sections. The contents list links only to sections with data. Select a result marked + for the full statement and its sources, or select **Expand all**. Selecting the property name opens a link to that result. Existing property links such as [the FIK Morse index](https://wqlie.github.io/ricci-soliton-atlas/#fik/index) still work.
+The [FIK entry](https://wqlie.github.io/ricci-soliton-atlas/#fik/section-spectrum) illustrates how to navigate the catalogue. General identities and the canonical shrinker limit are collected in [Conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/normalization). The contents list links only to sections with data. Select a result marked + for the full statement and its sources, or select **Expand all**. Selecting the property name opens a link to that result. Existing property links such as [the FIK Morse index](https://wqlie.github.io/ricci-soliton-atlas/#fik/index) still work.
 
 **Stability** contains the Morse index. **Deformations and Rigidity** contains nullity and integrability. Where available, unreduced counts have their own rows. A missing row carries no mathematical conclusion. See the [conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/index) for the choice of slice.
 
@@ -76,7 +78,7 @@ Each packed row of `fano.js` consists of an ID, indices into the common list of 
 
 In the Curvature section the Literature row identifies inputs from the cited papers. Atlas derivation gives calculations in the displayed convention, including independent rederivations of known facts. This label makes no claim of priority. An estimate at an end, an exact range at a point and an extremum over the whole manifold have different meanings. In particular the extreme eigenvectors of the real curvature operator need not be simple two-forms.
 
-Use the ODE subsection under Curvature in the editor to enter the same fields. The bilingual records in the ode-*.js modules are registered by ode.js. The checks below use Python with SymPy and mpmath. They check identities, asymptotic coefficients and selected parameter values independently of the text. Global sign and remainder arguments are given in the entries.
+Use the ODE subsection under Curvature in the editor to enter the same fields. The optional **Calculations entered by** field credits data entry separately from construction and submission. The bilingual records in the ode-*.js modules are registered by ode.js. The checks below use Python with SymPy and mpmath. They check identities, asymptotic coefficients and selected parameter values independently of the text. Global sign and remainder arguments are given in the entries.
 
 - `python check-radial.py` covers rotational solitons, surfaces and the Ramos example.
 - `python check-kahler.py` tests tensor contractions, the curvature operator, FIK shrinkers, Cao profiles and the Koiso–Cao crossing.

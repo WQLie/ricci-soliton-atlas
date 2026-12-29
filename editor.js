@@ -6,11 +6,11 @@ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const paired=(a,b)=>[a||b,b||a];
 const safeRef=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
 function extract(d){
- if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',submittedBy:'',creditDate:'',review:'',permission:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
+ if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',recordedBy:'',submittedBy:'',creditDate:'',review:'',permission:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
  const r=record.get(d.id);
  // A few legacy statements supplied each citation in its own array.
  const fields=Object.fromEntries(Object.entries(r.fields).map(([k,x])=>[k,x.length>3?[x[0],x[1],[...new Set(x.slice(2).flat())]]:x]));
- return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',submittedBy:d.submittedBy||'',creditDate:d.creditDate||'',review:d.review||'',permission:d.permission||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
+ return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',recordedBy:d.recordedBy||'',submittedBy:d.submittedBy||'',creditDate:d.creditDate||'',review:d.review||'',permission:d.permission||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
 }
 function validate(slug,b,preview=false){
  const check=(v,a,z)=>{if(!v)throw Error(tr(a,z))};
@@ -20,6 +20,7 @@ function validate(slug,b,preview=false){
  for(const [k,v] of Object.entries(b.signs))check(signKeys.includes(k)&&Object.hasOwn(scales[k],v),'Invalid curvature label','曲率分类值无效');
  check(b.name[0]&&b.dim&&b.spaceTex&&b.summary[0],'Supply a name, real dimension, manifold and short description.','请填写名称、实维数、流形与简介。');
  check(!b.fits||/^[1-9]\d*(?:(?:,[1-9]\d*)*|\+(?:even|odd|four|4|3mod4)?)$/.test(b.fits),'Use a dimension rule such as 4, 4,6 or 4+even.','筛选维数可填 4、4,6 或 4+even 等。');
+ check(b.recordedBy==null||typeof b.recordedBy==='string','Check the name of the person entering the calculations.','请核对计算结果录入者的姓名。');
  const shared=b.status==='unpublished'||b.submittedBy||b.creditDate||b.review||b.permission;
  if(shared){
   check(typeof b.authors==='string'&&b.authors.trim()&&b.authors!=='—','Give the construction credit agreed with the authors.','请按约定填写构造者署名。');
@@ -180,6 +181,7 @@ function open(target){
  <summary>${esc(title)}</summary>${before[id]||''}${keys.filter(k=>!AtlasODE.keys.includes(k)).map(property).join('')}
  ${id==='curvature'?`<details class="ode" id="ed-ode"><summary>${tr('Curvature from the ODE','由 ODE 计算曲率')}</summary>
  <p class="note">${tr('Give the published inputs and references in Literature. Use the remaining fields for the atlas calculation. Include the scale and distinguish exact bounds from approximations.','把已有结论及文献序号填在“文献已有”中。其余各栏为本站推导，请注明尺度，区分精确界与近似值。')}</p>
+ ${simple('recordedBy',tr('Calculations entered by · optional','计算结果录入者 · 选填'),'')}
  ${AtlasODE.keys.map(property).join('')}</details>`:''}</details>`).join('')}
  <div class="submit"><div class="actions">
  <button type="button" id="publish-link" class="primary">${tr('Review on GitHub','前往 GitHub 确认')}</button>
@@ -216,7 +218,7 @@ function open(target){
  }
  function list(){
   const q=$('lookup').value.toLowerCase();
-  $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors,z.submittedBy].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
+  $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors,z.submittedBy,z.recordedBy].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
   if(q)$('entrypick').selectedIndex=0;
  }
  list();$('lookup').oninput=list;
@@ -268,7 +270,7 @@ function open(target){
    if(v!=='unlisted')next.signs[k]=v;
   }
   for(const k of ['name','summary','metric'])next[k]=pair(k);
-  for(const k of ['type','family','year','authors','submittedBy','creditDate','review','permission','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
+  for(const k of ['type','family','year','authors','recordedBy','submittedBy','creditDate','review','permission','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
   for(const k of ['compact','kahler','gradient'])next[k]=triVal(read(k));
   if(next.type==='shrinking'){
    if(next.status==='candidate')next.family='pending';

@@ -89,22 +89,18 @@ function enhance(d,r){
   if(s==='fik')exact(t`$R(M)=(0,2-\sqrt{2}]$`);
   if(is('fik-p2-1 fik-p2-2 fik-higher'))exact(t`$R(M)=(0,m-2k\mu]$`);
   if(s==='wang-zhu'){
-   both('range',t`$0<R_{\min}<2<R_{\max}=2-2c\simeq2.86949533$`);
+   both('range',t`$0<R_{\min}\le 2+c<2<R_{\max}=2-2c\simeq2.86949533$`);
    sign.precision='partial';
   }
   if(s==='bccd'){
    field('range',t`$0<\inf R\le 1\le\sup R<\infty$ by positivity and $R\to1$.`,t`由正性及 $R\to1$ 得 $0<\inf R\le 1\le\sup R<\infty$。`);
    sign.precision='bounds';
   }
-  if(d.compact&&!ein&&!f.range){
-   field('range',t`$0<R_{\min}\le n/2\le R_{\max}$. The average is $n/2$ by the trace equation. Both inequalities about the average are strict for a non-Einstein shrinker.`,t`$0<R_{\min}\le n/2\le R_{\max}$。迹方程给出平均值 $n/2$，非 Einstein 时平均值严格介于两极值之间。`);
-   sign.precision='bounds';
-  }
   if(ac&&!f.range){
    field('range',t`$R(M)=(0,R_{\max}]$. The maximum is attained since $R>0$ and $R\to0$. Its value is not evaluated here.`,t`$R(M)=(0,R_{\max}]$。由 $R>0$ 及 $R\to0$ 知最大值可达，此处未计算上端点。`);
    sign.precision='partial';
   }
-  if(!f.range&&!product){
+  if(!f.range&&!product&&!d.compact){
    field('range',hasFlat?t`$0\le R\le C_m$ in complex dimension $m$.`:t`$0<R\le C_m$ in complex dimension $m$.`,hasFlat?t`复维 $m$ 时有 $0\le R\le C_m$。`:t`复维 $m$ 时有 $0<R\le C_m$。`);
    sign.precision='bounds';
   }
@@ -112,8 +108,6 @@ function enhance(d,r){
    field('range',s==='direct-products'?t`The sum of the factor ranges, $\{\sum_i u_i:u_i\in R_i(M_i)\}$.`:t`$R(M/\Gamma)=R(M)$ by local isometry and surjectivity.`,s==='direct-products'?t`各因子值域的集合和 $\{\sum_i u_i:u_i\in R_i(M_i)\}$。`:t`由满的局部等距映射，$R(M/\Gamma)=R(M)$。`);
    sign.precision='partial';
   }
-  if(!f.scalar)field('scalar',hasFlat?t`$R\ge0$ with equality only in the flat case.`:t`$R>0$, $\Delta_fR=R-2|\mathrm{Ric}|^2$.`,hasFlat?t`$R\ge0$，只有平坦情形可取等号。`:t`$R>0$，$\Delta_fR=R-2|\mathrm{Ric}|^2$。`,zhang);
-  if(!f.ricci&&d.compact)field('ricci',t`At a maximum of $f$, $\mathrm{Ric}\ge g/2$. At a minimum, $\mathrm{Ric}\le g/2$.`,t`在 $f$ 的最大值点 $\mathrm{Ric}\ge g/2$，在最小值点 $\mathrm{Ric}\le g/2$。`);
   if(cyl){
    both('cone',s==='round-cylinder'?t`$\mathbb R^{n-k}$`:s==='twisted-cylinder'?t`$\mathbb R^q/\rho(\Gamma)$`:t`$\mathbb R^q$`);
    field('scalarEnd','Constant on the whole space.','全空间上为常数。');
@@ -167,11 +161,6 @@ function enhance(d,r){
    both('scalarEnd',t`$r^2R=2-\sqrt2$`);
    both('ricciEnd',t`$r^4\lambda_-=-b/2,\quad r^2\lambda_+\to b/\sqrt2$`);
   }
-  field('tangent','The canonical shrinking flow returns to this shrinker after parabolic rescaling, modulo its soliton diffeomorphisms.','标准收缩流作抛物缩放后，经孤立子微分同胚拉回，仍为本收缩子。');
-  const bounded=d.compact||ac||cyl||s==='bccd';
-  field('flim',(bounded?'':'Under bounded curvature on compact time intervals, ')+'the backward limit on negative times is the same smooth shrinking flow with its normalized soliton measures. See the rescaling argument in Conventions.',(bounded?'':'若各紧时间区间上曲率有界，')+'负时间上的反向极限为原光滑收缩流，配归一化孤立子测度。缩放论证见约定。',bam);
-  field('limitMeasure',t`At $t=-1$, $d\nu=e^{-f}dV_g/\int_M e^{-f}dV_g$.`,t`在 $t=-1$ 时，$d\nu=e^{-f}dV_g/\int_M e^{-f}dV_g$。`);
-  if(bounded)field('uniqueLimit','Unique up to measured flow isometry.','在带测度流等距意义下唯一。');
  }
  if(steady){
   const newer=/^ST2\d\d$/.test(d.id);
@@ -188,7 +177,6 @@ function enhance(d,r){
    if(f.range)sign.precision='exact';
   }else if(grad&&!newer){
    sign.scalar='positive';
-   field('scalar',t`$R+|\nabla f|^2=C$, $\Delta_f R=-2|\mathrm{Ric}|^2$. Nonnegativity and the strong minimum principle give positivity in the non-Ricci-flat case.`,t`$R+|\nabla f|^2=C$，$\Delta_fR=-2|\mathrm{Ric}|^2$。非负性与强极小值原理给出非 Ricci 平坦情形下的严格正性。`,zhang);
    if(is('hamilton-cigar steady-cigar-line'))exact('$R(M)=(0,4]$');
    else if(s==='cao-steady')exact('$R(M)=(0,4m]$');
    else if(is('bryant steady-bryant-product lai-sector lai-noncollapsed chan-lai-lee kahler-flying-wing cao-steady-canonical appleton-steady-four appleton-steady-bundle stolarski-steady wink-hp wink-twistor wink-cayley'))exact('$R(M)=(0,1]$');
@@ -341,25 +329,10 @@ function enhance(d,r){
    field('range','A singleton consisting of a negative constant. Its numerical value is not recorded.','值域为负常数组成的单点集。此处未给出该常数的数值。');
    sign.precision='partial';
   }
-  if(!f.range&&!grad){
-   field('range',t`On the complete associated flow for $t>0$, apply $R(t)\ge -n/[2(t-\epsilon)]$ at $t=1$ and let $\epsilon\downarrow0$. Thus $R\ge -n/2$.`,t`在 $t>0$ 的完备伴随流上取 $t=1$，将 $R(t)\ge -n/[2(t-\epsilon)]$ 中的 $\epsilon$ 送至零即得 $R\ge -n/2$。`,ref('S. Zhang · On a sharp volume estimate for gradient Ricci solitons · Corollary 2.2','0909.0716#page=8'));
-   sign.precision='bounds';
-  }
-  if(!f.range&&grad){
-   sign.precision='bounds';
-   field('range',t`$R\ge -n/2$. Equality anywhere forces $\mathrm{Ric}=-g/2$. This is a universal lower bound.`,t`通用下界为 $R\ge -n/2$。任一点取等号即迫使 $\mathrm{Ric}=-g/2$。`,zhang);
-  }
-  if(!f.scalar&&grad)both('scalar',t`$R=-n/2-\Delta f,\qquad\Delta_f R=-R-2|\mathrm{Ric}|^2$`);
  }
  if(ac&&!is('pic1-cone-expander schulze-simon-expander opposite-cones-product')){
   if(is('narrow-cone-surface wide-cone-surface')){
    field('cone',t`Flat cone of angle $2\pi c$.`,t`锥角为 $2\pi c$ 的平坦锥。`);
-  }else{
-   field('cone',t`Write the asymptotic metric as $ds^2+s^2h$ on $C(Y)$. The following link formulas apply along $C^2$-convergent annuli in the rescaled end.`,t`将渐近度量记为 $C(Y)$ 上的 $ds^2+s^2h$。下面的截面公式沿缩放后 $C^2$ 收敛的环域成立。`);
-   both('scalarEnd',t`$s^2R\to R_h-(n-1)(n-2)$`);
-   both('ricciEnd',t`$s^2\mathrm{Ric}^{\sharp}\to 0\oplus(\mathrm{Ric}_h^{\sharp}-(n-2)I)$`);
-   both('sectionalEnd',t`$s^2K_{\rm rad}\to0,\quad s^2K_{\rm tan}(\sigma)\to K_h(\sigma)-1$`);
-   both('operatorEnd',t`$s^2\mathcal R\to 0\oplus(\mathcal R_h-I)$`);
   }
  }
  if(steady&&d.family==='ricciflat'){
@@ -386,8 +359,6 @@ function enhance(d,r){
  if(steady&&s.startsWith('schafer-')&&r.end==='cylinder'&&f.tangent){
   f.tangent=[t`For the original cylindrical scale $R+|\nabla f|^2=4$. `+f.tangent[0],t`此处回到原圆柱尺度 $R+|\nabla f|^2=4$。`+f.tangent[1],f.tangent[2]];
  }
- if(!f.scalar&&steady&&grad)both('scalar',t`$R+|\nabla f|^2=C,\qquad\Delta_f R=-2|\mathrm{Ric}|^2$`);
- if(!f.scalar&&expand&&!grad)both('scalar',t`$R=-n/2-\operatorname{div}X$`);
  if(d.dim==='3'){
    sign.pic='na';
    sign.pic1=r.ric==='positive'?'strict':r.ric==='nonnegative'||r.ric==='flat'?'weak':['mixed','negative','nonpositive'].includes(r.ric)?'fails':'unlisted';
@@ -406,10 +377,7 @@ function enhance(d,r){
   if(sign.sectional==='mixed'||sign.sectional==='negative')sign.pic2='fails';
   if(d.kahler&&!f.pic&&d.dim!=='2')field('pic',t`For complex dimension at least two, a unitary four-frame gives an isotropic zero, excluding strict PIC.`,t`复维至少为二时，酉四标架给出零迷向曲率，排除严格 PIC。`);
  }
- if(r.ric==='semipositive')both('ricci',t`$\mathrm{Ric}\ge0$`);
  if(d.kahler)field('operator',t`In complex dimension $m\ge2$ the real $(2,0)+(0,2)$ subspace is in the kernel, so $\dim\ker\mathcal R\ge m(m-1)$.`,t`复维 $m\ge2$ 时，实 $(2,0)+(0,2)$ 子空间在核内，故 $\dim\ker\mathcal R\ge m(m-1)$。`);
- if(!f.operator&&sign.operator==='mixed')field('operator','The Rayleigh quotient has both signs.','Rayleigh 商有正负两种取值。');
- if(r.ric==='positive'&&!f.ricci)both('ricci',t`$\mathrm{Ric}>0$`);
 }
 function notes(tr,math,textMath){
  const p=(a,b)=>`<p>${textMath(tr(a,b))}</p>`;
@@ -417,6 +385,10 @@ function notes(tr,math,textMath){
  return `<h2 id="field-curvature">${tr('Curvature conditions','曲率条件')}</h2>`+
  p(t`The curvature operator acts on real two-forms, with $\langle\mathcal R(e_i\wedge e_j),e_i\wedge e_j\rangle=K_{ij}$ and $\operatorname{tr}\mathcal R=R/2$. Both signs means that both occur on the model, possibly at different points. Labels apply only in dimensions where the condition is defined. A missing label means that no classification is recorded.`,t`曲率算子作用于实二形式，约定 $\langle\mathcal R(e_i\wedge e_j),e_i\wedge e_j\rangle=K_{ij}$，$\operatorname{tr}\mathcal R=R/2$。正负兼有指在同一模型上两种符号均出现，可发生在不同点。标签只用于相应条件有定义的维数。缺少标签表示本站未收录判断。`)+
  p(t`A scalar range is the image $R(M)$ at the stated scale. Open ends are not attained. Bounds and partially known endpoints have separate labels. For a smooth conical end, the formulas are in rescaled orthonormal frames. The first block is radial and the second is tangent to the link $(Y,h)$.`,t`标量曲率值域是所给尺度下的像集 $R(M)$。开端点表示不可达。估计与部分已知的端点另行标注。光滑渐近锥的公式均在缩放正交标架下给出，第一块为径向，第二块为锥截面 $(Y,h)$ 的切向。`)+
+ `<h3 id="field-cone">${tr('Curvature on a conical end','渐近锥端的曲率')}</h3>`+
+ p(t`Suppose the rescaled annuli converge in $C^2$ to $ds^2+s^2h$ away from the vertex. For a fixed limiting plane $\sigma$ tangent to the link, the cone formulas give`,t`设缩放后的环域在锥顶外以 $C^2$ 收敛到 $ds^2+s^2h$。对极限中切于锥截面的平面 $\sigma$，由锥度量曲率公式得`)+
+ eq(t`s^2R\to R_h-(n-1)(n-2),\qquad s^2\mathrm{Ric}^{\sharp}\to 0\oplus(\mathrm{Ric}_h^{\sharp}-(n-2)I).`)+
+ eq(t`s^2K_{\rm rad}\to0,\quad s^2K_{\rm tan}(\sigma)\to K_h(\sigma)-1,\quad s^2\mathcal R\to 0\oplus(\mathcal R_h-I).`)+
  `<h3>${tr('Isotropic curvature','迷向曲率')}</h3>`+
  p(t`For $n\ge4$, test every orthonormal four-frame against the expression below.`,t`当 $n\ge4$ 时，对每个正交单位四标架检验下列表达式。`)+
  eq(t`I(a,b)=K_{13}+a^2 K_{14}+b^2 K_{23}+a^2 b^2 K_{24}-2abR_{1234}.`)+
@@ -435,8 +407,10 @@ function notes(tr,math,textMath){
  eq(t`g_i(t)=T_i^{-1}g(t_0+T_i t),\qquad \nu^i_t=\nu_{p,t_0;\,t_0+T_i t}.`)+
  p(t`Bamler’s $\mathbb F$ convergence compares slice measures and the conjugate heat kernels between times in a common correspondence. A pointed spatial limit alone gives no such conclusion. For instance the Bryant soliton has a ray as its spatial cone and a shrinking round cylinder as its backward tangent flow. For expanders the initial cone at $t\downarrow0$ belongs to the forward problem. A particular rescaled sequence, uniqueness across sequences and collapse are separate questions.`,
  t`Bamler 的 $\mathbb F$ 收敛在共同对应空间内比较切片测度及不同时刻之间的共轭热核。仅有带点空间极限无法得出这一结论。例如 Bryant 孤立子的空间切锥是射线，无穷远切流是圆收缩柱面。膨胀子在 $t\downarrow0$ 的初始锥属于正向问题。特定序列的极限、不同序列间的唯一性及塌缩性应分别判断。`)+
+ p(t`For the canonical flow of a smooth connected complete gradient shrinker with bounded curvature on compact negative time intervals, the backward limit is the same shrinking flow up to measured flow isometry. At $t=-1$ its probability measure is`,t`对于光滑、连通、完备的梯度收缩子，若标准流在负时间的每个紧子区间上曲率有界，反向极限在带测度流等距意义下唯一，仍是原收缩流。其在 $t=-1$ 的概率测度为`)+
+ eq(t`d\nu_{-1}=\frac{e^{-f}\,dV_g}{\int_M e^{-f}\,dV_g}.`)+
  p(t`For a smooth shrinker with bounded curvature on compact time intervals, compare the conjugate kernel from a fixed point at time $-1$ with the normalized soliton measures. Their initial $W_1$ distance is finite and cannot increase backwards. Scaling distances by $T^{-1/2}$ makes the difference vanish. The identity correspondence compares both heat kernels on the same flow. Self-similarity identifies the rescaled soliton pairs, and the time shift $1/T$ disappears on negative compact intervals. This gives the measured limit in the shrinker entries.`,
- t`光滑收缩流在各紧时间区间上曲率有界时，将 $-1$ 时刻某点出发的共轭热核与归一化孤立子测度比较。起始 $W_1$ 距离有限，向过去不增。距离乘 $T^{-1/2}$ 后差异趋零。同一条流上可用恒等对应比较各点的转移热核。自相似性将缩放后的孤立子流对等距识别，时间平移 $1/T$ 在负时间紧区间上消失。这给出收缩子各条目所用的带测度极限。`)+
+ t`光滑收缩流在各紧时间区间上曲率有界时，将 $-1$ 时刻某点出发的共轭热核与归一化孤立子测度比较。起始 $W_1$ 距离有限，向过去不增。距离乘 $T^{-1/2}$ 后差异趋零。同一条流上可用恒等对应比较各点的转移热核。自相似性将缩放后的孤立子流对等距识别，时间平移 $1/T$ 在负时间紧区间上消失。`)+
  p(t`When Assumption B of Chan–Ma–Zhang holds, smooth convergence about reduced-distance centers identifies the corresponding $\mathbb F$-limit on the indicated intervals. For a noncollapsed $\mathbb F$-limit metric soliton, the regular part is a shrinking soliton. The scalar lower bound in their study of these limits requires the non-Ricci-flat case. These results do not classify collapsed limits.`,t`满足 Chan–Ma–Zhang 的假设 B 时，约化距离中心附近的光滑收敛能识别相应时间区间的 $\mathbb F$ 极限。非塌缩 $\mathbb F$ 极限度量孤立子的正则部分满足收缩子方程。他们给出的标量曲率正下界要求非 Ricci 平坦。这些结论不涵盖塌缩极限的分类。`)+
  `<h3>${tr('Static Ricci-flat limits','静止 Ricci 平坦流的极限')}</h3>`+
  p(t`Atlas deduction for the listed conical and circle-fibred Ricci-flat ends. Scale volume by a constant to give the unit ball mass one. Smooth conical asymptotics give pointed measured convergence to the cone. For the two ends with circle fibres of asymptotically constant length over Euclidean three-space, integration over the fibres instead gives the three-dimensional Euclidean measure up to normalization. The compact core has vanishing normalized mass.`,t`图谱推导，适用于所列圆锥端及圆纤维端的 Ricci 平坦度量。将体积归一化使单位球质量为一。光滑渐近锥给出到相应锥的带点测度收敛。对三维欧氏底上圆纤维渐近等长的两个模型，沿纤维积分得三维欧氏测度的常数倍。紧核心归一化后的质量趋零。`)+

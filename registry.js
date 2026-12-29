@@ -40,7 +40,6 @@ for(const d of window.CENSUS){
 for(const r of records){
  const d=data.find(v=>v.id===r.id);
  if(d.type!=='shrinking')continue;
- if(!r.fields.entropy&&d.group!=='pending')r.fields.entropy=[raw`Use the potential $F=R+|\nabla f|^2$ in $\Theta=(4\pi)^{-n/2}\int e^{-F}dV$. No model-specific numerical value is given here.`,raw`以 $F=R+|\nabla f|^2$ 计算 $\Theta=(4\pi)^{-n/2}\int e^{-F}dV$。此条未给出该模型的专门数值。`,[]];
  if(r.fields.index)r.fields.index[2]??=[];
 }
 data.sort((a,b)=>group.indexOf(a.group)-group.indexOf(b.group));
