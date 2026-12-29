@@ -436,7 +436,7 @@ footer p{flex-basis:100%}
 .editor .wide{grid-column:1/-1}
 .editor .block{padding:11px 0;border-top:1px solid #bbb}
 .editor .block summary{cursor:pointer;color:#164689;font-size:18px}
-.editor .block[open] summary{margin-bottom:12px}
+.editor .block[open]>summary{margin-bottom:12px}
 .editor .sourceRow{display:grid;grid-template-columns:1.3em minmax(0,1fr) minmax(0,1fr);align-items:center}
 .editor .actions{font-size:16px;gap:10px 20px}
 .editor .submit{border-block:1px solid #999;padding:15px 0;margin-top:21px}
@@ -490,6 +490,55 @@ footer p{flex-basis:100%}
 #field-limits,#field-asymptotics,#field-curvature{scroll-margin-top:18px}
 .editor .block .editgrid{margin-top:14px}
 @media(max-width:540px){.reader .how{display:inline-block;margin-left:4px}.reader #field-limits{font-size:21px}.editor .editgrid label{min-width:0}.editor .editgrid select{max-width:100%}}
+/* Catalogue pages and editor previews share a single set of property rows. */
+.handbook .contents{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px;border-block:1px solid #aaa;margin:20px 0;padding:10px 0 11px;font-size:17px}
+.contents a{text-decoration:none}
+.contents a:hover{text-decoration:underline}
+.contents button{font-size:15px;margin-left:auto}
+.handbook .facts{border-top:0;margin:0 0 14px;padding:3px 0 11px;border-bottom-color:#ddd}
+.handbook h2.chapter{font-size:1.29em;margin:25px 0 9px;padding-bottom:7px;border-bottom:1px solid #aaa;scroll-margin-top:19px}
+.handbook h2#field-geometry{margin-top:16px}
+.handbook .entries>div{margin:0;grid-template-columns:193px minmax(0,1fr);gap:14px;padding:6px 0;align-items:baseline}
+.handbook .entries>div+div,.handbook .entries+.entries{border-top:1px solid #e9e9e9}
+.entries dt{font-weight:400;color:#444}
+.entries dt a{color:inherit}
+.entries dd{padding:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.answer summary{cursor:pointer;list-style:none;position:relative;padding-right:27px;min-height:25px}
+.answer summary::-webkit-details-marker{display:none}
+.answer summary:after{content:"+";position:absolute;right:3px;top:0;font-size:19px;line-height:1.2;color:#164689}
+.answer[open]>summary:after{content:"−"}
+.answer summary:hover{color:#164689}
+.answer summary:focus-visible{outline:1px solid #164689;outline-offset:-1px}
+.answer .explanation{margin:6px 0 4px;border-left:2px solid #d6d6d6;padding:1px 10px 2px 13px;font-size:16px;line-height:1.55;color:#373737}
+.answer .katex,.brief summary .katex{max-width:100%;display:inline-block;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:1px 0;scrollbar-width:thin}
+.handbook .proof{margin:12px 0 10px 207px}
+.handbook .proof.tool,.handbook .proof.full{margin-left:0}
+.handbook .proof.tool>summary{margin-left:207px}
+.handbook #compute .calc{border-bottom:0}
+.handbook .also{margin-bottom:0}
+.editor .prop{padding:10px 0;border-top:1px dotted #ccc}
+.editor .prop .brief>summary{font-size:16px;overflow-wrap:anywhere}
+.editor .prop .brief{margin:7px 0 0}
+.editor .block:first-of-type{margin-top:17px}
+@media(max-width:790px){
+ .handbook .entries>div{grid-template-columns:150px minmax(0,1fr)}
+ .handbook .proof,.handbook .proof.tool>summary{margin-left:164px}
+}
+@media(max-width:650px){
+ .handbook .contents{font-size:16px;gap:5px 16px;line-height:1.5}
+ .handbook .entries>div{display:block;padding:8px 0}
+ .entries dt{font-weight:bold;font-size:16px;margin-bottom:2px}
+ .entries dd{font-size:16px}
+ .handbook .proof,.handbook .proof.tool>summary{margin-left:0}
+ .handbook h2.chapter{font-size:1.24em;margin-top:22px}
+ .handbook .chapter .how{display:inline-block;font-size:15px}
+ .answer .explanation{padding-left:10px;padding-right:0}
+}
+@media print{
+ .handbook .contents,.answer summary:after{display:none}
+ .handbook .chapter{break-after:avoid}
+ .answer::details-content{display:block;content-visibility:visible}
+}
 </style>
 </head>
 <body>
@@ -13345,18 +13394,206 @@ return [
 })();
 ;
 
+/* briefs.js */
+// Compact summaries of the individual statements. Bounds, conditions and
+// function spaces remain explicit. Each expanded row retains the full source.
+(()=>{
+'use strict';
+const rows=window.AtlasBriefs={},extra=window.AtlasSupplements={};
+function set(slugs,fields){
+ for(const slug of slugs.split(' ')) Object.assign(rows[slug]??={},fields);
+}
+const eq=s=>['$'+s+'$','$'+s+'$'];
+const zero=eq('0'),finite=['Finite','有限'],bound=n=>eq('\\ge '+n);
+const strict=['Strictly linearly stable','严格线性稳定'];
+const unstable=['Linearly unstable','线性不稳定'];
+const noKernel={index:zero,nullity:zero,integrability:['Vacuous','无非零方向可检验'],infinitesimal:['Rigid modulo gauge','模规范无穷小刚性']};
+const uniqueK=['Unique on the fixed complex surface up to automorphisms','固定复曲面后模全纯自同构唯一'];
+const discrete=['Discrete weighted tensor spectrum','加权张量谱离散'];
+const eigenOne=['Function eigenvalue $1$','函数特征值 $1$'];
+const gap=['Positive weighted tensor gap','加权张量谱隙为正'];
+const exponential=['Exponential convergence in DeTurck gauge for admissible perturbations','符合条件的扰动在 DeTurck 规范下指数收敛'];
+for(const slug of ['sphere','spherical-space-form','gaussian-shrinker','fik']){
+ set(slug,noKernel);
+ extra[slug]={infinitesimal:['The reduced kernel is trivial.','约化核为零。',slug==='fik'?[1]:[]]};
+}
+set('gaussian-shrinker',{
+ entropy:eq('\\Theta=1,\\quad\\nu=0'),spectrum:eq('\\sigma_j=j/2,\\quad j\\ge0'),
+ stability:['Nonpositive form with parallel kernel','二次型非正，核为平行张量'],
+ rigidity:['Gaussian density gap for $n\\ge2$','$n\\ge2$ 时有高斯密度间隙'],
+ use:['Detecting Euclidean factors by multiplicity','用特征值重数识别欧氏因子'],
+ fullIndex:zero,fullNullity:eq('n(n+1)/2')
+});
+Object.assign(extra['gaussian-shrinker'],{
+ fullIndex:['There are no positive modes even before reduction.','约化前也无正模态。',[]],
+ fullNullity:['The constant symmetric tensors span the full kernel.','常对称张量张成整个核。',[]]
+});
+set('round-cylinder',{
+ spectrum:['Spherical harmonics and Hermite polynomials','球谐与 Hermite 多项式'],
+ stability:['Spherical trace modes of eigenvalue $1-j/2$','球面迹方向的特征值为 $1-j/2$'],
+ index:eq('q=n-k'),nullity:eq('q(q+1)/2'),
+ integrability:['All nonzero essential modes obstructed in the rigidity topology','在刚性定理的拓扑下所有非零本质模态均受阻'],
+ rigidity:['Strong rigidity','强刚性'],use:['Uniqueness of cylindrical Type I tangents on closed manifolds','闭流形上 I 型圆柱切流的唯一性']
+});
+set('koiso-cao wang-zhu bccd',{rigidity:uniqueK,spectrum:eigenOne});
+set('koiso-cao wang-zhu',{stability:unstable,integrability:['Only fixed-complex-structure Kähler families controlled','仅控制固定复结构下的 Kähler 族']});
+set('koiso-cao',{index:bound(1),use:['Invariant Yamabe problem','不变 Yamabe 问题']});
+set('wang-zhu',{index:bound(2),use:['Numerical approximation on the pentagon','五边形上的数值逼近']});
+set('fik',{
+ entropy:eq('e^\\nu\\approx0.67195760'),volume:eq('\\operatorname{AVR}=1/2'),rigidity:uniqueK,
+ spectrum:['Unreduced nonnegative eigenvalues $1,1-1/\\sqrt2,0$','未约化非负特征值 $1,1-1/\\sqrt2,0$'],
+ stability:['Strictly linearly stable on the reduced slice (preprint)','约化后严格线性稳定（预印本）'],
+ fullIndex:eq('5'),fullNullity:eq('4'),use:['Type I limits with positive remaining volume','剩余体积为正的 I 型极限']
+});
+Object.assign(extra.fik,{
+ fullIndex:['One Ricci mode and four Lie derivatives.','一个 Ricci 方向和四个 Lie 导数方向。',[1]],
+ fullNullity:['All four zero modes are Lie derivatives.','四个零模态都是 Lie 导数。',[1]]
+});
+set('bccd',{
+ entropy:eq('e^\\nu\\approx0.56173663'),volume:['Quadratic growth, $\\operatorname{AVR}=0$','二次增长，$\\operatorname{AVR}=0$'],
+ stability:['Linearly unstable (preprint)','线性不稳定（预印本）'],index:bound(1),
+ use:['Blow-up limit as total volume vanishes','总体积趋于零时的吹起极限']
+});
+
+// Compact Kähler shrinkers. These lower bounds arise from a harmonic test.
+for(const [slugs,lower] of [
+ ['mm-toric-threefolds wang-zhu-toric-fano','\\rho(X)-1'],
+ ['mm-2-28 mm-2-30 mm-2-31 koiso-cao-projective dw-compact-3-34',1],
+ ['mm-3-14 mm-3-18 mm-3-21 mm-3-22 mm-3-23 mm-3-24 dw-compact-3-31 dw-compact-3-33',2],
+ ['mm-4-5 mm-4-8',3],
+ ['admissible-projective-bundles','\\sum_i\\rho(B_i)'],
+ ['chi-li-compactification semisimple-toric-fibrations','\\rho(B)'],
+ ['homogeneous-toric-bundles','\\rho(G^{\\mathbb C}/P)'],['nakagawa-ksm','\\rho(W)']
+])set(slugs,{index:bound(lower),stability:['Weighted harmonic form test','加权调和形式判据']});
+set('mm-2-28 mm-3-14',{integrability:['Families varying the complex structure','复结构变化的孤立子族']});
+set('dw-compact-3-33 dw-compact-3-34',{
+ nullity:['Undetermined by the cubic parameter count','三次方程的参数数目不能确定零度'],
+ integrability:['Integrable variations of the cubic base','三次超曲面底空间的可积变形']
+});
+set('homogeneous-toric-bundles nakagawa-ksm semisimple-toric-fibrations',{rigidity:['Unique moment parameter $c$','矩条件唯一确定参数 $c$']});
+set('spherical-fano',{stability:['Unstable for $\\nu$ if $\\rho(X)\\ge2$','$\\rho(X)\\ge2$ 时对 $\\nu$ 不稳定']});
+set('pasquier-bn pasquier-b3 pasquier-cn pasquier-f4 pasquier-g2',{
+ stability:['Harmonic form test inconclusive','调和形式检验未定'],
+ rigidity:['Locally rigid complex structure','复结构局部刚性'],
+ use:['Optimal Ricci lower bound in the anticanonical class','反典范类中的最优 Ricci 下界']
+});
+set('pasquier-g2',{rigidity:['One complex deformation parameter','一个复变形参数']});
+const one='fik-p2-1 fik-p2-2 fik-higher ke-quadric-lines li-p2-rank-two ccd-cubic chtx-split-vectors';
+const two='dw-conifold dw-flag-threefold chtx-double-blowup-three chtx-double-blowup';
+const base='ke-root-lines li-equal-sums yang-flag-line cifarelli-unequal';
+const products='dw-product-line dw-product-vectors';
+const conditional='chtx-plane-point chtx-plane-line chtx-linear-centres wz-quadric';
+const ac=[one,two,base,products].join(' ');
+set(ac,{spectrum:discrete,nullity:finite});
+set([ac,conditional,'chtx-toric'].join(' '),{rigidity:['Unique Kähler shrinker at fixed scale up to biholomorphism','固定尺度后 Kähler 收缩子模双全纯唯一']});
+set(one,{stability:['Only the Ricci form in the harmonic test','调和检验中只有 Ricci 形式'],index:['Finite, exact count undetermined by this test','有限，检验未确定精确值']});
+set(two,{stability:['Weighted harmonic forms with $b_2(X)=2$','加权调和形式，$b_2(X)=2$'],index:bound(1)});
+set(base,{stability:['Weighted harmonic forms with $b_2(X)=b_2(B)$','加权调和形式，$b_2(X)=b_2(B)$'],index:bound('b_2(B)-1')});
+set(products,{stability:['Weighted harmonic forms with $b_2(X)\\ge s$','加权调和形式，$b_2(X)\\ge s$'],index:bound('b_2(X)-1\\ge s-1')});
+set(conditional,{index:['$\\ge1$ if curvature is bounded','若曲率有界则 $\\ge1$']});
+set('buttsworth-wood',{stability:['Invertible reduced matching Jacobian','约化匹配方程的 Jacobi 矩阵可逆'],rigidity:['No local parallel complex structure or product splitting','无局部平行复结构或乘积分裂']});
+set('angenent-knopf',{spectrum:discrete,index:finite,nullity:finite,use:['Multiple expanding continuations through a singular cone','穿越奇异锥的多种膨胀延拓']});
+set('ak-einstein-fiber',{
+ stability:['Unstable for product fibres with $\\ell\\ge2$ factors','含 $\\ell\\ge2$ 个因子的乘积纤维导致不稳定'],
+ index:['$\\ge\\ell-1$ for product fibres','乘积纤维时 $\\ge\\ell-1$'],
+ integrability:['Variations along Einstein families lift','Einstein 族的变形可提升'],
+ rigidity:['Neither locally Kähler nor locally a product','局部无 Kähler 结构和乘积分裂'],
+ use:['Families distinguished by the critical submanifold','利用临界子流形区分不同的度量']
+});
+
+// Einstein models, products and quotients.
+set('positive-einstein fano-ke page clw toric-einstein-four bohm sasakian nearly-kahler homogeneous double-bundles',{
+ spectrum:['Scalar test for conformal modes with $0<\\sigma<1$','以 $0<\\sigma<1$ 的函数特征值检验共形方向']
+});
+set('positive-einstein',{index:['TT and scalar contributions for nonspherical metrics','非球面情形的 TT 与函数谱贡献'],nullity:['TT kernel and scalar modes at $1$ for $n>2$','$n>2$ 时计 TT 核与特征值 $1$ 的函数模态']});
+set('sphere',{spectrum:eq('\\sigma_\\ell=\\ell(\\ell+n-1)/(2(n-1))'),stability:strict});
+set('spherical-space-form',{spectrum:['Invariant spherical harmonics','不变球谐']});
+set('complex-projective',{
+ spectrum:eq('\\sigma_j=j(j+m)/(m+1)'),stability:['Linearly neutral, dynamically unstable','线性中性，动力学不稳定'],
+ index:zero,nullity:eq('m(m+2)'),integrability:['All nonzero essential modes obstructed','所有非零本质模态均受阻']
+});
+set('quaternionic-projective',{index:bound('m(2m+3)'),stability:unstable});
+set('cayley-plane',{index:bound(26),stability:unstable});
+set('sphere-product',{
+ spectrum:['Sums of spherical eigenvalues','各球面特征值之和'],
+ index:eq('(s-1)(1+\\sum_{p_i>2}(p_i+1))'),nullity:eq('3(s-1)\\#\\{i:p_i=2\\}'),
+ integrability:['Third-order obstruction on $S^2\\times S^2$','$S^2\\times S^2$ 上的三阶障碍']
+});
+set('fano-ke',{index:bound('h^{1,1}-1'),integrability:['Tangents to smooth Kähler–Einstein families integrate','光滑 Kähler–Einstein 族的切向可积']});
+for(let d=1;d<=6;d++){
+ const k=4*(5-d),slug='del-pezzo-'+d;
+ set(slug,{spectrum:rows['fano-ke'].spectrum,index:bound(9-d),stability:unstable});
+ if(d<5)set(slug,{nullity:bound(k),integrability:[k+' real parameters in a marked Einstein family','带标记的 Einstein 族有 '+k+' 个实参数']});
+}
+set('del-pezzo-6',{nullity:bound(2)});
+set('page clw',{index:bound(1),stability:unstable});
+set('bohm',{index:['TT index diverges along double-cone sequences (preprint)','趋向双锥的序列上 TT 指标发散（预印本）']});
+set('general-cylinder twisted-cylinder',{spectrum:['Factor spectra with Hermite shifts and invariant modes','因子谱、Hermite 平移与不变模态']});
+set('general-cylinder',{index:bound('q'),nullity:bound('q(q+1)/2'),integrability:['Smooth Einstein families on the base lift','底空间上的光滑 Einstein 族可提升']});
+set('twisted-cylinder',{index:['For round $N$, $\\dim(\\mathbb R^q)^\\Gamma$','圆球 $N$ 时为 $\\dim(\\mathbb R^q)^\\Gamma$'],nullity:['For round $N$, $\\dim(\\operatorname{Sym}^2\\mathbb R^q)^\\Gamma$','圆球 $N$ 时为 $\\dim(\\operatorname{Sym}^2\\mathbb R^q)^\\Gamma$'],integrability:['Obstructed quadratic modes for round factors','圆球因子的二次模态受阻']});
+set('direct-products',{index:['$\\ge s-1$ for $s$ admissible nonflat factors','$s$ 个合适的非平坦因子给出 $\\ge s-1$']});
+set('finite-quotients',{index:eq('\\dim(E_+^\\Gamma)'),nullity:['Dimension of the invariant reduced kernel','不变约化核维数']});
+set('li-two-point-blowup',{spectrum:['Reported auxiliary gap at the approximation','工作稿所述近似解的辅助算子谱隙'],rigidity:['Proposed non-Einstein, non-Kähler tests','工作稿中的非 Einstein、非 Kähler 判据'],use:['Candidate third metric on the same manifold','同一流形上的第三个候选度量']});
+
+// Steady and expanding models.
+set('hamilton-cigar',{
+ spectrum:['Weighted tensor zero mode $Rg$','加权张量零模态 $Rg$'],
+ stability:['Linear stability for compactly supported variations (preprint)','紧支变分下线性稳定（预印本）'],
+ rigidity:['Classification of finite-width eternal plane flows under curvature bounds','曲率有界条件下有限宽度平面永恒流的分类'],
+ use:['Collapse despite curvature control','曲率受控时的塌缩']
+});
+set('bryant',{
+ spectrum:gap,stability:exponential,rigidity:['Uniqueness under dimension-dependent hypotheses','在不同维数的相应假设下唯一'],
+ use:['Type II model at a degenerate neckpinch','退化颈缩的 II 型模型']
+});
+set('cao-steady',{
+ spectrum:['Nonnegative form for $-L_f$ on compactly supported tensors','$-L_f$ 在紧支张量上的二次型非负'],
+ stability:['Linear stability and convergence for admissible Kähler potential perturbations','线性稳定，适当的 Kähler 势扰动下收敛'],
+ rigidity:['Unique up to scaling and dilation within the rotational class','旋转对称类中模缩放与复伸缩唯一'],
+ use:['Model at infinity for crepant resolutions','无差异解消上的无穷远模型']
+});
+set('gaussian-expander',{
+ spectrum:eq('\\sigma_j=(n+j)/2,\\quad j\\ge0'),stability:strict,
+ rigidity:['Euclidean cone uniqueness for $n\\ge3$ with nonnegative curvature operator','$n\\ge3$、曲率算子非负时欧氏锥的唯一性'],
+ use:['Change in spectral bottom under potential reversal','势函数变号时的谱底变化']
+});
+set('bryant-expander',{
+ spectrum:gap,stability:exponential,rigidity:['Round cone uniqueness with nonnegative curvature operator','曲率算子非负时的圆锥唯一性'],
+ use:['Weak stability under small $L^\\infty$ perturbations','小 $L^\\infty$ 扰动下的弱稳定性']
+});
+set('fik-expander',{
+ spectrum:gap,stability:['Strict linear stability and conditional dynamical convergence (preprint)','严格线性稳定及条件性动力学收敛（预印本）'],
+ rigidity:['Unique within the invariant ansatz for fixed $k,p$','固定 $k,p$ 后在不变设定内唯一'],
+ use:['Smoothing flat quotients at $p=1$','$p=1$ 时光滑化平坦商空间']
+});
+set('steady-euclidean',{spectrum:eq('[|a|^2/4,\\infty)'),stability:['Positive tensor gap exactly for $a\\ne0$','张量谱隙为正当且仅当 $a\\ne0$']});
+set('steady-compact-flat-ricci',{rigidity:['Ricci-flat by weighted integration','加权积分推出 Ricci 平坦']});
+set('kahler-flying-wing ac-steady-cao ac-steady-nut cao-steady-canonical dw-steady-bundle conlon-deruelle-steady biquard-macbeth-steady steady-conifold cifarelli-steady-two cifarelli-steady-three schafer-acyl schafer-elliptic schafer-torus-cube schafer-k3 schafer-canonical schafer-vector schafer-cotangent cigar-calabi-yau cusp-cone-surface futaki-wang-expander',{stability:['Linearly stable (preprint)','线性稳定（预印本）']});
+set('schafer-canonical schafer-vector schafer-cotangent',{rigidity:['Unique for fixed field and class under prescribed decay','给定向量场、Kähler 类与衰减条件下唯一']});
+set('appleton-steady-four appleton-steady-bundle',{rigidity:['Unique up to scale within the noncollapsed ansatz','非塌缩设定下模缩放唯一']});
+set('appleton-steady-four',{stability:['Strict linear stability and conditional dynamical stability (preprint)','严格线性稳定及条件性动力学稳定（预印本）']});
+set('gh-ale gh-alf stenzel-cotangent calabi-canonical fhn-g2',{stability:['Nonnegative form for compactly supported tensors','紧支张量上的二次型非负']});
+set('euclidean-schwarzschild',{stability:['Negative Lichnerowicz direction and ancient flow','负向变分与古老流']});
+set('narrow-cone-surface wide-cone-surface cao-kahler-expander kahler-canonical-expander negative-sum-expander projective-sum-expander expander-curve-line hirzebruch-jung-expander quotient-curve-expander',{stability:['Strictly linearly stable (preprint)','严格线性稳定（预印本）']});
+set('measure-disc-expander measure-spiral-cylinder measure-spiral-plane',{rigidity:['Singular initial measure rules out a gradient model','奇异初始测度排除梯度结构'],use:['Transverse Radon measures','横截 Radon 测度']});
+set('heisenberg-expander nil-four-expander graph-nilsoliton quaternionic-heisenberg-expander free-two-step heisenberg-solv-four damek-ricci-expander',{stability:['Strictly linearly stable for normalized flow','归一化流下严格线性稳定']});
+})();
+;
+
 /* editor.js */
 // GitHub holds the authoritative record. Only published data can change the public site.
-window.makeEditor=function({curvKeys,decayKeys,flowKeys,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
+window.makeEditor=function({handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
 const $=id=>document.getElementById(id), languages=['en','zh'], seq={}, reserved=['atlas','notes','admin','compare','fano','compute','undefined','constructor'];
 const forbidden=s=>!/^([a-z0-9]+-)*[a-z0-9]+$/.test(s)||s.length>90||reserved.includes(s);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const paired=(a,b)=>[a||b,b||a];
 const safeRef=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
 function extract(d){
- if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},sources:[]};
+ if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
  const r=record.get(d.id);
- return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields:r.fields,sources:r.sources};
+ // A few legacy statements supplied each citation in its own array.
+ const fields=Object.fromEntries(Object.entries(r.fields).map(([k,x])=>[k,x.length>3?[x[0],x[1],[...new Set(x.slice(2).flat())]]:x]));
+ return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
 }
 function validate(slug,b){
  const check=(v,a,z)=>{if(!v)throw Error(tr(a,z))};
@@ -13379,6 +13616,12 @@ function validate(slug,b){
   for(const y of x.slice(0,2))inline(y,t(terms[key]));
   check(x[2].every(n=>Number.isInteger(n)&&n>=1&&n<=b.sources.length),'Check citations in '+terms[key][0],'请核对“'+terms[key][1]+'”的文献序号。');
  }
+ for(const [key,x] of Object.entries(b.briefs)){
+  check(Object.hasOwn(terms,key),'Invalid short result','简短结论的性质无效');
+  if(x===null)continue;
+  check(b.fields[key]&&Array.isArray(x)&&x.length===2&&x.every(s=>typeof s==='string'&&s.trim()),'Check the short result for '+terms[key][0],'请核对“'+terms[key][1]+'”的简短结论。');
+  for(const y of x)inline(y,t(terms[key])+' · '+tr('Short result','简短结论'));
+ }
  formula(b.formula,tr('Formula','公式'));formula(b.spaceTex,tr('Manifold','流形'));formula(dimension(b),tr('Dimension','维数'));formula(b.avr,'AVR');
  return b;
 }
@@ -13391,23 +13634,29 @@ function apply(log){
   try{
    const {schema,slug,base,change}=log[key],d=get(slug);
    if(schema!==1||forbidden(slug)||base!==(seq[slug]||(d?'original':'new')))throw Error('Conflicting revision');
-   const b=extract(d);
+   const b=extract(d),previous=b.fields;
+   b.briefs={...b.briefs};
    for(const [k,v] of Object.entries(change)){
     if(!Object.hasOwn(b,k))throw Error('Unrecognized attribute');
-    if(k==='fields'){
-     b.fields={...b.fields};
+    if(k==='fields'||k==='briefs'){
+     b[k]={...b[k]};
      for(const [field,item] of Object.entries(v)){
       if(!Object.hasOwn(terms,field))throw Error('Unrecognized field');
-      if(item==null)delete b.fields[field];else b.fields[field]=item;
+      if(k==='fields'&&item===null)delete b.fields[field];else b[k][field]=item;
      }
     }else b[k]=v;
    }
+   // A short answer belongs to its statement. A null override suppresses
+   // even the built-in answer after an edit from an older editor.
+   for(const [k,x] of Object.entries(change.fields||{})){
+    if(d&&!Object.hasOwn(change.briefs||{},k)&&!equal(previous[k]?.slice(0,2),x?.slice(0,2)))b.briefs[k]=null;
+   }
    validate(slug,b);
-   const {fields,sources,ric,mode,end,signs,...main}=b;
+   const {fields,briefs,sources,ric,mode,end,signs,...main}=b;
    const id=d?.id||'web-'+slug;
    const entry={refs:[],...d,...main,slug,id,space:b.spaceTex,group:b.type==='shrinking'?b.family:b.type};
    if(d)Object.assign(d,entry);else data.push(entry);
-   const updated={id,fields,sources,ric,mode,end,signs};
+   const updated={id,fields,briefs,sources,ric,mode,end,signs};
    if(!d&&slug==='cigar-product')Curvature.cigar(updated);
    if(d)Object.assign(record.get(id),updated);else{record.set(id,updated);window.ATLAS_FACTS.push(updated)}
    seq[slug]=key;n++;
@@ -13421,7 +13670,6 @@ const select=(k,l,v,opts)=>`<label>${l}<select id="ed-${k}" name="${k}">${opts.m
 const inp=(k,l,v='',sample='',attr='')=>`<label>${l}<input name="${k}" placeholder="${esc(sample)}" value="${esc(v)}" ${attr}></label>`;
 const area=(k,l,v='',sample='',code=false)=>`<label>${l}<textarea rows="2" name="${k}" class="${code?'code':''}" placeholder="${esc(sample)}">${esc(v)}</textarea></label>`;
 const line=(k,label,val=['',''],small=false)=>`<div class="pair">${languages.map((lang,i)=>(small?inp:area)(k+'-'+lang,label+' · '+(i?'中文':'English'),val[i]||'')).join('')}</div>`;
-const block=(title,body)=>`<details class="block"><summary>${title}</summary>${body}</details>`;
 const tri=v=>v==null?'any':v?'yes':'no';
 const yesNo=[['yes',['Yes','是']],['no',['No','否']],['any',['Varies / unspecified','依参数或未注明']]];
 const triVal=v=>v==='any'?null:v==='yes';
@@ -13439,20 +13687,19 @@ function open(target){
  const choiceYesNo=yesNo.map(([v,x])=>[v,t(x)]);
  const simple=(k,l,p,attr)=>inp(k,l,b[k],p,attr);
  const dims=tr('Real dimension','实维数');
- const property=(k)=>`<div class="prop">${line(k,t(terms[k]),b.fields[k])}${inp('cite-'+k,tr('References for this property','本项文献序号'),b.fields[k]?.[2]?.join(', ')||'','1, 2')}</div>`;
- const extra=(name,keys)=>block(name,keys.map(property).join(''));
+ const sections=handbook(d||b);
+ const labels={...(d?baseBriefs(d):{}),...b.briefs};
+ const property=k=>{
+  const label=labels[k];
+  const name=k==='volume'?tr('Volume or volume growth','体积或体积增长'):t(terms[k]);
+  return `<div class="prop" data-prop="${k}">${line(k,name,b.fields[k])}
+  ${inp('cite-'+k,tr('References for this property','本项文献序号'),b.fields[k]?.[2]?.join(', ')||'','1, 2')}
+  <details class="brief"><summary>${tr('Short result','简短结论')} · <span>${label?textMath(t(label)):tr('optional','选填')}</span></summary>
+  ${line('brief-'+k,tr('Short result','简短结论'),label||['',''],true)}</details></div>`;
+ };
  const fam=type=>choices(groupsOf(type));
  let citations=Math.max(b.sources.length,draft?.n||0,1);
- $('main').innerHTML=`<article class="editor"><h1>${editorLang}</h1>
- <p class="note intro">${tr('Drafts stay in this browser. Changes appear on the public site after a repository writer confirms the commit on GitHub.','草稿保存在当前浏览器。拥有仓库写入权限的人在 GitHub 确认提交后，修改才会公开。')}</p>
- <div class="load">
- <input type="search" id="lookup" placeholder="${tr('Find an entry to edit','查找已有条目')}" aria-label="${tr('Find an entry','查找条目')}">
- <select id="entrypick" aria-label="${tr('Choose an entry','选择条目')}"></select>
- ${d?`<a href="#admin">${tr('New entry','新增条目')}</a><a href="#${d.slug}">${tr('View entry','查看原条目')}</a>`:''}</div>
- <form id="catalogue-editor" autocomplete="off">
- <h2>${d?tr('Edit','编辑')+' · '+esc(shortTitle(d)):tr('New entry','新增条目')}</h2>
- <p class="note">${tr('One language is enough. If a translation is missing, both views use the supplied text. Use $…$ for inline formulas.','中英文任选一种填写。未译部分在两种语言下使用同一原文。行内公式用 $…$ 包围。')}</p>
- ${line('name',tr('Name','名称'),b.name,true)}
+ const geometry=`${line('name',tr('Name','名称'),b.name,true)}
  <div class="editgrid">
  ${select('type',tr('Type','类型'),b.type,types.slice(1).map(x=>[x,kindName(x)]))}
  ${select('family',tr('Family','构造族'),b.family,fam(b.type))}
@@ -13466,25 +13713,39 @@ function open(target){
  ${inp('slug',tr('Link name','链接名'),d?.slug||'',tr('From the English name','由英文名生成，也可手填'),d?'readonly':'')}
  </div>
  ${line('summary',tr('Short description','简介'),b.summary)}
- <h2>${tr('References','参考文献')}</h2><div id="ed-sources">${Array.from({length:citations},(_,i)=>refRow(i,b.sources[i])).join('')}</div>
- <div class="actions"><button type="button" id="add-source">${tr('Add reference','添加文献')}</button><span class="note">${tr('Clear both boxes to omit a reference.','清空该行两栏即可移除文献。')}</span></div>
- <h2>${tr('Geometric data','几何数据')}</h2>
- ${block(tr('Metric, potential and symmetry','度量、势函数与对称性'),line('metric',tr('Description','说明'),b.metric)+area('formula',tr('Displayed formula · LaTeX without $','独立公式 · LaTeX，无需美元符号'),b.formula,'g=\\dots',true)+simple('symmetry',tr('Symmetry','对称性'),'SO(3)'))}
- ${block(tr('Curvature signs and isotropic curvature','曲率符号与迷向曲率'),`<p class="note">${tr('Use global labels only for conclusions on the whole model. Give pointwise or conditional results below.','全局标签只填适用于整个模型的结论。点态结果和带条件结论请填在下方。')} <a href="#notes/curvature">${tr('Conventions','约定')}</a></p>
- <div class="editgrid">${select('ric',tr('Ricci sign','Ricci 符号'),b.ric,choices(ricLabels))}${signKeys.map(k=>select('sign-'+k,t(signNames[k]),b.signs[k]||'unlisted',choices(scales[k]))).join('')}</div>`)}
- ${extra(tr('Curvature formulas, scalar range and pinching','曲率公式、标量曲率值域与夹挤'),curvKeys)}
- ${extra(tr('Curvature at infinity','各种曲率的渐近性质'),decayKeys)}
- ${extra(tr('Spatial geometry, cone, volume and entropy','空间渐近几何、切锥、体积与熵'),['infinity','cone','volume','entropy'])}
- ${block(tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限'),`<p class="note">${tr('Specify time direction, rescaling, basepoints, measures, noncollapsing and the status of uniqueness.','请说明时间方向、缩放方式、基点、测度、非塌缩条件与唯一性。')} <a href="#notes/limits">${tr('Definitions','定义')}</a></p>`+flowKeys.map(property).join(''))}
- ${extra(tr('Spectrum, stability and rigidity','谱、稳定性与刚性'),['spectrum','stability','rigidity','use'])}
- ${extra(tr('Morse index, nullity and integrability','Morse 指标、零度与可积性'),['index','nullity','integrability'])}
- ${block(tr('Search filters and publication status','检索标签与发表状态'),`<div class="editgrid">
- ${select('end',tr('End','无穷远几何'),b.end,choices(endLabels))}
- ${select('mode',tr('Stability','稳定性'),b.mode,choices(stabilityLabels))}
+ ${line('metric',tr('Metric and potential','度量与势函数'),b.metric)}
+ ${area('formula',tr('Displayed formula · LaTeX without $','独立公式 · LaTeX，无需美元符号'),b.formula,'g=\\dots',true)}
+ <div class="editgrid">
+ ${simple('symmetry',tr('Symmetry','对称性'),'SO(3)')}
  ${select('status',tr('Status','状态'),b.status,[['',tr('Standard entry','一般条目')],['preprint',tr('Preprint','预印本')],['candidate',tr('Candidate','待核验')]])}
  ${simple('fits',tr('Dimension filter','维数筛选规则'),'4,6 / 4+ / 4+even')}
  ${simple('keywords',tr('Keywords','关键词'),'')}
- </div>`)}
+ </div>`;
+ const before={
+  geometry,
+  curvature:`<p class="note">${tr('Use global labels only for conclusions on the whole model. Give pointwise or conditional results below.','全局标签只填适用于整个模型的结论。点态结果和带条件结论请填在下方。')} <a href="#notes/curvature">${tr('Conventions','约定')}</a></p>
+ <div class="editgrid">${select('ric',tr('Ricci sign','Ricci 符号'),b.ric,choices(ricLabels))}${signKeys.map(k=>select('sign-'+k,t(signNames[k]),b.signs[k]||'unlisted',choices(scales[k]))).join('')}</div>`,
+  asymptotics:`<div class="editgrid">${select('end',tr('End','无穷远几何'),b.end,choices(endLabels))}${simple('avr',tr('Asymptotic volume ratio · LaTeX','渐近体积比 · LaTeX'),'','class="code"')}</div>`,
+  limits:`<p class="note">${tr('Specify time direction, rescaling, basepoints, measures, noncollapsing and the status of uniqueness.','请说明时间方向、缩放方式、基点、测度、非塌缩条件与唯一性。')} <a href="#notes/limits">${tr('Definitions','定义')}</a></p>`,
+  spectrum:`<p class="note">${tr('Specify the operator, sign, domain and weighted measure.','请注明算子、符号约定、定义域与加权测度。')}</p>`,
+  stability:`${select('mode',tr('Stability filter','稳定性检索标签'),b.mode,choices(stabilityLabels))}
+  <p class="note">${tr('Specify the perturbations and admissible slice.','请注明扰动类型和所用切片。')} <a href="#notes/index">${tr('Index conventions','指标约定')}</a></p>`,
+  deformations:`<p class="note">${tr('Separate formal obstructions from local rigidity and global uniqueness.','请区分形式障碍、局部刚性和整体唯一性。')} <a href="#notes/index">${tr('Definitions','定义')}</a></p>`,
+  sources:`<div id="ed-sources">${Array.from({length:citations},(_,i)=>refRow(i,b.sources[i])).join('')}</div>
+ <div class="actions"><button type="button" id="add-source">${tr('Add reference','添加文献')}</button><span class="note">${tr('Clear both boxes to omit a reference.','清空该行两栏即可移除文献。')}</span></div>`
+ };
+ $('main').innerHTML=`<article class="editor"><h1>${editorLang}</h1>
+ <p class="note intro">${tr('Drafts stay in this browser. Changes appear on the public site after a repository writer confirms the commit on GitHub.','草稿保存在当前浏览器。拥有仓库写入权限的人在 GitHub 确认提交后，修改才会公开。')}</p>
+ <div class="load">
+ <input type="search" id="lookup" placeholder="${tr('Find an entry to edit','查找已有条目')}" aria-label="${tr('Find an entry','查找条目')}">
+ <select id="entrypick" aria-label="${tr('Choose an entry','选择条目')}"></select>
+ ${d?`<a href="#admin">${tr('New entry','新增条目')}</a><a href="#${d.slug}">${tr('View entry','查看原条目')}</a>`:''}</div>
+ <form id="catalogue-editor" autocomplete="off">
+ <h2>${d?tr('Edit','编辑')+' · '+esc(shortTitle(d)):tr('New entry','新增条目')}</h2>
+ <p class="note">${tr('One language is enough. Use $…$ for inline formulas. Add references in the last section and cite them by number.','中英文任选一种填写，行内公式用 $…$ 包围。请在末栏添加文献，在各项下填写文献序号。')}</p>
+ <p class="note">${tr('A short result appears above the expandable statement. When you revise a statement, update the short result too or it will be cleared.','简短结论显示在可展开的陈述上方。修改陈述后请一并更新简短结论，未更新的旧结论会自动清除。')}</p>
+ ${sections.map(({id,title,keys})=>`<details id="ed-section-${id}" class="block"${!d&&id==='geometry'?' open':''}>
+ <summary>${esc(title)}</summary>${before[id]||''}${keys.map(property).join('')}</details>`).join('')}
  <div class="submit"><div class="actions">
  <button type="button" id="publish-link" class="primary">${tr('Review on GitHub','前往 GitHub 确认')}</button>
  <button type="submit">${tr('Preview','预览')}</button>
@@ -13496,7 +13757,28 @@ function open(target){
  </form><section id="article" class="prose"></section></article>`;
 
  const form=$('catalogue-editor'),el=k=>form.elements.namedItem(k),read=k=>el(k).value.trim();
+ const pair=k=>paired(read(k+'-en'),read(k+'-zh'));
+ function shortResult(k){
+  const previous=labels[k],brief=pair('brief-'+k);
+  if(!equal(brief,previous||['','']))return brief[0]?brief:null;
+  if(previous&&!equal(pair(k),old.fields[k]?.slice(0,2)))return null;
+  return previous;
+ }
+ function showBrief(prop){
+  const k=prop.dataset.prop,x=shortResult(k),sample=prop.querySelector('.brief summary span');
+  if(!x){
+   sample.textContent=labels[k]?tr('will be cleared','将清除原结论'):tr('optional','选填');
+   return;
+  }
+  try{sample.innerHTML=textMath(t(x))}catch{sample.textContent=t(x)}
+ }
  const setFamily=(ty,k)=>{el('family').innerHTML=fam(ty).map(([x,y])=>option(x,y,k)).join('')};
+ function placeVolume(){
+  const compact=read('compact')==='yes',volume=form.querySelector('[data-prop="volume"]');
+  const block=$(compact?'ed-section-geometry':'ed-section-asymptotics');
+  if(volume.parentElement!==block)block.append(volume);
+  el('avr').closest('.editgrid').hidden=compact;
+ }
  function list(){
   const q=$('lookup').value.toLowerCase();
   $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
@@ -13508,7 +13790,9 @@ function open(target){
  if(draft){
   if(!d)setFamily(draft.values.type,draft.values.family);
   for(const [k,v] of Object.entries(draft.values))if(el(k))el(k).value=v;
+  form.querySelectorAll('.prop').forEach(showBrief);
  }
+ placeVolume();
  let auto=!d&&(!read('slug')||read('slug')===slugify(read('name-en')));
  function save(){
   try{
@@ -13531,18 +13815,21 @@ function open(target){
   if(e.target===el('slug'))auto=false;
   if(auto&&e.target===el('name-en'))el('slug').value=slugify(read('name-en'));
   if(e.target===el('type'))setFamily(read('type'),'classic');
+  if(e.target===el('compact'))placeVolume();
+  const prop=e.target.closest('.prop');
+  if(prop)showBrief(prop);
   changed();
  };
  function compose(){
-  const slug=read('slug'),pair=k=>paired(read(k+'-en'),read(k+'-zh'));
+  const slug=read('slug');
   if(!d&&get(slug))throw Error(tr('This link already exists. Choose another or edit the existing entry.','链接名已使用。请更换名称或直接编辑已有条目。'));
-  const next={...old,fields:{},sources:[],signs:{}};
+  const next={...old,fields:{},briefs:{...old.briefs},sources:[],signs:{}};
   for(const k of signKeys){
    const v=read('sign-'+k);
    if(v!=='unlisted')next.signs[k]=v;
   }
   for(const k of ['name','summary','metric'])next[k]=pair(k);
-  for(const k of ['type','family','year','authors','symmetry','keywords','status','dim','fits','spaceTex','formula','ric','end','mode'])next[k]=read(k);
+  for(const k of ['type','family','year','authors','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
   for(const k of ['compact','kahler','gradient'])next[k]=triVal(read(k));
   if(next.type==='shrinking'){
    if(next.status==='candidate')next.family='pending';
@@ -13554,41 +13841,48 @@ function open(target){
    if(/^\d+$/.test(dim))next.fits=dim;
    else if(/^n(≥|>=)\d+$/.test(dim))next.fits=dim.match(/\d+$/)[0]+'+';
    else if(/^2m,m(≥|>=)\d+$/.test(dim))next.fits=(2*Number(dim.match(/\d+$/)[0]))+'+even';
-   else throw Error(tr('For variable dimensions set the dimension filter under Search filters.','一般维数请在“检索标签与发表状态”里补充维数规则。'))
+   else throw Error(tr('For variable dimensions set the dimension filter under Geometry.','一般维数请在“几何”里补充维数筛选规则。'))
   }
-  if(!next.fits&&d&&d.dim!==next.dim)throw Error(tr('Update the dimension filter as well.','改动维数后请在检索标签中一并更新维数筛选规则。'));
+  if(!next.fits&&d&&d.dim!==next.dim)throw Error(tr('Update the dimension filter as well.','改动维数后请在几何栏一并更新维数筛选规则。'));
   const lookup={};
   for(let i=0;i<citations;i++){
    const url=urlFor(read('url'+i)),label=read('label'+i)||url;
    if(!label)continue;
    lookup[i+1]=next.sources.push({label,url});
   }
-  for(const k of Object.keys(terms)){
-   const val=pair(k),refs=read('cite-'+k);
-   if(!val[0]&&!refs)continue;
-   if(!val[0])throw Error(t(terms[k])+tr(' needs text.','缺少陈述。'));
+  for(const {keys} of sections)for(const k of keys){
+   const val=pair(k),refs=read('cite-'+k),brief=shortResult(k);
+   if(!equal(brief,labels[k]))next.briefs[k]=brief;
+   if(!val[0]&&!refs&&!next.briefs[k])continue;
+   if(!val[0])throw Error(t(terms[k])+tr(' needs a statement.','缺少陈述。'));
    next.fields[k]=[...val,refs?refs.split(/[\s,，]+/).map(x=>lookup[x]):[]];
   }
   validate(slug,next);
   const change={};
   for(const [k,x] of Object.entries(next)){
+   if(typeof x==='string'&&typeof old[k]==='string'&&old[k].trim()===x)continue;
+   if(k==='signs'&&signKeys.every(name=>(old.signs[name]||'unlisted')===(x[name]||'unlisted')))continue;
    if(equal(old[k],x))continue;
-   if(k==='fields'){
+   if(k==='fields'||k==='briefs'){
     const delta={};
-    for(const name of Object.keys(terms))if(!equal(old.fields[name],x[name]))delta[name]=x[name]??null;
-    if(Object.keys(delta).length)change.fields=delta
+    for(const name of Object.keys(terms))if(!equal(old[k][name],x[name]))delta[name]=x[name]??null;
+    if(Object.keys(delta).length)change[k]=delta;
    }else change[k]=x;
   }
   return {next,payload:{schema:1,slug,base,change}};
  }
  function preview(b){
+  const layout=handbook(b);
   $('article').innerHTML=`<h2>${textMath(t(b.name))}</h2>
   <p>${kindName(b.type)} · ${t(groupsOf(b.type)[b.family])} · ${math(b.spaceTex)} · ${math(dimension(b))}</p>
   <p class="note">${esc([b.authors,b.year].filter(Boolean).join(' · '))}</p>
-  <p>${textMath(t(b.summary))}</p><p>${textMath(t(b.metric))}</p><div class="eq">${b.formula?math(b.formula,true):''}</div>
-  <p>${[t(ricLabels[b.ric]),...Object.entries(b.signs).map(([k,v])=>t(signNames[k])+' '+t(scales[k][v]))].join(' · ')}</p>
-  ${Object.entries(b.fields).map(([k,x])=>`<p><strong>${t(terms[k])}</strong> &ensp;${textMath(t(x))} ${x[2].map(i=>'['+i+']').join(' ')}</p>`).join('')}
-  <ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol>`;
+  <p>${textMath(t(b.summary))}</p>
+  <div class="handbook"><h2>${esc(layout.find(s=>s.id==='geometry').title)}</h2>
+  <p>${[b.compact==null?'':b.compact?tr('Compact','紧致'):tr('Noncompact','非紧致'),b.gradient?tr('Gradient','梯度'):tr('General vector field','一般向量场'),b.kahler==null?'':b.kahler?'Kähler':tr('Non-Kähler','非 Kähler'),textMath(b.symmetry)].filter(Boolean).join(' · ')}</p>
+  ${t(b.metric)?`<p>${textMath(t(b.metric))}</p>`:''}${b.formula?`<div class="eq">${math(b.formula,true)}</div>`:''}
+  ${previewSections(b,d)}
+  <h2>${esc(layout.find(s=>s.id==='sources').title)}</h2>
+  <ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol></div>`;
  }
  function act(task){
   $('check').textContent='';$('publish').replaceChildren();
@@ -13641,7 +13935,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 let chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);
 const empty=()=>({...Object.fromEntries(signKeys.map(k=>[k,''])),group:'',gradient:'',topic:'',list:false,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
 const {curvKeys,decayKeys,flowKeys,signKeys,scales,signValue,signNames,extraTerms}=window.Curvature;
-const endKeys=['infinity','cone',...decayKeys,...flowKeys,'volume','entropy'];
+
 let f=empty(), lastScroll=0, lastPage='', timer;
 
 const icon=k=>({open:'',arrow:'',back:'',plus:'',close:'×',down:'',filter:''})[k]||'';
@@ -13698,12 +13992,34 @@ const facts=d=>record.get(d.id);
 const {mode}=window.ShrinkerValues;
 const values=(id,k)=>window.ShrinkerValues.values(id,k)||data.find(o=>o.id===id)?.values||null;
 const textMath=s=>s.split('$').map((v,i)=>i%2?math(v):esc(v)).join('');
+// A common order for the catalogue, the editor, deep links and comparisons.
 const terms={
- index:['Morse index','Morse 指标'],nullity:['Nullity','零度'],integrability:['Integrability','无穷小变形的可积性'],
-  ...extraTerms,
-  infinity:['Asymptotic geometry','无穷远几何'], volume:['Volume growth','体积增长'], entropy:['Density and entropy','中心密度与熵'],
-  spectrum:['Spectrum','谱'], stability:['Stability','稳定性'], rigidity:['Rigidity and uniqueness','刚性与唯一性'],use:['Application','研究应用']
+ ...extraTerms,
+ infinity:['Asymptotic model','无穷远几何'], volume:['Volume growth','体积增长'],
+ entropy:['Entropy and density','熵与密度'],density:['Gaussian density','高斯密度'],weightedVolume:['Weighted volume','加权体积'],
+ spectrum:['Spectral data','谱数据'],functionSpectrum:['Function spectrum','函数谱'],tensorSpectrum:['Tensor spectrum','张量谱'],gap:['Spectral gap','谱隙'],
+ stability:['Stability result','稳定性结论'],linear:['Linear stability','线性稳定性'],dynamical:['Dynamical stability','动力学稳定性'],
+ index:['Morse index','Morse 指标'],fullIndex:['Unreduced index','未约化指标'],
+ nullity:['Nullity','零度'],fullNullity:['Unreduced nullity','未约化零度'],
+ integrability:['Integrability','无穷小变形可积性'],infinitesimal:['Infinitesimal rigidity','无穷小刚性'],obstruction:['Obstructions','高阶障碍'],
+ rigidity:['Rigidity and uniqueness','刚性与唯一性'],uniqueness:['Uniqueness','唯一性'],use:['Application','研究应用']
 };
+function handbook(d){
+ return [
+  ['geometry',tr('Geometry','几何'),[]],
+  ['curvature',tr('Curvature','曲率'),curvKeys],
+  ['asymptotics',tr('Asymptotic Geometry','渐近几何'),['infinity','cone',...decayKeys,'volume']],
+  ['limits',tr('Tangent Flows','无穷远切流'),flowKeys],
+  ['entropy',tr('Entropy','熵'),['entropy','density','weightedVolume']],
+  ['spectrum',tr('Spectrum','谱'),['functionSpectrum','spectrum','tensorSpectrum','gap']],
+  ['stability',tr('Stability','稳定性'),['stability','linear','dynamical','index','fullIndex']],
+  ['deformations',tr('Deformations and Rigidity','变形与刚性'),['nullity','fullNullity','infinitesimal','integrability','obstruction','rigidity','uniqueness']],
+  ['applications',tr('Applications','应用'),['use']],
+  ['sources',tr('References','参考文献'),[]]
+ ].map(([id,title,keys])=>({id,title,keys,anchor:keys.includes(id)?'section-'+id:id}));
+}
+const baseBriefs=d=>d&&Object.hasOwn(window.AtlasBriefs,d.slug)?window.AtlasBriefs[d.slug]:{};
+const mergedBriefs=(d,r)=>({...baseBriefs(d),...r.briefs});
 const endLabels={flat:['Euclidean','欧氏空间'],cone:['Asymptotically conical','渐近锥'],cylinder:['Cylindrical without rescaling','不缩放的圆柱极限'],other:['Other asymptotics','其他渐近行为'],compact:['Compact','紧致']};
 const ricLabels={negative:['Negative definite','负定'],nonpositive:['Nonpositive with kernel','非正且有核'],positive:['Positive definite','正定'],nonnegative:['Nonnegative with kernel','非负且有核'],semipositive:['Nonnegative','非负'],mixed:['Both signs at a point','同一点有正负特征值'],flat:['Identically zero','恒为零'],other:['Parameter dependent','依赖参数'],unlisted:['Global sign not recorded','未收录全局符号']};
 const stabilityLabels={unlisted:['No overall label','未标注整体结论'],strict:['Strict linear stability','严格线性稳定'],linear:['Linear stability','线性稳定'],unstable:['Linear instability','线性不稳定'],dynamic:['Dynamical convergence','动力学收敛'],partial:['Individual modes','部分模态']};
@@ -13723,13 +14039,18 @@ const noTable={label:'Naff & Ozuch · Linear stability and instability of Kähle
 function prepareFacts(){
  for(const d of data){
   const r=facts(d);
+  for(const field of Object.values(r.fields))if(field.length>3)field.splice(2,field.length-2,[...new Set(field.slice(2).flat())]);
+  if(Object.hasOwn(window.AtlasSupplements,d.slug))Object.assign(r.fields,window.AtlasSupplements[d.slug]);
   if(['SH03','SH04','SH05','SH06'].includes(d.id)){
    const eig=[
     String.raw`The centered potential $u=f-\langle f\rangle_f$ is a nonzero function eigenmode, $-\Delta_f u=u$. This follows from $R+\Delta f=2$ and $R+|\nabla f|^2=f+\mathrm{const}$.`,
     String.raw`将势函数中心化得 $u=f-\langle f\rangle_f$。由 $R+\Delta f=2$ 与 $R+|\nabla f|^2=f+\mathrm{const}$，可知它是满足 $-\Delta_f u=u$ 的非零函数特征模态。`
    ];
-   const prev=r.fields.spectrum;
-   r.fields.spectrum=[eig[0]+(prev?' '+prev[0]:''),eig[1]+(prev?prev[1]:''),prev?prev[2]:[]];
+   if(d.id==='SH05')r.fields.functionSpectrum=[...eig,[]];
+   else {
+    const prev=r.fields.spectrum;
+    r.fields.spectrum=[eig[0]+(prev?' '+prev[0]:''),eig[1]+(prev?prev[1]:''),prev?prev[2]:[]];
+   }
   }
   if(['SH01','SH02','SH05','SH06'].includes(d.id)){
     const n=r.sources.push(d.id==='SH06'?noTable:chi);
@@ -13752,8 +14073,8 @@ function sources(d){
  }
  return s;
 }
-function refLink(d,i){
- const src=facts(d).sources[i-1];
+function refLink(d,i,r=facts(d)){
+  const src=r.sources[i-1];
  return `<a target="_blank" rel="noopener" title="${esc(src.label)}" aria-label="${esc(src.label)}" href="${esc(src.url)}">[${i}]</a>`;
 }
 function statement(d,key,inline=false){
@@ -13762,31 +14083,107 @@ function statement(d,key,inline=false){
  const cite=field[2].map(n=>refLink(d,n)).join(' ');
  return textMath(t(field))+(cite?` <span class="citations">${cite}</span>`:'');
 }
-function geometry(d,keys){
- return `<dl class="research">${keys.filter(key=>facts(d).fields[key]).map(key=>`<div id="field-${key}"><dt><a href="#${d.slug}/${key}" title="${tr('Link to this property','此性质的链接')}">${titleFor(d,key)}</a></dt><dd>${statement(d,key)}</dd></div>`).join('')}</dl>`;
-}
 const tagName=k=>k==='ric'?tr('Ricci sign','Ricci 符号'):t(signNames[k]);
 const tagValue=(d,k)=>k==='ric'?facts(d).ric:signValue(facts(d),k);
 const tagText=(d,k)=>t((k==='ric'?ricLabels:scales[k])[tagValue(d,k)]);
-const missing=()=>`<p class="note">${tr('No specific result recorded.','暂未收录专门结论。')}</p>`;
-function curvatureRows(d){
- const r=facts(d);
- const fields=curvKeys.filter(k=>r.fields[k]||['ricci','scalar','range','sectional','operator','pic'].includes(k));
- const status=k=>{
-   const v=tagValue(d,k);
-   if(v==='unlisted')return '';
-   return `<a class="sign" href="#atlas?${k}=${v}" title="${tr('Find entries with this label','查找同类条目')}">${tagText(d,k)}</a>`;
- };
- return `<dl class="research curvature">${fields.map(k=>{
-   const flags=k==='pic'?['pic','pic1','pic2'].filter(p=>tagValue(d,p)!=='unlisted').map(p=>t(signNames[p])+' '+status(p)).join(' · '):k==='ricci'?status('ric'):k==='range'?status('precision'):signKeys.includes(k)?status(k):'';
-   const v=r.fields[k]?statement(d,k):'';
-   return `<div id="field-${k}"><dt><a href="#${d.slug}/${k}">${t(terms[k])}</a></dt><dd>${flags}${v&&flags?(k==='pic'?'<br>':' &ensp;'):''}${v}${v||flags?'':`<span class="muted">${tr('Not recorded','未收录')}</span>`}</dd></div>`;
- }).join('')}</dl>`;
+function flagsFor(r,k,links){
+ const keys=k==='pic'?['pic','pic1','pic2']:k==='ricci'?['ric']:k==='range'?['precision']:signKeys.includes(k)?[k]:[];
+ return keys.map(key=>{
+  const val=key==='ric'?r.ric:signValue(r,key);
+  if(!val||val==='unlisted')return '';
+  const s=(k==='pic'?key.toUpperCase()+' ':'')+t((key==='ric'?ricLabels:scales[key])[val]);
+  return links?`<a class="sign" href="#atlas?${key}=${val}" title="${tr('Find entries with this label','查找同类条目')}">${s}</a>`:s;
+ }).filter(Boolean).join(' · ');
 }
-function limitsRows(d){
- const r=facts(d);
- const blank=d.type==='expanding'?tr('The canonical expanding flow starts at a finite time. A backward tangent at minus infinity is inapplicable for this flow.','标准膨胀流的起始时刻有限，故不适用负无穷时刻的切流。'):tr('No backward tangent flow recorded.','暂未收录无穷远切流。');
- return `<dl class="research">${flowKeys.filter(k=>r.fields[k]||k==='tangent'||k==='flim').map(k=>`<div id="field-${k}"><dt><a href="#${d.slug}/${k}">${t(terms[k])}</a></dt><dd>${r.fields[k]?statement(d,k):k==='tangent'?blank:tr('No measured limit recorded for this model.','暂未收录该模型的带测度流极限。')}</dd></div>`).join('')}</dl>`;
+// Split prose only between sentences outside inline mathematics.
+function leadSentence(s){
+ const pieces=s.split('$');
+ for(let i=0;i<pieces.length;i+=2){
+  for(const m of pieces[i].matchAll(/。|[.!?](?=\s+[A-Z$])/g)){
+   const head=pieces.slice(0,i).concat(pieces[i].slice(0,m.index+1)).join('$');
+   if(/(?:e\.g|i\.e|Thm|Fig|Prop|Dr|Prof|[A-Z])\.$/.test(head)||head.length<5)continue;
+   const rest=s.slice(head.length).trim();
+   if(!rest||/^(?:But |However|Unless|Except|但|然而|除非)/.test(rest))return;
+   return [head,rest];
+  }
+ }
+}
+function answer(d,r,k,brief,preview){
+ const field=r.fields[k],label=flagsFor(r,k,false),signs=flagsFor(r,k,!preview);
+ if(!field)return signs;
+ const raw=t(field),cites=field[2].map(i=>refLink(d,i,r)).join(' ');
+ const note=cites?` <span class="citations">${cites}</span>`:'';
+ const expand=(lead,body)=>`<details class="answer"><summary>${lead}</summary><div class="explanation">${body}${note}</div></details>`;
+ const more=(signs?signs+' &ensp; ':'')+textMath(raw);
+ if(brief&&t(brief)&&t(brief)!==raw)return expand(textMath(t(brief)),more);
+ if(label&&k!=='range'){
+  if(raw===label||raw===label+'.'||raw===label+'。')return signs+note;
+  return expand(label,(preview?'':signs+' &ensp; ')+textMath(raw));
+ }
+ const pair=leadSentence(raw);
+ if(pair&&raw.length>(zh?32:70))return expand((signs?signs+' &ensp; ':'')+textMath(pair[0]),textMath(pair[1]));
+ return more+note;
+}
+function propertyLabel(d,r,k){
+ if(k==='stability'&&!r.fields.linear&&!r.fields.dynamical&&d.slug!=='complex-projective'){
+  if(['strict','unstable','linear'].includes(r.mode))return t(terms.linear);
+  if(r.mode==='dynamic')return t(terms.dynamical);
+ }
+ if(k==='spectrum'&&d.id==='SH05'&&!r.fields.tensorSpectrum)return t(terms.tensorSpectrum);
+ if(k==='spectrum'&&!r.fields.functionSpectrum&&['SH03','SH04','SH06'].includes(d.id))return t(terms.functionSpectrum);
+ if(k==='rigidity'&&r.fields.uniqueness)return tr('Rigidity','刚性');
+ if(k==='entropy'&&r.fields.density)return tr('Entropy','熵');
+ return titleFor(d,k);
+}
+function fieldRows(d,r,keys,preview){
+ const brief=mergedBriefs(d,r);
+ const rows=keys.map(k=>{
+  const val=answer(d,r,k,brief[k],preview);
+  if(!val)return '';
+  const title=propertyLabel(d,r,k);
+  const name=preview?title:`<a href="#${d.slug}/${k}" title="${tr('Link to this property','此性质的链接')}">${title}</a>`;
+  return `<div id="field-${k}"><dt>${name}</dt><dd>${val}</dd></div>`;
+ }).join('');
+ return rows?`<dl class="research entries">${rows}</dl>`:'';
+}
+function sectionTitle(section,extra=''){
+ return `<h2 id="field-${section.anchor}" class="chapter">${section.title}${extra}</h2>`;
+}
+function propertySections(d,r,preview=false){
+ const list=[];
+ const notes=(slug,text=methods())=>preview?'':` <a class="how" href="#notes/${slug}">${text}</a>`;
+ for(const sec of handbook(d)){
+  const {id,keys}=sec;
+  if(id==='sources'||id==='geometry')continue;
+  let body=fieldRows(d,r,keys.filter(k=>k!=='volume'||!d.compact),preview),extra='';
+  if(id==='curvature'){
+   extra=notes('curvature');
+   if(!preview){
+    body+=weightedAverage(d);
+    if(Calculator.has(d.slug)||labSlugs.includes(d.slug))body+=`<details class="proof tool" id="field-calculator"><summary>${tr('Interactive calculations','交互计算')}</summary><div id="compute"></div></details>`;
+   }
+  }
+  if(id==='asymptotics'&&!d.compact){
+   const avr=d.avr||volumeRatio[d.id];
+   if(avr&&(!r.fields.volume||d.avr))body+=`<dl class="research entries"><div id="field-avr"><dt>${tr('Asymptotic volume ratio','渐近体积比')}</dt><dd>${math(avr)}</dd></div></dl>`;
+  }
+  if(id==='limits')extra=notes('limits',tr('𝔽-limits','𝔽 极限约定'));
+  if(id==='entropy'&&!preview)body+=densityNote(d);
+  if(id==='spectrum'&&!preview)body+=spectralTool(d);
+  if(id==='stability'&&d.type==='shrinking'&&(r.fields.index||r.fields.fullIndex))extra=notes('index',tr('Index conventions','指标约定'));
+  if(id==='deformations'&&d.type==='shrinking'&&(r.fields.nullity||r.fields.fullNullity))extra=notes('index',tr('Conventions','约定'));
+  if(body)list.push({...sec,html:sectionTitle(sec,extra)+body});
+ }
+ return list;
+}
+function previewSections(b,d){
+ const model={...d,...b};
+ return (model.compact?fieldRows(model,b,['volume'],true):'')+propertySections(model,b,true).map(s=>s.html).join('');
+}
+function contents(slug,sections){
+ return `<div class="contents" role="navigation" aria-label="${tr('On this page','本页目录')}">
+ ${sections.map(s=>`<a href="#${slug}/${s.anchor}">${s.title}</a>`).join('')}
+ <button type="button" data-op="unfold" aria-expanded="false">${tr('Expand all','全部展开')}</button></div>`;
 }
 const related={
  SH01:['gaussian-expander','round-cylinder'], SH02:['gaussian-shrinker','bryant'],SH03:['wang-zhu','page'], SH04:['koiso-cao','clw','li-two-point-blowup'],
@@ -13934,7 +14331,7 @@ function catalogue(){
  ${signKeys.map(k=>options(k,t(signNames[k]),(k.startsWith('pic')?[[ 'atleast',tr('Weak or strict','满足弱条件（含严格）')]]:[]).concat(choices(scales[k])))).join('')}
  ${options('end',tr('Geometry at infinity','无穷远几何'),choices(endLabels))}
  ${options('mode',tr('Stability result','稳定性结论'),choices(stabilityLabels))}
- ${options('topic',tr('Recorded property','已有性质'),choices(terms))}
+ ${options('topic',tr('Recorded property','已有性质'),handbook().flatMap(s=>s.keys.map(k=>[k,t(terms[k])])))}
  ${options('calc',tr('Interactive calculation','交互计算'),[['1',tr('Available','可计算')]])}
  <button data-op="reset">${tr('Reset all','全部重置')}</button></div>
  <div id="results"></div><div id="tray"></div>`;
@@ -13971,7 +14368,7 @@ function results(replace=false){
  const rows=data.filter(d=>(f.type==='all'||d.type===f.type)&&(!f.group||familyOf(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
    (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic))&&
    signKeys.every(k=>!f[k]||signValue(facts(d),k)===f[k]||(k.startsWith('pic')&&f[k]==='atleast'&&['weak','strict'].includes(signValue(facts(d),k))))&&(!f.ric||facts(d).ric===f.ric||(f.ric==='semipositive'&&['positive','nonnegative','flat'].includes(facts(d).ric)))&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
-   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
+   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
  if(f.q.trim()){
   const priority=d=>Number(!norm([d.slug,...d.name].join(' ')).includes(norm(f.q)));
   rows.sort((a,b)=>priority(a)-priority(b));
@@ -14009,38 +14406,24 @@ function caption(d){
 function detail(d){
  const set=resultList.includes(d)?resultList:data.filter(x=>x.type===d.type&&familyOf(x)===familyOf(d));
  const next=set[set.indexOf(d)+1],prev=set[set.indexOf(d)-1],picture=/^(SH0[1-6]|ST0[1-3]|EX0[1-3])$/.test(d.id);
- const hasFields=keys=>keys.some(k=>facts(d).fields[k]);
- const def=d.type==='shrinking'||hasFields(['spectrum','stability','rigidity','use','integrability','nullity','index']);
+ const sections=handbook(d),first=sections[0],last=sections.at(-1);
+ const pages=propertySections(d,facts(d));
  const backList=resultList.includes(d)&&directoryURL!=='#atlas'?`<a href="${esc(directoryURL)}">${tr('Back to results','返回检索结果')}</a>`:crumbs(d);
- $('#main').innerHTML=`<div class="reader">
+ $('#main').innerHTML=`<div class="reader" data-slug="${d.slug}">
  <div class="breadcrumb">${backList}${pick(d,true)}</div>
  <section class="heading ${d.type} ${picture?'':'nofigure'}"><div><div class="key">${category(d)} ${statusName(d)?' · '+statusName(d):''}</div>
  <h1>${displayTitle(d)}</h1><p class="credit">${[d.authors==='Classical'?tr('Classical','经典例子'):esc(d.authors),esc(d.year)].filter(s=>s&&s!=='—').join(' · ')}</p>
  <p>${textMath(t(d.summary))}</p></div>
  ${picture?`<figure><canvas id="drawing" aria-hidden="true"></canvas><figcaption>${caption(d)}</figcaption></figure>`:''}</section>
+ <section class="text handbook">
+ ${contents(d.slug,[first,...pages,last])}
+ ${sectionTitle(first)}
  <dl class="facts">${properties().map(([k,v])=>`<div><dt>${k}</dt><dd>${v(d)}</dd></div>`).join('')}</dl>
- <section class="text">
- <p class="contents">${[['metric',tr('Metric','度量')],['curvature',tr('Curvature','曲率')],['asymptotics',tr('Asymptotics','渐近性质')],['limits',tr('Flow limits','流极限')],['growth',tr('Volume','体积')],['deformations',d.type==='shrinking'?tr('Index & deformations','指标与变形'):tr('Stability & rigidity','稳定性与刚性')],['sources',tr('References','文献')]].filter(([k])=>k==='asymptotics'?(!d.compact||hasFields(['infinity','cone',...decayKeys])):k==='growth'?hasFields(['volume','entropy']):k==='deformations'?def:true).map(([id,lab])=>`<a href="#${d.slug}/${id}">${lab}</a>`).join(' &nbsp; · &nbsp; ')}</p>
- <h2 id="field-metric">${d.gradient===false?tr('Metric and vector field','度量与向量场'):tr('Metric and potential','度量与势函数')}</h2>
- <p>${textMath(t(d.metric))}</p>${d.formula?`<div class="eq">${math(d.formula,true)}</div>`:''}
- <h2 id="field-curvature">${tr('Curvature','曲率')} <a class="how" href="#notes/curvature">${tr('Conventions','约定')}</a></h2>
- ${curvatureRows(d)}
- ${!d.compact||hasFields(['infinity','cone',...decayKeys])?`<h2 id="field-asymptotics">${tr("Asymptotic geometry","渐近性质")}</h2>${geometry(d,["infinity","cone",...decayKeys])}${hasFields(["infinity","cone",...decayKeys])?"":missing()}`:''}
- <h2 id="field-limits">${tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限')} <a class="how" href="#notes/limits">${tr('Conventions','约定')}</a></h2>
- ${limitsRows(d)}
- <h2 ${hasFields(['volume','entropy'])?'':'hidden'} id="field-growth">${tr('Volume and entropy','体积与熵')}</h2>
- ${geometry(d,['volume','entropy'])}
- ${densityNote(d)}
- ${weightedAverage(d)}
- <div id="compute"></div>
- <h2 ${def?'':'hidden'} id="field-deformations">${tr('Spectrum, stability and rigidity','谱、稳定性与刚性')}</h2>
- ${geometry(d,['spectrum'])}
- ${spectralTool(d)}
- ${geometry(d,['stability'])}
- ${d.type==='shrinking'?deformations(d):geometry(d,['index','nullity','integrability'])}
- ${geometry(d,['rigidity','use'])}
+ <div id="field-metric"><p>${textMath(t(d.metric))}</p>${d.formula?`<div class="eq">${math(d.formula,true)}</div>`:''}</div>
+ ${d.compact?fieldRows(d,facts(d),['volume'],false):''}
+ ${pages.map(s=>s.html).join('')}
  ${also(d)}
- <h2 id="field-sources">${tr('References','参考文献')}</h2>
+ ${sectionTitle(last)}
  <ol class="refs">${sources(d).map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join('')}</ol></section>
  <div class="breadcrumb neighbours">${prev?`<a href="#${prev.slug}">‹ ${displayTitle(prev)}</a>`:'<span></span>'}${next?`<a href="#${next.slug}">${displayTitle(next)} ›</a>`:''}</div></div>`;
  
@@ -14048,6 +14431,7 @@ function detail(d){
  if(Calculator.has(d.slug)) Calculator.mount($('#compute'),d,zh);
  if(labSlugs.includes(d.slug))renderLab(d);
  connectNumbers(d);
+  refreshUnfold();
 }
 
 function comparison(){
@@ -14068,17 +14452,21 @@ function comparison(){
     }]);
    }
  }
+ const parts=handbook(),keysOf=id=>parts.find(s=>s.id===id).keys;
  const topics={
-  all:[tr('All properties','全部性质'),[...curvKeys,...endKeys,'spectrum','stability','index','nullity','integrability','rigidity','use']],
+  all:[tr('All properties','全部性质'),parts.flatMap(s=>s.keys)],
   curvature:[tr('Curvature','曲率'),[...curvKeys,...decayKeys]],
-  asymptotics:[tr('Geometry at infinity','无穷远几何'),endKeys],
+  asymptotics:[tr('Asymptotic Geometry','渐近几何'),keysOf('asymptotics')],
   limits:[tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限'),['cone',...flowKeys]],
-  deformation:[tr('Index and nullity','指标与零度'),['index','nullity','integrability','rigidity']],
-  stability:[tr('Spectrum and stability','谱与稳定性'),['spectrum','stability','index','nullity','integrability','rigidity','use']]
+  entropy:[tr('Entropy','熵'),keysOf('entropy')],
+  spectrum:[tr('Spectrum','谱'),keysOf('spectrum')],
+  stability:[tr('Stability','稳定性'),keysOf('stability')],
+  deformation:[tr('Index, deformations and rigidity','指标、变形与刚性'),['index','fullIndex',...keysOf('deformations')]],
+  applications:[tr('Applications','应用'),['use']]
  };
  const current=Object.hasOwn(topics,compareTopic)?compareTopic:'all';
  const keys=topics[current][1].filter(key=>rows.some(d=>facts(d).fields[key]));
- const head=current==='all'?metrics:current==='asymptotics'?metrics.filter(([name],i)=>[2,6,8].includes(i)||name===math('\\Theta')||name===math('\\nu')):current==='curvature'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('R_{\\max}')||name===math('\\langle R\\rangle_f')):metrics.filter((_,i)=>i===0||i===2||i===6);
+ const head=current==='all'?metrics:current==='asymptotics'?metrics.filter((_,i)=>[2,6,8].includes(i)):current==='entropy'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('\\Theta')||name===math('\\nu')):current==='curvature'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('R_{\\max}')||name===math('\\langle R\\rangle_f')):metrics.filter((_,i)=>i===0||i===2||i===6);
  const flags=current==='all'||current==='curvature'?['ric',...signKeys].filter(k=>rows.some(d=>tagValue(d,k)!=='unlisted')).map(k=>[tagName(k),d=>tagText(d,k)]):[];
  const fields=[...head,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):t(terms[key]),d=>statement(d,key,true)])];
  const preset=(ids,label)=>`<a href="#compare/${ids}">${label}</a>`;
@@ -14176,19 +14564,47 @@ function route(keep=false){
  document.documentElement.lang=zh?'zh-Hans':'en';
  document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='notes'?methods()+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
  nav(page);
- if(page==='admin')editor.open(target);else if(page==='entry')detail(d);else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano')fanopage(target);else catalogue();
+ if(page==='admin')editor.open(target);else if(page==='entry'){
+   const same=$('.reader[data-slug]')?.dataset.slug===slug;
+   if(!same||keep)detail(d);
+  }else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
+   if(keep||!target||$('.handbook[data-row]')?.dataset.row!==target)fanopage(target);
+   if(topic&&$('.handbook[data-row]')){jumpTo(topic);return}
+  }else catalogue();
  window.scrollTo(0,scroll);
  if((d||page==='notes')&&target){
-  const section=document.getElementById('field-'+target);
-  if(section?.tagName==='DETAILS')section.open=true;
-  section?.scrollIntoView({block:'start'});
- }
+     jumpTo(target,d);
+  }
 }
-function deformations(d){
- const r=facts(d),keys=['index','nullity','integrability'];
- return `<p class="note"><a href="#notes/index">${tr('Index conventions','指标约定')}</a> · ${tr('Counts are reduced unless specified.','未特别声明的计数均已约化。')}</p>
- <dl class="research">${keys.map(key=>`<div id="field-${key}"><dt><a href="#${d.slug}/${key}">${t(terms[key])}</a></dt><dd>${r.fields[key]?statement(d,key):`<span class="muted">${tr('No verified result recorded here.','本条尚未收录可核实的结论。')}</span>`}</dd></div>`).join('')}</dl>`;
+function jumpTo(key,d){
+ const field=k=>document.getElementById('field-'+k);
+ if(d&&key==='growth')key=field('volume')?'volume':'section-entropy';
+ if(d&&key==='deformations'&&!field(key))key=field('section-stability')?'section-stability':field('section-spectrum')?'section-spectrum':'applications';
+ const node=field(key)||field('section-'+key);
+ if(!node)return;
+ const disclosure=node.matches('details')?node:node.querySelector('dd>details.answer');
+ if(disclosure)disclosure.open=true;
+ const start=d&&field('section-'+key)||node;
+ start.scrollIntoView({block:'start'});
 }
+function refreshUnfold(){
+ const b=$('[data-op="unfold"]');
+ if(!b)return;
+ b.hidden=!$('.handbook details');
+ const all=!$('.handbook details:not([open])');
+ b.setAttribute('aria-expanded',all);
+ b.textContent=all?tr('Collapse all','全部收起'):tr('Expand all','全部展开');
+}
+// Expand explanations for printing, then restore the individual choices.
+let forPrint=[];
+window.addEventListener('beforeprint',()=>{
+ forPrint=[...document.querySelectorAll('.reader .answer:not([open])')];
+ for(const el of forPrint)el.open=true;
+});
+window.addEventListener('afterprint',()=>{for(const el of forPrint)el.open=false;forPrint=[]});
+document.addEventListener('toggle',e=>{
+ if(e.target.matches('.handbook details'))refreshUnfold();
+},true);
 function scopeText(){
  return `<h2 id="field-scope">${tr('Scope of the shrinker catalogue','收缩子目录范围')}</h2>
  <p>${tr('Literature review through 30 December 2026. The main list covers smooth, connected, complete gradient shrinkers without boundary, up to scaling, pullback and an additive shift in the potential. Singular cones, orbifolds and incomplete metrics are excluded. Proposed examples are listed separately.','文献检索截至 2026 年 12 月 30 日。主目录收录光滑、连通、完备、无边界的梯度收缩子，忽略缩放、微分同胚拉回及势函数的加法常数。奇异锥、轨形及不完备度量未并入。候选例子单列。')}</p>
@@ -14239,11 +14655,7 @@ function toricPanel(v,fx,slug){
  const pic=known?tr('Weak PIC2. Strict PIC fails.','满足弱 PIC2，严格 PIC 不成立。'):!v.ke?tr('Even weak PIC fails by Li–Ni.','由 Li–Ni 定理，弱 PIC 已不成立。'):tr('A unitary frame rules out strict PIC.','酉标架排除严格 PIC。');
  const range=v.ke?math('R(M)=\\{'+n+'\\}'):math('0<R_{\\min}\\le\\min_v R(v)\\approx'+num(v.rFixedMin,8))+', '+math('R_{\\max}\\approx '+num(v.rMax,8));
  const detail=v.ke?'':`<p class="note">${tr('The minimum over vertices is an upper bound on the global minimum. Weak PIC would imply nonnegative orthogonal bisectional curvature, forcing this compact shrinker to be Einstein.','顶点最小值仅给出全局最小值的上界。若有弱 PIC，则正交双截曲率非负，迫使该紧收缩子为 Einstein。')} <a href="https://arxiv.org/pdf/1903.02615#page=2">Li–Ni, Thm. 1.2</a></p>`;
- return `<h2>${tr('Curvature','曲率')} <a class="how" href="#notes/curvature">${methods()}</a></h2>
- <dl class="research">${[['ricci',ric],['sectional',sec],['operator',op],['range',range],['pic',pic]].map(([k,x])=>`<div><dt>${t(terms[k])}</dt><dd>${x}</dd></div>`).join('')}</dl>${detail}
- <h2>${tr('Tangent flow at infinity and 𝔽-limit','无穷远切流与 𝔽 极限')}</h2>
- <p>${tr('The same smooth compact shrinker with its normalized soliton measure. The limit is unique up to isometry.','仍为该光滑紧收缩子，配归一化孤立子测度，在等距意义下唯一。')} <a href="#notes/limits">${tr('Rescaling argument','缩放论证')}</a></p>
- <h2>${tr('Geometric data and spectrum','几何量与谱')}</h2>`;
+ return `<dl class="research entries">${[['ricci',ric],['sectional',sec],['operator',op],['range',range],['pic',pic]].map(([k,x])=>`<div><dt>${t(terms[k])}</dt><dd>${x}</dd></div>`).join('')}</dl>${detail}`;
 }
 function fanopage(target){
  const row=target?FANO.find(x=>fkey(x)===target):null;
@@ -14271,17 +14683,36 @@ function fanopage(target){
   const previous=FANO.indexOf(row);
   const linkKey=i=>FANO[(previous+i+FANO.length)%FANO.length];
   const link=i=>`<a href="#fano/${fkey(linkKey(i))}">${linkKey(i)[0]}</a>`;
-  $('#main').innerHTML=`<article class="reader prose"><div class="breadcrumb"><a href="#fano">${label}</a><button id="raw">JSON</button></div>
+  const groups=handbook().filter(s=>['geometry','curvature','limits','entropy','stability','sources'].includes(s.id)||s.id==='deformations'&&v.ke);
+  const chapter=(key,note)=>sectionTitle(groups.find(s=>s.id===key),note?` <a class="how" href="#notes/${note}">${methods()}</a>`:'');
+  $('#main').innerHTML=`<article class="reader prose handbook" data-row="${fkey(row)}"><div class="breadcrumb"><a href="#fano">${label}</a><button id="raw">JSON</button></div>
   <h1>${id}</h1><p><a href="#${slug}">${displayTitle(get(slug))}</a> · ${v.ke?'Kähler–Einstein':tr('Non-Einstein shrinker','非 Einstein 收缩子')}</p>
+  ${contents('fano/'+fkey(row),groups)}
+  ${chapter('geometry')}
+  ${resultsDL([[tr('Complex dimension','复维数'),v.d],[tr('Picard rank','Picard 数'),v.rho],[tr('Euler characteristic','Euler 示性数'),v.chi],[tr('Degree','反典范次数')+' D',v.D],[tr('Volume','体积'),num(v.volume,11)],[tr('Potential vector','势函数系数向量'),'('+v.c.map(x=>Math.abs(x)<1e-12?'0':num(x,10)).join(', ')+')'],[tr('Even Betti numbers','偶数阶 Betti 数'),tFix.bettiEven.join(', ')],[tr('Odd Betti numbers','奇数阶 Betti 数'),'0']])}
+  <details class="proof full"><summary>${tr('Facet normals and vertices','面法向量与顶点')}</summary><pre>A\n${A.map(v=>v.join('  ')).join('\n')}\n\nP\n${v.vertices.map(v=>v.join('  ')).join('\n')}</pre></details>
+  ${chapter('curvature','curvature')}
   ${toricPanel(v,tFix,slug)}
-  ${resultsDL([[tr('Complex dimension','复维数'),v.d],[tr('Picard rank','Picard 数'),v.rho],[tr('Euler characteristic','Euler 示性数'),v.chi],[tr('Degree','反典范次数')+' D',v.D],[tr('Volume','体积'),num(v.volume,11)],['Θ',num(v.density,11)],['ν',num(v.nu,11)],[tr('Potential vector','势函数系数向量'),'('+v.c.map(x=>Math.abs(x)<1e-12?'0':num(x,10)).join(', ')+')'],[math('R_{\\max}'),num(v.rMax,11)],[tr('Min. R at vertices','顶点处最小 R'),num(v.rFixedMin,11)],[math('\\langle R\\rangle_f'),num(v.meanR,11)],[math('\\langle |\\nabla f|^2\\rangle_f'),num(v.energy,11)],[math('\\langle |\\mathrm{Ric}|^2\\rangle_f'),num(tFix.meanRicNorm2,11)],[math('\\langle |\\nabla^2 f|^2\\rangle_f'),num(tFix.meanHessNorm2,11)],[tr('Smallest Ricci eigenvalue at fixed points','不动点处最小 Ricci 特征值'),num(tFix.ricMin,10)],[tr('Largest Ricci eigenvalue at fixed points','不动点处最大 Ricci 特征值'),num(tFix.ricMax,10)],[tr('Even Betti numbers','偶数阶 Betti 数'),tFix.bettiEven.join(', ')],[tr('Odd Betti numbers','奇数阶 Betti 数'),'0'],[tr('Morse index','Morse 指标'),(exact?'':'≥ ')+(v.rho-1)],[tr('Nullity','零度'),v.ke?(exact?'':'≥ ')+tFix.nullityLower:tr('No exact value recorded','未收录精确值')],[tr('Barycentre residual','重心残差'),v.res.toExponential(2)],[tr('Change at order 72','提至 72 阶的变化'),diff.toExponential(2)]])}
-  ${v.ke?`<p class="note">${tr('Killing potentials give','Killing 势函数给出')} ${v.d} + ${tFix.roots} = ${tFix.nullityLower} ${tr('independent reduced zero modes. Here the second term counts Demazure roots. At zero barycentre every root occurs with its negative, so its ray evaluations are 1, −1 and zeros.','个独立的约化零模。第二项是 Demazure 根的个数。重心为零时，根成相反数对出现，因此与射线配对得到 1、−1 和若干个 0。')} <a href="https://arxiv.org/pdf/math/0407491#page=5">Nill</a> · <a href="#positive-einstein/nullity">${methods()}</a></p>`:''}
-  <p>${tr('Integrability','无穷小变形的可积性')} · ${exact?`<a href="#${slug}/integrability">${cp?tr('All nonzero essential directions are obstructed','所有非零本质方向都受阻'):tr('Third-order obstruction','三阶障碍')}</a>`:tr('No full kernel test recorded for this entry.','此条未收录对整个核的可积性判定。')}</p>
+  ${resultsDL([[math('R_{\\max}'),num(v.rMax,11)],[tr('Min. R at vertices','顶点处最小 R'),num(v.rFixedMin,11)],[math('\\langle R\\rangle_f'),num(v.meanR,11)],[math('\\langle |\\nabla f|^2\\rangle_f'),num(v.energy,11)],[math('\\langle |\\mathrm{Ric}|^2\\rangle_f'),num(tFix.meanRicNorm2,11)],[math('\\langle |\\nabla^2 f|^2\\rangle_f'),num(tFix.meanHessNorm2,11)],[tr('Smallest Ricci eigenvalue at fixed points','不动点处最小 Ricci 特征值'),num(tFix.ricMin,10)],[tr('Largest Ricci eigenvalue at fixed points','不动点处最大 Ricci 特征值'),num(tFix.ricMax,10)]])}
   <details class="proof full"><summary>${tr('Ricci eigenvalues at each fixed point','逐个不动点的 Ricci 特征值')}</summary>
   <p>${tr('Each eigenvalue in the last column occurs twice in the real tangent space. A negative value detects a negative direction. Positivity at all vertices does not decide the global sign.','末列每个特征值按实维数计有两重。负值可以检出负方向。全部顶点均为正仍不足以断言整体正性。')}</p>
   <div class="gridwrap"><table class="poly"><thead><tr><th>${tr('Vertex','顶点')}</th><th>R</th><th>${tr('Ricci eigenvalues','Ricci 特征值')}</th></tr></thead><tbody>${tFix.fixed.map((f,i)=>`<tr><th>(${v.vertices[i].join(', ')})</th><td>${num(f.R,9)}</td><td>${f.ric.map(x=>num(x,9)).join(', ')}</td></tr>`).join('')}</tbody></table></div></details>
-  ${method}<details class="proof full"><summary>${tr('Facet normals and vertices','面法向量与顶点')}</summary><pre>A\n${A.map(v=>v.join('  ')).join('\n')}\n\nP\n${v.vertices.map(v=>v.join('  ')).join('\n')}</pre></details>${sources}
+  
+  ${chapter('limits','limits')}
+  <p>${tr('The same smooth compact shrinker with its normalized soliton measure. The limit is unique up to isometry.','仍为该光滑紧收缩子，配归一化孤立子测度，在等距意义下唯一。')}</p>
+  ${chapter('entropy')}
+  ${resultsDL([['Θ',num(v.density,11)],['ν',num(v.nu,11)]])}
+  ${chapter('stability','index')}
+  ${resultsDL([[tr('Morse index','Morse 指标'),(exact?'':'≥ ')+(v.rho-1)]])}
+  ${v.ke?chapter('deformations','index')+resultsDL([[tr('Nullity','零度'),(exact?'':'≥ ')+tFix.nullityLower]]):''}
+  ${v.ke?`<p class="note">${tr('Killing potentials give','Killing 势函数给出')} ${v.d} + ${tFix.roots} = ${tFix.nullityLower} ${tr('independent reduced zero modes. Here the second term counts Demazure roots. At zero barycentre every root occurs with its negative, so its ray evaluations are 1, −1 and zeros.','个独立的约化零模。第二项是 Demazure 根的个数。重心为零时，根成相反数对出现，因此与射线配对得到 1、−1 和若干个 0。')} <a href="https://arxiv.org/pdf/math/0407491#page=5">Nill</a> · <a href="#positive-einstein/nullity">${methods()}</a></p>`:''}
+  ${exact?`<p>${tr('Integrability','无穷小变形的可积性')} · <a href="#${slug}/integrability">${cp?tr('All nonzero essential directions are obstructed','所有非零本质方向都受阻'):tr('Third-order obstruction','三阶障碍')}</a></p>`:''}
+  ${chapter('sources')}
+  ${sources}
+  ${method}
+  ${resultsDL([[tr('Barycentre residual','重心残差'),v.res.toExponential(2)],[tr('Change at order 72','提至 72 阶的变化'),diff.toExponential(2)]])}
   <div class="breadcrumb">${link(-1)}${link(1)}</div></article>`;
+  refreshUnfold();
   $('#raw').onclick=()=>exportFile(fkey(row)+'.json',{id,inwardNormals:A,...v,...tFix,indexExact:exact?v.rho-1:null,nullityExact:exact?tFix.nullityLower:null,orderChange:diff,indexLower:v.rho-1});return;
  }
  const options=(o,val)=>o.map(([k,l])=>`<option value="${k}" ${k===val?'selected':''}>${l}</option>`).join('');
@@ -14409,9 +14840,19 @@ function renderLab(d){
  dest.oninput=update;update();
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-op]'); if(!b)return;
+ const a=e.target.closest('.handbook a[href^="#"]');
+  if(a&&a.hash===location.hash&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
+   const [slug,target,topic]=a.hash.slice(1).split('/');
+   if(target){e.preventDefault();jumpTo(slug==='fano'?topic:target,get(slug));return}
+  }
+  const b=e.target.closest('[data-op]'); if(!b)return;
  const op=b.dataset.op;
  switch(op){
+ case 'unfold':{
+  const list=[...document.querySelectorAll('.handbook details')],open=list.some(n=>!n.open);
+  for(const n of list)n.open=open;
+  refreshUnfold();break;
+ }
  case 'lang':zh=!zh;pref('lang',zh?'zh':'en');route(true);break;
  case 'type':f.type=b.dataset.value;results();break;
  case 'reset':filtersVisible=false;f=empty();history.replaceState(null,'','#atlas');catalogue();window.scrollTo(0,0);break;
@@ -14421,12 +14862,12 @@ document.addEventListener('click',e=>{
  
  case 'json':{
   const link=document.createElement('a');
-  link.href=URL.createObjectURL(new Blob([JSON.stringify({title,author:'Wen-Qi Li',languages:['en','zh-Hans'],normalization:{shrinking:0.5,steady:0,expanding:-0.5},fieldFormat:['en','zh-Hans','one-based source indices'],entries:data.map(d=>({...d,research:{...facts(d),stabilityResults:tags(d),avrTex:volumeRatio[d.id]||null,computed:values(d.id,3)}}))},null,2)],{type:'application/json'}));
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({title,author:'Wen-Qi Li',languages:['en','zh-Hans'],normalization:{shrinking:0.5,steady:0,expanding:-0.5},fieldFormat:['en','zh-Hans','one-based source indices'],entries:data.map(d=>({...d,research:{...facts(d),briefs:mergedBriefs(d,facts(d)),stabilityResults:tags(d),avrTex:d.avr||volumeRatio[d.id]||null,computed:values(d.id,3)}}))},null,2)],{type:'application/json'}));
   link.download='ricci-solitons.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);break;
  }
  }
 });
-const editor=window.makeEditor({curvKeys,decayKeys,flowKeys,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
+const editor=window.makeEditor({handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
  history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>route());
 function start(){
@@ -14446,10 +14887,10 @@ function start(){
     catalogue();
     if(focus){$('#find').focus({preventScroll:true});$('#find').setSelectionRange(at,at)}
   }else if(count&&lastPage==='compare')route();
-  else if(count&&lastPage!=='fano')route(true);
+  else if(count&&lastPage!=='fano'&&Object.values(log).some(x=>x?.slug===location.hash.slice(1).split('/')[0]))route(true);
  }).catch(e=>{
   clearTimeout(timer);console.warn('Catalogue updates',e);
-  if(editor.apply(window.ATLAS_SNAPSHOT)||!first)route();
+  if(editor.apply(window.ATLAS_SNAPSHOT)||!first)route(first);
   const hint=document.createElement('p');hint.className='note';hint.textContent=tr('Could not load recent edits. Showing the bundled catalogue.','近期修改未加载，当前显示内置目录。');$('#foot').append(hint);
  });
 }

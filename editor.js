@@ -1,14 +1,16 @@
 // GitHub holds the authoritative record. Only published data can change the public site.
-window.makeEditor=function({curvKeys,decayKeys,flowKeys,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
+window.makeEditor=function({handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
 const $=id=>document.getElementById(id), languages=['en','zh'], seq={}, reserved=['atlas','notes','admin','compare','fano','compute','undefined','constructor'];
 const forbidden=s=>!/^([a-z0-9]+-)*[a-z0-9]+$/.test(s)||s.length>90||reserved.includes(s);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const paired=(a,b)=>[a||b,b||a];
 const safeRef=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
 function extract(d){
- if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},sources:[]};
+ if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
  const r=record.get(d.id);
- return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields:r.fields,sources:r.sources};
+ // A few legacy statements supplied each citation in its own array.
+ const fields=Object.fromEntries(Object.entries(r.fields).map(([k,x])=>[k,x.length>3?[x[0],x[1],[...new Set(x.slice(2).flat())]]:x]));
+ return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
 }
 function validate(slug,b){
  const check=(v,a,z)=>{if(!v)throw Error(tr(a,z))};
@@ -31,6 +33,12 @@ function validate(slug,b){
   for(const y of x.slice(0,2))inline(y,t(terms[key]));
   check(x[2].every(n=>Number.isInteger(n)&&n>=1&&n<=b.sources.length),'Check citations in '+terms[key][0],'请核对“'+terms[key][1]+'”的文献序号。');
  }
+ for(const [key,x] of Object.entries(b.briefs)){
+  check(Object.hasOwn(terms,key),'Invalid short result','简短结论的性质无效');
+  if(x===null)continue;
+  check(b.fields[key]&&Array.isArray(x)&&x.length===2&&x.every(s=>typeof s==='string'&&s.trim()),'Check the short result for '+terms[key][0],'请核对“'+terms[key][1]+'”的简短结论。');
+  for(const y of x)inline(y,t(terms[key])+' · '+tr('Short result','简短结论'));
+ }
  formula(b.formula,tr('Formula','公式'));formula(b.spaceTex,tr('Manifold','流形'));formula(dimension(b),tr('Dimension','维数'));formula(b.avr,'AVR');
  return b;
 }
@@ -43,23 +51,29 @@ function apply(log){
   try{
    const {schema,slug,base,change}=log[key],d=get(slug);
    if(schema!==1||forbidden(slug)||base!==(seq[slug]||(d?'original':'new')))throw Error('Conflicting revision');
-   const b=extract(d);
+   const b=extract(d),previous=b.fields;
+   b.briefs={...b.briefs};
    for(const [k,v] of Object.entries(change)){
     if(!Object.hasOwn(b,k))throw Error('Unrecognized attribute');
-    if(k==='fields'){
-     b.fields={...b.fields};
+    if(k==='fields'||k==='briefs'){
+     b[k]={...b[k]};
      for(const [field,item] of Object.entries(v)){
       if(!Object.hasOwn(terms,field))throw Error('Unrecognized field');
-      if(item==null)delete b.fields[field];else b.fields[field]=item;
+      if(k==='fields'&&item===null)delete b.fields[field];else b[k][field]=item;
      }
     }else b[k]=v;
    }
+   // A short answer belongs to its statement. A null override suppresses
+   // even the built-in answer after an edit from an older editor.
+   for(const [k,x] of Object.entries(change.fields||{})){
+    if(d&&!Object.hasOwn(change.briefs||{},k)&&!equal(previous[k]?.slice(0,2),x?.slice(0,2)))b.briefs[k]=null;
+   }
    validate(slug,b);
-   const {fields,sources,ric,mode,end,signs,...main}=b;
+   const {fields,briefs,sources,ric,mode,end,signs,...main}=b;
    const id=d?.id||'web-'+slug;
    const entry={refs:[],...d,...main,slug,id,space:b.spaceTex,group:b.type==='shrinking'?b.family:b.type};
    if(d)Object.assign(d,entry);else data.push(entry);
-   const updated={id,fields,sources,ric,mode,end,signs};
+   const updated={id,fields,briefs,sources,ric,mode,end,signs};
    if(!d&&slug==='cigar-product')Curvature.cigar(updated);
    if(d)Object.assign(record.get(id),updated);else{record.set(id,updated);window.ATLAS_FACTS.push(updated)}
    seq[slug]=key;n++;
@@ -73,7 +87,6 @@ const select=(k,l,v,opts)=>`<label>${l}<select id="ed-${k}" name="${k}">${opts.m
 const inp=(k,l,v='',sample='',attr='')=>`<label>${l}<input name="${k}" placeholder="${esc(sample)}" value="${esc(v)}" ${attr}></label>`;
 const area=(k,l,v='',sample='',code=false)=>`<label>${l}<textarea rows="2" name="${k}" class="${code?'code':''}" placeholder="${esc(sample)}">${esc(v)}</textarea></label>`;
 const line=(k,label,val=['',''],small=false)=>`<div class="pair">${languages.map((lang,i)=>(small?inp:area)(k+'-'+lang,label+' · '+(i?'中文':'English'),val[i]||'')).join('')}</div>`;
-const block=(title,body)=>`<details class="block"><summary>${title}</summary>${body}</details>`;
 const tri=v=>v==null?'any':v?'yes':'no';
 const yesNo=[['yes',['Yes','是']],['no',['No','否']],['any',['Varies / unspecified','依参数或未注明']]];
 const triVal=v=>v==='any'?null:v==='yes';
@@ -91,20 +104,19 @@ function open(target){
  const choiceYesNo=yesNo.map(([v,x])=>[v,t(x)]);
  const simple=(k,l,p,attr)=>inp(k,l,b[k],p,attr);
  const dims=tr('Real dimension','实维数');
- const property=(k)=>`<div class="prop">${line(k,t(terms[k]),b.fields[k])}${inp('cite-'+k,tr('References for this property','本项文献序号'),b.fields[k]?.[2]?.join(', ')||'','1, 2')}</div>`;
- const extra=(name,keys)=>block(name,keys.map(property).join(''));
+ const sections=handbook(d||b);
+ const labels={...(d?baseBriefs(d):{}),...b.briefs};
+ const property=k=>{
+  const label=labels[k];
+  const name=k==='volume'?tr('Volume or volume growth','体积或体积增长'):t(terms[k]);
+  return `<div class="prop" data-prop="${k}">${line(k,name,b.fields[k])}
+  ${inp('cite-'+k,tr('References for this property','本项文献序号'),b.fields[k]?.[2]?.join(', ')||'','1, 2')}
+  <details class="brief"><summary>${tr('Short result','简短结论')} · <span>${label?textMath(t(label)):tr('optional','选填')}</span></summary>
+  ${line('brief-'+k,tr('Short result','简短结论'),label||['',''],true)}</details></div>`;
+ };
  const fam=type=>choices(groupsOf(type));
  let citations=Math.max(b.sources.length,draft?.n||0,1);
- $('main').innerHTML=`<article class="editor"><h1>${editorLang}</h1>
- <p class="note intro">${tr('Drafts stay in this browser. Changes appear on the public site after a repository writer confirms the commit on GitHub.','草稿保存在当前浏览器。拥有仓库写入权限的人在 GitHub 确认提交后，修改才会公开。')}</p>
- <div class="load">
- <input type="search" id="lookup" placeholder="${tr('Find an entry to edit','查找已有条目')}" aria-label="${tr('Find an entry','查找条目')}">
- <select id="entrypick" aria-label="${tr('Choose an entry','选择条目')}"></select>
- ${d?`<a href="#admin">${tr('New entry','新增条目')}</a><a href="#${d.slug}">${tr('View entry','查看原条目')}</a>`:''}</div>
- <form id="catalogue-editor" autocomplete="off">
- <h2>${d?tr('Edit','编辑')+' · '+esc(shortTitle(d)):tr('New entry','新增条目')}</h2>
- <p class="note">${tr('One language is enough. If a translation is missing, both views use the supplied text. Use $…$ for inline formulas.','中英文任选一种填写。未译部分在两种语言下使用同一原文。行内公式用 $…$ 包围。')}</p>
- ${line('name',tr('Name','名称'),b.name,true)}
+ const geometry=`${line('name',tr('Name','名称'),b.name,true)}
  <div class="editgrid">
  ${select('type',tr('Type','类型'),b.type,types.slice(1).map(x=>[x,kindName(x)]))}
  ${select('family',tr('Family','构造族'),b.family,fam(b.type))}
@@ -118,25 +130,39 @@ function open(target){
  ${inp('slug',tr('Link name','链接名'),d?.slug||'',tr('From the English name','由英文名生成，也可手填'),d?'readonly':'')}
  </div>
  ${line('summary',tr('Short description','简介'),b.summary)}
- <h2>${tr('References','参考文献')}</h2><div id="ed-sources">${Array.from({length:citations},(_,i)=>refRow(i,b.sources[i])).join('')}</div>
- <div class="actions"><button type="button" id="add-source">${tr('Add reference','添加文献')}</button><span class="note">${tr('Clear both boxes to omit a reference.','清空该行两栏即可移除文献。')}</span></div>
- <h2>${tr('Geometric data','几何数据')}</h2>
- ${block(tr('Metric, potential and symmetry','度量、势函数与对称性'),line('metric',tr('Description','说明'),b.metric)+area('formula',tr('Displayed formula · LaTeX without $','独立公式 · LaTeX，无需美元符号'),b.formula,'g=\\dots',true)+simple('symmetry',tr('Symmetry','对称性'),'SO(3)'))}
- ${block(tr('Curvature signs and isotropic curvature','曲率符号与迷向曲率'),`<p class="note">${tr('Use global labels only for conclusions on the whole model. Give pointwise or conditional results below.','全局标签只填适用于整个模型的结论。点态结果和带条件结论请填在下方。')} <a href="#notes/curvature">${tr('Conventions','约定')}</a></p>
- <div class="editgrid">${select('ric',tr('Ricci sign','Ricci 符号'),b.ric,choices(ricLabels))}${signKeys.map(k=>select('sign-'+k,t(signNames[k]),b.signs[k]||'unlisted',choices(scales[k]))).join('')}</div>`)}
- ${extra(tr('Curvature formulas, scalar range and pinching','曲率公式、标量曲率值域与夹挤'),curvKeys)}
- ${extra(tr('Curvature at infinity','各种曲率的渐近性质'),decayKeys)}
- ${extra(tr('Spatial geometry, cone, volume and entropy','空间渐近几何、切锥、体积与熵'),['infinity','cone','volume','entropy'])}
- ${block(tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限'),`<p class="note">${tr('Specify time direction, rescaling, basepoints, measures, noncollapsing and the status of uniqueness.','请说明时间方向、缩放方式、基点、测度、非塌缩条件与唯一性。')} <a href="#notes/limits">${tr('Definitions','定义')}</a></p>`+flowKeys.map(property).join(''))}
- ${extra(tr('Spectrum, stability and rigidity','谱、稳定性与刚性'),['spectrum','stability','rigidity','use'])}
- ${extra(tr('Morse index, nullity and integrability','Morse 指标、零度与可积性'),['index','nullity','integrability'])}
- ${block(tr('Search filters and publication status','检索标签与发表状态'),`<div class="editgrid">
- ${select('end',tr('End','无穷远几何'),b.end,choices(endLabels))}
- ${select('mode',tr('Stability','稳定性'),b.mode,choices(stabilityLabels))}
+ ${line('metric',tr('Metric and potential','度量与势函数'),b.metric)}
+ ${area('formula',tr('Displayed formula · LaTeX without $','独立公式 · LaTeX，无需美元符号'),b.formula,'g=\\dots',true)}
+ <div class="editgrid">
+ ${simple('symmetry',tr('Symmetry','对称性'),'SO(3)')}
  ${select('status',tr('Status','状态'),b.status,[['',tr('Standard entry','一般条目')],['preprint',tr('Preprint','预印本')],['candidate',tr('Candidate','待核验')]])}
  ${simple('fits',tr('Dimension filter','维数筛选规则'),'4,6 / 4+ / 4+even')}
  ${simple('keywords',tr('Keywords','关键词'),'')}
- </div>`)}
+ </div>`;
+ const before={
+  geometry,
+  curvature:`<p class="note">${tr('Use global labels only for conclusions on the whole model. Give pointwise or conditional results below.','全局标签只填适用于整个模型的结论。点态结果和带条件结论请填在下方。')} <a href="#notes/curvature">${tr('Conventions','约定')}</a></p>
+ <div class="editgrid">${select('ric',tr('Ricci sign','Ricci 符号'),b.ric,choices(ricLabels))}${signKeys.map(k=>select('sign-'+k,t(signNames[k]),b.signs[k]||'unlisted',choices(scales[k]))).join('')}</div>`,
+  asymptotics:`<div class="editgrid">${select('end',tr('End','无穷远几何'),b.end,choices(endLabels))}${simple('avr',tr('Asymptotic volume ratio · LaTeX','渐近体积比 · LaTeX'),'','class="code"')}</div>`,
+  limits:`<p class="note">${tr('Specify time direction, rescaling, basepoints, measures, noncollapsing and the status of uniqueness.','请说明时间方向、缩放方式、基点、测度、非塌缩条件与唯一性。')} <a href="#notes/limits">${tr('Definitions','定义')}</a></p>`,
+  spectrum:`<p class="note">${tr('Specify the operator, sign, domain and weighted measure.','请注明算子、符号约定、定义域与加权测度。')}</p>`,
+  stability:`${select('mode',tr('Stability filter','稳定性检索标签'),b.mode,choices(stabilityLabels))}
+  <p class="note">${tr('Specify the perturbations and admissible slice.','请注明扰动类型和所用切片。')} <a href="#notes/index">${tr('Index conventions','指标约定')}</a></p>`,
+  deformations:`<p class="note">${tr('Separate formal obstructions from local rigidity and global uniqueness.','请区分形式障碍、局部刚性和整体唯一性。')} <a href="#notes/index">${tr('Definitions','定义')}</a></p>`,
+  sources:`<div id="ed-sources">${Array.from({length:citations},(_,i)=>refRow(i,b.sources[i])).join('')}</div>
+ <div class="actions"><button type="button" id="add-source">${tr('Add reference','添加文献')}</button><span class="note">${tr('Clear both boxes to omit a reference.','清空该行两栏即可移除文献。')}</span></div>`
+ };
+ $('main').innerHTML=`<article class="editor"><h1>${editorLang}</h1>
+ <p class="note intro">${tr('Drafts stay in this browser. Changes appear on the public site after a repository writer confirms the commit on GitHub.','草稿保存在当前浏览器。拥有仓库写入权限的人在 GitHub 确认提交后，修改才会公开。')}</p>
+ <div class="load">
+ <input type="search" id="lookup" placeholder="${tr('Find an entry to edit','查找已有条目')}" aria-label="${tr('Find an entry','查找条目')}">
+ <select id="entrypick" aria-label="${tr('Choose an entry','选择条目')}"></select>
+ ${d?`<a href="#admin">${tr('New entry','新增条目')}</a><a href="#${d.slug}">${tr('View entry','查看原条目')}</a>`:''}</div>
+ <form id="catalogue-editor" autocomplete="off">
+ <h2>${d?tr('Edit','编辑')+' · '+esc(shortTitle(d)):tr('New entry','新增条目')}</h2>
+ <p class="note">${tr('One language is enough. Use $…$ for inline formulas. Add references in the last section and cite them by number.','中英文任选一种填写，行内公式用 $…$ 包围。请在末栏添加文献，在各项下填写文献序号。')}</p>
+ <p class="note">${tr('A short result appears above the expandable statement. When you revise a statement, update the short result too or it will be cleared.','简短结论显示在可展开的陈述上方。修改陈述后请一并更新简短结论，未更新的旧结论会自动清除。')}</p>
+ ${sections.map(({id,title,keys})=>`<details id="ed-section-${id}" class="block"${!d&&id==='geometry'?' open':''}>
+ <summary>${esc(title)}</summary>${before[id]||''}${keys.map(property).join('')}</details>`).join('')}
  <div class="submit"><div class="actions">
  <button type="button" id="publish-link" class="primary">${tr('Review on GitHub','前往 GitHub 确认')}</button>
  <button type="submit">${tr('Preview','预览')}</button>
@@ -148,7 +174,28 @@ function open(target){
  </form><section id="article" class="prose"></section></article>`;
 
  const form=$('catalogue-editor'),el=k=>form.elements.namedItem(k),read=k=>el(k).value.trim();
+ const pair=k=>paired(read(k+'-en'),read(k+'-zh'));
+ function shortResult(k){
+  const previous=labels[k],brief=pair('brief-'+k);
+  if(!equal(brief,previous||['','']))return brief[0]?brief:null;
+  if(previous&&!equal(pair(k),old.fields[k]?.slice(0,2)))return null;
+  return previous;
+ }
+ function showBrief(prop){
+  const k=prop.dataset.prop,x=shortResult(k),sample=prop.querySelector('.brief summary span');
+  if(!x){
+   sample.textContent=labels[k]?tr('will be cleared','将清除原结论'):tr('optional','选填');
+   return;
+  }
+  try{sample.innerHTML=textMath(t(x))}catch{sample.textContent=t(x)}
+ }
  const setFamily=(ty,k)=>{el('family').innerHTML=fam(ty).map(([x,y])=>option(x,y,k)).join('')};
+ function placeVolume(){
+  const compact=read('compact')==='yes',volume=form.querySelector('[data-prop="volume"]');
+  const block=$(compact?'ed-section-geometry':'ed-section-asymptotics');
+  if(volume.parentElement!==block)block.append(volume);
+  el('avr').closest('.editgrid').hidden=compact;
+ }
  function list(){
   const q=$('lookup').value.toLowerCase();
   $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
@@ -160,7 +207,9 @@ function open(target){
  if(draft){
   if(!d)setFamily(draft.values.type,draft.values.family);
   for(const [k,v] of Object.entries(draft.values))if(el(k))el(k).value=v;
+  form.querySelectorAll('.prop').forEach(showBrief);
  }
+ placeVolume();
  let auto=!d&&(!read('slug')||read('slug')===slugify(read('name-en')));
  function save(){
   try{
@@ -183,18 +232,21 @@ function open(target){
   if(e.target===el('slug'))auto=false;
   if(auto&&e.target===el('name-en'))el('slug').value=slugify(read('name-en'));
   if(e.target===el('type'))setFamily(read('type'),'classic');
+  if(e.target===el('compact'))placeVolume();
+  const prop=e.target.closest('.prop');
+  if(prop)showBrief(prop);
   changed();
  };
  function compose(){
-  const slug=read('slug'),pair=k=>paired(read(k+'-en'),read(k+'-zh'));
+  const slug=read('slug');
   if(!d&&get(slug))throw Error(tr('This link already exists. Choose another or edit the existing entry.','链接名已使用。请更换名称或直接编辑已有条目。'));
-  const next={...old,fields:{},sources:[],signs:{}};
+  const next={...old,fields:{},briefs:{...old.briefs},sources:[],signs:{}};
   for(const k of signKeys){
    const v=read('sign-'+k);
    if(v!=='unlisted')next.signs[k]=v;
   }
   for(const k of ['name','summary','metric'])next[k]=pair(k);
-  for(const k of ['type','family','year','authors','symmetry','keywords','status','dim','fits','spaceTex','formula','ric','end','mode'])next[k]=read(k);
+  for(const k of ['type','family','year','authors','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
   for(const k of ['compact','kahler','gradient'])next[k]=triVal(read(k));
   if(next.type==='shrinking'){
    if(next.status==='candidate')next.family='pending';
@@ -206,41 +258,48 @@ function open(target){
    if(/^\d+$/.test(dim))next.fits=dim;
    else if(/^n(≥|>=)\d+$/.test(dim))next.fits=dim.match(/\d+$/)[0]+'+';
    else if(/^2m,m(≥|>=)\d+$/.test(dim))next.fits=(2*Number(dim.match(/\d+$/)[0]))+'+even';
-   else throw Error(tr('For variable dimensions set the dimension filter under Search filters.','一般维数请在“检索标签与发表状态”里补充维数规则。'))
+   else throw Error(tr('For variable dimensions set the dimension filter under Geometry.','一般维数请在“几何”里补充维数筛选规则。'))
   }
-  if(!next.fits&&d&&d.dim!==next.dim)throw Error(tr('Update the dimension filter as well.','改动维数后请在检索标签中一并更新维数筛选规则。'));
+  if(!next.fits&&d&&d.dim!==next.dim)throw Error(tr('Update the dimension filter as well.','改动维数后请在几何栏一并更新维数筛选规则。'));
   const lookup={};
   for(let i=0;i<citations;i++){
    const url=urlFor(read('url'+i)),label=read('label'+i)||url;
    if(!label)continue;
    lookup[i+1]=next.sources.push({label,url});
   }
-  for(const k of Object.keys(terms)){
-   const val=pair(k),refs=read('cite-'+k);
-   if(!val[0]&&!refs)continue;
-   if(!val[0])throw Error(t(terms[k])+tr(' needs text.','缺少陈述。'));
+  for(const {keys} of sections)for(const k of keys){
+   const val=pair(k),refs=read('cite-'+k),brief=shortResult(k);
+   if(!equal(brief,labels[k]))next.briefs[k]=brief;
+   if(!val[0]&&!refs&&!next.briefs[k])continue;
+   if(!val[0])throw Error(t(terms[k])+tr(' needs a statement.','缺少陈述。'));
    next.fields[k]=[...val,refs?refs.split(/[\s,，]+/).map(x=>lookup[x]):[]];
   }
   validate(slug,next);
   const change={};
   for(const [k,x] of Object.entries(next)){
+   if(typeof x==='string'&&typeof old[k]==='string'&&old[k].trim()===x)continue;
+   if(k==='signs'&&signKeys.every(name=>(old.signs[name]||'unlisted')===(x[name]||'unlisted')))continue;
    if(equal(old[k],x))continue;
-   if(k==='fields'){
+   if(k==='fields'||k==='briefs'){
     const delta={};
-    for(const name of Object.keys(terms))if(!equal(old.fields[name],x[name]))delta[name]=x[name]??null;
-    if(Object.keys(delta).length)change.fields=delta
+    for(const name of Object.keys(terms))if(!equal(old[k][name],x[name]))delta[name]=x[name]??null;
+    if(Object.keys(delta).length)change[k]=delta;
    }else change[k]=x;
   }
   return {next,payload:{schema:1,slug,base,change}};
  }
  function preview(b){
+  const layout=handbook(b);
   $('article').innerHTML=`<h2>${textMath(t(b.name))}</h2>
   <p>${kindName(b.type)} · ${t(groupsOf(b.type)[b.family])} · ${math(b.spaceTex)} · ${math(dimension(b))}</p>
   <p class="note">${esc([b.authors,b.year].filter(Boolean).join(' · '))}</p>
-  <p>${textMath(t(b.summary))}</p><p>${textMath(t(b.metric))}</p><div class="eq">${b.formula?math(b.formula,true):''}</div>
-  <p>${[t(ricLabels[b.ric]),...Object.entries(b.signs).map(([k,v])=>t(signNames[k])+' '+t(scales[k][v]))].join(' · ')}</p>
-  ${Object.entries(b.fields).map(([k,x])=>`<p><strong>${t(terms[k])}</strong> &ensp;${textMath(t(x))} ${x[2].map(i=>'['+i+']').join(' ')}</p>`).join('')}
-  <ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol>`;
+  <p>${textMath(t(b.summary))}</p>
+  <div class="handbook"><h2>${esc(layout.find(s=>s.id==='geometry').title)}</h2>
+  <p>${[b.compact==null?'':b.compact?tr('Compact','紧致'):tr('Noncompact','非紧致'),b.gradient?tr('Gradient','梯度'):tr('General vector field','一般向量场'),b.kahler==null?'':b.kahler?'Kähler':tr('Non-Kähler','非 Kähler'),textMath(b.symmetry)].filter(Boolean).join(' · ')}</p>
+  ${t(b.metric)?`<p>${textMath(t(b.metric))}</p>`:''}${b.formula?`<div class="eq">${math(b.formula,true)}</div>`:''}
+  ${previewSections(b,d)}
+  <h2>${esc(layout.find(s=>s.id==='sources').title)}</h2>
+  <ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol></div>`;
  }
  function act(task){
   $('check').textContent='';$('publish').replaceChildren();

@@ -13,6 +13,12 @@ Search by name, geometry or author. Select up to three entries to compare. Numbe
 - [Index conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/index)
 - [A toric threefold](https://wqlie.github.io/ricci-soliton-atlas/#fano/MM-2.35)
 
+## Reading an entry
+
+The [FIK entry](https://wqlie.github.io/ricci-soliton-atlas/#fik/section-spectrum) illustrates the ten sections. The contents list links only to sections with data. Select a result marked + for the full statement and its sources, or select **Expand all**. Selecting the property name opens a link to that result. Existing property links such as [the FIK Morse index](https://wqlie.github.io/ricci-soliton-atlas/#fik/index) still work.
+
+**Stability** contains the Morse index. **Deformations and Rigidity** contains nullity and integrability. Where available, unreduced counts have their own rows. A missing row carries no mathematical conclusion. See the [conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/index) for the choice of slice.
+
 ## Curvature and limits
 
 Each catalogue page separates Ricci, sectional and scalar curvature from the operator on real two-forms. Scalar ranges are distinguished from bounds. PIC, PIC1 and PIC2 each have a separate label. Conditions depending on a dimension or parameter are explained in the entry. The editor accepts bilingual formulas, qualifications and references for each field.
@@ -28,7 +34,7 @@ A spatial tangent cone, a backward tangent flow and a forward initial cone invol
 
 1. Open the [bilingual editor](https://wqlie.github.io/ricci-soliton-atlas/#admin). Select an existing entry or start a new one. The footer of each entry also has an edit link. The toric numerical tables are generated separately.
 2. Supply the name, type, family, link name, real dimension, manifold, short description and a source. One language suffices. Use dollar signs for inline mathematics and plain LaTeX in formula boxes. For a family use a dimension rule such as `4+`, `4+even` or `4,6`. Optional property fields accept comma-separated source numbers.
-3. Preview the result. Drafts are stored locally in the browser. Use **Review on GitHub** when ready. For long entries paste the prepared JSON if the GitHub editor is blank.
+3. Open any property’s **Short result** to enter a bilingual summary. The detailed statement and source numbers belong to the same property. If you edit the statement, review the summary. An unchanged old summary is cleared to prevent a mismatch. Preview the result. Drafts are stored locally in the browser. Use **Review on GitHub** when ready. For long entries paste the prepared JSON if the GitHub editor is blank.
 4. Verify the file and select **Commit changes** on GitHub. The site uses the existing repository permissions. It never asks for a token. GitHub Pages republishes after the change reaches main. Refresh the atlas after deployment.
 
 The editor creates one JSON file per revision under `_data/atlas/`. Jekyll combines these files into `changes.json` on each deployment. No manual HTML or JavaScript edits are needed for catalogue entries. A change must name the revision it edits. If two people edit an entry from the same revision, only the first in chronological order is applied. Reload the published record and reapply any conflicting edits. Check the [Pages workflow](https://github.com/WQLie/ricci-soliton-atlas/actions) if the change is missing.
@@ -66,5 +72,5 @@ Open `index.html` in a browser. It includes a snapshot of the entries available 
 - `node verify.cjs` reconstructs all 8,635 polytopes from the normals and checks the tabulated data with an order-40 calculation. To split the work, run `node verify.cjs i 4` for each integer i from 0 through 3.
 - `node toric.js` evaluates the original independent surface integrations.
 - `shrink.js`, `solitons.js` and `properties.js` hold the initial bilingual entries. `models.js` and the three `census-*.js` files contain the extended catalogue. `registry.js` joins them and supplies deformation data. `steady-add.js`, `steady-more.js`, `expanding-add.js` and `expanding-more.js` contain the extended steady and expanding lists. `flow-limits.js` and `curvature.js` add curvature data, spatial limits, measured limits and the conventions used in the editor.
-- `polytope.js`, `invariants.js`, `calculator.js` and `toric.js` contain numerical routines. `atlas.js` handles navigation, filtering, comparisons, numerical displays and export. `figures.js` draws the illustrations.
+- `polytope.js`, `invariants.js`, `calculator.js` and `toric.js` contain numerical routines. `briefs.js` supplies short answers and the supplementary rows for unreduced counts and infinitesimal rigidity. `atlas.js` handles navigation, filtering, comparisons, numerical displays and export. `figures.js` draws the illustrations.
 - `katex.min.js`, `katex.css` and `KATEX-LICENSE.txt` provide the local math renderer and license.
