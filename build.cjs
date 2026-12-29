@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n').trim();
 const css=['katex.css','calculator.css','atlas.css'].map(read).join('\n');
-const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','atlas.js']
+const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','atlas.js']
   .map(f=>'\n/* '+f+' */\n'+read(f).replace(/<\/script/gi,'<\\/script')).join('\n;\n');
 const license=read('KATEX-LICENSE.txt');
 const html=`<!doctype html>
@@ -28,6 +28,7 @@ ${css}
 <div id="notice" role="status"></div>
 <script>
 window.ATLAS_DATA=[];
+window.ATLAS_FACTS=[];
 ${js}
 </script>
 </body>
@@ -35,4 +36,5 @@ ${js}
 `;
 if(html.includes('\uFFFD')) throw Error('Invalid UTF-8 in site files');
 fs.writeFileSync(path.join(__dirname,'index.html'),html,'utf8');
+
 

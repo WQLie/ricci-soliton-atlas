@@ -134,3 +134,69 @@ tbody td{min-width:220px}
 }
 @media(max-width:370px){nav{font-size:13px}.head h2{font-size:18px}.item>span{font-size:13px}}
 @media print{.bar,nav,footer,.pick,.breadcrumb,.back,.comparebar,.head span:last-child{display:none}a{color:black;text-decoration:none}.group,.facts,.eq,.calc{break-inside:avoid}}
+
+/* The catalogue stays compact. Longer mathematical statements live in the
+   entry and can be addressed with #slug/property or compared side by side. */
+.contents,.also{margin:19px 0;font-size:16px}
+.research>div{display:grid;grid-template-columns:172px minmax(0,1fr);gap:14px;margin:13px 0;scroll-margin-top:20px}
+.research dt{font-size:17px;font-weight:bold}
+.research dt a{color:#232323;text-decoration:none}
+.research dt a:hover{color:#164689;text-decoration:underline}
+.research dd,.scroll td{overflow-wrap:anywhere}
+.research .katex,.proof .katex,.scroll .katex{font-size:1.04em}
+.katex{white-space:normal}
+.katex .base{max-width:100%}
+.research dd{overflow-x:auto;line-height:1.54;padding-bottom:2px}
+.research dd>.katex{display:inline}
+.citations{font-size:.86em;white-space:nowrap}
+.citations a{text-decoration:none}
+.citations a:hover{text-decoration:underline}
+.proof{margin:13px 0 16px 186px;font-size:17px}
+.proof summary{cursor:pointer;color:#164689}
+.proof p{margin:9px 0}
+#density-live{white-space:pre-wrap}
+#coeffs{display:flex;gap:17px;flex-wrap:wrap}
+#coeffs select{padding:1px 4px}
+.comparebar{gap:14px;justify-content:start;flex-wrap:wrap}
+.comparebar select{font-size:16px;max-width:100%}
+.comparison .note{margin:14px 0 0}
+.comparison .scroll{max-height:78vh;isolation:isolate}
+.comparison table{border-collapse:separate;border-spacing:0}
+.comparison thead th{position:sticky;top:0;z-index:3;background:white;box-shadow:0 1px #aaa}
+.comparison table th{line-height:1.3}
+.comparison tbody td{max-width:340px}
+.comparison td .katex{white-space:normal}
+.comparison td .katex-html{overflow-wrap:normal}
+.comparison thead th:first-child{z-index:4}
+.comparison table td a{text-decoration:none}
+.comparison table td a:hover{text-decoration:underline}
+.examples{margin:35px auto}
+.examples li{margin:14px 0}
+#filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+#filters select{min-width:0;width:100%;padding:2px 4px}
+#filters button{justify-self:start}
+@media(max-width:850px){
+ #filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .research>div{grid-template-columns:145px minmax(0,1fr)}
+ .proof{margin-left:159px}
+}
+@media(max-width:650px){
+ .research>div{display:block;margin:13px 0}
+ .research dt{margin:0 0 3px}
+ .proof{margin-left:0}
+ .proof .eq{font-size:15px}
+ .contents,.also{font-size:15px}
+ .comparebar select{min-width:0;font-size:15px}
+ .comparebar label{max-width:100%}
+ .scroll tbody td{min-width:202px}
+ .scroll thead th:not(:first-child){min-width:202px}
+ .scroll tbody th{font-size:13px}
+ .scroll thead th:first-child{z-index:4}
+ .comparison .scroll{max-height:74vh}
+}
+@media print{
+ .comparison .scroll{max-height:none;overflow:visible}
+ .proof,.research>div{break-inside:avoid}
+ .contents,.also{display:none}
+}
+
