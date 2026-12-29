@@ -406,3 +406,8 @@ footer p{flex-basis:100%}
  .handbook .chapter{break-after:avoid}
  .answer::details-content{display:block;content-visibility:visible}
 }
+.ode{margin:1.25rem 0;min-width:0}
+.ode h3,.ode>summary{font-size:1.04em;font-weight:600;margin:0 0 .55rem}
+.ode .note{margin:1em 0 .25em;line-height:1.55}
+.ode .note strong{color:inherit}
+.ode>summary{cursor:pointer}

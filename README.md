@@ -64,6 +64,18 @@ The rows of $A$ are primitive inward normals of the anticanonical polytope $P=\{
 
 Each packed row of `fano.js` consists of an ID, indices into the common list of normals, degree, Euler characteristic, KE flag, density, maximum scalar curvature, weighted mean scalar curvature, extreme Ricci eigenvalues at fixed points, even Betti numbers and a nullity lower bound where supplied. Values are rounded for the table. Each detail page recomputes from the normals at orders 55 and 72. The barycentre residual and order difference are diagnostics, not rigorous error bounds. JSON export is available both for a filtered table and for individual entries.
 
+## Curvature from the ODE
+
+[Browse the entries with ODE calculations](https://wqlie.github.io/ricci-soliton-atlas/#atlas?topic=odeSystem) or [compare three radial profiles](https://wqlie.github.io/ricci-soliton-atlas/#compare/fik,koiso-cao,cao-steady/ode). Some entries describe entire families or quotients. Individual records specify the normalizations and the scope of their results.
+
+In the Curvature section the Literature row identifies inputs from the cited papers. Atlas derivation gives calculations in the displayed convention, including independent rederivations of known facts. This label makes no claim of priority. An estimate at an end, an exact range at a point and an extremum over the whole manifold have different meanings. In particular the extreme eigenvectors of the real curvature operator need not be simple two-forms.
+
+Use the ODE subsection under Curvature in the editor to enter the same fields. The bilingual records in the ode-*.js modules are registered by ode.js. The checks below use Python with SymPy and mpmath. They check identities, asymptotic coefficients and selected parameter values independently of the text. Global sign and remainder arguments are given in the entries.
+
+- `python check-radial.py` covers rotational solitons, surfaces and the Ramos example.
+- `python check-kahler.py` tests tensor contractions, the curvature operator, FIK shrinkers, Cao profiles and the Koiso–Cao crossing.
+- `python check-profiles.py` tests the explicit steady and Schwarzschild metrics, warped product traces and further Kähler bundle profiles.
+
 ## Local use and verification
 
 Open `index.html` in a browser. It includes a snapshot of the entries available at build time, scripts and KaTeX 0.16.22 with embedded fonts. External references need internet access. No package installation is required.

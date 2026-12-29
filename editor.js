@@ -162,7 +162,10 @@ function open(target){
  <p class="note">${tr('One language is enough. Use $…$ for inline formulas. Add references in the last section and cite them by number.','中英文任选一种填写，行内公式用 $…$ 包围。请在末栏添加文献，在各项下填写文献序号。')}</p>
  <p class="note">${tr('A short result appears above the expandable statement. When you revise a statement, update the short result too or it will be cleared.','简短结论显示在可展开的陈述上方。修改陈述后请一并更新简短结论，未更新的旧结论会自动清除。')}</p>
  ${sections.map(({id,title,keys})=>`<details id="ed-section-${id}" class="block"${!d&&id==='geometry'?' open':''}>
- <summary>${esc(title)}</summary>${before[id]||''}${keys.map(property).join('')}</details>`).join('')}
+ <summary>${esc(title)}</summary>${before[id]||''}${keys.filter(k=>!AtlasODE.keys.includes(k)).map(property).join('')}
+ ${id==='curvature'?`<details class="ode" id="ed-ode"><summary>${tr('Curvature from the ODE','由 ODE 计算曲率')}</summary>
+ <p class="note">${tr('Give the published inputs and references in Literature. Use the remaining fields for the atlas calculation. Include the scale and distinguish exact bounds from approximations.','把已有结论及文献序号填在“文献已有”中。其余各栏为本站推导，请注明尺度，区分精确界与近似值。')}</p>
+ ${AtlasODE.keys.map(property).join('')}</details>`:''}</details>`).join('')}
  <div class="submit"><div class="actions">
  <button type="button" id="publish-link" class="primary">${tr('Review on GitHub','前往 GitHub 确认')}</button>
  <button type="submit">${tr('Preview','预览')}</button>

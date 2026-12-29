@@ -74,7 +74,7 @@ const values=(id,k)=>window.ShrinkerValues.values(id,k)||data.find(o=>o.id===id)
 const textMath=s=>s.split('$').map((v,i)=>i%2?math(v):esc(v)).join('');
 // A common order for the catalogue, the editor, deep links and comparisons.
 const terms={
- ...extraTerms,
+ ...extraTerms,...AtlasODE.terms,
  infinity:['Asymptotic model','无穷远几何'], volume:['Volume growth','体积增长'],
  entropy:['Entropy and density','熵与密度'],density:['Gaussian density','高斯密度'],weightedVolume:['Weighted volume','加权体积'],
  spectrum:['Spectral data','谱数据'],functionSpectrum:['Function spectrum','函数谱'],tensorSpectrum:['Tensor spectrum','张量谱'],gap:['Spectral gap','谱隙'],
@@ -87,7 +87,7 @@ const terms={
 function handbook(d){
  return [
   ['geometry',tr('Geometry','几何'),[]],
-  ['curvature',tr('Curvature','曲率'),curvKeys],
+  ['curvature',tr('Curvature','曲率'),[...curvKeys,...AtlasODE.keys]],
   ['asymptotics',tr('Asymptotic Geometry','渐近几何'),['infinity','cone',...decayKeys,'volume']],
   ['limits',tr('Tangent Flows','无穷远切流'),flowKeys],
   ['entropy',tr('Entropy','熵'),['entropy','density','weightedVolume']],
@@ -235,9 +235,16 @@ function propertySections(d,r,preview=false){
  for(const sec of handbook(d)){
   const {id,keys}=sec;
   if(id==='sources'||id==='geometry')continue;
-  let body=fieldRows(d,r,keys.filter(k=>k!=='volume'||!d.compact),preview),extra='';
+  let body=fieldRows(d,r,keys.filter(k=>!AtlasODE.keys.includes(k)&&(k!=='volume'||!d.compact)),preview),extra='';
   if(id==='curvature'){
    extra=notes('curvature');
+   const source=fieldRows(d,r,['odeSource'],preview);
+   const calculation=fieldRows(d,r,AtlasODE.keys.filter(k=>k!=='odeSource'),preview);
+   if(source||calculation){
+    body+=`<div class="ode"><h3>${tr('Curvature from the ODE','由 ODE 计算曲率')}</h3>${source}`;
+    if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong> · ${tr('Recomputed from the metric or equations above. No claim of priority.','由上述度量或方程复算，不主张首创。')}</p>${calculation}`;
+    body+='</div>';
+   }
    if(!preview){
     body+=weightedAverage(d);
     if(Calculator.has(d.slug)||labSlugs.includes(d.slug))body+=`<details class="proof tool" id="field-calculator"><summary>${tr('Interactive calculations','交互计算')}</summary><div id="compute"></div></details>`;
@@ -389,6 +396,7 @@ function directory(){
  <div class="resources"><h2>${tr('Tables and references','数据与文献')}</h2>
  <ul><li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a> <span>${tr('8,635 isomorphism classes in complex dimensions 2–6','复维数 2–6，共 8,635 个同构类')}</span></li>
  <li><a href="#notes/curvature">${tr('Curvature conditions','曲率条件')}</a> <span>${tr('Signs, scalar ranges and isotropic curvature','曲率符号、标量曲率值域与迷向曲率')}</span></li>
+ <li><a href="#atlas?topic=odeSystem">${tr('Curvature from the ODE','由 ODE 计算曲率')}</a> <span>${tr('Eigenvalues, ranges and expansions','特征值、值域与渐近展开')}</span></li>
  <li><a href="#notes/limits">${tr('Limits at infinity','无穷远极限')}</a> <span>${tr('Metric cones, tangent flows and 𝔽-limits','度量锥、切流与 𝔽 极限')}</span></li>
  <li><a href="#notes/index">${tr('Morse index, nullity and integrability','Morse 指标、零度与可积性')}</a> <span>${tr('Definitions and examples','定义与例子')}</span></li>
  <li><a href="#notes/scope">${tr('Scope and sources','收录范围与来源')}</a> <span>${tr('Classification results and references','分类结果与参考文献')}</span></li></ul></div>`;
@@ -411,7 +419,7 @@ function catalogue(){
  ${signKeys.map(k=>options(k,t(signNames[k]),(k.startsWith('pic')?[[ 'atleast',tr('Weak or strict','满足弱条件（含严格）')]]:[]).concat(choices(scales[k])))).join('')}
  ${options('end',tr('Geometry at infinity','无穷远几何'),choices(endLabels))}
  ${options('mode',tr('Stability result','稳定性结论'),choices(stabilityLabels))}
- ${options('topic',tr('Recorded property','已有性质'),handbook().flatMap(s=>s.keys.map(k=>[k,t(terms[k])])))}
+ ${options('topic',tr('Recorded property','已有性质'),handbook().flatMap(s=>s.keys.map(k=>[k,(AtlasODE.keys.includes(k)?'ODE · ':'')+t(terms[k])])))}
  ${options('calc',tr('Interactive calculation','交互计算'),[['1',tr('Available','可计算')]])}
  <button data-op="reset">${tr('Reset all','全部重置')}</button></div>
  <div id="results"></div><div id="tray"></div>`;
@@ -535,6 +543,7 @@ function comparison(){
  const parts=handbook(),keysOf=id=>parts.find(s=>s.id===id).keys;
  const topics={
   all:[tr('All properties','全部性质'),parts.flatMap(s=>s.keys)],
+  ode:[tr('Curvature from the ODE','由 ODE 计算曲率'),AtlasODE.keys],
   curvature:[tr('Curvature','曲率'),[...curvKeys,...decayKeys]],
   asymptotics:[tr('Asymptotic Geometry','渐近几何'),keysOf('asymptotics')],
   limits:[tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限'),['cone',...flowKeys]],
@@ -548,7 +557,7 @@ function comparison(){
  const keys=topics[current][1].filter(key=>rows.some(d=>facts(d).fields[key]));
  const head=current==='all'?metrics:current==='asymptotics'?metrics.filter((_,i)=>[2,6,8].includes(i)):current==='entropy'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('\\Theta')||name===math('\\nu')):current==='curvature'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('R_{\\max}')||name===math('\\langle R\\rangle_f')):metrics.filter((_,i)=>i===0||i===2||i===6);
  const flags=current==='all'||current==='curvature'?['ric',...signKeys].filter(k=>rows.some(d=>tagValue(d,k)!=='unlisted')).map(k=>[tagName(k),d=>tagText(d,k)]):[];
- const fields=[...head,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):t(terms[key]),d=>statement(d,key,true)])];
+ const fields=[...head,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):((AtlasODE.keys.includes(key)&&key!=='odeSource')?tr('Atlas derivation · ','本站推导 · '):'')+t(terms[key]),d=>statement(d,key,true)])];
  const preset=(ids,label)=>`<a href="#compare/${ids}">${label}</a>`;
  $('#main').innerHTML=`<div class="comparison">${back()}<h1>${compare()}</h1>
  <div class="comparebar">${rows.length<3?`<label><select id="add" aria-label="${tr('Add a soliton','添加孤立子')}"><option value="">＋ ${tr('Add a soliton','添加孤立子')}</option>${data.filter(d=>!chosen.includes(d.slug)).map(d=>`<option value="${d.slug}">${esc(shortTitle(d))}</option>`).join('')}</select></label>`:''}
