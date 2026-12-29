@@ -2,8 +2,10 @@
 // Run node build.cjs after editing data, styles or computations.
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n').trim();
+const changes=path.join(__dirname,'_data','atlas');
+const snapshot=Object.fromEntries((fs.existsSync(changes)?fs.readdirSync(changes):[]).filter(f=>f.endsWith('.json')).sort().map(f=>[f.slice(0,-5),JSON.parse(read(path.join('_data','atlas',f)))]));
 const css=['katex.css','calculator.css','atlas.css'].map(read).join('\n');
-const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','models.js','census-compact.js','census-open.js','census-real.js','registry.js','polytope.js','fano.js','atlas.js']
+const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','models.js','census-compact.js','census-open.js','census-real.js','registry.js','steady-add.js','expanding-add.js','polytope.js','fano.js','editor.js','atlas.js']
   .map(f=>'\n/* '+f+' */\n'+read(f).replace(/<\/script/gi,'<\\/script')).join('\n;\n');
 const license=read('KATEX-LICENSE.txt');
 const html=`<!doctype html>
@@ -30,6 +32,7 @@ ${css}
 window.ATLAS_DATA=[];
 window.ATLAS_FACTS=[];
 window.CENSUS=[];
+window.ATLAS_SNAPSHOT=${JSON.stringify(snapshot).replaceAll('<','\\u003c')};
 ${js}
 </script>
 </body>
@@ -37,5 +40,6 @@ ${js}
 `;
 if(html.includes('\uFFFD')) throw Error('Invalid UTF-8 in site files');
 fs.writeFileSync(path.join(__dirname,'index.html'),html,'utf8');
+
 
 

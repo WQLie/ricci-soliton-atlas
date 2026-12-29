@@ -1,0 +1,266 @@
+// GitHub holds the authoritative record. Only published data can change the public site.
+window.makeEditor=function({data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
+const $=id=>document.getElementById(id), languages=['en','zh'], seq={}, reserved=['atlas','notes','admin','compare','fano','compute','undefined','constructor'];
+const forbidden=s=>!/^([a-z0-9]+-)*[a-z0-9]+$/.test(s)||s.length>90||reserved.includes(s);
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const paired=(a,b)=>[a||b,b||a];
+const safeRef=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
+function extract(d){
+ if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',fields:{},sources:[]};
+ const r=record.get(d.id);
+ return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,fields:r.fields,sources:r.sources};
+}
+function validate(slug,b){
+ const check=(v,a,z)=>{if(!v)throw Error(tr(a,z))};
+ check(!forbidden(slug),'Choose a unique link name using lowercase letters, numbers and hyphens.','链接名需为小写字母、数字和连字符组成的唯一名称。');
+ check(types.slice(1).includes(b.type)&&Object.hasOwn(groupsOf(b.type),b.family),'Choose a family.','请选择构造族。');
+ check(Object.hasOwn(ricLabels,b.ric)&&Object.hasOwn(endLabels,b.end)&&Object.hasOwn(stabilityLabels,b.mode),'Check the property filters.','请检查性质分类。');
+ check(b.name[0]&&b.dim&&b.spaceTex&&b.summary[0],'Supply a name, real dimension, manifold and short description.','请填写名称、实维数、流形与简介。');
+ check(!b.fits||/^[1-9]\d*(?:(?:,[1-9]\d*)*|\+(?:even|odd|four|4|3mod4)?)$/.test(b.fits),'Use a dimension rule such as 4, 4,6 or 4+even.','筛选维数可填 4、4,6 或 4+even 等。');
+ check(b.sources.length,'Please add a reference.','请添加一条参考文献。');
+ for(const s of b.sources)check(s.label&&safeRef(s.url),'Check each reference title and HTTP(S) URL.','请检查每条文献的标题和 HTTP(S) 链接。');
+ const inline=(str,label)=>{
+  try{if(str.split('$').length%2!==1)throw Error(tr('Unpaired dollar signs','美元符号未配对'));textMath(str)}catch(e){throw Error(label+' · '+e.message)}
+ };
+ const formula=(str,label)=>{try{if(str)math(str)}catch(e){throw Error(label+' · '+e.message)}};
+ for(const key of ['name','summary','metric'])for(const x of b[key])inline(x,({name:tr('Name','名称'),summary:tr('Description','简介'),metric:tr('Metric','度量')})[key]);
+ inline(b.symmetry,tr('Symmetry','对称群'));
+ for(const [key,x] of Object.entries(b.fields)){
+  check(Object.hasOwn(terms,key),'Invalid property','性质无效');
+  for(const y of x.slice(0,2))inline(y,t(terms[key]));
+  check(x[2].every(n=>Number.isInteger(n)&&n>=1&&n<=b.sources.length),'Check citations in '+terms[key][0],'请核对“'+terms[key][1]+'”的文献序号。');
+ }
+ formula(b.formula,tr('Formula','公式'));formula(b.spaceTex,tr('Manifold','流形'));formula(dimension(b),tr('Dimension','维数'));formula(b.avr,'AVR');
+ return b;
+}
+// Each revision contains a delta against the immediately preceding version.
+// A stale revision is skipped rather than silently overwriting a concurrent edit.
+function apply(log){
+ if(!log)return 0;
+ let n=0;
+ for(const key of Object.keys(log).sort()){
+  try{
+   const {schema,slug,base,change}=log[key],d=get(slug);
+   if(schema!==1||forbidden(slug)||base!==(seq[slug]||(d?'original':'new')))throw Error('Conflicting revision');
+   const b=extract(d);
+   for(const [k,v] of Object.entries(change)){
+    if(!Object.hasOwn(b,k))throw Error('Unrecognized attribute');
+    if(k==='fields'){
+     b.fields={...b.fields};
+     for(const [field,item] of Object.entries(v)){
+      if(!Object.hasOwn(terms,field))throw Error('Unrecognized field');
+      if(item==null)delete b.fields[field];else b.fields[field]=item;
+     }
+    }else b[k]=v;
+   }
+   validate(slug,b);
+   const {fields,sources,ric,mode,end,...main}=b;
+   const id=d?.id||'web-'+slug;
+   const entry={refs:[],...d,...main,slug,id,space:b.spaceTex,group:b.type==='shrinking'?b.family:b.type};
+   if(d)Object.assign(d,entry);else data.push(entry);
+   const updated={id,fields,sources,ric,mode,end};
+   if(d)Object.assign(record.get(id),updated);else{record.set(id,updated);window.ATLAS_FACTS.push(updated)}
+   seq[slug]=key;n++;
+  }catch(e){console.warn('Skipped atlas revision',key,e)}
+ }
+ return n;
+}
+const choices=obj=>Object.entries(obj).map(([k,l])=>[k,t(l)]);
+const option=(k,l,v)=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`;
+const select=(k,l,v,opts)=>`<label>${l}<select id="ed-${k}" name="${k}">${opts.map(([x,y])=>option(x,y,v)).join('')}</select></label>`;
+const inp=(k,l,v='',sample='',attr='')=>`<label>${l}<input name="${k}" placeholder="${esc(sample)}" value="${esc(v)}" ${attr}></label>`;
+const area=(k,l,v='',sample='',code=false)=>`<label>${l}<textarea rows="2" name="${k}" class="${code?'code':''}" placeholder="${esc(sample)}">${esc(v)}</textarea></label>`;
+const line=(k,label,val=['',''],small=false)=>`<div class="pair">${languages.map((lang,i)=>(small?inp:area)(k+'-'+lang,label+' · '+(i?'中文':'English'),val[i]||'')).join('')}</div>`;
+const block=(title,body)=>`<details class="block"><summary>${title}</summary>${body}</details>`;
+const tri=v=>v==null?'any':v?'yes':'no';
+const yesNo=[['yes',['Yes','是']],['no',['No','否']],['any',['Varies / unspecified','依参数或未注明']]];
+const triVal=v=>v==='any'?null:v==='yes';
+const refRow=(i,r={})=>`<div class="sourceRow"><span>[${i+1}]</span>${inp('label'+i,tr('Citation','文献标题'),r.label||'',tr('Authors, title, theorem','作者、题目、定理编号'))}${inp('url'+i,tr('Link or arXiv ID','链接或 arXiv 编号'),r.url||'','0908.2006')}</div>`;
+const urlFor=x=>/^(?:arxiv:\s*)?(?:\d{4}\.\d{4,5}|[a-z-]+\/\d{7})(?:v\d+)?$/i.test(x)?'https://arxiv.org/abs/'+x.replace(/^arxiv:\s*/i,''):/^10\.\d{4,9}\/.+/.test(x)?'https://doi.org/'+x:x;
+const slugify=x=>x.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,85).replace(/-$/,'');
+function open(target){
+ const d=get(target),old=extract(d),key='ars-edit-v1-'+(d?.slug||'new'),base=seq[d?.slug]||(d?'original':'new');
+ let cached;
+ try{cached=JSON.parse(localStorage.getItem(key));}catch{}
+ const restored=cached?.base===base&&(!cached.slug||d||!get(cached.slug));
+ const draft=restored?cached:null;
+ const b=old;
+ const editorLang=tr('Entry editor','录入后台');
+ const choiceYesNo=yesNo.map(([v,x])=>[v,t(x)]);
+ const simple=(k,l,p,attr)=>inp(k,l,b[k],p,attr);
+ const dims=tr('Real dimension','实维数');
+ const property=(k)=>`<div class="prop">${line(k,t(terms[k]),b.fields[k])}${inp('cite-'+k,tr('References for this property','本项文献序号'),b.fields[k]?.[2]?.join(', ')||'','1, 2')}</div>`;
+ const extra=(name,keys)=>block(name,keys.map(property).join(''));
+ const fam=type=>choices(groupsOf(type));
+ let citations=Math.max(b.sources.length,draft?.n||0,1);
+ $('main').innerHTML=`<article class="editor"><h1>${editorLang}</h1>
+ <p class="note intro">${tr('Drafts stay in this browser. Changes appear on the public site after a repository writer confirms the commit on GitHub.','草稿保存在当前浏览器。拥有仓库写入权限的人在 GitHub 确认提交后，修改才会公开。')}</p>
+ <div class="load">
+ <input type="search" id="lookup" placeholder="${tr('Find an entry to edit','查找已有条目')}" aria-label="${tr('Find an entry','查找条目')}">
+ <select id="entrypick" aria-label="${tr('Choose an entry','选择条目')}"></select>
+ ${d?`<a href="#admin">${tr('New entry','新增条目')}</a><a href="#${d.slug}">${tr('View entry','查看原条目')}</a>`:''}</div>
+ <form id="catalogue-editor" autocomplete="off">
+ <h2>${d?tr('Edit','编辑')+' · '+esc(shortTitle(d)):tr('New entry','新增条目')}</h2>
+ <p class="note">${tr('One language is enough. If a translation is missing, both views use the supplied text. Use $…$ for inline formulas.','中英文任选一种填写。未译部分在两种语言下使用同一原文。行内公式用 $…$ 包围。')}</p>
+ ${line('name',tr('Name','名称'),b.name,true)}
+ <div class="editgrid">
+ ${select('type',tr('Type','类型'),b.type,types.slice(1).map(x=>[x,kindName(x)]))}
+ ${select('family',tr('Family','构造族'),b.family,fam(b.type))}
+ ${simple('dim',dims,'4')}
+ ${simple('spaceTex',tr('Manifold · LaTeX','流形 · LaTeX'),'\\mathbb{R}^4','class="code"')}
+ ${select('compact',tr('Compact','紧致'),tri(b.compact),choiceYesNo)}
+ ${select('kahler','Kähler',tri(b.kahler),choiceYesNo)}
+ ${simple('authors',tr('Authors','构造者'),'')}
+ ${simple('year',tr('Year','年份'),'')}
+ ${select('gradient',tr('Soliton field','向量场'),tri(b.gradient),[['yes',tr('Gradient','梯度')],['no',tr('General vector field','一般向量场')]])}
+ ${inp('slug',tr('Link name','链接名'),d?.slug||'',tr('From the English name','由英文名生成，也可手填'),d?'readonly':'')}
+ </div>
+ ${line('summary',tr('Short description','简介'),b.summary)}
+ <h2>${tr('References','参考文献')}</h2><div id="ed-sources">${Array.from({length:citations},(_,i)=>refRow(i,b.sources[i])).join('')}</div>
+ <div class="actions"><button type="button" id="add-source">${tr('Add reference','添加文献')}</button><span class="note">${tr('Clear both boxes to omit a reference.','清空该行两栏即可移除文献。')}</span></div>
+ <h2>${tr('Geometric data','几何数据')}</h2>
+ ${block(tr('Metric, potential and symmetry','度量、势函数与对称性'),line('metric',tr('Description','说明'),b.metric)+area('formula',tr('Displayed formula · LaTeX without $','独立公式 · LaTeX，无需美元符号'),b.formula,'g=\\dots',true)+simple('symmetry',tr('Symmetry','对称性'),'SO(3)'))}
+ ${extra(tr('Curvature','曲率'),['scalar','ricci','sectional'])}
+ ${extra(tr('Asymptotics, volume and entropy','渐近几何、体积与熵'),['infinity','volume','entropy'])}
+ ${extra(tr('Spectrum, stability and rigidity','谱、稳定性与刚性'),['spectrum','stability','rigidity','use'])}
+ ${extra(tr('Morse index, nullity and integrability','Morse 指标、零度与可积性'),['index','nullity','integrability'])}
+ ${block(tr('Search filters and publication status','检索标签与发表状态'),`<div class="editgrid">
+ ${select('ric',tr('Ricci sign','Ricci 符号'),b.ric,choices(ricLabels))}
+ ${select('end',tr('End','无穷远几何'),b.end,choices(endLabels))}
+ ${select('mode',tr('Stability','稳定性'),b.mode,choices(stabilityLabels))}
+ ${select('status',tr('Status','状态'),b.status,[['',tr('Standard entry','一般条目')],['preprint',tr('Preprint','预印本')],['candidate',tr('Candidate','待核验')]])}
+ ${simple('fits',tr('Dimension filter','维数筛选规则'),'4,6 / 4+ / 4+even')}
+ ${simple('keywords',tr('Keywords','关键词'),'')}
+ </div>`)}
+ <div class="submit"><div class="actions">
+ <button type="button" id="publish-link" class="primary">${tr('Review on GitHub','前往 GitHub 确认')}</button>
+ <button type="submit">${tr('Preview','预览')}</button>
+ <button type="button" id="save">${tr('Save draft','保存草稿')}</button>
+ <button type="button" id="extra">${tr('Export JSON','导出 JSON')}</button>
+ <button type="button" id="discard">${tr('Discard draft','放弃草稿')}</button></div>
+ <div id="local" role="status">${restored?tr('Draft restored.','已恢复本机草稿。'):''}</div>
+ <div id="check" role="alert" class="error"></div><div id="publish"></div></div>
+ </form><section id="article" class="prose"></section></article>`;
+
+ const form=$('catalogue-editor'),el=k=>form.elements.namedItem(k),read=k=>el(k).value.trim();
+ const setFamily=(ty,k)=>{el('family').innerHTML=fam(ty).map(([x,y])=>option(x,y,k)).join('')};
+ function list(){
+  const q=$('lookup').value.toLowerCase();
+  $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
+  if(q)$('entrypick').selectedIndex=0;
+ }
+ list();$('lookup').oninput=list;
+ $('entrypick').onchange=e=>location.hash='admin'+(e.target.value?'/'+e.target.value:'');
+ if(d)el('type').disabled=true;
+ if(draft){
+  if(!d)setFamily(draft.values.type,draft.values.family);
+  for(const [k,v] of Object.entries(draft.values))if(el(k))el(k).value=v;
+ }
+ let auto=!d&&(!read('slug')||read('slug')===slugify(read('name-en')));
+ function save(){
+  try{
+   const values=Object.fromEntries([...form.elements].filter(x=>x.name).map(x=>[x.name,x.value]));
+   localStorage.setItem(key,JSON.stringify({base,values,n:citations,slug:values.slug}));
+   $('local').textContent=tr('Saved in this browser.','草稿已保存到当前浏览器。');
+  }catch{$('local').textContent=tr('Storage unavailable. Export a copy before leaving.','当前浏览器无法保存草稿。离开前请导出副本。')}
+ }
+ function changed(){
+  $('publish').replaceChildren();$('article').replaceChildren();$('check').textContent='';save()
+ }
+ $('add-source').onclick=()=>{$('ed-sources').insertAdjacentHTML('beforeend',refRow(citations++));changed()};
+ $('save').onclick=save;
+ $('discard').onclick=()=>{
+  if(!confirm(tr('Discard local edits to this entry?','放弃此条目的本机草稿？')))return;
+  try{localStorage.removeItem(key)}catch{}
+  open(target)
+ };
+ form.oninput=e=>{
+  if(e.target===el('slug'))auto=false;
+  if(auto&&e.target===el('name-en'))el('slug').value=slugify(read('name-en'));
+  if(e.target===el('type'))setFamily(read('type'),'classic');
+  changed();
+ };
+ function compose(){
+  const slug=read('slug'),pair=k=>paired(read(k+'-en'),read(k+'-zh'));
+  if(!d&&get(slug))throw Error(tr('This link already exists. Choose another or edit the existing entry.','链接名已使用。请更换名称或直接编辑已有条目。'));
+  const next={...old,fields:{},sources:[]};
+  for(const k of ['name','summary','metric'])next[k]=pair(k);
+  for(const k of ['type','family','year','authors','symmetry','keywords','status','dim','fits','spaceTex','formula','ric','end','mode'])next[k]=read(k);
+  for(const k of ['compact','kahler','gradient'])next[k]=triVal(read(k));
+  if(next.type==='shrinking'){
+   if(next.status==='candidate')next.family='pending';
+   if(next.family==='pending')next.status='candidate';
+  }
+  if(next.compact)next.end='compact';else if(old.compact&&next.end==='compact')next.end='other';
+  if(!next.fits&&!d){
+   const dim=next.dim.replace(/\s/g,'');
+   if(/^\d+$/.test(dim))next.fits=dim;
+   else if(/^n(≥|>=)\d+$/.test(dim))next.fits=dim.match(/\d+$/)[0]+'+';
+   else if(/^2m,m(≥|>=)\d+$/.test(dim))next.fits=(2*Number(dim.match(/\d+$/)[0]))+'+even';
+   else throw Error(tr('For variable dimensions set the dimension filter under Search filters.','一般维数请在“检索标签与发表状态”里补充维数规则。'))
+  }
+  if(!next.fits&&d&&d.dim!==next.dim)throw Error(tr('Update the dimension filter as well.','改动维数后请在检索标签中一并更新维数筛选规则。'));
+  const lookup={};
+  for(let i=0;i<citations;i++){
+   const url=urlFor(read('url'+i)),label=read('label'+i)||url;
+   if(!label)continue;
+   lookup[i+1]=next.sources.push({label,url});
+  }
+  for(const k of Object.keys(terms)){
+   const val=pair(k),refs=read('cite-'+k);
+   if(!val[0]&&!refs)continue;
+   if(!val[0])throw Error(t(terms[k])+tr(' needs text.','缺少陈述。'));
+   next.fields[k]=[...val,refs?refs.split(/[\s,，]+/).map(x=>lookup[x]):[]];
+  }
+  validate(slug,next);
+  const change={};
+  for(const [k,x] of Object.entries(next)){
+   if(equal(old[k],x))continue;
+   if(k==='fields'){
+    const delta={};
+    for(const name of Object.keys(terms))if(!equal(old.fields[name],x[name]))delta[name]=x[name]??null;
+    if(Object.keys(delta).length)change.fields=delta
+   }else change[k]=x;
+  }
+  return {next,payload:{schema:1,slug,base,change}};
+ }
+ function preview(b){
+  $('article').innerHTML=`<h2>${textMath(t(b.name))}</h2>
+  <p>${kindName(b.type)} · ${t(groupsOf(b.type)[b.family])} · ${math(b.spaceTex)} · ${math(dimension(b))}</p>
+  <p class="note">${esc([b.authors,b.year].filter(Boolean).join(' · '))}</p>
+  <p>${textMath(t(b.summary))}</p><p>${textMath(t(b.metric))}</p><div class="eq">${b.formula?math(b.formula,true):''}</div>
+  ${Object.entries(b.fields).map(([k,x])=>`<p><strong>${t(terms[k])}</strong> &ensp;${textMath(t(x))} ${x[2].map(i=>'['+i+']').join(' ')}</p>`).join('')}
+  <ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol>`;
+ }
+ function act(task){
+  $('check').textContent='';$('publish').replaceChildren();
+  try{
+   const {next,payload}=compose();preview(next);
+   if(task==='preview'){$('article').scrollIntoView({block:'start'});return}
+   if(!Object.keys(payload.change).length)throw Error(tr('No changes to publish.','没有可发布的更改。'));
+   const file='r'+new Date().toISOString().replace(/\D/g,'')+'-'+payload.slug+'.json';
+   if(task==='json'){exportFile(file,payload);return}
+   const path='_data/atlas/'+file;
+   const prefix=repo+'/new/main?filename='+encodeURIComponent(path),value=JSON.stringify(payload);
+   const full=prefix+'&value='+encodeURIComponent(value),fits=full.length<7500;
+   const dest=fits?full:prefix;
+   $('publish').innerHTML=`<p>${fits?tr('Check the prefilled JSON, then choose “Commit changes” on GitHub.','请在 GitHub 核对预填内容，点击 Commit changes 确认提交。'):tr('This entry is long. Paste the copied JSON into the GitHub editor and choose “Commit changes”.','此条较长。请在 GitHub 编辑区粘贴已复制的 JSON，再点击 Commit changes 确认提交。')}</p>
+   <p><a href="${esc(dest)}" target="_blank" rel="noopener noreferrer">${tr('Reopen GitHub','重新打开 GitHub')}</a> · <button type="button" id="copy">${tr('Copy JSON','复制 JSON')}</button> · <a href="#${payload.slug}">${tr('Entry after deployment','发布后的条目')}</a></p>
+   <details class="proof"><summary>${tr('If the editor is blank, paste this text','如编辑区为空，粘贴以下内容')}</summary><p class="note">${path}</p><textarea readonly class="code" rows="5" id="jsonbody">${esc(value)}</textarea></details>
+   <div id="copy-state" role="status"></div>`;
+   const copy=async()=>{
+    try{await navigator.clipboard.writeText(value);$('copy-state').textContent=tr('JSON copied.','已复制 JSON。')}
+    catch{$('jsonbody').parentElement.open=true;$('jsonbody').select();$('copy-state').textContent=tr('Copy the selected text and paste it in GitHub.','请手动复制选中文字并粘贴至 GitHub。')}
+   };
+   $('copy').onclick=copy;
+   if(!fits)copy();
+   window.open(dest,'_blank','noopener,noreferrer');
+  }catch(e){$('check').textContent=e.message;$('check').scrollIntoView({block:'center'})}
+ }
+ form.onsubmit=e=>{e.preventDefault();act('preview')};
+ $('publish-link').onclick=()=>act('publish');
+ $('extra').onclick=()=>act('json');
+}
+return {open,apply};
+};
+

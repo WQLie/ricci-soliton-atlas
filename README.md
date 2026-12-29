@@ -4,7 +4,7 @@
 
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-The bilingual catalogue has 86 shrinker entries and six steady or expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. The scope is smooth complete gradient solitons. The count of entries is not a count of isometry classes.
+The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 86 shrinker, 35 steady and 46 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
 
 Search by name, geometry or author. Select up to three entries to compare. Numbered references belong to the individual entry or column. A missing value means no result is supplied here. It does not imply a vanishing invariant or an open problem.
 
@@ -13,9 +13,18 @@ Search by name, geometry or author. Select up to three entries to compare. Numbe
 - [Index conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/index)
 - [A toric threefold](https://wqlie.github.io/ricci-soliton-atlas/#fano/MM-2.35)
 
+## Entry editor
+
+1. Open the [bilingual editor](https://wqlie.github.io/ricci-soliton-atlas/#admin). Select an existing entry or start a new one. The footer of each entry also has an edit link. The toric numerical tables are generated separately.
+2. Supply the name, type, family, link name, real dimension, manifold, short description and a source. One language suffices. Use dollar signs for inline mathematics and plain LaTeX in formula boxes. For a family use a dimension rule such as `4+`, `4+even` or `4,6`. Optional property fields accept comma-separated source numbers.
+3. Preview the result. Drafts are stored locally in the browser. Use **Review on GitHub** when ready. For long entries paste the prepared JSON if the GitHub editor is blank.
+4. Verify the file and select **Commit changes** on GitHub. The site uses the existing repository permissions. It never asks for a token. GitHub Pages republishes after the change reaches main. Refresh the atlas after deployment.
+
+The editor creates one JSON file per revision under `_data/atlas/`. Jekyll combines these files into `changes.json` on each deployment. No manual HTML or JavaScript edits are needed for catalogue entries. A change must name the revision it edits. If two people edit an entry from the same revision, only the first in chronological order is applied. Reload the published record and reapply any conflicting edits. Check the [Pages workflow](https://github.com/WQLie/ricci-soliton-atlas/actions) if the change is missing.
+
 ## Scientific conventions
 
-The equation is $\mathrm{Ric}+\nabla^2 f=\lambda g$ with $\lambda=1/2,0,-1/2$ for shrinking, steady and expanding solitons. Each steady model specifies its scale. The main catalogue uses real dimensions, the toric tables use complex dimensions.
+We use $\mathrm{Ric}+\frac12\mathcal{L}_Xg=\lambda g$. For $X=\nabla f$ this is $\mathrm{Ric}+\nabla^2 f=\lambda g$ with $\lambda=1/2,0,-1/2$ for shrinking, steady and expanding solitons. Each steady model specifies its scale. The main catalogue uses real dimensions, the toric tables use complex dimensions.
 
 For shrinkers the default index counts positive directions for $\Delta_f+2\mathrm{Rm}$ on symmetric tensors satisfying $\mathrm{div}_f h=0$ and weighted orthogonality to Ricci. Nullity counts the kernel on that slice. Full tensor counts, test-space lower bounds, integrability obstructions and nonlinear stability are distinct. In the noncompact case read the domain and hypotheses in the entry.
 
@@ -40,12 +49,11 @@ Each packed row of `fano.js` consists of an ID, indices into the common list of 
 
 ## Local use and verification
 
-Open `index.html` in a browser. It includes all data, scripts and KaTeX 0.16.22 with embedded fonts. External references need internet access. No package installation is required.
+Open `index.html` in a browser. It includes a snapshot of the entries available at build time, scripts and KaTeX 0.16.22 with embedded fonts. External references need internet access. No package installation is required.
 
 - `node build.cjs` regenerates the self-contained page. Commit it alongside source changes.
 - `node verify.cjs` reconstructs all 8,635 polytopes from the normals and checks the tabulated data with an order-40 calculation. To split the work, run `node verify.cjs i 4` for each integer i from 0 through 3.
 - `node toric.js` evaluates the original independent surface integrations.
-- `shrink.js`, `solitons.js` and `properties.js` hold the initial bilingual entries. `models.js` and the three `census-*.js` files contain the extended catalogue. `registry.js` joins them and supplies deformation data.
+- `shrink.js`, `solitons.js` and `properties.js` hold the initial bilingual entries. `models.js` and the three `census-*.js` files contain the extended catalogue. `registry.js` joins them and supplies deformation data. `steady-add.js` and `expanding-add.js` contain the extended steady and expanding lists.
 - `polytope.js`, `invariants.js`, `calculator.js` and `toric.js` contain numerical routines. `atlas.js` handles navigation, filtering, comparisons, numerical displays and export. `figures.js` draws the illustrations.
 - `katex.min.js`, `katex.css` and `KATEX-LICENSE.txt` provide the local math renderer and license.
-
