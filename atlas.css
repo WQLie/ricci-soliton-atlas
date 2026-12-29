@@ -346,3 +346,14 @@ footer p{flex-basis:100%}
  .editor .actions{gap:10px 14px}
 }
 
+
+/* Property labels also link to the relevant subset of the catalogue. */
+.reader .how{font-size:.64em;font-weight:400;margin-left:.6em}
+.research .sign{color:#15447a;text-underline-offset:3px;text-decoration:underline;text-decoration-color:#b2c4d8;white-space:normal}
+.research .muted{font-size: .9em;color:#656565}
+.research.curvature>div{margin:11px 0}
+#filters label{min-width:0}
+#filters select{max-width:100%;text-overflow:ellipsis}
+#field-limits,#field-asymptotics,#field-curvature{scroll-margin-top:18px}
+.editor .block .editgrid{margin-top:14px}
+@media(max-width:540px){.reader .how{display:inline-block;margin-left:4px}.reader #field-limits{font-size:21px}.editor .editgrid label{min-width:0}.editor .editgrid select{max-width:100%}}

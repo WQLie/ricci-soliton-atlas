@@ -13,7 +13,9 @@ const get=slug=>data.find(d=>d.slug===slug);
 const math=(s,b=false)=>katex.renderToString(s,{displayMode:b,throwOnError:true});
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);
-const empty=()=>({group:'',gradient:'',topic:'',list:false,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
+const empty=()=>({...Object.fromEntries(signKeys.map(k=>[k,''])),group:'',gradient:'',topic:'',list:false,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
+const {curvKeys,decayKeys,flowKeys,signKeys,scales,signValue,signNames,extraTerms}=window.Curvature;
+const endKeys=['infinity','cone',...decayKeys,...flowKeys,'volume','entropy'];
 let f=empty(), lastScroll=0, lastPage='', timer;
 
 const icon=k=>({open:'',arrow:'',back:'',plus:'',close:'×',down:'',filter:''})[k]||'';
@@ -33,7 +35,7 @@ function button(op,name,ico,more=''){
 function options(key,lab,pairs){
  return `<label>${lab}<select data-filter="${key}"><option value="">${tr('Any','不限')}</option>${pairs.map(([v,l])=>`<option value="${v}" ${f[key]===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
 }
-function filterCount(){return ['gradient','topic','dim','kahler','compact','calc','ric','end','mode'].filter(k=>f[k]).length;}
+function filterCount(){return [...signKeys,'gradient','topic','dim','kahler','compact','calc','ric','end','mode'].filter(k=>f[k]).length;}
 const compact=d=>d.compact==null?tr('Varies','依参数而定'):d.compact?tr('Compact','紧致'):tr('Noncompact','非紧');
 const yesno=v=>v?tr('Yes','是'):tr('No','否');
 const kahler=d=>d.kahler==null?tr('Varies with parameters','依参数而定'):yesno(d.kahler);
@@ -50,6 +52,7 @@ const sections={
  expanding:['Expanding Ricci solitons','膨胀型 Ricci 孤立子']
 };
 function fits(d,n){
+ if(d.slug==='free-two-step')return n>=6&&Number.isInteger((Math.sqrt(8*n+1)-1)/2);
  if(d.slug==='pasquier-bn'){for(let m=3;m*(m+3)<=n;m++)if(m*(m+3)===n)return true;return false}
  if(d.slug==='pasquier-cn'){for(let k=2;k*(k+3)<=n;k++){const m=(n/k+3*k-3)/4;if(Number.isInteger(m)&&m>=k)return true}return false}
  if(!d.fits)return d.dim==='4'||d.dim==='2'? d.dim==n : d.dim.includes('2m')? n>=4&&n%2===0:n>=+d.dim.slice(-1);
@@ -71,12 +74,12 @@ const values=(id,k)=>window.ShrinkerValues.values(id,k)||data.find(o=>o.id===id)
 const textMath=s=>s.split('$').map((v,i)=>i%2?math(v):esc(v)).join('');
 const terms={
  index:['Morse index','Morse 指标'],nullity:['Nullity','零度'],integrability:['Integrability','无穷小变形的可积性'],
-  scalar:['Scalar curvature','标量曲率'], ricci:['Ricci tensor','Ricci 张量'], sectional:['Sectional curvature','截面曲率'],
+  ...extraTerms,
   infinity:['Asymptotic geometry','无穷远几何'], volume:['Volume growth','体积增长'], entropy:['Density and entropy','中心密度与熵'],
   spectrum:['Spectrum','谱'], stability:['Stability','稳定性'], rigidity:['Rigidity and uniqueness','刚性与唯一性'],use:['Application','研究应用']
 };
 const endLabels={flat:['Euclidean','欧氏空间'],cone:['Asymptotically conical','渐近锥'],cylinder:['Cylindrical without rescaling','不缩放的圆柱极限'],other:['Other asymptotics','其他渐近行为'],compact:['Compact','紧致']};
-const ricLabels={negative:['Negative definite','负定'],nonpositive:['Nonpositive with kernel','非正且有核'],positive:['Positive definite','正定'],nonnegative:['Semidefinite with kernel','非负且有核'],mixed:['Both signs at a point','同一点有正负特征值'],flat:['Identically zero','恒为零'],other:['Parameter dependent','依赖参数'],unlisted:['Global sign not recorded','未收录全局符号']};
+const ricLabels={negative:['Negative definite','负定'],nonpositive:['Nonpositive with kernel','非正且有核'],positive:['Positive definite','正定'],nonnegative:['Nonnegative with kernel','非负且有核'],semipositive:['Nonnegative','非负'],mixed:['Both signs at a point','同一点有正负特征值'],flat:['Identically zero','恒为零'],other:['Parameter dependent','依赖参数'],unlisted:['Global sign not recorded','未收录全局符号']};
 const stabilityLabels={unlisted:['No overall label','未标注整体结论'],strict:['Strict linear stability','严格线性稳定'],linear:['Linear stability','线性稳定'],unstable:['Linear instability','线性不稳定'],dynamic:['Dynamical convergence','动力学收敛'],partial:['Individual modes','部分模态']};
 function tags(d){
  // A single metric can satisfy several conclusions for different perturbations.
@@ -135,6 +138,29 @@ function statement(d,key,inline=false){
 }
 function geometry(d,keys){
  return `<dl class="research">${keys.filter(key=>facts(d).fields[key]).map(key=>`<div id="field-${key}"><dt><a href="#${d.slug}/${key}" title="${tr('Link to this property','此性质的链接')}">${titleFor(d,key)}</a></dt><dd>${statement(d,key)}</dd></div>`).join('')}</dl>`;
+}
+const tagName=k=>k==='ric'?tr('Ricci sign','Ricci 符号'):t(signNames[k]);
+const tagValue=(d,k)=>k==='ric'?facts(d).ric:signValue(facts(d),k);
+const tagText=(d,k)=>t((k==='ric'?ricLabels:scales[k])[tagValue(d,k)]);
+const missing=()=>`<p class="note">${tr('No specific result recorded.','暂未收录专门结论。')}</p>`;
+function curvatureRows(d){
+ const r=facts(d);
+ const fields=curvKeys.filter(k=>r.fields[k]||['ricci','scalar','range','sectional','operator','pic'].includes(k));
+ const status=k=>{
+   const v=tagValue(d,k);
+   if(v==='unlisted')return '';
+   return `<a class="sign" href="#atlas?${k}=${v}" title="${tr('Find entries with this label','查找同类条目')}">${tagText(d,k)}</a>`;
+ };
+ return `<dl class="research curvature">${fields.map(k=>{
+   const flags=k==='pic'?['pic','pic1','pic2'].filter(p=>tagValue(d,p)!=='unlisted').map(p=>t(signNames[p])+' '+status(p)).join(' · '):k==='ricci'?status('ric'):k==='range'?status('precision'):signKeys.includes(k)?status(k):'';
+   const v=r.fields[k]?statement(d,k):'';
+   return `<div id="field-${k}"><dt><a href="#${d.slug}/${k}">${t(terms[k])}</a></dt><dd>${flags}${v&&flags?(k==='pic'?'<br>':' &ensp;'):''}${v}${v||flags?'':`<span class="muted">${tr('Not recorded','未收录')}</span>`}</dd></div>`;
+ }).join('')}</dl>`;
+}
+function limitsRows(d){
+ const r=facts(d);
+ const blank=d.type==='expanding'?tr('The canonical expanding flow starts at a finite time. A backward tangent at minus infinity is inapplicable for this flow.','标准膨胀流的起始时刻有限，故不适用负无穷时刻的切流。'):tr('No backward tangent flow recorded.','暂未收录无穷远切流。');
+ return `<dl class="research">${flowKeys.filter(k=>r.fields[k]||k==='tangent'||k==='flim').map(k=>`<div id="field-${k}"><dt><a href="#${d.slug}/${k}">${t(terms[k])}</a></dt><dd>${r.fields[k]?statement(d,k):k==='tangent'?blank:tr('No measured limit recorded for this model.','暂未收录该模型的带测度流极限。')}</dd></div>`).join('')}</dl>`;
 }
 const related={
  SH01:['gaussian-expander','round-cylinder'], SH02:['gaussian-shrinker','bryant'],SH03:['wang-zhu','page'], SH04:['koiso-cao','clw','li-two-point-blowup'],
@@ -223,14 +249,14 @@ const families={
  asymmetric:['Other constructions','其他构造']
 };
 const familyOf=d=>d.type==='shrinking'?d.group:d.family||({ST01:'rotational',ST02:'rotational',ST03:'kahler',EX01:'classic',EX02:'rotational',EX03:'kahler'}[d.id]||'asymmetric');
-const groupsOf=type=>type==='shrinking'?Object.fromEntries(Object.entries(sections).filter(([k])=>!['steady','expanding'].includes(k))):type==='steady'?{...families,asymmetric:['Flying wings and lower symmetry','飞翼与低对称构造']}:families;
+const groupsOf=type=>type==='shrinking'?Object.fromEntries(Object.entries(sections).filter(([k])=>!['steady','expanding'].includes(k))):type==='steady'?{...families,ricciflat:['Ricci-flat metrics','Ricci 平坦度量'],asymmetric:['Flying wings and lower symmetry','飞翼与低对称构造']}:families;
 const familyName=d=>t(groupsOf(d.type)[familyOf(d)]);
 const classLink=(type,fam)=>'#atlas/'+type+(fam?'/'+fam:'');
 const modelLink=d=>classLink(d.type,familyOf(d));
 const shortTitle=d=>t(d.name).replaceAll('$','');
 const crumbs=d=>`<span class="path"><a href="#atlas">${catalog()}</a> / <a href="#atlas/${d.type}">${kindName(d.type)}</a> / <a href="${modelLink(d)}">${familyName(d)}</a></span>`;
 let directoryURL='#atlas', returnedFrom='', resultList=[];
-const filterKeys=['type','q','group','dim','compact','kahler','gradient','calc','ric','end','mode','topic'];
+const filterKeys=['type','q','group','dim','compact','kahler','gradient','calc','ric','end','mode','topic',...signKeys];
 function encodeSearch(){
  let path=f.type==='all'?'#atlas':classLink(f.type,f.group);
  let q=new URLSearchParams();
@@ -259,6 +285,8 @@ function directory(){
  }).join('')}</div>
  <div class="resources"><h2>${tr('Tables and references','数据与文献')}</h2>
  <ul><li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a> <span>${tr('8,635 isomorphism classes in complex dimensions 2–6','复维数 2–6，共 8,635 个同构类')}</span></li>
+ <li><a href="#notes/curvature">${tr('Curvature conditions','曲率条件')}</a> <span>${tr('Signs, scalar ranges and isotropic curvature','曲率符号、标量曲率值域与迷向曲率')}</span></li>
+ <li><a href="#notes/limits">${tr('Limits at infinity','无穷远极限')}</a> <span>${tr('Metric cones, tangent flows and 𝔽-limits','度量锥、切流与 𝔽 极限')}</span></li>
  <li><a href="#notes/index">${tr('Morse index, nullity and integrability','Morse 指标、零度与可积性')}</a> <span>${tr('Definitions and examples','定义与例子')}</span></li>
  <li><a href="#notes/scope">${tr('Scope and sources','收录范围与来源')}</a> <span>${tr('Classification results and references','分类结果与参考文献')}</span></li></ul></div>`;
 }
@@ -277,6 +305,7 @@ function catalogue(){
  ${options('kahler','Kähler',[true,false,null].map(v=>[String(v),kahler({kahler:v})]))}
  ${options('gradient',tr('Soliton field','孤立子向量场'),[['yes',tr('Gradient','梯度')],['no',tr('General vector field','一般向量场')]])}
  ${options('ric',tr('Ricci curvature','Ricci 曲率'),choices(ricLabels))}
+ ${signKeys.map(k=>options(k,t(signNames[k]),(k.startsWith('pic')?[[ 'atleast',tr('Weak or strict','满足弱条件（含严格）')]]:[]).concat(choices(scales[k])))).join('')}
  ${options('end',tr('Geometry at infinity','无穷远几何'),choices(endLabels))}
  ${options('mode',tr('Stability result','稳定性结论'),choices(stabilityLabels))}
  ${options('topic',tr('Recorded property','已有性质'),choices(terms))}
@@ -315,8 +344,8 @@ function results(replace=false){
  const parts=f.q.trim().split(/\s+/).map(norm);
  const rows=data.filter(d=>(f.type==='all'||d.type===f.type)&&(!f.group||familyOf(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
    (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic))&&
-   (!f.ric||facts(d).ric===f.ric)&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
-   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
+   signKeys.every(k=>!f[k]||signValue(facts(d),k)===f[k]||(k.startsWith('pic')&&f[k]==='atleast'&&['weak','strict'].includes(signValue(facts(d),k))))&&(!f.ric||facts(d).ric===f.ric||(f.ric==='semipositive'&&['positive','nonnegative','flat'].includes(facts(d).ric)))&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
+   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
  if(f.q.trim()){
   const priority=d=>Number(!norm([d.slug,...d.name].join(' ')).includes(norm(f.q)));
   rows.sort((a,b)=>priority(a)-priority(b));
@@ -355,7 +384,7 @@ function detail(d){
  const set=resultList.includes(d)?resultList:data.filter(x=>x.type===d.type&&familyOf(x)===familyOf(d));
  const next=set[set.indexOf(d)+1],prev=set[set.indexOf(d)-1],picture=/^(SH0[1-6]|ST0[1-3]|EX0[1-3])$/.test(d.id);
  const hasFields=keys=>keys.some(k=>facts(d).fields[k]);
- const geo=hasFields(['scalar','ricci','sectional']),vol=hasFields(['infinity','volume','entropy']),def=d.type==='shrinking'||hasFields(['spectrum','stability','rigidity','use','integrability','nullity','index']);
+ const def=d.type==='shrinking'||hasFields(['spectrum','stability','rigidity','use','integrability','nullity','index']);
  const backList=resultList.includes(d)&&directoryURL!=='#atlas'?`<a href="${esc(directoryURL)}">${tr('Back to results','返回检索结果')}</a>`:crumbs(d);
  $('#main').innerHTML=`<div class="reader">
  <div class="breadcrumb">${backList}${pick(d,true)}</div>
@@ -365,13 +394,16 @@ function detail(d){
  ${picture?`<figure><canvas id="drawing" aria-hidden="true"></canvas><figcaption>${caption(d)}</figcaption></figure>`:''}</section>
  <dl class="facts">${properties().map(([k,v])=>`<div><dt>${k}</dt><dd>${v(d)}</dd></div>`).join('')}</dl>
  <section class="text">
- <p class="contents">${[['metric',tr('Metric','度量')],['curvature',tr('Curvature','曲率')],['growth',tr('Volume','体积')],['deformations',d.type==='shrinking'?tr('Index & deformations','指标与变形'):tr('Stability & rigidity','稳定性与刚性')],['sources',tr('References','文献')]].filter(([k])=>k==='curvature'?geo:k==='growth'?vol:k==='deformations'?def:true).map(([id,lab])=>`<a href="#${d.slug}/${id}">${lab}</a>`).join(' &nbsp; · &nbsp; ')}</p>
+ <p class="contents">${[['metric',tr('Metric','度量')],['curvature',tr('Curvature','曲率')],['asymptotics',tr('Asymptotics','渐近性质')],['limits',tr('Flow limits','流极限')],['growth',tr('Volume','体积')],['deformations',d.type==='shrinking'?tr('Index & deformations','指标与变形'):tr('Stability & rigidity','稳定性与刚性')],['sources',tr('References','文献')]].filter(([k])=>k==='asymptotics'?(!d.compact||hasFields(['infinity','cone',...decayKeys])):k==='growth'?hasFields(['volume','entropy']):k==='deformations'?def:true).map(([id,lab])=>`<a href="#${d.slug}/${id}">${lab}</a>`).join(' &nbsp; · &nbsp; ')}</p>
  <h2 id="field-metric">${d.gradient===false?tr('Metric and vector field','度量与向量场'):tr('Metric and potential','度量与势函数')}</h2>
  <p>${textMath(t(d.metric))}</p>${d.formula?`<div class="eq">${math(d.formula,true)}</div>`:''}
- <h2 ${geo?'':'hidden'} id="field-curvature">${tr('Curvature','曲率')}</h2>
- ${geometry(d,['scalar','ricci','sectional'])||'<p>'+tr('No model-specific bounds recorded.','暂无该模型的专门估计。')+'</p>'}
- <h2 ${vol?'':'hidden'} id="field-growth">${d.compact?tr('Volume and entropy','体积与熵'):tr('Geometry at infinity and volume','无穷远几何与体积')}</h2>
- ${geometry(d,['infinity','volume','entropy'])}
+ <h2 id="field-curvature">${tr('Curvature','曲率')} <a class="how" href="#notes/curvature">${tr('Conventions','约定')}</a></h2>
+ ${curvatureRows(d)}
+ ${!d.compact||hasFields(['infinity','cone',...decayKeys])?`<h2 id="field-asymptotics">${tr("Asymptotic geometry","渐近性质")}</h2>${geometry(d,["infinity","cone",...decayKeys])}${hasFields(["infinity","cone",...decayKeys])?"":missing()}`:''}
+ <h2 id="field-limits">${tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限')} <a class="how" href="#notes/limits">${tr('Conventions','约定')}</a></h2>
+ ${limitsRows(d)}
+ <h2 ${hasFields(['volume','entropy'])?'':'hidden'} id="field-growth">${tr('Volume and entropy','体积与熵')}</h2>
+ ${geometry(d,['volume','entropy'])}
  ${densityNote(d)}
  ${weightedAverage(d)}
  <div id="compute"></div>
@@ -411,22 +443,26 @@ function comparison(){
    }
  }
  const topics={
-  all:[tr('All properties','全部性质'),['scalar','ricci','sectional','infinity','volume','entropy','spectrum','stability','index','nullity','integrability','rigidity','use']],
-  curvature:[tr('Curvature','曲率'),['scalar','ricci','sectional']],
-  asymptotics:[tr('Geometry at infinity','无穷远几何'),['infinity','volume','entropy']],
+  all:[tr('All properties','全部性质'),[...curvKeys,...endKeys,'spectrum','stability','index','nullity','integrability','rigidity','use']],
+  curvature:[tr('Curvature','曲率'),[...curvKeys,...decayKeys]],
+  asymptotics:[tr('Geometry at infinity','无穷远几何'),endKeys],
+  limits:[tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限'),['cone',...flowKeys]],
   deformation:[tr('Index and nullity','指标与零度'),['index','nullity','integrability','rigidity']],
   stability:[tr('Spectrum and stability','谱与稳定性'),['spectrum','stability','index','nullity','integrability','rigidity','use']]
  };
  const current=Object.hasOwn(topics,compareTopic)?compareTopic:'all';
  const keys=topics[current][1].filter(key=>rows.some(d=>facts(d).fields[key]));
  const head=current==='all'?metrics:current==='asymptotics'?metrics.filter(([name],i)=>[2,6,8].includes(i)||name===math('\\Theta')||name===math('\\nu')):current==='curvature'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('R_{\\max}')||name===math('\\langle R\\rangle_f')):metrics.filter((_,i)=>i===0||i===2||i===6);
- const fields=[...head,...keys.map(key=>[key==='volume'?tr('Volume','体积'):t(terms[key]),d=>statement(d,key,true)])];
+ const flags=current==='all'||current==='curvature'?['ric',...signKeys].filter(k=>rows.some(d=>tagValue(d,k)!=='unlisted')).map(k=>[tagName(k),d=>tagText(d,k)]):[];
+ const fields=[...head,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):t(terms[key]),d=>statement(d,key,true)])];
  const preset=(ids,label)=>`<a href="#compare/${ids}">${label}</a>`;
  $('#main').innerHTML=`<div class="comparison">${back()}<h1>${compare()}</h1>
  <div class="comparebar">${rows.length<3?`<label><select id="add" aria-label="${tr('Add a soliton','添加孤立子')}"><option value="">＋ ${tr('Add a soliton','添加孤立子')}</option>${data.filter(d=>!chosen.includes(d.slug)).map(d=>`<option value="${d.slug}">${esc(shortTitle(d))}</option>`).join('')}</select></label>`:''}
  ${rows.length?`<select id="topic" aria-label="${tr('Property','性质')}">${Object.entries(topics).map(([v,[label]])=>`<option value="${v}" ${current===v?'selected':''}>${label}</option>`).join('')}</select>${button('clear',tr('Clear','清空'))}`:''}</div>
  ${!rows.length?`<section class="examples"><h2>${tr('Choose up to three solitons','最多可选择三个孤立子')}</h2>
  <ul>
+ <li><a href="#compare/bryant,hamilton-cigar,schafer-k3/limits">Bryant, Hamilton &amp; Schäfer</a> &nbsp;${tr('Which tangent flows can share the same spatial cone?','相同空间切锥可以对应哪些不同切流？')}</li>
+ <li><a href="#compare/koiso-cao,complex-projective,sphere-product/curvature">Koiso–Cao, ℂP² &amp; S² × S²</a> &nbsp;${tr('How do curvature conditions differ among these four-dimensional examples?','这些四维例子的曲率条件有何差异？')}</li>
  <li>${preset('fik,bccd','FIK &amp; BCCD')} &nbsp; ${tr('How do two noncompact Kähler surfaces differ at infinity?','两个非紧 Kähler 曲面在无穷远处有什么区别？')}</li>
  <li>${preset('koiso-cao,wang-zhu','Koiso–Cao &amp; Wang–Zhu')} &nbsp; ${tr('Which curvature averages and entropy values can be computed from the polygon?','从矩多边形能算出哪些曲率平均值和熵？')}</li>
  <li>${preset('hamilton-cigar,bryant,cao-steady','Hamilton, Bryant &amp; Cao')} &nbsp; ${tr('How does volume grow in the three steady models?','三种稳态模型的体积增长有何不同？')}</li>
@@ -455,6 +491,7 @@ function notes(){
  <div class="eq">${math(String.raw`\operatorname{Ric}_g+\nabla^2_g f=\lambda g,\qquad R+\Delta_g f=n\lambda`,true)}</div>
  <p>${tr('The dimension n is real. We use λ = 1/2 for shrinkers, 0 for steady solitons, and −1/2 for expanders. Each steady entry specifies its own scale. The potential is defined up to an additive constant. R is scalar curvature, with R = 2K on a surface.','n 表示实维数。收缩型、稳态、膨胀型分别取 λ = 1/2、0、−1/2。稳态的尺度在各条目中给出。势函数允许相差加法常数。R 为标量曲率，在曲面上 R = 2K。')}</p>
  <p>${tr('Symmetry denotes a group preserving the example. The Kähler column refers to the indicated metric and dimension. For the round cylinders, the sphere factor must be two-dimensional and the Euclidean factor even-dimensional to give a Kähler product.','对称群列出保持该例子的一组对称变换。Kähler 一项针对给定度量与维数。圆柱的球面因子为二维且欧氏因子为偶数维时，乘积度量为 Kähler 度量。')}</p>
+ ${Curvature.notes(tr,math,textMath)}
  <h2>${tr('Volume and density','体积与密度')}</h2>
  <p>${tr('Write V(r) for the volume of a geodesic ball and ωₙ for the volume of the Euclidean unit ball. On a noncompact model we record the asymptotic volume ratio when the limit exists.','V(r) 表示测地球体积，ωₙ 表示欧氏单位球的体积。对非紧例子，在极限存在时列出渐近体积比。')}</p>
  <div class="eq">${math(String.raw`\mathrm{AVR}=\lim_{r\to\infty}\frac{V(r)}{\omega_n r^n}.`,true)}</div>
@@ -566,6 +603,22 @@ function resultsDL(rows){
  return `<dl class="research values">${rows.map(([key,val])=>`<div><dt>${key}</dt><dd>${val}</dd></div>`).join('')}</dl>`
 }
 const fkey=row=>row[0].replaceAll(' ','-');
+function toricPanel(v,fx,slug){
+ const cp=v.rho===1, double=slug==='sphere-product', known=cp||double, n=v.d;
+ const ric=v.ke?math(String.raw`\mathrm{Ric}=g/2`):fx.ricMin < -1e-6?
+ tr('Numerical evidence of mixed Ricci curvature at a fixed point.','不动点数值给出 Ricci 曲率正负兼有的证据。'):
+ tr('The fixed-point data below do not determine the global sign.','下方不动点数据不足以判定全局符号。');
+ const sec=cp?tr('Positive','正'):double?tr('Nonnegative, mixed planes flat','非负，混合平面平坦'):!v.ke?tr('Both signs','正负兼有'):tr('No global sign recorded','未收录全局符号');
+ const op=known?tr('Nonnegative with kernel','非负且有核'):!v.ke?tr('Both signs, with kernel','正负兼有且有核'):tr('Real anti-invariant forms lie in the kernel.','实反不变二形式属于核。');
+ const pic=known?tr('Weak PIC2. Strict PIC fails.','满足弱 PIC2，严格 PIC 不成立。'):!v.ke?tr('Even weak PIC fails by Li–Ni.','由 Li–Ni 定理，弱 PIC 已不成立。'):tr('A unitary frame rules out strict PIC.','酉标架排除严格 PIC。');
+ const range=v.ke?math('R(M)=\\{'+n+'\\}'):math('0<R_{\\min}\\le\\min_v R(v)\\approx'+num(v.rFixedMin,8))+', '+math('R_{\\max}\\approx '+num(v.rMax,8));
+ const detail=v.ke?'':`<p class="note">${tr('The minimum over vertices is an upper bound on the global minimum. Weak PIC would imply nonnegative orthogonal bisectional curvature, forcing this compact shrinker to be Einstein.','顶点最小值仅给出全局最小值的上界。若有弱 PIC，则正交双截曲率非负，迫使该紧收缩子为 Einstein。')} <a href="https://arxiv.org/pdf/1903.02615#page=2">Li–Ni, Thm. 1.2</a></p>`;
+ return `<h2>${tr('Curvature','曲率')} <a class="how" href="#notes/curvature">${methods()}</a></h2>
+ <dl class="research">${[['ricci',ric],['sectional',sec],['operator',op],['range',range],['pic',pic]].map(([k,x])=>`<div><dt>${t(terms[k])}</dt><dd>${x}</dd></div>`).join('')}</dl>${detail}
+ <h2>${tr('Tangent flow at infinity and 𝔽-limit','无穷远切流与 𝔽 极限')}</h2>
+ <p>${tr('The same smooth compact shrinker with its normalized soliton measure. The limit is unique up to isometry.','仍为该光滑紧收缩子，配归一化孤立子测度，在等距意义下唯一。')} <a href="#notes/limits">${tr('Rescaling argument','缩放论证')}</a></p>
+ <h2>${tr('Geometric data and spectrum','几何量与谱')}</h2>`;
+}
 function fanopage(target){
  const row=target?FANO.find(x=>fkey(x)===target):null;
  const comma=n=>n.toLocaleString('en-US'), dims=[...new Set(FANO.map(x=>x[1][0].length))];
@@ -594,6 +647,7 @@ function fanopage(target){
   const link=i=>`<a href="#fano/${fkey(linkKey(i))}">${linkKey(i)[0]}</a>`;
   $('#main').innerHTML=`<article class="reader prose"><div class="breadcrumb"><a href="#fano">${label}</a><button id="raw">JSON</button></div>
   <h1>${id}</h1><p><a href="#${slug}">${displayTitle(get(slug))}</a> · ${v.ke?'Kähler–Einstein':tr('Non-Einstein shrinker','非 Einstein 收缩子')}</p>
+  ${toricPanel(v,tFix,slug)}
   ${resultsDL([[tr('Complex dimension','复维数'),v.d],[tr('Picard rank','Picard 数'),v.rho],[tr('Euler characteristic','Euler 示性数'),v.chi],[tr('Degree','反典范次数')+' D',v.D],[tr('Volume','体积'),num(v.volume,11)],['Θ',num(v.density,11)],['ν',num(v.nu,11)],[tr('Potential vector','势函数系数向量'),'('+v.c.map(x=>Math.abs(x)<1e-12?'0':num(x,10)).join(', ')+')'],[math('R_{\\max}'),num(v.rMax,11)],[tr('Min. R at vertices','顶点处最小 R'),num(v.rFixedMin,11)],[math('\\langle R\\rangle_f'),num(v.meanR,11)],[math('\\langle |\\nabla f|^2\\rangle_f'),num(v.energy,11)],[math('\\langle |\\mathrm{Ric}|^2\\rangle_f'),num(tFix.meanRicNorm2,11)],[math('\\langle |\\nabla^2 f|^2\\rangle_f'),num(tFix.meanHessNorm2,11)],[tr('Smallest Ricci eigenvalue at fixed points','不动点处最小 Ricci 特征值'),num(tFix.ricMin,10)],[tr('Largest Ricci eigenvalue at fixed points','不动点处最大 Ricci 特征值'),num(tFix.ricMax,10)],[tr('Even Betti numbers','偶数阶 Betti 数'),tFix.bettiEven.join(', ')],[tr('Odd Betti numbers','奇数阶 Betti 数'),'0'],[tr('Morse index','Morse 指标'),(exact?'':'≥ ')+(v.rho-1)],[tr('Nullity','零度'),v.ke?(exact?'':'≥ ')+tFix.nullityLower:tr('No exact value recorded','未收录精确值')],[tr('Barycentre residual','重心残差'),v.res.toExponential(2)],[tr('Change at order 72','提至 72 阶的变化'),diff.toExponential(2)]])}
   ${v.ke?`<p class="note">${tr('Killing potentials give','Killing 势函数给出')} ${v.d} + ${tFix.roots} = ${tFix.nullityLower} ${tr('independent reduced zero modes. Here the second term counts Demazure roots. At zero barycentre every root occurs with its negative, so its ray evaluations are 1, −1 and zeros.','个独立的约化零模。第二项是 Demazure 根的个数。重心为零时，根成相反数对出现，因此与射线配对得到 1、−1 和若干个 0。')} <a href="https://arxiv.org/pdf/math/0407491#page=5">Nill</a> · <a href="#positive-einstein/nullity">${methods()}</a></p>`:''}
   <p>${tr('Integrability','无穷小变形的可积性')} · ${exact?`<a href="#${slug}/integrability">${cp?tr('All nonzero essential directions are obstructed','所有非零本质方向都受阻'):tr('Third-order obstruction','三阶障碍')}</a>`:tr('No full kernel test recorded for this entry.','此条未收录对整个核的可积性判定。')}</p>
@@ -746,7 +800,7 @@ document.addEventListener('click',e=>{
  }
  }
 });
-const editor=window.makeEditor({data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
+const editor=window.makeEditor({curvKeys,decayKeys,flowKeys,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
  history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>route());
 function start(){

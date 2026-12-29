@@ -4,7 +4,7 @@
 
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 86 shrinker, 35 steady and 46 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
+The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 86 shrinker, 57 steady and 70 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
 
 Search by name, geometry or author. Select up to three entries to compare. Numbered references belong to the individual entry or column. A missing value means no result is supplied here. It does not imply a vanishing invariant or an open problem.
 
@@ -12,6 +12,17 @@ Search by name, geometry or author. Select up to three entries to compare. Numbe
 - [Projective space and products of spheres](https://wqlie.github.io/ricci-soliton-atlas/#compare/complex-projective,sphere-product/deformation)
 - [Index conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/index)
 - [A toric threefold](https://wqlie.github.io/ricci-soliton-atlas/#fano/MM-2.35)
+
+## Curvature and limits
+
+Each catalogue page separates Ricci, sectional and scalar curvature from the operator on real two-forms. Scalar ranges are distinguished from bounds. PIC, PIC1 and PIC2 each have a separate label. Conditions depending on a dimension or parameter are explained in the entry. The editor accepts bilingual formulas, qualifications and references for each field.
+
+- [Curvature conventions and deductions](https://wqlie.github.io/ricci-soliton-atlas/#notes/curvature)
+- [Geometry and limits at infinity](https://wqlie.github.io/ricci-soliton-atlas/#notes/limits)
+- [Ray cones with different tangent flows](https://wqlie.github.io/ricci-soliton-atlas/#compare/bryant,hamilton-cigar,schafer-k3/limits)
+- [Examples satisfying weak PIC1, including strict cases](https://wqlie.github.io/ricci-soliton-atlas/#atlas?pic1=atleast)
+
+A spatial tangent cone, a backward tangent flow and a forward initial cone involve different limits. The measured-limit field includes conditional identifications and entropy restrictions as well as explicit models. Some are deductions made for this atlas. A search by field indicates that a discussion exists. It makes no assertion about uniqueness.
 
 ## Entry editor
 
@@ -54,6 +65,6 @@ Open `index.html` in a browser. It includes a snapshot of the entries available 
 - `node build.cjs` regenerates the self-contained page. Commit it alongside source changes.
 - `node verify.cjs` reconstructs all 8,635 polytopes from the normals and checks the tabulated data with an order-40 calculation. To split the work, run `node verify.cjs i 4` for each integer i from 0 through 3.
 - `node toric.js` evaluates the original independent surface integrations.
-- `shrink.js`, `solitons.js` and `properties.js` hold the initial bilingual entries. `models.js` and the three `census-*.js` files contain the extended catalogue. `registry.js` joins them and supplies deformation data. `steady-add.js` and `expanding-add.js` contain the extended steady and expanding lists.
+- `shrink.js`, `solitons.js` and `properties.js` hold the initial bilingual entries. `models.js` and the three `census-*.js` files contain the extended catalogue. `registry.js` joins them and supplies deformation data. `steady-add.js`, `steady-more.js`, `expanding-add.js` and `expanding-more.js` contain the extended steady and expanding lists. `flow-limits.js` and `curvature.js` add curvature data, spatial limits, measured limits and the conventions used in the editor.
 - `polytope.js`, `invariants.js`, `calculator.js` and `toric.js` contain numerical routines. `atlas.js` handles navigation, filtering, comparisons, numerical displays and export. `figures.js` draws the illustrations.
 - `katex.min.js`, `katex.css` and `KATEX-LICENSE.txt` provide the local math renderer and license.

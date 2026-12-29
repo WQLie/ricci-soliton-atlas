@@ -1,20 +1,21 @@
 // GitHub holds the authoritative record. Only published data can change the public site.
-window.makeEditor=function({data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
+window.makeEditor=function({curvKeys,decayKeys,flowKeys,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
 const $=id=>document.getElementById(id), languages=['en','zh'], seq={}, reserved=['atlas','notes','admin','compare','fano','compute','undefined','constructor'];
 const forbidden=s=>!/^([a-z0-9]+-)*[a-z0-9]+$/.test(s)||s.length>90||reserved.includes(s);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const paired=(a,b)=>[a||b,b||a];
 const safeRef=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
 function extract(d){
- if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',fields:{},sources:[]};
+ if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},sources:[]};
  const r=record.get(d.id);
- return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,fields:r.fields,sources:r.sources};
+ return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields:r.fields,sources:r.sources};
 }
 function validate(slug,b){
  const check=(v,a,z)=>{if(!v)throw Error(tr(a,z))};
  check(!forbidden(slug),'Choose a unique link name using lowercase letters, numbers and hyphens.','链接名需为小写字母、数字和连字符组成的唯一名称。');
  check(types.slice(1).includes(b.type)&&Object.hasOwn(groupsOf(b.type),b.family),'Choose a family.','请选择构造族。');
  check(Object.hasOwn(ricLabels,b.ric)&&Object.hasOwn(endLabels,b.end)&&Object.hasOwn(stabilityLabels,b.mode),'Check the property filters.','请检查性质分类。');
+ for(const [k,v] of Object.entries(b.signs))check(signKeys.includes(k)&&Object.hasOwn(scales[k],v),'Invalid curvature label','曲率分类值无效');
  check(b.name[0]&&b.dim&&b.spaceTex&&b.summary[0],'Supply a name, real dimension, manifold and short description.','请填写名称、实维数、流形与简介。');
  check(!b.fits||/^[1-9]\d*(?:(?:,[1-9]\d*)*|\+(?:even|odd|four|4|3mod4)?)$/.test(b.fits),'Use a dimension rule such as 4, 4,6 or 4+even.','筛选维数可填 4、4,6 或 4+even 等。');
  check(b.sources.length,'Please add a reference.','请添加一条参考文献。');
@@ -54,11 +55,12 @@ function apply(log){
     }else b[k]=v;
    }
    validate(slug,b);
-   const {fields,sources,ric,mode,end,...main}=b;
+   const {fields,sources,ric,mode,end,signs,...main}=b;
    const id=d?.id||'web-'+slug;
    const entry={refs:[],...d,...main,slug,id,space:b.spaceTex,group:b.type==='shrinking'?b.family:b.type};
    if(d)Object.assign(d,entry);else data.push(entry);
-   const updated={id,fields,sources,ric,mode,end};
+   const updated={id,fields,sources,ric,mode,end,signs};
+   if(!d&&slug==='cigar-product')Curvature.cigar(updated);
    if(d)Object.assign(record.get(id),updated);else{record.set(id,updated);window.ATLAS_FACTS.push(updated)}
    seq[slug]=key;n++;
   }catch(e){console.warn('Skipped atlas revision',key,e)}
@@ -120,12 +122,15 @@ function open(target){
  <div class="actions"><button type="button" id="add-source">${tr('Add reference','添加文献')}</button><span class="note">${tr('Clear both boxes to omit a reference.','清空该行两栏即可移除文献。')}</span></div>
  <h2>${tr('Geometric data','几何数据')}</h2>
  ${block(tr('Metric, potential and symmetry','度量、势函数与对称性'),line('metric',tr('Description','说明'),b.metric)+area('formula',tr('Displayed formula · LaTeX without $','独立公式 · LaTeX，无需美元符号'),b.formula,'g=\\dots',true)+simple('symmetry',tr('Symmetry','对称性'),'SO(3)'))}
- ${extra(tr('Curvature','曲率'),['scalar','ricci','sectional'])}
- ${extra(tr('Asymptotics, volume and entropy','渐近几何、体积与熵'),['infinity','volume','entropy'])}
+ ${block(tr('Curvature signs and isotropic curvature','曲率符号与迷向曲率'),`<p class="note">${tr('Use global labels only for conclusions on the whole model. Give pointwise or conditional results below.','全局标签只填适用于整个模型的结论。点态结果和带条件结论请填在下方。')} <a href="#notes/curvature">${tr('Conventions','约定')}</a></p>
+ <div class="editgrid">${select('ric',tr('Ricci sign','Ricci 符号'),b.ric,choices(ricLabels))}${signKeys.map(k=>select('sign-'+k,t(signNames[k]),b.signs[k]||'unlisted',choices(scales[k]))).join('')}</div>`)}
+ ${extra(tr('Curvature formulas, scalar range and pinching','曲率公式、标量曲率值域与夹挤'),curvKeys)}
+ ${extra(tr('Curvature at infinity','各种曲率的渐近性质'),decayKeys)}
+ ${extra(tr('Spatial geometry, cone, volume and entropy','空间渐近几何、切锥、体积与熵'),['infinity','cone','volume','entropy'])}
+ ${block(tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限'),`<p class="note">${tr('Specify time direction, rescaling, basepoints, measures, noncollapsing and the status of uniqueness.','请说明时间方向、缩放方式、基点、测度、非塌缩条件与唯一性。')} <a href="#notes/limits">${tr('Definitions','定义')}</a></p>`+flowKeys.map(property).join(''))}
  ${extra(tr('Spectrum, stability and rigidity','谱、稳定性与刚性'),['spectrum','stability','rigidity','use'])}
  ${extra(tr('Morse index, nullity and integrability','Morse 指标、零度与可积性'),['index','nullity','integrability'])}
  ${block(tr('Search filters and publication status','检索标签与发表状态'),`<div class="editgrid">
- ${select('ric',tr('Ricci sign','Ricci 符号'),b.ric,choices(ricLabels))}
  ${select('end',tr('End','无穷远几何'),b.end,choices(endLabels))}
  ${select('mode',tr('Stability','稳定性'),b.mode,choices(stabilityLabels))}
  ${select('status',tr('Status','状态'),b.status,[['',tr('Standard entry','一般条目')],['preprint',tr('Preprint','预印本')],['candidate',tr('Candidate','待核验')]])}
@@ -183,7 +188,11 @@ function open(target){
  function compose(){
   const slug=read('slug'),pair=k=>paired(read(k+'-en'),read(k+'-zh'));
   if(!d&&get(slug))throw Error(tr('This link already exists. Choose another or edit the existing entry.','链接名已使用。请更换名称或直接编辑已有条目。'));
-  const next={...old,fields:{},sources:[]};
+  const next={...old,fields:{},sources:[],signs:{}};
+  for(const k of signKeys){
+   const v=read('sign-'+k);
+   if(v!=='unlisted')next.signs[k]=v;
+  }
   for(const k of ['name','summary','metric'])next[k]=pair(k);
   for(const k of ['type','family','year','authors','symmetry','keywords','status','dim','fits','spaceTex','formula','ric','end','mode'])next[k]=read(k);
   for(const k of ['compact','kahler','gradient'])next[k]=triVal(read(k));
@@ -229,6 +238,7 @@ function open(target){
   <p>${kindName(b.type)} · ${t(groupsOf(b.type)[b.family])} · ${math(b.spaceTex)} · ${math(dimension(b))}</p>
   <p class="note">${esc([b.authors,b.year].filter(Boolean).join(' · '))}</p>
   <p>${textMath(t(b.summary))}</p><p>${textMath(t(b.metric))}</p><div class="eq">${b.formula?math(b.formula,true):''}</div>
+  <p>${[t(ricLabels[b.ric]),...Object.entries(b.signs).map(([k,v])=>t(signNames[k])+' '+t(scales[k][v]))].join(' · ')}</p>
   ${Object.entries(b.fields).map(([k,x])=>`<p><strong>${t(terms[k])}</strong> &ensp;${textMath(t(x))} ${x[2].map(i=>'['+i+']').join(' ')}</p>`).join('')}
   <ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol>`;
  }
