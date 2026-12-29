@@ -62,10 +62,25 @@ function fits(d,n){
 }
 const displayTitle=d=>textMath(t(d.name));
 const compactNum=d=>d.compact==null?tr('Varies','不定'):yesno(d.compact);
-const statusName=d=>d.status==='candidate'?tr('Public draft · unverified','公开工作稿 · 待核验'):d.status==='preprint'?tr('Preprint','预印本'):'';
+function creditsHTML(d){
+ const who=d.authors==='Classical'?tr('Classical','经典例子'):d.authors&&d.authors!=='—'?((d.status==='unpublished'||d.permission||d.submittedBy||d.creditDate||d.review||!/(·|Various authors|Product construction|Atlas specialization)/.test(d.authors))?tr('Constructed by ','构造者 '):'')+esc(d.authors):'';
+ const primary=[who,esc(d.year||'')].filter(x=>x&&x!=='—').join(' · ');
+ const sub=[d.submittedBy&&tr('Submitted by ','投稿人 ')+esc(d.submittedBy),d.creditDate&&tr('Communicated ','来稿日期 ')+esc(d.creditDate)];
+ if(d.status==='unpublished'||d.submittedBy||d.creditDate||d.review||d.permission){
+  if(d.status==='unpublished')sub.push(d.permission==='authorized'?tr('Unpublished · included with permission','未发表 · 获授权收录'):tr('Unpublished · local preview','未发表 · 本地预览'));
+  sub.push(d.review==='checked'?tr('Independently checked','已经独立核验'):tr('No independent check recorded','未记录独立核验'));
+ }
+ const detail=sub.filter(Boolean).join(' · ');
+ return `<p class="credit">${primary}</p>${detail?`<p class="note attribution">${detail} · <a href="#notes/credits">${tr('Attribution','署名说明')}</a></p>`:''}`;
+}
+function citeConstruction(d){
+ if(d.status!=='unpublished')return '';
+ return `<p class="attribution">${tr('Suggested citation','建议引用')} · ${esc(d.authors)}${d.year?' ('+esc(d.year)+')':''}. <i>${textMath(t(d.name))}</i>. ${tr('Unpublished construction communicated to','未发表构造，收录于')} <a href="https://wqlie.github.io/ricci-soliton-atlas/#${esc(d.slug)}">Atlas of Ricci Solitons</a>${d.creditDate?', '+esc(d.creditDate):''}.</p>`;
+}
+const statusName=d=>d.status==='unpublished'?tr('Unpublished construction','未发表构造'):d.status==='candidate'?tr('Public draft · unverified','公开工作稿 · 待核验'):d.status==='preprint'?tr('Preprint','预印本'):'';
 const dimension=d=>d.dim.replaceAll('≤','\\le ').replaceAll('≥','\\ge ').replaceAll('−','-').replaceAll('–','\\text{–}').replaceAll('ℓ','\\ell ').replaceAll('Σ','\\sum ').replaceAll('ᵢ','_i');
 const labSlugs=['sphere','spherical-space-form','complex-projective','sphere-product','fik-p2-1','fik-p2-2','fik-higher','koiso-cao-projective','twisted-cylinder','general-cylinder','toric-einstein-four','cigar-product','steady-cigar-line','lai-noncollapsed','real-hyperbolic-expander','heisenberg-expander'];
-const hasCalc=d=>Calculator.has(d.slug)||['EX01','SH01'].includes(d.id)||labSlugs.includes(d.slug);
+const hasCalc=d=>Calculator.has(d.slug)||WarpedLab.has(d.slug)||['EX01','SH01'].includes(d.id)||labSlugs.includes(d.slug);
 
 const record=new Map(window.ATLAS_FACTS.map(r=>[r.id,r]));
 const facts=d=>record.get(d.id);
@@ -247,7 +262,7 @@ function propertySections(d,r,preview=false){
    }
    if(!preview){
     body+=weightedAverage(d);
-    if(Calculator.has(d.slug)||labSlugs.includes(d.slug))body+=`<details class="proof tool" id="field-calculator"><summary>${tr('Interactive calculations','交互计算')}</summary><div id="compute"></div></details>`;
+    if(Calculator.has(d.slug)||WarpedLab.has(d.slug)||labSlugs.includes(d.slug))body+=`<details class="proof tool" id="field-calculator"><summary>${tr('Interactive calculations','交互计算')}</summary><div id="compute"></div></details>`;
    }
   }
   if(id==='asymptotics'&&!d.compact){
@@ -399,6 +414,7 @@ function directory(){
  <li><a href="#atlas?topic=odeSystem">${tr('Curvature from the ODE','由 ODE 计算曲率')}</a> <span>${tr('Eigenvalues, ranges and expansions','特征值、值域与渐近展开')}</span></li>
  <li><a href="#notes/limits">${tr('Limits at infinity','无穷远极限')}</a> <span>${tr('Metric cones, tangent flows and 𝔽-limits','度量锥、切流与 𝔽 极限')}</span></li>
  <li><a href="#notes/index">${tr('Morse index, nullity and integrability','Morse 指标、零度与可积性')}</a> <span>${tr('Definitions and examples','定义与例子')}</span></li>
+ <li><a href="#notes/credits">${tr('Submitting examples','例子投稿')}</a> <span>${tr('Construction credits and unpublished examples','构造者署名与未发表例子')}</span></li>
  <li><a href="#notes/scope">${tr('Scope and sources','收录范围与来源')}</a> <span>${tr('Classification results and references','分类结果与参考文献')}</span></li></ul></div>`;
 }
 function catalogue(){
@@ -440,7 +456,7 @@ function section(type,key,set) {
  const label=f.type==='all'?kindName(type)+' · '+name:name;
  return `<section class="group">
  <div class="row head"><h2>${f.group?name:`<a href="${classLink(type,key)}">${label}</a>`}</h2><span>${tr('Manifold','流形')}</span><span>${tr('Dimension','实维数')}</span><span>${tr('Compact','紧致')}</span><span>${compare()}</span></div>
- <ol>${set.map(d=>`<li class="row item"><a href="#${d.slug}">${displayTitle(d)}${d.status==='candidate'?' *':''}</a><span class="space">${math(d.spaceTex.split(/,\\q+uad/)[0].replace(/\\operatorname\{Tot\}/g,'').replace(/\\longrightarrow/g,'\\to'))}</span><span class="dim">${math(dimension(d).split(',')[0])}</span><span class="compact"><span>${compactNum(d)}</span><span>${compact(d)}</span></span>${pick(d)}</li>`).join('')}</ol></section>`;
+ <ol>${set.map(d=>`<li class="row item"><a href="#${d.slug}">${displayTitle(d)}${d.status==='candidate'?' *':d.status==='unpublished'?tr(' · unpublished',' · 未发表'):''}</a><span class="space">${math(d.spaceTex.split(/,\\q+uad/)[0].replace(/\\operatorname\{Tot\}/g,'').replace(/\\longrightarrow/g,'\\to'))}</span><span class="dim">${math(dimension(d).split(',')[0])}</span><span class="compact"><span>${compactNum(d)}</span><span>${compact(d)}</span></span>${pick(d)}</li>`).join('')}</ol></section>`;
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2010-\u2015\s·_-]/g,'');
 function results(replace=false){
@@ -456,7 +472,7 @@ function results(replace=false){
  const rows=data.filter(d=>(f.type==='all'||d.type===f.type)&&(!f.group||familyOf(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
    (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic))&&
    signKeys.every(k=>!f[k]||signValue(facts(d),k)===f[k]||(k.startsWith('pic')&&f[k]==='atleast'&&['weak','strict'].includes(signValue(facts(d),k))))&&(!f.ric||facts(d).ric===f.ric||(f.ric==='semipositive'&&['positive','nonnegative','flat'].includes(facts(d).ric)))&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
-   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
+   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.creditDate,d.status,statusName(d),d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
  if(f.q.trim()){
   const priority=d=>Number(!norm([d.slug,...d.name].join(' ')).includes(norm(f.q)));
   rows.sort((a,b)=>priority(a)-priority(b));
@@ -500,7 +516,7 @@ function detail(d){
  $('#main').innerHTML=`<div class="reader" data-slug="${d.slug}">
  <div class="breadcrumb">${backList}${pick(d,true)}</div>
  <section class="heading ${d.type} ${picture?'':'nofigure'}"><div><div class="key">${category(d)} ${statusName(d)?' · '+statusName(d):''}</div>
- <h1>${displayTitle(d)}</h1><p class="credit">${[d.authors==='Classical'?tr('Classical','经典例子'):esc(d.authors),esc(d.year)].filter(s=>s&&s!=='—').join(' · ')}</p>
+ <h1>${displayTitle(d)}</h1>${creditsHTML(d)}
  <p>${textMath(t(d.summary))}</p></div>
  ${picture?`<figure><canvas id="drawing" aria-hidden="true"></canvas><figcaption>${caption(d)}</figcaption></figure>`:''}</section>
  <section class="text handbook">
@@ -511,12 +527,13 @@ function detail(d){
  ${d.compact?fieldRows(d,facts(d),['volume'],false):''}
  ${pages.map(s=>s.html).join('')}
  ${also(d)}
- ${sectionTitle(last)}
+ ${sectionTitle(last)}${citeConstruction(d)}
  <ol class="refs">${sources(d).map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join('')}</ol></section>
  <div class="breadcrumb neighbours">${prev?`<a href="#${prev.slug}">‹ ${displayTitle(prev)}</a>`:'<span></span>'}${next?`<a href="#${next.slug}">${displayTitle(next)} ›</a>`:''}</div></div>`;
  
  if(picture)Figures.draw($('#drawing'),d.id,d.type);
  if(Calculator.has(d.slug)) Calculator.mount($('#compute'),d,zh);
+ if(WarpedLab.has(d.slug))WarpedLab.mount($('#compute'),d.slug,zh);
  if(labSlugs.includes(d.slug))renderLab(d);
  connectNumbers(d);
   refreshUnfold();
@@ -588,6 +605,10 @@ function updateCompareAddress(){
 function notes(){
  $('#main').innerHTML=`<div class="reader prose">${back()}<h1>${methods()}</h1>
  ${scopeText()}
+ <h2 id="field-credits">${tr('Submitting examples and giving credit','例子投稿与构造者署名')}</h2>
+ <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. The site byline identifies the maintainer.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。站点署名表示维护者。')}</p>
+ <p>${tr('An unpublished construction can be listed with permission and cited by its entry link. The date records communication to the atlas. The verification label records whether an independent check has been reported. Neither establishes priority or peer review.','未发表的构造经授权可收录，并可引用条目链接。来稿日期记录向本站提供材料的时间，核验标签记录是否已有独立检查。两者均不裁定优先权，也不代表同行评审。')}</p>
+ <p>${tr('Use private correspondence for confidential material. The repository and its history are public. Editor drafts are stored locally in the current browser.','保密材料请通过私人通信交给维护者。仓库及其历史公开，录入草稿保存在当前浏览器。')} <a href="https://wqlie.github.io/">Wen-Qi Li</a> · <a href="#admin">${tr('Entry editor','录入后台')}</a></p>
  <h2>${tr('Normalization','归一化')}</h2>
  <div class="eq">${math(String.raw`\operatorname{Ric}_g+\tfrac12\mathcal L_X g=\lambda g.`,true)}</div>
  <p>${tr('The label “Vector field” records a general presentation. It does not rule out a gradient presentation of the same metric. For a gradient soliton take X = ∇f.','“一般向量场”指文中采用的表示，同一度量也可能存在梯度表示。梯度孤立子取 X = ∇f。')} <a href="https://arxiv.org/pdf/0908.2006#page=1">Cao, §1</a></p>
@@ -956,7 +977,7 @@ document.addEventListener('click',e=>{
  }
  }
 });
-const editor=window.makeEditor({handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
+const editor=window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
  history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>route());
 function start(){

@@ -22,8 +22,8 @@ window.AtlasODE.add('positive-warped-expander ricci-flat-link-expander negative-
  }[slug]||t`$d=d_1$`;
  const scale=steady?t`$\lambda=0$`:shrink?t`$\lambda=1/2$`:t`$\lambda=-1/2$`;
  const sys=t`$n=1+\sum_i d_i$, $\mathrm{Ric}_{g_i}=\mu_i g_i$, $H_i=a_i'/a_i$, $\xi=\sum_i d_iH_i-f'$. $H_i'=\mu_i/a_i^2-\lambda-\xi H_i$, $\xi'=-\lambda-\sum_i d_iH_i^2$.`;
- put('odeSystem',t`Index the collapsing unit sphere first, $d=d_1,\ \mu_1=d-1$. ${dim}, ${scale}. For $g=ds^2+\sum a_i^2g_i$ set ${sys} Primes are distance derivatives.`,
- t`把塌缩的单位球面记为第一因子，$d=d_1,\ \mu_1=d-1$。${dim}，${scale}。取 $g=ds^2+\sum a_i^2g_i$，则 ${sys} 撇号对距离求导。`,[],eq(dim+', '+scale));
+ put('odeSystem',t`In the ODE section, index the collapsing unit sphere first and write $d=d_1,\ \mu_1=d-1$. ${dim}, ${scale}. For $g=ds^2+\sum a_i^2g_i$ set ${sys} Primes are distance derivatives.`,
+ t`本节以塌缩的单位球面为第一因子，$d=d_1,\ \mu_1=d-1$。${dim}，${scale}。取 $g=ds^2+\sum a_i^2g_i$，则 ${sys} 撇号对距离求导。`,[],eq(dim+', '+scale));
  const ric=t`$U_i=-H_i'-H_i^2$, $\rho_s=\sum d_i U_i=\lambda-f''$, $\rho_i=\lambda-f'H_i$, $R=\rho_s+\sum d_i\rho_i$, $|\mathrm{Ric}|^2=\rho_s^2+\sum d_i\rho_i^2$.`;
  put('odeRicci',ric+' The radial multiplicity is one. Each factor contributes its own dimension.',ric+' 径向重数为一，各因子的重数为其维数。',[],eq(t`$\rho_s=\lambda-f'',\quad\rho_i=\lambda-f'H_i$`));
  const spec=t`$U_i^{[d_i]}$, $V_{i,\theta}=\theta/a_i^2-H_i^2$, $W_{ij}^{[d_id_j]}=-H_iH_j\ (i<j)$.`;
@@ -53,9 +53,9 @@ window.AtlasODE.add('positive-warped-expander ricci-flat-link-expander negative-
  }else{
   const end=t`$a_i/s\to c_i>0,\ a_i'\to c_i,\ \xi/s\to-\lambda$. $D_i=\mu_i/c_i^2-(n-2)$. $s^4U_i\to-D_i/\lambda$, $s^2W_{ij}\to-1$, $s^2V_{i,\theta}\to\theta/c_i^2-1$. $s^4\rho_s\to-\sum d_iD_i/\lambda$, $s^2\rho_i\to D_i$, $s^2R\to\sum d_iD_i$.`;
   const proof=t`$U_i'+(\xi-H_i)U_i=H_i(\mu_i/a_i^2+H_i^2-\sum_jd_jH_j^2)$.`;
-  const cond=neg?['Conditional only. The stated existence theorem does not give these end hypotheses. ','以下仅为条件结论，此处存在定理不保证这些末端假设。']:['',''];
+  const cond=['',''];
   put('odeEnd',cond[0]+t`Assume a differentiably conical end with ${end} Differentiating the orbit equation gives ${proof} The right side is $(D_i+o(1))/s^3$. With integrating factor $P=\exp\int(\xi-H_i)ds$, compare the integral with $P/s^4$ using the ratio of their derivatives. Integrate from a fixed radius for expanders and from infinity for shrinkers, where $PU_i\to0$ by the ODE. A zero limit gives no sign for the next term.`,
-  cond[1]+t`在满足如下条件的可微锥端有 ${end} 对轨道方程求导得 ${proof} 右端为 $(D_i+o(1))/s^3$。取积分因子 $P=\exp\int(\xi-H_i)ds$，将积分与 $P/s^4$ 比较，用导数之比求极限。膨胀子从固定半径积分，收缩子从无穷远反向积分，此时由方程有 $PU_i\to0$。若极限为零，不由此判断下一阶符号。`,[],neg?['Conditional on a differentiably conical end','条件结论，要求可微渐近锥端']:eq(t`$s^4U_i\to-D_i/\lambda,\quad s^2W_{ij}\to-1$`));
+  cond[1]+t`在满足如下条件的可微锥端有 ${end} 对轨道方程求导得 ${proof} 右端为 $(D_i+o(1))/s^3$。取积分因子 $P=\exp\int(\xi-H_i)ds$，将积分与 $P/s^4$ 比较，用导数之比求极限。膨胀子从固定半径积分，收缩子从无穷远反向积分，此时由方程有 $PU_i\to0$。若极限为零，不由此判断下一阶符号。`,[],eq(t`$s^4U_i\to-D_i/\lambda,\quad s^2W_{ij}\to-1$`));
  }
 });
 })();

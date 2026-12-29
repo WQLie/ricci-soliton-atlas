@@ -1,18 +1,18 @@
 // GitHub holds the authoritative record. Only published data can change the public site.
-window.makeEditor=function({handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
+window.makeEditor=function({creditsHTML,citeConstruction,handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
 const $=id=>document.getElementById(id), languages=['en','zh'], seq={}, reserved=['atlas','notes','admin','compare','fano','compute','undefined','constructor'];
 const forbidden=s=>!/^([a-z0-9]+-)*[a-z0-9]+$/.test(s)||s.length>90||reserved.includes(s);
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const paired=(a,b)=>[a||b,b||a];
 const safeRef=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
 function extract(d){
- if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
+ if(!d)return {name:['',''],type:'shrinking',family:'classic',dim:'',fits:'',spaceTex:'',compact:false,kahler:null,gradient:true,symmetry:'',year:'',authors:'',submittedBy:'',creditDate:'',review:'',permission:'',status:'',keywords:'',summary:['',''],metric:['',''],formula:'',avr:'',ric:'unlisted',end:'other',mode:'unlisted',signs:{},fields:{},briefs:{},sources:[]};
  const r=record.get(d.id);
  // A few legacy statements supplied each citation in its own array.
  const fields=Object.fromEntries(Object.entries(r.fields).map(([k,x])=>[k,x.length>3?[x[0],x[1],[...new Set(x.slice(2).flat())]]:x]));
- return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
+ return {name:d.name,type:d.type,family:familyOf(d),dim:d.dim,fits:d.fits||'',spaceTex:d.spaceTex,compact:d.compact??null,kahler:d.kahler??null,gradient:d.gradient!==false,symmetry:d.symmetry||'',year:d.year||'',authors:d.authors||'',submittedBy:d.submittedBy||'',creditDate:d.creditDate||'',review:d.review||'',permission:d.permission||'',status:d.status||'',keywords:d.keywords||'',summary:d.summary,metric:d.metric,formula:d.formula||'',avr:d.avr||'',ric:r.ric,end:r.end,mode:r.mode,signs:r.signs||{},fields,briefs:r.briefs||{},sources:r.sources};
 }
-function validate(slug,b){
+function validate(slug,b,preview=false){
  const check=(v,a,z)=>{if(!v)throw Error(tr(a,z))};
  check(!forbidden(slug),'Choose a unique link name using lowercase letters, numbers and hyphens.','链接名需为小写字母、数字和连字符组成的唯一名称。');
  check(types.slice(1).includes(b.type)&&Object.hasOwn(groupsOf(b.type),b.family),'Choose a family.','请选择构造族。');
@@ -20,7 +20,14 @@ function validate(slug,b){
  for(const [k,v] of Object.entries(b.signs))check(signKeys.includes(k)&&Object.hasOwn(scales[k],v),'Invalid curvature label','曲率分类值无效');
  check(b.name[0]&&b.dim&&b.spaceTex&&b.summary[0],'Supply a name, real dimension, manifold and short description.','请填写名称、实维数、流形与简介。');
  check(!b.fits||/^[1-9]\d*(?:(?:,[1-9]\d*)*|\+(?:even|odd|four|4|3mod4)?)$/.test(b.fits),'Use a dimension rule such as 4, 4,6 or 4+even.','筛选维数可填 4、4,6 或 4+even 等。');
- check(b.sources.length,'Please add a reference.','请添加一条参考文献。');
+ const shared=b.status==='unpublished'||b.submittedBy||b.creditDate||b.review||b.permission;
+ if(shared){
+  check(typeof b.authors==='string'&&b.authors.trim()&&b.authors!=='—','Give the construction credit agreed with the authors.','请按约定填写构造者署名。');
+  check(!b.creditDate||(/^\d{4}-\d{2}-\d{2}$/.test(b.creditDate)&&Number.isFinite(Date.parse(b.creditDate))&&new Date(b.creditDate).toISOString().slice(0,10)===b.creditDate),'Check the date of communication.','请检查来稿日期。');
+  check(['','checked'].includes(b.review)&&typeof b.submittedBy==='string','Check verification and contributor details.','请检查核验和投稿信息。');
+  check(preview||b.permission==='authorized','Confirm permission to publish this entry and the displayed names. Until then, use local preview or save a draft.','请确认已获准公开条目内容和署名。确认前可本地预览或保存草稿。');
+ }
+ check(b.status==='unpublished'||b.sources.length,'Please add a reference.','请添加一条参考文献。');
  for(const s of b.sources)check(s.label&&safeRef(s.url),'Check each reference title and HTTP(S) URL.','请检查每条文献的标题和 HTTP(S) 链接。');
  const inline=(str,label)=>{
   try{if(str.split('$').length%2!==1)throw Error(tr('Unpaired dollar signs','美元符号未配对'));textMath(str)}catch(e){throw Error(label+' · '+e.message)}
@@ -124,7 +131,7 @@ function open(target){
  ${simple('spaceTex',tr('Manifold · LaTeX','流形 · LaTeX'),'\\mathbb{R}^4','class="code"')}
  ${select('compact',tr('Compact','紧致'),tri(b.compact),choiceYesNo)}
  ${select('kahler','Kähler',tri(b.kahler),choiceYesNo)}
- ${simple('authors',tr('Authors','构造者'),'')}
+ ${simple('authors',tr('Constructed by','构造者'),'')}
  ${simple('year',tr('Year','年份'),'')}
  ${select('gradient',tr('Soliton field','向量场'),tri(b.gradient),[['yes',tr('Gradient','梯度')],['no',tr('General vector field','一般向量场')]])}
  ${inp('slug',tr('Link name','链接名'),d?.slug||'',tr('From the English name','由英文名生成，也可手填'),d?'readonly':'')}
@@ -134,10 +141,18 @@ function open(target){
  ${area('formula',tr('Displayed formula · LaTeX without $','独立公式 · LaTeX，无需美元符号'),b.formula,'g=\\dots',true)}
  <div class="editgrid">
  ${simple('symmetry',tr('Symmetry','对称性'),'SO(3)')}
- ${select('status',tr('Status','状态'),b.status,[['',tr('Standard entry','一般条目')],['preprint',tr('Preprint','预印本')],['candidate',tr('Candidate','待核验')]])}
+ ${select('status',tr('Status','状态'),b.status,[['',tr('Standard entry','一般条目')],['preprint',tr('Preprint','预印本')],['candidate',tr('Candidate','待核验')],['unpublished',tr('Unpublished construction','未发表构造')]])}
  ${simple('fits',tr('Dimension filter','维数筛选规则'),'4,6 / 4+ / 4+even')}
  ${simple('keywords',tr('Keywords','关键词'),'')}
- </div>`;
+ </div>
+ <details id="ed-credits" class="brief"><summary>${tr('Submission and attribution','投稿与署名')}</summary>
+ <p class="note">${tr('For an unpublished example choose Unpublished construction above. List all constructors in their agreed order. A reference link is optional for these entries. Omit private correspondence and contact details.','未发表的例子请在上方状态中选择“未发表构造”，构造者按约定顺序填写。此类条目可不填论文链接。请勿录入私人通信或联系方式。')} <a href="#notes/credits">${tr('Credit policy','署名说明')}</a></p>
+ <div class="editgrid">
+ ${simple('submittedBy',tr('Submitted by · optional','投稿人 · 选填'),'')}
+ ${simple('creditDate',tr('Date communicated · optional','来稿日期 · 选填'),'','type="date"')}
+ ${select('review',tr('Verification','核验状态'),b.review,[['',tr('No independent check recorded','未记录独立核验')],['checked',tr('Independently checked','已经独立核验')]])}
+ ${select('permission',tr('Public disclosure','公开授权'),'',[['',tr('Local draft','仅限本机草稿')],['authorized',tr('Content and names authorized','条目内容和署名已获授权')]])}
+ </div><p class="note">${tr('Confirm disclosure last. Editing the draft resets confirmation. All submitted GitHub files are public.','请最后确认授权。修改草稿后需重新确认。提交到 GitHub 的文件均公开。')}</p></details>`;
  const before={
   geometry,
   curvature:`<p class="note">${tr('Use global labels only for conclusions on the whole model. Give pointwise or conditional results below.','全局标签只填适用于整个模型的结论。点态结果和带条件结论请填在下方。')} <a href="#notes/curvature">${tr('Conventions','约定')}</a></p>
@@ -201,7 +216,7 @@ function open(target){
  }
  function list(){
   const q=$('lookup').value.toLowerCase();
-  $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
+  $('entrypick').innerHTML=option('',tr('New entry','新增条目'),d?.slug||'')+data.filter(z=>[...z.name,z.slug,z.authors,z.submittedBy].join(' ').toLowerCase().includes(q)).sort((x,y)=>shortTitle(x).localeCompare(shortTitle(y))).map(z=>option(z.slug,kindName(z.type)+' · '+shortTitle(z),d?.slug)).join('');
   if(q)$('entrypick').selectedIndex=0;
  }
  list();$('lookup').oninput=list;
@@ -209,14 +224,16 @@ function open(target){
  if(d)el('type').disabled=true;
  if(draft){
   if(!d)setFamily(draft.values.type,draft.values.family);
-  for(const [k,v] of Object.entries(draft.values))if(el(k))el(k).value=v;
+  for(const [k,v] of Object.entries(draft.values))if(el(k)&&k!=='permission')el(k).value=v;
   form.querySelectorAll('.prop').forEach(showBrief);
  }
+ const credits=()=>$('ed-credits').open=!!(read('status')==='unpublished'||read('submittedBy')||read('creditDate')||read('review')||old.permission);
+ credits();
  placeVolume();
  let auto=!d&&(!read('slug')||read('slug')===slugify(read('name-en')));
  function save(){
   try{
-   const values=Object.fromEntries([...form.elements].filter(x=>x.name).map(x=>[x.name,x.value]));
+   const values=Object.fromEntries([...form.elements].filter(x=>x.name&&x.name!=='permission').map(x=>[x.name,x.value]));
    localStorage.setItem(key,JSON.stringify({base,values,n:citations,slug:values.slug}));
    $('local').textContent=tr('Saved in this browser.','草稿已保存到当前浏览器。');
   }catch{$('local').textContent=tr('Storage unavailable. Export a copy before leaving.','当前浏览器无法保存草稿。离开前请导出副本。')}
@@ -232,6 +249,8 @@ function open(target){
   open(target)
  };
  form.oninput=e=>{
+  if(e.target!==el('permission'))el('permission').value='';
+  if(e.target===el('status'))credits();
   if(e.target===el('slug'))auto=false;
   if(auto&&e.target===el('name-en'))el('slug').value=slugify(read('name-en'));
   if(e.target===el('type'))setFamily(read('type'),'classic');
@@ -240,7 +259,7 @@ function open(target){
   if(prop)showBrief(prop);
   changed();
  };
- function compose(){
+ function compose(preview){
   const slug=read('slug');
   if(!d&&get(slug))throw Error(tr('This link already exists. Choose another or edit the existing entry.','链接名已使用。请更换名称或直接编辑已有条目。'));
   const next={...old,fields:{},briefs:{...old.briefs},sources:[],signs:{}};
@@ -249,10 +268,11 @@ function open(target){
    if(v!=='unlisted')next.signs[k]=v;
   }
   for(const k of ['name','summary','metric'])next[k]=pair(k);
-  for(const k of ['type','family','year','authors','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
+  for(const k of ['type','family','year','authors','submittedBy','creditDate','review','permission','symmetry','keywords','status','dim','fits','spaceTex','formula','avr','ric','end','mode'])next[k]=read(k);
   for(const k of ['compact','kahler','gradient'])next[k]=triVal(read(k));
   if(next.type==='shrinking'){
    if(next.status==='candidate')next.family='pending';
+   if(next.family==='pending'&&next.status==='unpublished')throw Error(tr('Choose the mathematical family for an unpublished construction.','请为未发表构造选择实际所属的构造族。'));
    if(next.family==='pending')next.status='candidate';
   }
   if(next.compact)next.end='compact';else if(old.compact&&next.end==='compact')next.end='other';
@@ -277,7 +297,8 @@ function open(target){
    if(!val[0])throw Error(t(terms[k])+tr(' needs a statement.','缺少陈述。'));
    next.fields[k]=[...val,refs?refs.split(/[\s,，]+/).map(x=>lookup[x]):[]];
   }
-  validate(slug,next);
+  if(old.permission&&!preview&&next.permission!=='authorized')throw Error(tr('Reconfirm permission for this revision.','请重新确认本次修订已获授权。'));
+  validate(slug,next,preview);
   const change={};
   for(const [k,x] of Object.entries(next)){
    if(typeof x==='string'&&typeof old[k]==='string'&&old[k].trim()===x)continue;
@@ -295,19 +316,19 @@ function open(target){
   const layout=handbook(b);
   $('article').innerHTML=`<h2>${textMath(t(b.name))}</h2>
   <p>${kindName(b.type)} · ${t(groupsOf(b.type)[b.family])} · ${math(b.spaceTex)} · ${math(dimension(b))}</p>
-  <p class="note">${esc([b.authors,b.year].filter(Boolean).join(' · '))}</p>
+  ${creditsHTML(b)}
   <p>${textMath(t(b.summary))}</p>
   <div class="handbook"><h2>${esc(layout.find(s=>s.id==='geometry').title)}</h2>
   <p>${[b.compact==null?'':b.compact?tr('Compact','紧致'):tr('Noncompact','非紧致'),b.gradient?tr('Gradient','梯度'):tr('General vector field','一般向量场'),b.kahler==null?'':b.kahler?'Kähler':tr('Non-Kähler','非 Kähler'),textMath(b.symmetry)].filter(Boolean).join(' · ')}</p>
   ${t(b.metric)?`<p>${textMath(t(b.metric))}</p>`:''}${b.formula?`<div class="eq">${math(b.formula,true)}</div>`:''}
   ${previewSections(b,d)}
   <h2>${esc(layout.find(s=>s.id==='sources').title)}</h2>
-  <ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol></div>`;
+  ${citeConstruction({...b,slug:read("slug")})}<ol class="refs">${b.sources.map(x=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('')}</ol></div>`;
  }
  function act(task){
   $('check').textContent='';$('publish').replaceChildren();
   try{
-   const {next,payload}=compose();preview(next);
+   const {next,payload}=compose(task==='preview');preview(next);
    if(task==='preview'){$('article').scrollIntoView({block:'start'});return}
    if(!Object.keys(payload.change).length)throw Error(tr('No changes to publish.','没有可发布的更改。'));
    const file='r'+new Date().toISOString().replace(/\D/g,'')+'-'+payload.slug+'.json';

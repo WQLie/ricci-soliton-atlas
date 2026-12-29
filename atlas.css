@@ -411,3 +411,15 @@ footer p{flex-basis:100%}
 .ode .note{margin:1em 0 .25em;line-height:1.55}
 .ode .note strong{color:inherit}
 .ode>summary{cursor:pointer}
+
+.attribution{overflow-wrap:anywhere}
+.w-lab,.w-answer,.w-table{min-width:0;max-width:100%}
+.w-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.7em 0}
+.w-grid label{font-size:.92em;display:grid;min-width:0}
+.w-grid input{width:100%;min-width:0;padding:.3em;box-sizing:border-box}
+.w-grid input[readonly]{background:#f1f1ee;color:#555}
+.w-lab .actions{display:flex;flex-wrap:wrap;gap:.5em}
+.w-table{overflow-x:auto;margin:.6em 0 1em}
+.w-table table{white-space:nowrap;border-collapse:collapse;font-size:.87em;width:100%;font-variant-numeric:tabular-nums}
+.w-table :is(td,th){padding:.4em .55em;border-bottom:1px solid #ddd;text-align:right}
+.w-table th:first-child{text-align:left;position:sticky;left:0;background:var(--paper,#fff)}

@@ -4,7 +4,7 @@
 
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 86 shrinker, 57 steady and 70 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
+The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 88 shrinker, 60 steady and 77 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
 
 Search by name, geometry or author. Select up to three entries to compare. Numbered references belong to the individual entry or column. A missing value means no result is supplied here. It does not imply a vanishing invariant or an open problem.
 
@@ -12,6 +12,12 @@ Search by name, geometry or author. Select up to three entries to compare. Numbe
 - [Projective space and products of spheres](https://wqlie.github.io/ricci-soliton-atlas/#compare/complex-projective,sphere-product/deformation)
 - [Index conventions](https://wqlie.github.io/ricci-soliton-atlas/#notes/index)
 - [A toric threefold](https://wqlie.github.io/ricci-soliton-atlas/#fano/MM-2.35)
+
+## Submitted examples
+
+[Credit policy](https://wqlie.github.io/ricci-soliton-atlas/#notes/credits) · [Entry editor](https://wqlie.github.io/ricci-soliton-atlas/#admin)
+
+Use **Constructed by** for the agreed credit, including co-constructors in order. Under **Submission and attribution** the submitter, communication date and independent verification can be recorded separately. Choose **Unpublished construction** for a permitted communication without a paper. This allows an empty bibliography and adds a suggested citation. Confirm permission last. The form resets it on edits or draft restoration. Local drafts are stored in the browser. The repository and its history are public. Keep correspondence, permission records and confidential drafts out of the repository.
 
 ## Reading an entry
 
@@ -33,7 +39,7 @@ A spatial tangent cone, a backward tangent flow and a forward initial cone invol
 ## Entry editor
 
 1. Open the [bilingual editor](https://wqlie.github.io/ricci-soliton-atlas/#admin). Select an existing entry or start a new one. The footer of each entry also has an edit link. The toric numerical tables are generated separately.
-2. Supply the name, type, family, link name, real dimension, manifold, short description and a source. One language suffices. Use dollar signs for inline mathematics and plain LaTeX in formula boxes. For a family use a dimension rule such as `4+`, `4+even` or `4,6`. Optional property fields accept comma-separated source numbers.
+2. Supply the name, type, family, link name, real dimension, manifold, short description and a source. An authorized unpublished construction may omit the reference. One language suffices. Use dollar signs for inline mathematics and plain LaTeX in formula boxes. For a family use a dimension rule such as `4+`, `4+even` or `4,6`. Optional property fields accept comma-separated source numbers.
 3. Open any property’s **Short result** to enter a bilingual summary. The detailed statement and source numbers belong to the same property. If you edit the statement, review the summary. An unchanged old summary is cleared to prevent a mismatch. Preview the result. Drafts are stored locally in the browser. Use **Review on GitHub** when ready. For long entries paste the prepared JSON if the GitHub editor is blank.
 4. Verify the file and select **Commit changes** on GitHub. The site uses the existing repository permissions. It never asks for a token. GitHub Pages republishes after the change reaches main. Refresh the atlas after deployment.
 
@@ -75,6 +81,13 @@ Use the ODE subsection under Curvature in the editor to enter the same fields. T
 - `python check-radial.py` covers rotational solitons, surfaces and the Ramos example.
 - `python check-kahler.py` tests tensor contractions, the curvature operator, FIK shrinkers, Cao profiles and the Koiso–Cao crossing.
 - `python check-profiles.py` tests the explicit steady and Schwarzschild metrics, warped product traces and further Kähler bundle profiles.
+
+- `python check-warped.py` checks the coupled curvature equations, the radial sign argument, divergence identities and critical cone expansion.
+- `python check-bundles.py`, `python check-hopf.py` and `python check-chi.py` test bundle and homogeneous orbit formulas.
+- `python check-rank.py` checks weighted moment signs for the five representative horospherical models and approximates the scalar extrema.
+- `node check-warped.cjs` checks the multiple warping calculator against a closed profile and analytic bounds.
+
+[Sharp bounds](https://wqlie.github.io/ricci-soliton-atlas/#s1-r3-expander/odeBounds) and the [profile calculator](https://wqlie.github.io/ricci-soliton-atlas/#s1-r3-expander/calculator) distinguish analytic global extrema from finite-radius samples. The ODE list includes reductions on covers, products and polar coordinates. Some lack a global cohomogeneity-one action. Coverage of the literature and the individual invariants is incomplete.
 
 ## Local use and verification
 
