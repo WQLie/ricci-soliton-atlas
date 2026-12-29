@@ -1,0 +1,38 @@
+// Compile a complete self-contained UTF-8 page for GitHub Pages and offline use.
+// Run node build.cjs after editing data, styles or computations.
+const fs=require('node:fs'),path=require('node:path');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n').trim();
+const css=['katex.css','calculator.css','atlas.css'].map(read).join('\n');
+const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','atlas.js']
+  .map(f=>'\n/* '+f+' */\n'+read(f).replace(/<\/script/gi,'<\\/script')).join('\n;\n');
+const license=read('KATEX-LICENSE.txt');
+const html=`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Wen-Qi Li">
+<title>Atlas of Ricci Solitons</title>
+<link rel="icon" href="data:,">
+<!-- KaTeX 0.16.22
+${license}
+-->
+<style>
+${css}
+</style>
+</head>
+<body>
+<header id="nav"></header>
+<main id="main"><noscript>Enable JavaScript to view the catalogue. 请开启 JavaScript 以浏览目录。</noscript></main>
+<footer id="foot"></footer>
+<div id="notice" role="status"></div>
+<script>
+window.ATLAS_DATA=[];
+${js}
+</script>
+</body>
+</html>
+`;
+if(html.includes('\uFFFD')) throw Error('Invalid UTF-8 in site files');
+fs.writeFileSync(path.join(__dirname,'index.html'),html,'utf8');
+
