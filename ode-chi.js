@@ -1,7 +1,7 @@
 /* Hopf homogeneous orbits. Q is fixed by a unit sphere, including on local covers. */
 (()=>{
 const t=String.raw,eq=x=>[x,x];
-window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-quaternion chi-octonion chi-steady-line chi-hp-expander chi-quaternion-expander chi-spin9-expander wink-cayley-expander wink-twistor-low chi-acp-point chi-acp-quaternion chi-acp-line',(put,ref,slug,r)=>{
+window.AtlasODE.add('chi-expander-line wink-twistor-expander wink-hp wink-twistor wink-cayley chi-quaternion chi-octonion chi-steady-line chi-hp-expander chi-quaternion-expander chi-spin9-expander wink-cayley-expander wink-twistor-low chi-acp-point chi-acp-quaternion chi-acp-line',(put,ref,slug,r)=>{
  const exp=slug.includes('expander'),spin=/spin9|octonion|cayley/.test(slug),tw=slug.includes('twistor'),acp=slug.includes('acp'),line=slug.endsWith('-line');
  const point=['chi-quaternion','chi-octonion','chi-spin9-expander','chi-quaternion-expander','chi-acp-point'].includes(slug);
  const equal=!tw&&!spin&&(slug==='wink-hp'||slug==='chi-quaternion');
@@ -9,12 +9,12 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  const type=exp?'AC':acp?'ACP':'AP';
  const refs=[1];
  if(author==='Wink'&&slug!=='wink-twistor-expander') refs.push(ref('M. Wink · Theorem 2.1 and Remark 2.5(b)','https://arxiv.org/pdf/1710.11108#page=8'));
- if(line&&!acp) refs.push(ref('H. Chi · Theorems 1.4–1.5 and Table 1','https://arxiv.org/pdf/2412.16907#page=3'));
+ if(line&&!acp&&!exp) refs.push(ref('H. Chi · Theorems 1.4–1.5 and Table 1','https://arxiv.org/pdf/2412.16907#page=3'));
  const plus=point&&!exp&&!acp;
  if(plus) refs.push(ref('H. Chi · Theorem 1.8','https://arxiv.org/pdf/2411.00581#page=5'));
  const en=exp?'The expanding family has conical ends.':acp?'The cigar-paraboloid branch has a limiting circle of positive radius.': 'The steady paraboloid branch has a nonround Einstein limit after rescaling the orbits.';
  const zh=exp?'膨胀族具有锥型末端。':acp?'雪茄乘抛物型分支的圆半径趋于正数。':'稳态抛物型分支的轨道重标度后趋于非圆 Einstein 度量。';
- const note=line?(acp?t` $k=1,2,\ 0<\theta<\pi$.`:t` Jensen AP, $k\ge3,\ 0<\theta<\pi,\ s_4=\alpha_{k,\theta}>0,\ s_5=0$.`):'';
+ const note=line&&exp?t` $0<\theta<\pi,\ s_4,s_5>0$.`:line?(acp?t` $k=1,2,\ 0<\theta<\pi$.`:t` Jensen AP, $k\ge3,\ 0<\theta<\pi,\ s_4=\alpha_{k,\theta}>0,\ s_5=0$.`):'';
  put('odeSource',author+' · '+en+note+(plus?t` Theorem 1.8 gives positive sectional curvature for sufficiently small $s_1>0$ near Bryant.`:''),
  author+' · '+zh+note+(plus?t` 定理 1.8 给出 Bryant 附近充分小的 $s_1>0$ 对应的正截面曲率结论。`:''),refs,eq(author+' · '+type));
  const lam=exp?t`-1/2`:'0';
@@ -95,4 +95,3 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  }
 });
 })();
-

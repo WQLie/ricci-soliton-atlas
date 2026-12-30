@@ -49,3 +49,47 @@ for(const d of [1,2,3,5,9])for(const u of [.03,.3,.499,.5,.501,.8,2])for(const l
  profiles++;
 }
 console.log(profiles,'Ricci profile comparisons passed.');
+// Numerical regressions only. The unboundedness argument in the atlas
+// uses a scaling limit and never infers a count from these runs.
+for(const fine of [1,2,4]){
+ // Samples below have respectively two, one or no changing signs among
+ // the radial and collapsing directions on [0,30]. They test the plot only.
+ for(const [d,u,nRad,nSph] of [[2,.8,1,1],[3,1.5,1,0],[5,3,0,0]]){
+  const z=solve({d,u,L:30,steady:false,factors:[[2,1,-.25],[1,2,0]]},fine);
+  for(const [key,n] of [['Ric s',nRad],['Ric 1',nSph],['Ric 2',0],['Ric 3',0]]){
+   const zeros=z.results[key].zeros,turns=z.bands[key].turns;
+   assert.equal(zeros.length,n);
+   assert.equal(turns.length,n);
+   if(n)assert.ok(turns[0].min&&turns[0].value<0&&turns[0].left>zeros[0][1]);
+  }
+ }
+ // Small initial sphere. Include the lower endpoint U=1/2 and
+ // parameters on both sides of the minimum of the limiting profile.
+ for(const [m,u,nRad,nSph] of [[2,.62,1,0],[2,.75,1,0],[2,.8,3,2],[2,.96,1,2],
+                               [3,1,1,0],[3,1.1,3,2],[3,1.2,1,2],[4,1.3,3,2]]){
+  const z=solve({d:1,u,L:16,steady:false,factors:[[m,.001,1]]},fine);
+  for(const [key,n,signs] of [['Ric s',nRad,[true,false,true]],['Ric 1',1,[true]],['Ric 2',nSph,[false,true]]]){
+   assert.equal(z.results[key].zeros.length,n);
+   assert.deepEqual(z.bands[key].turns.map(t=>t.min),signs);
+  }
+ }
+ const a=solve({d:1,u:4/5,L:10,steady:false,factors:[[2,.01,1]]},fine);
+ assert.deepEqual(a.bands['Ric s'].turns.map(t=>t.min),[true,false,true]);
+ assert.equal(a.results['Ric s'].zeros.length,3);
+ assert.equal(a.bands['Ric 1'].turns.length,1);
+ const b=solve({d:2,u:5/6,L:10,steady:false,factors:[[2,.001,1]]},fine);
+ for(const k of ['Ric 1','Ric 2']){
+  assert.ok(b.results[k].zeros.length>=5);
+  assert.ok(b.bands[k].turns.length>=5);
+ }
+ if(fine===2)assert.ok(Math.max(a.traceErr,b.traceErr)<1e-4);
+ for(const u of [.501,.8,2.5])for(const T of [-.45,-.1,0]){
+  const a=solve({d:1,u,L:30,steady:false,factors:[[2,1,T],[1,2,0]]},fine);
+  for(const key of ['Ric s','Ric 1']){
+   assert.equal(a.results[key].zeros.length,1);
+   assert.deepEqual(a.bands[key].turns.map(t=>t.min),[true]);
+  }
+  for(const key of ['Ric 2','Ric 3'])assert.equal(a.bands[key].turns.length,0);
+ }
+}
+console.log('Turning-point and sign-bracket regressions passed at three step sizes.');

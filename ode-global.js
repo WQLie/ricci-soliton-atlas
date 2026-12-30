@@ -43,7 +43,7 @@ add(steady,(put,ref,slug,r)=>{
  r.fields.ricci=[t`Positive definite off the zero section. The kernel there is precisely its tangent space. ${end} Here $u=-f''(0)$.`,t`零截面外正定，零截面处的核恰为其切空间。${end} 这里 $u=-f''(0)$。`,[]];
 });
 
-const ac='donovan-r4 donovan-line wink-line-expander wink-sphere-line chi-hp-expander chi-quaternion-expander chi-spin9-expander wink-cayley-expander wink-twistor-expander gomes-marrocos-expander';
+const ac='chi-expander-line donovan-r4 donovan-line wink-line-expander wink-sphere-line chi-hp-expander chi-quaternion-expander chi-spin9-expander wink-cayley-expander wink-twistor-expander gomes-marrocos-expander';
 const warped='angenent-knopf-expander s1-r3-expander s2-r2-expander positive-warped-expander ricci-flat-link-expander negative-warped-expander';
 window.AtlasRadialSet=new Set((ac+' '+warped).split(' '));
 add(ac,(put,ref,slug,r)=>{
