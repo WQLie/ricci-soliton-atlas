@@ -14747,9 +14747,20 @@ window.AtlasODE=(()=>{
   odeZoom:['Small singular orbits','小奇异轨道极限'],
   odeThree:['Counts for a small initial sphere','小初始球面的零点与极值数'],
   odeCoreCount:['The first radial minimum','首个径向极小值'],
+  odeCritical:['First variation at the radial threshold','径向临界值处的一阶变分'],
+  odeBoundary:['The double-zero curve','二重零点曲线'],
   odeBridge:['Intermediate scales','过渡区的展开与极大值'],
+  odeEquality:['The transition at u = m/4','u = m/4 处的过渡'],
   odeOuter:['The last radial minimum','末段的径向极小值'],
   odeOuterSphere:['Sphere and circle extrema','球面与圆方向的极值'],
+  odeLower:['Separation of the two maxima','两个极大值的临界曲线'],
+  odeValues:['Comparison of the radial minima','径向极小值的比较'],
+  odeExplicit:['One small Einstein constant','单个小 Einstein 常数'],
+  odeOpen:['Independent positive Einstein factors','独立变化的正 Einstein 因子'],
+  odeUnequal:['Unequal initial curvatures','不同的初始曲率'],
+  odeRadialWave:['Simultaneous oscillation','径向与切向同时振荡'],
+  odeMany:['Several distinct curvature scales','多个不同的初始曲率'],
+  odeRate:['Lower bounds for zero counts','零点数的下界'],
   odeSpiral:['Oscillating tangential eigenvalues','切向特征值的振荡'],
   odeSmall:['Small Einstein constants','小 Einstein 常数'],
   odeRadial:['Radial signs','径向曲率符号'],
@@ -17081,18 +17092,19 @@ AtlasODE.add(models,(put,ref,slug,r)=>{
  t`在变化部分的覆盖上取单位球面，${pair}。以下极限仅用于固定的有限缩放区间。记 ${scale}，撇号改为对 $r$ 求导，本栏用 ${sums}。则 ${eq}。当 $\delta=0$ 时径向和轨道方程给出 Ricci 平坦度量。由积分及光滑初值得 ${lim}。原尺度的 Ricci 特征值为 $p_i-\eta,q-\eta$，这两个差无需再乘 $\delta$。`+
  '\n\n'+t`为验证奇异轨道处的连续依赖，取 ${fuchs}。由上述两式和 $\tau_i'=-2h_i\tau_i$ 写出 $rX'=\mathcal F(X,r^2,\delta)$。中心处对 $X$ 线性化，谱为 ${spec}。二次项系数满足 $(2I-\mathcal F_X)X_2=\partial_{r^2}\mathcal F$。第四行自由，由 $(X_2)_4=m-1$ 固定，余下方程可逆。令 $Y=(X-X_0)/r^2-X_2$，则 $rY'=MY+r^2G(r^2,Y,\delta)$，其中 $M=\mathcal F_X-2I$，$G$ 光滑。零特征值单重，其余实部为负。故 $0<t\le r$ 时 $(r/t)^M$ 一致有界。将核 $(r/t)^M tG$ 从零积分，在充分小的 $r$ 上对小球给出一致压缩映射，故连续依赖延伸到 $\delta=0$。离开零点由常规连续依赖即得极限解每个紧区间上的收敛。`,[],['Rescaling at a small singular orbit','小奇异轨道的缩放极限']);
  {
- // A circle collapses. R is the scalar curvature of the moving factor only.
- const region=t`$d=1,\quad m\ge2,\quad m/4<u<(m+2)/4,\quad 0<b=a_2(0)\ll1$`;
+  // A circle collapses. R is the scalar curvature of the moving factor only.
+ const region=t`$d=1,\quad m\ge2,\quad u>1/2,\quad 0<b=a_2(0)\ll1$`;
  const lower=t`$u_0=(m+1)/4,\qquad u_*=\frac{1}{2g_m(z_*)}$`;
- const two=t`$m=2:\quad z_*=(1+\sqrt{10})/9,\quad 3/4<u<\frac{729}{914-40\sqrt{10}}\simeq0.925704$`;
- const D=t`$D_2=(m-1)/c_2^2-m,\quad c_2=\lim_{s\to\infty}a_2(s)/s$`;
+ const two=t`$m=2:\quad z_*=(1+\sqrt{10})/9,\quad 3/4<u\le\frac{729}{914-40\sqrt{10}}\simeq0.925704$`;
+ const D=t`$D_2=(m-1)/c_2^2-m,\quad c_2=\lim_{s\to\infty}a_2(s)/s,\quad\mathcal A=m(D_2-1)$`;
  const proofScope=twist?['On the moving cover, omit the fixed hyperbolic factor. ','在变化部分的覆盖上计算，略去固定的双曲因子。']:['',''];
- put('odeThree',proofScope[0]+t`Fix ${region}. Smallness of $b$ depends on $m,u$. No explicit cutoff is asserted. Put ${lower}, where $z_*$ minimizes the function below. In the whole indicated range the radial eigenvalue $w$ has exactly three interior critical points in the order minimum, maximum, minimum. The last minimum is negative. Its global maximum is $u-1/2$ at the core.`+
- '\n\n'+t`For $u_0<u<u_*$, $w$ has exactly three simple zeros with successive signs $+,-,+,-$. For $u\le u_0$ or $u>u_*$ it has exactly one simple zero. At $u=u_*$ the first minimum has limit zero, and we leave the zero count undecided. All cases are restricted to the interval above. In dimension four the three-zero range is ${two}. It includes $u=4/5$.`+
- '\n\n'+t`The circle has one zero followed by one negative minimum. For the sphere use ${D}. Its global minimum is $-1/2$ at the core. For $u\le u_0$ it stays negative, with one interior maximum followed by one minimum. For $u>u_0$ it crosses to a positive global maximum. It then decreases to zero if $D_2\ge0$. If $D_2<0$, it crosses back through zero and has one negative minimum before tending to zero. The condition on $D_2$ uses the end cone.`,
- proofScope[1]+t`固定满足 ${region} 的参数。$b$ 的小量条件依赖于 $m,u$，此处未给显式界。记 ${lower}，其中 $z_*$ 为下栏函数的极小点。在上述整个区间，径向特征值 $w$ 恰有三个内部驻点，依次为极小、极大、极小。最后一个极小值为负，全局最大值为中心的 $u-1/2$。`+
- '\n\n'+t`在 $u_0<u<u_*$ 时，$w$ 恰有三个单零点，符号依次为 $+,-,+,-$。若 $u\le u_0$ 或 $u>u_*$，则恰有一个单零点。$u=u_*$ 时首个极小值的极限为零，此处不判定零点数。以上各情形都限于首段区间。四维的三零点范围为 ${two}，包含 $u=4/5$。`+
- '\n\n'+t`圆方向恰有一个零点和随后的一个负极小值。球面方向记 ${D}，全局最小值为中心的 $-1/2$。当 $u\le u_0$ 时恒负，先后有一个内部极大值和一个内部极小值。当 $u>u_0$ 时先穿过零点，到达正的全局最大值。此后若 $D_2\ge0$，则严格递减趋于零。若 $D_2<0$，则再次过零，取得唯一负的内部极小值后趋于零。$D_2$ 的判别依赖于末端锥。`,[],['Three interior radial extrema for a small initial sphere','小初始球面分支的三个径向内部极值']);
+ const emb=group?[t` The surviving factor may be any positive Einstein manifold with Ricci constant $m-1$. This includes products of total dimension $m$ whenever $T_j(0)=(m-1)/b^2$ for all $j>1$. Indeed the rescaled product is Einstein, and the identical logarithmic derivatives and $T_j$ solve the individual equations with those initial data. The counts apply on each constituent with its own multiplicity.`,t` 保留因子可为任意 Ricci 常数归一到 $m-1$ 的正 Einstein 流形。若所有 $j>1$ 满足 $T_j(0)=(m-1)/b^2$，总维数为 $m$，也可取这些因子的乘积。重标度后乘积为 Einstein，取相同的对数导数与 $T_j$ 满足各自的方程与初值。每个因子适用相同的结论，重数为自身维数。`]:['',''];
+ put('odeThree',proofScope[0]+t`Fix ${region}. The radius bound depends on $m,u$. Set ${lower}, with $z_*$ the minimizer below, and ${D}. In particular $\mathcal A<0$ if $2u\le(m+2)/2$.`+emb[0]+
+ '\n\n'+t`Radial direction. The maximum is $u-1/2$ at the core. If $1/2<u\le m/4$, $w$ has one simple zero and one negative global minimum, then increases to zero. If $u>m/4$, it first has a minimum and a maximum. For $\mathcal A\ge0$ it stays positive and decreases after that maximum to its unattained infimum zero. For $\mathcal A<0$ it has one further minimum, negative, then increases to zero. In this last case there are three simple zeros with signs $+,-,+,-$ precisely when $u_0<u\le u_*$, and one simple zero otherwise. In dimension four the three-zero range is ${two}.`+
+ '\n\n'+t`Circle. The maximum is $u-1/2$ at the core. There is one simple zero and one negative global minimum. Surviving factor. Its minimum is $-1/2$ at the core. If $u\le m/4$ it increases strictly to zero. For $m/4<u\le u_0$ it stays negative with one maximum followed by one minimum. In both cases the supremum is zero, unattained. If $u>u_0$ it crosses to a positive global maximum, then decreases to zero when $D_2\ge0$. When $D_2<0$ it crosses back and has a negative minimum before increasing to zero. The cone signs are conditions on the solution.`,
+ proofScope[1]+t`固定满足 ${region} 的参数。半径的小量条件依赖于 $m,u$。记 ${lower}，其中 $z_*$ 为下栏函数的极小点，且 ${D}。特别地，$2u\le(m+2)/2$ 时必有 $\mathcal A<0$。`+emb[1]+
+ '\n\n'+t`径向。全局最大值为中心的 $u-1/2$。若 $1/2<u\le m/4$，则 $w$ 恰有一个单零点、一个负的全局极小值，随后递增至零。若 $u>m/4$，则先有一个极小点和一个极大点。此时若 $\mathcal A\ge0$，则全程为正，在该极大点后递减到下确界零，不取到。若 $\mathcal A<0$，则还有一个负极小值，随后递增至零。在后一情形，恰当 $u_0<u\le u_*$ 时有三个单零点，符号依次为 $+,-,+,-$，其余情形只有一个单零点。四维三零点区间为 ${two}。`+
+ '\n\n'+t`圆方向。全局最大值为中心的 $u-1/2$，恰有一个单零点和一个负的全局极小值。保留因子方向。最小值为中心的 $-1/2$。若 $u\le m/4$，则严格递增到零。若 $m/4<u\le u_0$，则恒负，依次有一个内部极大点和一个内部极小点。这两种情形的上确界均为零，不取到。若 $u>u_0$，则先过零，达到正的全局最大值。此后若 $D_2\ge0$，则递减至零。若 $D_2<0$，则再次过零，取得一个负极小值后递增至零。锥系数的符号是对解的末端条件。`,[],['Ricci signs and extrema for a small singular orbit','小奇异轨道的 Ricci 符号与极值']);
  const schwarz=t`$y=A_2,\quad y'=\sqrt{1-y^{1-m}},\quad A_1=2y'/(m-1),\quad V=\frac{2u(y^{m+1}-1)}{(m+1)y^m y'}$`;
  const val=t`$z=1/y,\quad p_2=\frac{2u}{m+1}(1-z^{m+1}),\quad q=u g_m(z)$`;
  const g=t`$(m+1)g_m(z)=2+2m z^{m+1}-(m-1)\frac{z^{m-1}(1-z^{m+1})}{1-z^{m-1}}$`;
@@ -17104,7 +17116,41 @@ AtlasODE.add(models,(put,ref,slug,r)=>{
  t`取 $r=s/b$。前述 Ricci 平坦极限中令 ${schwarz}，用 $y(0)=1,\ y'(0)=0,\ y''=(m-1)/(2y^m)$ 选出递增解。这些函数满足极限方程，且 $A_1'(0)=1,\ V'(0)=u$。代入 $V'+HV=2u$ 得 ${val}，其中 ${g}。例如 ${sample}。`+
  '\n\n'+t`求导得 ${pol}。展开得 $g_m(1)=1,\ g_m'(1)=m$，故右侧多项式在 $z=1$ 处有二重根。它在零处为负、在 $z=1$ 的左邻域为正。系数变号三次，按重数计至多有三个正根，故在 $(0,1)$ 恰有一个单根 $z_*$，且 $0<g_m(z_*)<g_m(0)=2/(m+1)$。正性也由 $V''+HV'=SV$ 及初值直接得到。`+
  '\n\n'+t`对中心积分方程求参数导数，利用同一压缩界可知解光滑依赖于 $b^2$。特别地，压缩映射不动点相对于常数项的修正一致为 $O(r^2)$，代回微分方程即得中心导数展开。因此在每个固定的充分大重标度区间内，径向特征值先减至一个非退化极小值后递增，球面特征值递增。在 $r=0$ 附近两个极限值的二次项系数分别为 $-um(m-1)/4$ 与 $u(m-1)/2$，离开零点后用光滑依赖及根的单性。`,[],['The limiting radial minimum','极限剖面的径向极小值']);
- const param=t`$U=2u/(m+1),\quad \sigma=\eta/(m+1),\quad K=(U+\sigma-\eta)/m>0$`;
+ {
+ const init=t`$\delta=b^2,\quad y=a_2/b,\quad D=y\partial_y,\quad F=(a_2')^2,\quad M=DF/(2F),\quad P=p_2$`;
+ const integr=t`$I=\delta^{-1}\int_0^s v,\quad A=DI=y^2 P/F$`;
+ const alg=t`$q=P+DP-PM,\quad p_1=PM+\delta A(q-p_1)/m,\quad q+p_1+mP=2u+\delta(I-PA)$`;
+ const ode=t`$(D+m-1)(F-1)=\delta y^2[\eta-P-(q-p_1)/m],\quad (D+m+1)P=2u+\delta[I-PA-A(q-p_1)/m]$`;
+ const inner=t`$F=1-y^{1-m},\quad P=2u(1-y^{-m-1})/(m+1),\quad M=(m-1)/(2(y^{m-1}-1))$`;
+ const av=t`$a=\eta-2u/m,\quad \bar I=y^{-m-1}\int_1^y r^m I(r)\,dr$`;
+ const lin=t`$(D+m-1)B=y^2(a+2PM/m),\quad(D+m+1)C=I-2(u-PM)A/m$`;
+ const sol=t`$B/F=aA/(2u)+2MI/m,\qquad C=((DP+2P)I-PA)/m+2a\bar I$`;
+ const diff=t`$Q=\partial_\delta q|_0=(1+D-M)C-\tfrac12 P D(B/F)$`;
+ const pars=t`$\gamma=4u-m,\quad L=1/2+m/(8u),\quad e=DA/A=1-m+2u/P-2M$`;
+ const evalQ=t`$mQ=I-\gamma[I-(m+M)\bar I]+PA(1-Le)$`;
+ put('odeCritical',t`At fixed $u=u_*$ the first radial minimum is $b^2 Q+O(b^4)$ with $Q<0$. Here is its first variation. Use ${init} and ${integr}. The identity $q-p_1=m(H_1H_2-a_2''/a_2)$, the trace integral and the orbit equation give ${alg}, hence ${ode}.`+
+ '\n\n'+t`Differentiate at fixed $y>1$. At $\delta=0$ use ${inner}. Put $B=\partial_\delta F|_0,\ C=\partial_\delta P|_0$ and ${av}. Then ${lin}, with $B(1)=C(1)=0$. These initial data follow from smooth dependence in $r=s/b$ and inversion of $y-1$ as a function of $r^2$ with positive derivative at zero. The solutions are ${sol}, as follows by differentiation and $DI=A,\ I(1)=0$.`+
+ '\n\n'+t`Now ${diff}. Evaluate at $y_*=1/z_*,\ u=u_*$. With ${pars}, substitution of $q=1/2,\ Dq=0$ gives ${evalQ}. The displacement of the critical point makes no first-order contribution since $Dq=0$.`,
+ t`固定 $u=u_*$ 时，首个径向极小值为 $b^2Q+O(b^4)$，其中 $Q<0$。以下计算一阶变分。记 ${init} 及 ${integr}。由 $q-p_1=m(H_1H_2-a_2''/a_2)$、迹方程的首次积分与轨道方程得 ${alg}，从而 ${ode}。`+
+ '\n\n'+t`固定 $y>1$ 求导。在 $\delta=0$ 处有 ${inner}。记 $B=\partial_\delta F|_0,\ C=\partial_\delta P|_0$ 及 ${av}。则 ${lin}，初值为 $B(1)=C(1)=0$。这是因为解在 $r=s/b$ 坐标下光滑依赖于参数，且 $y-1$ 关于 $r^2$ 在零点的导数为正，可以局部求逆。解为 ${sol}，用 $DI=A,\ I(1)=0$ 可直接求导验证。`+
+ '\n\n'+t`于是 ${diff}。在 $y_*=1/z_*,\ u=u_*$ 处记 ${pars}，代入 $q=1/2,\ Dq=0$ 得 ${evalQ}。因 $Dq=0$，极小点位置的移动不贡献一阶项。`,[],['First variation at the upper threshold','上临界值处的一阶变分']);
+ const exponent=t`$e=2+(m+1)/(y^{m+1}-1)-(m-1)/(y^{m-1}-1)$`;
+ const bd=t`$I/A\le1-z,\quad\bar A/A\ge J=(1-z^{m+3})/(m+3),\quad(m+1)\bar I=I-\bar A$`;
+ const ub=t`$mQ/A\le [1-\gamma(1-M)/(m+1)]\,I/A-\gamma(m+M)J/(m+1)+P(1-Le)$`;
+ const small=t`$I/A\le[(y^2-1)/2+y-1+(y-1/y)/2]/(y^2+y+1)$`;
+ const big=t`$M\le(m-1)(3/4)^{m-1}/(2-2(3/4)^{m-1})<\min\{0.041,1/(m+2)\}$`;
+ const curve=t`$u_{\rm top}(b)=u_*-Qb^2/g_m(z_*)+O(b^4)>u_*$`;
+ const split=t`$z=z_*\pm b\sqrt{-2Q/(u_*g_m''(z_*))}+O(b^2)$`;
+ put('odeBoundary',t`For $y>1$ one has $1\le e\le2$ by ${exponent}. Indeed $r/(y^r-1)$ has derivative between $-1/2$ and zero for $r>0$, using monotonicity of $t\coth t$. Integrating the powers bounding $A(r)/A(y)$ for $1\le r\le y$, and integrating by parts with the same bar convention, gives ${bd}. At $z=z_*$ we have $1<\gamma<2$ as verified below. Hence ${ub}, with positive coefficient of $I/A$.`+
+ '\n\n'+t`For $2\le m\le19$ bisect the derivative polynomial above 36 times on $[0,3/4]$. Bound each power of $z_*$ by the corresponding endpoint powers. Substitution with rational bounds gives $1<\gamma<2$, $0<M<1$ and an upper bound below $-1/100$ for $mQ/A$. For $m=2$ use ${small} from $A=(2u/3)(y^2+y+1)$ and $\log y\le(y-1/y)/2$. The repository file check-critical.py gives all interval endpoints by this recursion and verifies the identities. For $m=3$ one has $z_*=1/2,\ u_*=8/7$.`+
+ '\n\n'+t`For $m\ge20$ the polynomial is negative at $13/20$ and positive at $3/4$. At the first point the last two terms together are negative and $2m(m+1)(13/20)^2<(m-1)^2$. At the second use $2m(m+3)(3/4)^{m+1}<m^2/8$. Thus ${big}, since even the upper bound multiplied by $m+2$ decreases from $m=20$. The bounds $(2-2M)/(m+1)\le g_m(z_*)<2/(m+1)$ imply $1<\gamma<2$. Now $e>1.918,\ P>0.498,\ L>0.954$, so $P(Le-1)>0.41>1-z_*$ and $Q<0$.`+
+ '\n\n'+t`The minimum is nondegenerate and its derivative in $u$ at $b=0$ is $g_m(z_*)>0$. The implicit function theorem gives the unique nearby curve ${curve}. Locally there are three simple radial zeros below this curve and one above it. On the curve the first two merge into one double zero, with one later simple zero. At fixed $u=u_*$ the first two satisfy ${split}. The overlap estimates below are uniform on a small closed neighborhood of $u_*$ since $K>0$ and $2u-(m+2)/2<0$ there.`,
+ t`在 $y>1$ 时，由 ${exponent} 得 $1\le e\le2$。事实上利用 $t\coth t$ 的单调性可知 $r/(y^r-1)$ 在 $r>0$ 上的导数介于 $-1/2$ 与零之间。对 $1\le r\le y$ 上 $A(r)/A(y)$ 的幂次界积分，再按同样的横线记号分部积分得 ${bd}。在 $z=z_*$ 处有 $1<\gamma<2$，验证如下。因此 ${ub}，其中 $I/A$ 的系数为正。`+
+ '\n\n'+t`对 $2\le m\le19$，将上栏的导数多项式在 $[0,3/4]$ 二分 36 次，逐次幂取端点界。代入有理数界得到 $1<\gamma<2$、$0<M<1$，且 $mQ/A$ 的上界小于 $-1/100$。其中 $m=2$ 时由 $A=(2u/3)(y^2+y+1)$ 与 $\log y\le(y-1/y)/2$ 改用 ${small}。仓库中的 check-critical.py 给出所有区间端点的递推与代数验证。$m=3$ 时有 $z_*=1/2,\ u_*=8/7$。`+
+ '\n\n'+t`对 $m\ge20$，该多项式在 $13/20$ 为负，在 $3/4$ 为正。前者由末两项和为负及 $2m(m+1)(13/20)^2<(m-1)^2$ 得到，后者用 $2m(m+3)(3/4)^{m+1}<m^2/8$。故 ${big}，其中上界乘以 $m+2$ 后仍从 $m=20$ 起递减。由 $(2-2M)/(m+1)\le g_m(z_*)<2/(m+1)$ 得 $1<\gamma<2$。此时 $e>1.918,\ P>0.498,\ L>0.954$，故 $P(Le-1)>0.41>1-z_*$，从而 $Q<0$。`+
+ '\n\n'+t`该极小点非退化，且 $b=0$ 时极小值对 $u$ 的导数为 $g_m(z_*)>0$。由隐函数定理得到附近唯一的临界曲线 ${curve}。局部而言，曲线下方有三个径向单零点，上方只有一个。曲线上前两根合并为一个二重零点，之后仍有一个单零点。固定 $u=u_*$ 时前两根满足 ${split}。下栏过渡区估计在 $u_*$ 的小闭邻域上一致，因为 $K>0$ 与 $2u-(m+2)/2<0$ 均严格成立。`,[],['Sign of the variation and the double zero','变分的符号与二重零点']);
+ }
+ const param=t`$U=2u/(m+1),\quad \sigma=\eta/(m+1),\quad K=(U+\sigma-\eta)/m$`;
  const area=t`$x=a_2,\quad t=x^2,\ z=b/x,\ h=z^{m-1},\ \ell=x',\ j=xH_1,\ V=v/x,\ I=\int_0^s v,\quad \dot Z=x\partial_x Z$`;
  const sys2=t`$\ell\dot j=-(m-1)\ell j-j^2+\eta t-tVj,\qquad \ell\dot\ell=(m-1)(1-\ell^2)+\eta t-(j+tV)\ell$`;
  const sys3=t`$\ell\dot V=2u+I-tV^2-[j+(m+1)\ell]V,\qquad \ell\dot I=tV,\quad q=2u+I-tV^2-(j+m\ell)V$`;
@@ -17116,35 +17162,150 @@ AtlasODE.add(models,(put,ref,slug,r)=>{
  put('odeBridge',t`Set ${param}. Use the increasing sphere radius as coordinate, with new local notation ${area}. Primes again denote $s$ derivatives. The orbit equations and $q+\xi v=2u+I$ yield ${sys2}, ${sys3}. Put ${orig}. Setting $t=0$ in the system while varying $z$ gives the comparison orbit $Z_0$.`+
  '\n\n'+t`In the joint limit $x,z\to0$ we have ${quot}. The first two dot derivatives of the quotient tend to zero. To see this, start at $x=L_0 b$ with $L_0$ large and fixed. The initial quotient is bounded by smooth dependence on $b^2$ and transversality of this section in the rescaled problem. Write $\dot Z=F(Z,t)$. The quotient $E$ solves $\dot E=(A-2\,\mathrm{Id})E+C$ with $A,C$ averages of $F_Z,F_t$ on the segment from $(Z_0,0)$ to $(Z,t)$. At $(0,0,1,U)$ and $t=0$ the Jacobian is triangular with diagonal $0,1-m,2-2m,-1-m$. The limiting shifted matrix therefore has strictly negative eigenvalues.`+
  '\n\n'+t`In a small neighborhood the matrix error times the integrated norm of the limiting semigroup is less than $1/2$. Variation of constants gives a uniform bound on $E$ there. Taking $L_0$ large, then restricting $x$ to be small, closes the neighborhood estimate by $Z=Z_0+tE$. On any fixed backward interval in $\log x$ the coefficients converge to their limits and the distance to the starting time tends to infinity. Exponential decay then gives the stated limiting equilibrium. Differentiating the equations yields the derivative limits.`+
- '\n\n'+t`Thus ${trans}, with the error orders preserved through two dots. Since $u g_m(z)=U-U(m-1)h/2+o(h)$, both second dot derivatives are strictly negative for small $x,z$. Take ${tail}. At $x_b$ both first dot derivatives are negative. The fixed rescaled interval can end at any sufficiently large $x/b=L_0$, where both first derivatives are positive. Thus each value has exactly one maximum in between. Both maxima tend to $U-\eta$ after subtracting $\eta$. At $U=\eta$ both are strictly negative by the displayed expansions.`+
+ '\n\n'+t`Thus ${trans}, with the error orders preserved through two dots. For $K>0$ proceed as follows. Since $u g_m(z)=U-U(m-1)h/2+o(h)$, both second dot derivatives are strictly negative for small $x,z$. Take ${tail}. At $x_b$ both first dot derivatives are negative. The fixed rescaled interval can end at any sufficiently large $x/b=L_0$, where both first derivatives are positive. Thus each value has exactly one maximum in between. Both maxima tend to $U-\eta$ after subtracting $\eta$. At $U=\eta$ both are strictly negative by the displayed expansions.`+
  '\n\n'+t`For the end argument we need ${coef} through one dot. Apply $\partial_{\log x}+m-1$ to $j-(Z_0)_2-\sigma t$. The result is $(m+3)\nu t^2+o(t^2)+O(ht)$ by the equations. Integration gives an initial contribution $O(b^2h)$ and the last error contributes $O(ht)$. For the little-oh term one may split at any fixed large $x/b$ and use the joint limit on the remaining interval. Since $(Z_0)_2=O(h)$ this proves the refinement at $x_b$.`,
  t`记 ${param}。用递增的球面半径作坐标，局部记号为 ${area}。撇号恢复为对 $s$ 求导。轨道方程及 $q+\xi v=2u+I$ 给出 ${sys2}，${sys3}。记 ${orig}。在方程中令 $t=0$ 而让 $z$ 变化即得比较轨道 $Z_0$。`+
  '\n\n'+t`在 $x,z$ 同时趋零的极限下有 ${quot}，且差商的一、二阶点导数均趋零。为证此式，从 $x=L_0 b$ 出发，先固定充分大的 $L_0$。由重标度问题中解对 $b^2$ 的光滑依赖及截面的横截性，初始差商有界。写成 $\dot Z=F(Z,t)$。差商 $E$ 满足 $\dot E=(A-2\,\mathrm{Id})E+C$，其中 $A,C$ 是 $F_Z,F_t$ 在从 $(Z_0,0)$ 到 $(Z,t)$ 的线段上的平均值。在 $Z=(0,0,1,U),t=0$ 处，关于 $Z$ 的导数是三角矩阵，对角元为 $0,1-m,2-2m,-1-m$。减去两倍单位矩阵后，特征值严格为负。`+
  '\n\n'+t`在小邻域中，矩阵误差乘以极限半群范数的积分小于 $1/2$，故常数变易公式给出 $E$ 的一致界。先取大 $L_0$ 再限制 $x$ 充分小，由 $Z=Z_0+tE$ 保证轨道仍在该邻域。任意固定长度的对数半径后向区间上，系数一致趋于极限，且与初始截面的距离趋于无穷。由指数衰减得上述极限平衡值。对方程求导即得导数极限。`+
- '\n\n'+t`因此 ${trans}，余项在求两次点导数后仍为同阶。因 $u g_m(z)=U-U(m-1)h/2+o(h)$，当 $x,z$ 同时充分小时，两者的二阶点导数均为负。取 ${tail}。在 $x_b$ 处两者的一阶点导数均为负，而在固定充分大的 $x/b=L_0$ 处均为正。故两者在此之间各恰有一个极大值。减去 $\eta$ 后，这两个极大值都趋于 $U-\eta$。当 $U=\eta$ 时由上述展开知它们均严格为负。`+
+ '\n\n'+t`因此 ${trans}，余项在求两次点导数后仍为同阶。下面先设 $K>0$。因 $u g_m(z)=U-U(m-1)h/2+o(h)$，当 $x,z$ 同时充分小时，两者的二阶点导数均为负。取 ${tail}。在 $x_b$ 处两者的一阶点导数均为负，而在固定充分大的 $x/b=L_0$ 处均为正。故两者在此之间各恰有一个极大值。减去 $\eta$ 后，这两个极大值都趋于 $U-\eta$。当 $U=\eta$ 时由上述展开知它们均严格为负。`+
  '\n\n'+t`末端论证还需 ${coef}，此式可求一次点导数。将 $\partial_{\log x}+m-1$ 作用于 $j-(Z_0)_2-\sigma t$，由方程得 $(m+3)\nu t^2+o(t^2)+O(ht)$。积分后初值贡献为 $O(b^2 h)$，最后一项贡献为 $O(ht)$。对小阶余项可在任意固定的大 $x/b$ 处分段，在余下区间用联合极限。再由 $(Z_0)_2=O(h)$ 即得 $x_b$ 处的精细展开。`,[],['One radial and one spherical maximum between the two scales','两尺度之间各有一个径向和球面极大值']);
+ {
+ const dP=t`$P=p_2,\quad W=\frac P{\ell^2}\frac{2u+I-tP^2/\ell^2-2p_1}{m}$`;
+ const eq=t`$(\partial_{\log x}+m+1)\dot P=t(P/\ell^2-2W-\dot W)$`;
+ const ww=t`$W=U\eta+2U\sigma h-U^2\sigma t/m+o(h+t)$`;
+ const pos=t`$P/\ell^2-2W-\dot W=U[1+2\sigma(m-3)]h+4U^2\sigma t/m+o(h+t)$`;
+ const tl=t`$(\partial_{\log x}+2(m-1))(\ell^2-1)=2(\eta t-j\ell-tP)$`;
+ const tail2=t`$\ell^2(x_b)=1-h-\nu t^2/(m+1)+o(t^2),\quad \nu=-\sigma\eta/(m+3)<0$`;
+ put('odeEquality',t`Suppose $1/2<u\le m/4$ so $m\ge3$. In the overlap the same quotient proof applies, since its limiting matrix needs no condition on $K$. If $K<0$ both $\dot q$ and $\dot p_2$ are positive from the two leading terms. For $K=0$ set ${dP}. The equation for $P$ in the variation calculation becomes $\dot P+(m+1)P=2u+I-tW$, so ${eq}.`+
+ '\n\n'+t`Here $U=m\sigma,\ \ell^2=1-h+o(t),\ P=U(1-z^{m+1})+o(t)$ and $p_1=U((m-1)h/2+\sigma t)+o(h+t)$. Thus ${ww} through one dot, and ${pos}. Both coefficients are positive, including at $m=3$. The integrating factor preserves $\dot P>0$ from a fixed large $x/b$ up to $x_b$. Until the circle minimum one has $t=O(h)$ by the differentiated $p_1$ expansion. Hence $\dot q\sim U(m-1)^2h/2>0$ there in the overlap. After that minimum, $q''+\xi q'=2\sum d_iH_i p_i'$ preserves $q'>0$ as long as $p_2'>0$.`+
+ '\n\n'+t`At $x_b$, $\ell>1$ and $\dot\ell>0$. This follows immediately for $K<0$. For $K=0$ use ${tl}. On subtracting the solution $1-h$ for the leading terms, the forcing for $\ell^2-(1-h)$ is $-2\nu t^2+o(t^2)+O(ht)$ by the expansion of $j$ above. The initial difference at fixed large $x/b$ is $O(b^2)$, contributing $O(b^2 h^2)$ after integration. The $O(ht)$ term contributes $O(ht)$, and $h(x_b)=t^3$. Thus ${tail2}, also through one dot. Consequently $U_2<0$ and $Z<0$ at $x_b$ in the notation of the sphere comparison below. Its invariant region $A\le0,\ Z<y^2$ excludes any stationary point reached from $p_2'>0$. This proves strict increase of $p_2$ throughout and of $q$ after its first minimum. Both eigenvalues tend to zero from below.`,
+ t`设 $1/2<u\le m/4$，故 $m\ge3$。过渡区的差商证明仍成立，因为极限矩阵不要求 $K$ 为正。若 $K<0$，两主项直接给出 $\dot q,\dot p_2>0$。若 $K=0$，令 ${dP}。变分计算中 $P$ 的方程化为 $\dot P+(m+1)P=2u+I-tW$，求导得 ${eq}。`+
+ '\n\n'+t`此时 $U=m\sigma,\ \ell^2=1-h+o(t),\ P=U(1-z^{m+1})+o(t)$，且 $p_1=U((m-1)h/2+\sigma t)+o(h+t)$。因此 ${ww}，此式可求一次点导数，故 ${pos}。两系数均为正，包含 $m=3$。用积分因子从固定充分大的 $x/b$ 一直到 $x_b$ 保持 $\dot P>0$。在圆方向极小点之前，由 $p_1$ 的导数展开知 $t=O(h)$，故过渡区内这段满足 $\dot q\sim U(m-1)^2h/2>0$。此后只要 $p_2'>0$，方程 $q''+\xi q'=2\sum d_iH_i p_i'$ 就保持 $q'>0$。`+
+ '\n\n'+t`在 $x_b$ 处有 $\ell>1,\ \dot\ell>0$。$K<0$ 时直接由展开得到。$K=0$ 时用 ${tl}，减去主项对应的解 $1-h$ 后，由上栏 $j$ 的展开知 $\ell^2-(1-h)$ 的强迫项为 $-2\nu t^2+o(t^2)+O(ht)$。固定大 $x/b$ 处的初值差为 $O(b^2)$，积分后贡献 $O(b^2h^2)$，而 $O(ht)$ 项贡献 $O(ht)$。因 $h(x_b)=t^3$，得 ${tail2}，且可求一次点导数。因此按下栏球面比较中的记号，在 $x_b$ 处有 $U_2<0,\ Z<0$。其不变区域 $A\le0,\ Z<y^2$ 排除从 $p_2'>0$ 一侧到达的驻点。这就证明了 $p_2$ 全程严格递增，$q$ 在首个极小点后严格递增。两特征值均从负侧趋于零。`,[],['Monotonicity including the vanishing coefficient','主项消失时的单调性']);
+ }
  const init=t`$X=H_2>Y=H_1>0,\qquad y=Y/X,\quad y'>0,\quad p_1'>0,\quad P=\xi-k,\quad \zeta=k-Y'/Y,\quad P\zeta<2\eta$`;
  const size=t`$\zeta=2\eta x_b/(m+3)+o(x_b),\quad P\sim(m-1)/x_b$`;
  const key=t`$P'=kP-2J,\quad\zeta'=2\eta-(\xi+2k)\zeta+\zeta^2$`;
  const con=t`$Z_1=p_1'/v=Y(2k-\zeta),\quad G=(1-y)Z_1,\quad B=w+G/2+w'/v$`;
  const comp=t`$Z_1'=Y(2w'/v-2\eta+P\zeta)<2Yw'/v,\quad w''+(\xi+2X)w'=-4vX(w+G/2),\quad B'+4XB<(2X-k-S/X)w'/v$`;
- put('odeOuter',t`At $x_b$ we have ${init}. Indeed $y\sim\sigma t,\ \dot y\sim2\sigma t,\ p_1\sim U\sigma t,\ \dot p_1\sim2U\sigma t$. The refined expansion gives ${size}. For later radii $y$ increases below the increasing barrier $\eta/(T_2+\eta)$ by its first order equation. The circle derivative stays positive by its integrating factor. Also $P>0$ by $H\ge\sqrt S>k$, and ${key}. A first contact $\zeta=2\eta/P$ is impossible since $\zeta<2k$ there, giving $\zeta'/\zeta<-k<-P'/P$.`+
- '\n\n'+t`Put ${con}. Substituting $w'/v=J+\eta-kP$ and $p_1'+mp_2'=-2vw-w'$ gives ${comp}. For the inequality use $G'<2(1-y)Yw'/v$ and $(1-y)Y=H-S/X$. Here $S\ge2X^2$. At $x_b$ the moving scalar curvature tends to $2u-(m+2)/2<0$. Since $R'=-2vw$ and $R\to0$, the radial value must be negative somewhere later. It starts the interval decreasing and tends to zero, so has a first stationary point. There $w''\ge0$, so $B\le0$. Equality would give $B'<0$ and $w'''=-4vXB'>0$, contradicting $w'<0$ on the left. Thus $w''>0$ and $w<0$ there. While $w'\ge0$ the inequality keeps $B<0$, excluding a return of $w'$ to zero. This proves uniqueness of the last minimum. The signs of the three extrema now give the radial counts.`,
- t`在 $x_b$ 处有 ${init}。这是因为 $y\sim\sigma t,\ \dot y\sim2\sigma t,\ p_1\sim U\sigma t,\ \dot p_1\sim2U\sigma t$，而精细展开给出 ${size}。往后由一阶方程知 $y$ 在递增函数 $\eta/(T_2+\eta)$ 下方严格递增。圆方向的导数由积分因子论证始终为正。又由 $H\ge\sqrt S>k$ 得 $P>0$，且 ${key}。首次接触 $\zeta=2\eta/P$ 时必有 $\zeta<2k$，故 $\zeta'/\zeta<-k<-P'/P$，矛盾。`+
- '\n\n'+t`令 ${con}。代入 $w'/v=J+\eta-kP$ 及 $p_1'+mp_2'=-2vw-w'$ 得 ${comp}，其中不等式用到 $G'<2(1-y)Yw'/v$ 及 $(1-y)Y=H-S/X$。此处 $S\ge2X^2$。在 $x_b$ 处变化部分的标量曲率趋于 $2u-(m+2)/2<0$。因 $R'=-2vw$ 且 $R\to0$，故径向特征值 $w$ 往后必取负值。它在本区间起初递减且最终趋于零，故存在首个驻点。此处 $w''\ge0$，于是 $B\le0$。等号将给出 $B'<0$ 及 $w'''=-4vXB'>0$，与左侧 $w'<0$ 矛盾。故该处 $w''>0$ 且 $w<0$。只要 $w'\ge0$，比较不等式就保持 $B<0$，排除 $w'$ 再次为零。这就证明了末段极小值的唯一性。由三个极值的符号即得径向零点数。`,[],['Exactly one further radial minimum','末段恰有一个径向极小值']);
+ put('odeOuter',t`Assume $K>0$. At $x_b$ we have ${init}. Indeed $y\sim\sigma t,\ \dot y\sim2\sigma t,\ p_1\sim U\sigma t,\ \dot p_1\sim2U\sigma t$. The refined expansion gives ${size}. For later radii $y$ increases below the increasing barrier $\eta/(T_2+\eta)$ by its first order equation. The circle derivative stays positive by its integrating factor. Also $P>0$ by $H\ge\sqrt S>k$, and ${key}. A first contact $\zeta=2\eta/P$ is impossible since $\zeta<2k$ there, giving $\zeta'/\zeta<-k<-P'/P$.`+
+ '\n\n'+t`Put ${con}. Substituting $w'/v=J+\eta-kP$ and $p_1'+mp_2'=-2vw-w'$ gives ${comp}. For the inequality use $G'<2(1-y)Yw'/v$ and $(1-y)Y=H-S/X$. Here $S\ge2X^2$. The radial value starts this interval decreasing. At a first stationary point, if one exists, $w''\ge0$, so $B\le0$. Equality would give $B'<0$ and $w'''=-4vXB'>0$, contradicting $w'<0$ on the left. Thus $w''>0$ and $w<0$ there. While $w'\ge0$ the inequality keeps $B<0$, excluding a return of $w'$ to zero. Thus a last minimum occurs precisely for a negative tail. This means $\mathcal A<0$, since $D_1=-m$ forces $B_2>0$ even at equality. The scalar comparison gives $\mathcal A<0$ for $R(0)=2u-(m+2)/2\le0$, including equality since $R'=-2vw<0$ initially. If $\mathcal A\ge0$, then $u>(m+2)/4>u_*$, so the first minimum is positive too.`,
+ t`设 $K>0$。在 $x_b$ 处有 ${init}。这是因为 $y\sim\sigma t,\ \dot y\sim2\sigma t,\ p_1\sim U\sigma t,\ \dot p_1\sim2U\sigma t$，而精细展开给出 ${size}。往后由一阶方程知 $y$ 在递增函数 $\eta/(T_2+\eta)$ 下方严格递增。圆方向的导数由积分因子论证始终为正。又由 $H\ge\sqrt S>k$ 得 $P>0$，且 ${key}。首次接触 $\zeta=2\eta/P$ 时必有 $\zeta<2k$，故 $\zeta'/\zeta<-k<-P'/P$，矛盾。`+
+ '\n\n'+t`令 ${con}。代入 $w'/v=J+\eta-kP$ 及 $p_1'+mp_2'=-2vw-w'$ 得 ${comp}，其中不等式用到 $G'<2(1-y)Yw'/v$ 及 $(1-y)Y=H-S/X$。此处 $S\ge2X^2$。径向特征值在本区间起初递减。若有首个驻点，则该处 $w''\ge0$，于是 $B\le0$。等号将给出 $B'<0$ 及 $w'''=-4vXB'>0$，与左侧 $w'<0$ 矛盾。故该处 $w''>0$ 且 $w<0$。只要 $w'\ge0$，比较不等式就保持 $B<0$，排除 $w'$ 再次为零。故当且仅当末端为负时存在这个极小值，即 $\mathcal A<0$，因为取等号时仍有 $D_1=-m$ 从而 $B_2>0$。由标量曲率比较，$R(0)=2u-(m+2)/2\le0$ 时必有 $\mathcal A<0$，等号情形用到起初 $R'=-2vw<0$。若 $\mathcal A\ge0$，则 $u>(m+2)/4>u_*$，故首个极小值也为正。`,[],['When the final minimum occurs','末段极小值的存在与唯一性']);
  const defs=t`$U_i=-a_i''/a_i,\ A=U_2/X^2,\ C=-U_1/X^2,\ Z=T_2/X^2-(m-1),\ F=y^2-Z-2A-A^2$`;
  const odeS=t`$p_2''+[\xi+2X(1+A)]p_2'=2p_2X^2 F,\qquad U_2'+(\xi-X)U_2=X^3(Z-y^2)$`;
  const fd=t`$\dot F/2=y^2(1-y)+yC+mA^2+A(1+A)(y+v/X)>0$`;
  const loc=t`$x_{\rm rad}^{m+1}\sim\frac{(m-1)^2(m+3)}{8mK}b^{m-1},\quad x_{\rm sph}^{m+3}\sim\frac{m+3}{2K}b^{m+1},\quad x_{\rm circ}^{m+1}\sim\frac{(m-1)^2}{4\sigma}b^{m-1}$`;
- put('odeOuterSphere',t`On $x\ge x_b$ use ${defs}, with dots denoting $X^{-1}d/ds$. The expansions give $U_2\to K>0,\ U_1\to-\sigma<0$ at $x_b$ as $b\to0$. The latter stays negative since $U_1'+(\xi-Y)U_1=Y(Y^2-S)<0$. Direct substitution gives ${odeS}. While $A>0$, at every zero of $F$ one has ${fd}. Indeed $\dot y=y(1+A-y)+C,\ \dot Z=2A(Z+m-1),\ \dot A=-F+A(A-m+1-y-v/X)$. Hence the weighted derivative of $p_2$, initially negative, can only switch once to positive.`+
+ put('odeOuterSphere',t`On $x\ge x_b$ use ${defs}, with dots denoting $X^{-1}d/ds$. For $K>0$ the expansions give $U_2\to K>0,\ U_1\to-\sigma<0$ at $x_b$ as $b\to0$. The latter stays negative since $U_1'+(\xi-Y)U_1=Y(Y^2-S)<0$. Direct substitution gives ${odeS}. While $A>0$, at every zero of $F$ one has ${fd}. Indeed $\dot y=y(1+A-y)+C,\ \dot Z=2A(Z+m-1),\ \dot A=-F+A(A-m+1-y-v/X)$. Hence the weighted derivative of $p_2$, initially negative, can only switch once to positive.`+
  '\n\n'+t`If $A$ first reaches zero, $Z-y^2\le0$ there. At equality $(Z-y^2)^{\cdot}/2=A(m-1)-y^2(1-y)-yC<0$ for $A\le0$. Equality at first contact would give $U_2'=0,\ U_2''<0$, impossible on approach from above. Hence $A\le0,\ Z<y^2$ persist. Every later stationary point satisfies $k=X(1+A)>0$, hence $F>0$ and it must be a minimum. This proves the count using the sign at $x_b$ and the end sign given by $D_2$. At $D_2=0$ the next coefficient is $-2\mathcal A=2m>0$.`+
- '\n\n'+t`The area radii of the intermediate radial and spherical maxima and the circle minimum satisfy ${loc}. Set the dot derivatives of the overlap expansions to zero, using $p_1=U((m-1)h/2+\sigma t)+o(h+t)$. In each case the two leading terms have opposite signs and balance at the indicated scale.`,
- t`在 $x\ge x_b$ 时令 ${defs}，点表示 $X^{-1}d/ds$。由展开知 $b\to0$ 时 $x_b$ 处有 $U_2\to K>0,\ U_1\to-\sigma<0$。由 $U_1'+(\xi-Y)U_1=Y(Y^2-S)<0$ 知后者恒负。直接代入得 ${odeS}。当 $A>0$ 时，在 $F$ 的每个零点都有 ${fd}。这可由 $\dot y=y(1+A-y)+C,\ \dot Z=2A(Z+m-1),\ \dot A=-F+A(A-m+1-y-v/X)$ 得到。因此起初为负的 $p_2$ 加权导数至多从负变正一次。`+
+ '\n\n'+t`For $K>0$ the area radii of the intermediate radial and spherical maxima and the circle minimum satisfy ${loc}. Set the dot derivatives of the overlap expansions to zero, using $p_1=U((m-1)h/2+\sigma t)+o(h+t)$. In each case the two leading terms have opposite signs and balance at the indicated scale.`,
+ t`在 $x\ge x_b$ 时令 ${defs}，点表示 $X^{-1}d/ds$。当 $K>0$ 时，由展开知 $b\to0$ 时 $x_b$ 处有 $U_2\to K>0,\ U_1\to-\sigma<0$。由 $U_1'+(\xi-Y)U_1=Y(Y^2-S)<0$ 知后者恒负。直接代入得 ${odeS}。当 $A>0$ 时，在 $F$ 的每个零点都有 ${fd}。这可由 $\dot y=y(1+A-y)+C,\ \dot Z=2A(Z+m-1),\ \dot A=-F+A(A-m+1-y-v/X)$ 得到。因此起初为负的 $p_2$ 加权导数至多从负变正一次。`+
  '\n\n'+t`若 $A$ 首次到零，则此处 $Z-y^2\le0$。在 $Z=y^2$ 且 $A\le0$ 时有 $(Z-y^2)^{\cdot}/2=A(m-1)-y^2(1-y)-yC<0$。若首次接触取等号则 $U_2'=0,\ U_2''<0$，与此前为正矛盾。故此后保持 $A\le0,\ Z<y^2$。以后的任一驻点满足 $k=X(1+A)>0$，故 $F>0$，只能是极小点。结合 $x_b$ 处符号与 $D_2$ 给出的末端符号即得计数。在 $D_2=0$ 时下一项系数为 $-2\mathcal A=2m>0$。`+
- '\n\n'+t`过渡区内径向极大点、球面极大点和圆方向极小点的球面半径依次满足 ${loc}。令过渡区展开式的点导数为零即可，其中 $p_1=U((m-1)h/2+\sigma t)+o(h+t)$。各式的两项主导项符号相反，在所列尺度上相互平衡。`,[],['Sphere and circle extrema and their locations','球面与圆方向的极值及其位置']);
+ '\n\n'+t`当 $K>0$ 时，过渡区内径向极大点、球面极大点和圆方向极小点的球面半径依次满足 ${loc}。令过渡区展开式的点导数为零即可，其中 $p_1=U((m-1)h/2+\sigma t)+o(h+t)$。各式的两项主导项符号相反，在所列尺度上相互平衡。`,[],['Sphere and circle extrema and their locations','球面与圆方向的极值及其位置']);
+ {
+ const crit=t`$K_0=\eta/[m(m+1)],\qquad a^{m+1}=(m-1)^2(m+3)/(8mK_0),\qquad c^{m+3}=(m+3)/(2K_0)$`;
+ const cs=t`$C_s=(m-1)a^{1-m}/2+2mK_0a^2/(m+3),\qquad C_N=c^{-m-1}+(m+1)K_0c^2/(m+3)$`;
+ const low=t`$u_s(b)=u_0[1+C_s b^{2(m-1)/(m+1)}+o(b^{2(m-1)/(m+1)})]$`;
+ const loN=t`$u_N(b)=u_0[1+C_N b^{2(m+1)/(m+3)}+o(b^{2(m+1)/(m+3)})]$`;
+ put('odeLower',t`For varying $u$ near $u_0$, the two intermediate maxima vanish on different curves. Write ${crit} with positive roots, and ${cs}. The radial curve is ${low}. The surviving factor has curve ${loN}. Thus $u_0<u_N(b)<u_s(b)$ for all sufficiently small $b$.`+
+ '\n\n'+t`Throughout a fixed small neighborhood, the radial count below, on and above $u_s(b)$ is respectively one, two and three. The first zero is simple and the additional zero on the curve is double. The surviving factor has zero, one and two zeros below, on and above $u_N(b)$ respectively. On its curve the zero is double. Off these curves all crossings are simple. These statements count distinct radii.`+
+ '\n\n'+t`Indeed $K$ stays positive and the first radial minimum stays negative. Both intermediate maxima are nondegenerate. Their derivatives in $u$ tend uniformly to $2/(m+1)$ by the overlap estimate. To justify differentiation, the equation for $\partial_u E$ of the overlap quotient has matrix $F_Z(Z,t)-2\,\mathrm{Id}$ and bounded forcing from the explicit parameter and $Z_0$. The initial derivative is bounded by the smooth core dependence. The same semigroup estimate gives a bounded derivative throughout. At the maximum the location derivative drops out. The implicit function theorem and substitution of the two radii now give the expansions. Both eigenvalues are negative at a fixed sufficiently small $x$ beyond the maxima by the negative $x^2$ corrections, first at $u_0$ and then on a smaller neighborhood. This forces $D_2<0$ by the outer comparison. The radial tail is negative by the scalar comparison.`,
+ t`当 $u$ 在 $u_0$ 附近变化时，过渡区的两个极大值在不同的曲线上为零。记 ${crit}，均取正根，并令 ${cs}。径向曲线为 ${low}。保留因子的曲线为 ${loN}。故当 $b$ 充分小时有 $u_0<u_N(b)<u_s(b)$。`+
+ '\n\n'+t`在固定的小邻域内，径向在 $u_s(b)$ 下方、曲线上、上方分别有一、二、三个不同的零点。首根为单根，曲线上新增的零点为二重根。保留因子在 $u_N(b)$ 下方、曲线上、上方分别有零、一、两个零点，曲线上为二重根。离开相应曲线后，所有过零均为单根。计数按不同半径计算。`+
+ '\n\n'+t`事实上 $K$ 保持正，首个径向极小值保持负。两个过渡区极大点均非退化。由过渡区估计，极大值对 $u$ 的导数一致趋于 $2/(m+1)$。具体地，对过渡区差商 $E$ 求参数导数，$\partial_u E$ 的方程矩阵为 $F_Z(Z,t)-2\,\mathrm{Id}$，显式参数和 $Z_0$ 给出的强迫项有界。由中心光滑依赖，初始导数有界，同一半群估计给出全程导数有界。极大点处位置的导数不贡献。由隐函数定理并代入两个极大半径得上述展开。在极大点之后固定充分小的 $x$，由负的 $x^2$ 修正可知两特征值在 $u_0$ 处均为负，缩小参数邻域后仍为负。由末段比较知 $D_2<0$，由标量曲率比较知径向末端为负。`,[],['Two distinct lower thresholds','两条不同的下临界曲线']);
+ }
+ {
+ const vals=t`$w_{\rm first}=u g_m(z_*)-1/2+O(b^2),\quad w_{\rm last}=\frac{v(S+\eta)}{\xi}-\eta\ \text{ at the last minimum}$`;
+ const counts=t`$p_1=U[(m-1)h/2+\sigma t]+o(h+t)$`;
+ const branch=t`$p_i=v(T_i+\eta)/(\xi-k)$`;
+ put('odeValues',t`At any interior extremum of a tangential eigenvalue, ${branch} by $p_i'=0$. For the circle the minimum equals $-1/2$ plus ${counts} evaluated at the indicated circle radius, with its location valid also for $K\le0$. For $K>0$ the positive maximum of the surviving eigenvalue, when present, is given through its first correction by the overlap expansion at $x_{\rm sph}$.`+
+ '\n\n'+t`For the radial values ${vals}. With two negative minima the smaller is global. In particular the last one is strictly lower for fixed $u$ in a neighborhood of $u_*$, including the moving double-zero curve. Away from this neighborhood we do not give a switching parameter when both minima are negative.`+
+ '\n\n'+t`To prove the strict comparison, the last minimum is bounded away from zero on the negative side as $(b,u)\to(0,u_*)$. Otherwise choose a sequence on which it tends to zero. At a fixed sufficiently small $x=\epsilon$ the overlap estimates put $v,H_1,H_2,T_2$ in a compact set with $v>0$. Indeed $V$ is close to $U$, and $\ell$ is close to one. Here $R$ stays strictly negative by $R=2u-(m+2)/2+I-tV^2$. The intermediate maximum lies before this section. Take a limit, translating the section to $s=0$. The entire forward orbit exists by $0<q,p_i\le u$ and decreasing $T_i$. It has $w\ge0$ and hence $v'\ge1/2$. Thus $H_i=O(1/v)$ and $T_i$ has a limit. Since $p_i'=v[\eta+T_i-(1+H/v-k/v)p_i]$, integrating the damped equation gives $p_i\to\eta+T_i(\infty)$. Similarly $q'=v[\eta+S-(1+H/v)q]$ gives $q\to\eta$. This contradicts $R'\le0$ from a strictly negative initial value. The first minimum tends to zero, which proves the comparison.`,
+ t`由 $p_i'=0$，任一切向特征值在内部极值点均满足 ${branch}。圆方向最小值为 $-1/2$ 加上在上述圆方向极小半径处计算的 ${counts}，该位置渐近式也适用于 $K\le0$。当 $K>0$ 且保留因子有正极大值时，其首个修正项由过渡区在 $x_{\rm sph}$ 处的展开给出。`+
+ '\n\n'+t`径向极小值满足 ${vals}。如有两个负极小值，较小者为全局最小值。特别地，在 $u_*$ 的一个邻域内，末个极小值严格更低，包含移动的二重零点曲线。在此邻域以外，若两个极小值均为负，这里未给出两者交换次序的参数。`+
+ '\n\n'+t`为证明严格比较，先证 $(b,u)\to(0,u_*)$ 时末个极小值一致小于某个负数。否则取一列使它趋于零。固定充分小的 $x=\epsilon$，过渡区估计给出 $v,H_1,H_2,T_2$ 落在 $v>0$ 的紧集内，因为 $V$ 接近 $U$ 且 $\ell$ 接近一。此处由 $R=2u-(m+2)/2+I-tV^2$ 知标量曲率一致严格为负。过渡区极大点在此截面之前。平移截面至 $s=0$ 后取极限。由 $0<q,p_i\le u$ 及 $T_i$ 非增，极限解向前全程存在，且 $w\ge0$，故 $v'\ge1/2$。于是 $H_i=O(1/v)$，且 $T_i$ 有极限。由 $p_i'=v[\eta+T_i-(1+H/v-k/v)p_i]$ 的阻尼积分得 $p_i\to\eta+T_i(\infty)$。同理由 $q'=v[\eta+S-(1+H/v)q]$ 得 $q\to\eta$。这与 $R$ 从严格负的初值出发且 $R'\le0$ 矛盾。首个极小值趋于零，比较得证。`,[],['Values and comparison of the two minima','极值及两个极小值的比较']);
+ }
  }
  }
 
+ if(group){
+ const dim=t`$d=d_1,\quad \kappa=[u-1/2+\sum_{j>1}d_j(T_j(0)+1/2)/(d+1)]/d$`;
+ const dom=t`$M=\max(1,\kappa),\quad c=(6d+4)^{-1},\quad 0<T_j(0)\le c^2/M$`;
+ const cmp=t`$T_j<S-H_j^2,\qquad U_j=-a_j''/a_j<0$`;
+ put('odeExplicit',t`A quantitative result for a single factor. Put ${dim}. For any chosen $j>1$ satisfying ${dom}, $\rho_j$ increases strictly from $-1/2$ to zero. This includes equality in the bound. Other positive factors can have arbitrary initial constants, entering through $M$.`+
+ '\n\n'+t`For clarity, $U_1\le\kappa$ does not require small spectator curvatures. For $d>1$ set $V_1=(1-(a_1')^2)/a_1^2$. Then $V_1'=2X(U_1-V_1)$ and $U_1'+(\xi-X)U_1\le(d-1)XV_1$ with $\xi-X>(d-1)X$, starting at $V_1(0)=U_1(0)=\kappa$. A first contact with any larger constant is impossible. For $d=1$ the right side is nonpositive. The short-interval comparison in the small Einstein constants calculation gives ${cmp} up to $s_0=M^{-1/2}$, since $T_j<X^2$ there for $X=H_1$. It also gives $a_j'(s_0)>\sqrt{\mu_j}$. Those estimates only use the smallness of the chosen factor. Subsequently $T_j<H_j^2\le S-H_j^2$ since $d_j\ge2$ and the equation $U_j'+(\xi-H_j)U_j=H_j(T_j+H_j^2-S)$ preserves $U_j<0$ and hence increasing $a_j'$. At any stationary point of $p_j$, $0<k=H_j+U_j/H_j<H_j$. Thus $J-T_j=S-k^2-T_j>0$, so $p_j''>0$, impossible at a first stationary point approached with $p_j'>0$.`,
+ t`单个因子的显式界。记 ${dim}。任选一个 $j>1$，若 ${dom}，则 $\rho_j$ 从 $-1/2$ 严格递增至零，含上界取等号。其余因子可取任意初始正常数，通过 $M$ 进入估计。`+
+ '\n\n'+t`界 $U_1\le\kappa$ 不要求其余因子曲率小。对 $d>1$，令 $V_1=(1-(a_1')^2)/a_1^2$。则 $V_1'=2X(U_1-V_1)$ 且 $U_1'+(\xi-X)U_1\le(d-1)XV_1$，其中 $\xi-X>(d-1)X$，初值为 $V_1(0)=U_1(0)=\kappa$。故不可能首次接触更大的常数。对 $d=1$，右端非正。小 Einstein 常数一栏的短区间比较给出 ${cmp}，直至 $s_0=M^{-1/2}$，因为此段有 $T_j<X^2$，其中 $X=H_1$。该比较还给出 $a_j'(s_0)>\sqrt{\mu_j}$。这些估计只用到所选因子的小量条件。此后因 $d_j\ge2$，有 $T_j<H_j^2\le S-H_j^2$，而 $U_j'+(\xi-H_j)U_j=H_j(T_j+H_j^2-S)$ 保持 $U_j<0$，故 $a_j'$ 持续递增。在 $p_j$ 的任一驻点有 $0<k=H_j+U_j/H_j<H_j$。故 $J-T_j=S-k^2-T_j>0$，从而 $p_j''>0$，不可能是从 $p_j'>0$ 一侧到达的首个驻点。`,[],['An explicit monotonicity bound for one factor','单个因子严格递增的显式界']);
+ }
+ if(group){
+ const bound=t`$u>1/2,\quad 0<T_j(0)<\epsilon(d_1,\ldots,d_r,u)\quad(j>1)$`;
+ const signs=t`$D_i=\mu_i/c_i^2-(n-2),\quad\mathcal A=\sum d_iD_i,\quad B_2=\sum d_iD_i^2$`;
+ const scale=t`$x=s+2\lim(\xi-s/2),\quad \xi=s/2+O(1),\quad H_i=s^{-1}+O(s^{-2})$`;
+ const alg=t`$x^l h=C+E x^{-2}+O(x^{-4}),\qquad -x^{l+1}h'/l=C+(1+2/l)E x^{-2}+O(x^{-4})$`;
+ const split=[t`The same reasoning also allows unequal large initial curvatures when $d=1$. Fix one sufficiently small $b$ in the preceding count and a fixed $u>1/2$, then vary the individual $T_j(0)$ in a neighborhood of $(m-1)/b^2$, where $m=\sum_{j>1}d_j$. Its size can depend on $b$. Each surviving factor inherits the counts of the common profile with its own $D_j$. In the radial test use $\mathcal A=-m+\sum_{j>1}d_jD_j$. Interior extrema of the reference profile are nondegenerate by the strict derivative tests, and the same tail argument works since $D_j=0$ at the reference point forces $\mathcal A=-m$, while $\mathcal A=0$ forces $B_2>0$. At a moving double zero, allow $u$ to vary too. The critical value has strictly positive $u$ derivative by the corresponding variation above. The implicit function theorem therefore continues each threshold locally as a function of the individual initial curvatures. No common threshold for different surviving factors is assumed after splitting.`,
+ t`同一论证也允许 $d=1$ 时初始曲率很大且彼此不同。先固定上面计数中充分小的 $b$ 及固定的 $u>1/2$，再将各 $T_j(0)$ 在 $(m-1)/b^2$ 附近独立变化，其中 $m=\sum_{j>1}d_j$。邻域大小允许依赖于 $b$。每个保留因子沿用共同剖面的计数，但各自采用 $D_j$。径向改用 $\mathcal A=-m+\sum_{j>1}d_jD_j$。原剖面的内部极值由严格导数判别均非退化。参考点若 $D_j=0$，则 $\mathcal A=-m$。若 $\mathcal A=0$，则 $B_2>0$。故同一末端论证适用。遇到移动的二重零点时也允许 $u$ 变化。由上面的变分，临界值对 $u$ 的导数严格为正，故隐函数定理将每个临界参数局部延拓为各个初始曲率的函数。分开后不假设各保留因子仍有共同的临界参数。`];
+ put('odeOpen',t`Independent positive Einstein factors. Fix the dimensions and take ${bound}, with a sufficiently small common upper bound. There is no equality constraint among the $T_j(0)$. Each surviving eigenvalue increases strictly from $-1/2$ to zero. Use ${signs}. The collapsing eigenvalue is strictly decreasing and positive if $D_1\ge0$. If $D_1<0$, it decreases through a single simple zero to one negative global minimum and then increases to zero. The same alternatives hold for the radial value with $\mathcal A$ replacing $D_1$. Both maxima equal $u-1/2$ at the core. No explicit value of $\epsilon$ is used.`+
+ '\n\n'+t`Start at the solution with $T_j(0)=0$. The comparisons for nonpositive factors give the counts at this point. Their strict derivative tests give nondegenerate extrema. In the circle case the weighted sum in the radial equation changes to positive strictly before the minimum. The core expansion and compact-interval dependence preserve all these signs and simple roots on bounded intervals. For continuity at the core one may use the contraction above, appending $(rh_j,r^2\tau_j)$ for each further factor. Its extra diagonal block is triangular with eigenvalues $1-d,2$, and the free coefficients are exactly the prescribed initial Einstein constants. The rows for $r^2\tau_j$ vanish at the core except for their diagonal $2$, so the eigenvalue $2$ is semisimple.`+
+ '\n\n'+t`Here are details of uniformity on the end. At a fixed large $s_0$ take $\xi(s_0)$ close to $s_0/2$, $0<H_i(s_0)<2/s_0$ and all $T_i(s_0)$ small. The region $s/3<\xi<2s/3,\ 0<H_i<4/s$ is forward invariant there by $\xi'=1/2-S$ and $H_i'=1/2+T_i-\xi H_i$, since each $T_i$ decreases. The upper bound for $H_i$ gives $\xi=s/2+O(1)$. Comparing the same equation from below with $3/(4s)$ after a bounded transient gives $T_i=O(s^{-3/2})$. Subtract $1/s$ and integrate the linear equation to obtain ${scale}. Thus $c_i/a_i(s_0)$ has a positive continuous limit as the parameters vary, by uniform integration of $H_i-1/s$. In particular $\mu_i/c_i^2=T_i(s_0)(a_i(s_0)/c_i)^2$ is continuous even at zero. Matching the expansions in the end-sign calculation gives uniform remainders with derivatives. Indeed each residual $O(x^{-p})$ in the orbit equation gives an error $O(x^{-p-1})$ by the integrating factor. Start with $\xi=x/2+O(x^{-1}),\ T_i=O(x^{-2})$ and iterate, integrating the two scalar equations for $\xi,T_i$ from infinity at each step.`+
+ '\n\n'+t`Every surviving $D_j$ is negative near the reference solution. Only $D_1=0$ or $\mathcal A=0$ can be borderline there. For $h=\rho_1$ or $w$ use respectively $(l,C)=(2,D_1)$ or $(4,2\mathcal A)$. One has ${alg}. At $C=0$ the respective $E$ is $-2\mathcal A>0$ or $8B_2>0$. Thus both scaled expressions decrease strictly to $C$ throughout a common tail, starting positive near the borderline profile. Exactly when $C<0$ each has one zero, and the derivative vanishes later. This also handles equality without inferring uniformity from a pointwise asymptotic.`+'\n\n'+split[0],
+ t`独立的正 Einstein 因子。固定各维数并取 ${bound}，其中共同上界充分小，不要求各 $T_j(0)$ 相等。每个保留因子的特征值从 $-1/2$ 严格递增到零。记 ${signs}。若 $D_1\ge0$，则塌缩方向严格递减且为正。若 $D_1<0$，则先递减，经过唯一的单零点，到达唯一负的全局极小值后递增至零。径向有相同的两种情形，判别量换成 $\mathcal A$。两方向的最大值均为中心的 $u-1/2$。此处未给 $\epsilon$ 的显式数值。`+
+ '\n\n'+t`从 $T_j(0)=0$ 的解出发。非正因子的比较证明给出该解的计数，且导数的严格不等式保证极值非退化。塌缩圆情形下，径向方程中的加权和在极小点之前已严格转正。中心展开及紧区间连续依赖保持有界区间内的符号和单根。中心处可用上面的压缩论证，每增加一个因子就增添 $(rh_j,r^2\tau_j)$，对应的对角块为三角形，特征值为 $1-d,2$。自由系数正好是给定的初始 Einstein 常数。各 $r^2\tau_j$ 行在中心线性化后除对角元 $2$ 外均为零，所以特征值 $2$ 半单。`+
+ '\n\n'+t`末端需一致估计。在固定的大 $s_0$ 处，取 $\xi(s_0)$ 接近 $s_0/2$，$0<H_i(s_0)<2/s_0$ 且各 $T_i(s_0)$ 小。由 $\xi'=1/2-S$、$H_i'=1/2+T_i-\xi H_i$ 及 $T_i$ 非增，区域 $s/3<\xi<2s/3,\ 0<H_i<4/s$ 往前保持。由 $H_i$ 上界得 $\xi=s/2+O(1)$。用同一方程与 $3/(4s)$ 作下比较，在一致有界的过渡段后得到 $T_i=O(s^{-3/2})$。再减去 $1/s$ 并对线性方程积分得 ${scale}。因此对 $H_i-1/s$ 一致积分可知 $c_i/a_i(s_0)$ 为正且连续，故 $\mu_i/c_i^2=T_i(s_0)(a_i(s_0)/c_i)^2$ 在零参数处也连续。末端符号计算中的展开及导数余项一致。事实上轨道方程中的 $O(x^{-p})$ 残差经积分因子给出 $O(x^{-p-1})$ 的误差。从 $\xi=x/2+O(x^{-1}),\ T_i=O(x^{-2})$ 出发逐阶代入，每步对 $\xi,T_i$ 的方程从无穷远积分。`+
+ '\n\n'+t`参考解附近所有保留因子的 $D_j$ 均为负。此处仅须处理 $D_1=0$ 或 $\mathcal A=0$。分别取 $h=\rho_1,w$ 及 $(l,C)=(2,D_1),(4,2\mathcal A)$，有 ${alg}。在 $C=0$ 处，相应的 $E$ 分别为 $-2\mathcal A>0$ 和 $8B_2>0$。故在临界解附近，同一末端区间上这两个缩放表达式均从正值严格递减到 $C$。当且仅当 $C<0$ 时各有一个零点，导数零点在后。这样也覆盖等号情形，无需从逐点渐近直接推断一致性。`+'\n\n'+split[1],[],['Counts for independently varying positive factors','独立变化的正 Einstein 因子的计数']);
+ }
+ if(group){
+ const range=t`$d_1=1,\quad d_2=p\ge2,\quad d_3=k\ge2,\quad m=p+k\le8,\quad u=(m+1)/4$`;
+ const ratios=t`$b^2 T_2(0)=1,\quad b^2 T_3(0)=\alpha,\quad 0<\alpha<1$`;
+ const vars=t`$r=s/b,\quad h_i=bH_i,\quad \tau_i=b^2T_i,\quad H=\sum d_i h_i,\quad dt=H\,dr$`;
+ const orbit=t`$\zeta=h_1/H,\quad X=(h_2-h_3)/H,\quad Y=(\tau_2-\tau_3)/(p\tau_2+k\tau_3)$`;
+ const a=t`$a=\zeta^2+[(1-\zeta)^2+pkX^2]/m,\qquad H'=-aH^2,\qquad p\tau_2+k\tau_3=(1-a)H^2$`;
+ const sys=t`$\dot\zeta=-(1-a)\zeta,\quad\dot X=(1-a)(Y-X),\quad\dot Y=-2(1+kY)(1-pY)X/m$`;
+ const ly=t`$L=p\log(\tau_2/H^2)+k\log(\tau_3/H^2),\qquad \dot L=2[(m+1)\zeta^2-\zeta+pkX^2]$`;
+ const freq=t`$\gamma=(m-1)/(2m),\qquad\omega=\sqrt{(m-1)(9-m)}/(2m),\qquad \theta=\omega t+\phi$`;
+ const asym=t`$X=A e^{-\gamma t}\cos\theta+o(e^{-\gamma t}),\quad \zeta=Z e^{-2\gamma t}+o(e^{-2\gamma t})$`;
+ put('odeUnequal',t`Unbounded counts with a collapsing circle. Take ${range} with two surviving positive Einstein factors and set ${ratios}. For every fixed ratio in this interval, each surviving eigenvalue has arbitrarily many sign changes and strict interior extrema as $b\to0$. There is a nonempty open set of fixed ratios for which this also holds for the radial eigenvalue. The circle still has one zero. Thus the neighborhood at equal initial curvature in the preceding comparison cannot be uniform in the relative difference as $b\to0$.`+
+ '\n\n'+t`Use the Ricci-flat limit with ${vars}. The rescaling argument applies with one more pair of initial coefficients. Take $t=0$ at $r=1$. With ${orbit} the trace and the constraint give ${a}. Direct differentiation gives ${sys}. Positive logarithmic derivatives follow from the orbit equations, and $0<a\le1$ gives continuation and $t\to\infty$.`+
+ '\n\n'+t`Since $a\le\zeta^2+(1-\zeta)^2/2$ and $\zeta$ decreases from a value below one at $r=1$, it decays exponentially. Use ${ly}. Both log arguments are bounded above. The negative part of $\dot L$ is integrable, so each argument stays bounded below by a positive number and $\int_0^\infty X^2\,dt<\infty$. In the compact normalized state space all limit points have $X=0$, then $Y=0$ by invariance. This proof includes initial data on $\zeta=0$ with both normalized curvatures positive.`+
+ '\n\n'+t`The planar linearization has eigenvalues $-\gamma\pm i\omega$, with ${freq}. There are constants $A,Z>0$ such that ${asym}. Indeed a fixed linear change with first coordinate $X$ puts the linear part in rotation and dilation form. The planar radius $l$ never vanishes by uniqueness. Its log derivative and the angular velocity are $-\gamma+O(l+\zeta)$ and $\omega+O(l+\zeta)$. The errors are integrable by exponential decay. Integrate also $\dot\zeta/\zeta=-2\gamma+O(l^2+\zeta)$. These amplitudes are continuous in initial data, including $A=0$ on the diagonal and $Z=0$ on the face. On a sufficiently small neighborhood of the attracting origin the error integrals are bounded by a uniform constant times the entry radius plus the entry value of $\zeta$. Finite-time dependence handles the part before entry.`,
+ t`塌缩圆也没有统一计数上界。取 ${range}，两个保留因子均为正 Einstein，令 ${ratios}。固定区间中任意比值，当 $b\to0$ 时，两个保留因子的特征值各自的变号数和严格内部极值数都趋于无穷。还有一个非空的比值开集，使径向特征值也有同样的性质。圆方向仍只有一个零点。因此上面等初始曲率附近的比较不能在 $b\to0$ 时允许统一大小的相对偏差。`+
+ '\n\n'+t`取 Ricci 平坦极限，记 ${vars}。缩放论证只需多加一对初始系数。令 $r=1$ 对应 $t=0$。记 ${orbit}，迹与约束方程给出 ${a}。直接求导得 ${sys}。轨道方程给出对数导数为正，$0<a\le1$ 保证延拓及 $t\to\infty$。`+
+ '\n\n'+t`因为 $a\le\zeta^2+(1-\zeta)^2/2$，且 $\zeta$ 从 $r=1$ 时小于一的值递减，所以它指数衰减。取 ${ly}。两个对数的真数都有上界。$\dot L$ 的负部可积，故各真数均有严格正下界，且 $\int_0^\infty X^2\,dt<\infty$。在紧的归一化状态空间内，极限点必有 $X=0$，由不变性再得 $Y=0$。该论证也适用于 $\zeta=0$ 且两个归一化曲率均为正的初始数据。`+
+ '\n\n'+t`平面线性化特征值为 $-\gamma\pm i\omega$，其中 ${freq}。存在常数 $A,Z>0$ 使 ${asym}。取第一坐标为 $X$ 的固定线性变换，将线性部分化为旋转与伸缩。由唯一性，平面半径 $l$ 从不为零。其对数导数及角速度分别为 $-\gamma+O(l+\zeta)$ 和 $\omega+O(l+\zeta)$。由指数衰减知误差可积。再积分 $\dot\zeta/\zeta=-2\gamma+O(l^2+\zeta)$。两振幅连续依赖于初始数据，包括对角线上的 $A=0$ 与边界上的 $Z=0$。在原点的充分小吸引邻域内，误差积分有一致上界，为进入时半径与 $\zeta$ 之和乘以常数。进入前用有限时间连续依赖。`,[],['Unequal positive factors at the critical parameter','临界参数下不相等的正 Einstein 因子']);
+ const w=t`$V=v/b,\quad W=m/2-VH=q-1/2,\quad\dot W=-(1+a)W+[(m+1)\zeta^2-2\zeta+pk X^2]/2$`;
+ const amplitudes=t`$C=pk A^2/4,\qquad \beta=2/m$`;
+ const radial=t`$e^{2\gamma t}W=(C-Z)/\beta+C\,\frac{\beta\cos(2\theta)+2\omega\sin(2\theta)}{\beta^2+4\omega^2}+o(1)$`;
+ const tan=t`$\rho_2=kX/2+o(e^{-\gamma t}),\qquad\rho_3=-pX/2+o(e^{-\gamma t})$`;
+ const oscill=t`$|C-Z|<C\beta/\sqrt{\beta^2+4\omega^2}$`;
+ put('odeRadialWave',t`In the scaled limit $V'+HV=2u$, so ${w}. For ${amplitudes}, integration gives ${radial}. Indeed the scaled equation has limiting damping $1+1/m-2\gamma=\beta>0$ and forcing $C-Z+C\cos(2\theta)+o(1)$. Thus ${tan} by $mh_2/H=1-\zeta+kX$ and $mh_3/H=1-\zeta-pX$. For the radial term a sufficient condition for alternating signs is ${oscill}. Equality in this amplitude test alone gives no sign conclusion.`+
+ '\n\n'+t`There are ratios with $C=Z$. At $\alpha=1$ one has $C=0<Z$. As $\alpha\downarrow0$, reset time zero at the first section $Y=1/(2p)$. It is reached since $Y\to0$. Its original time tends to infinity, since the limiting orbit for $\alpha=0$ has $\tau_3=0$ and $Y=1/p$ on every finite interval. The exponential bound on $\zeta$ is uniform near $\alpha=0$ since $\zeta(1)$ in radius coordinates stays below one. On the section every limiting initial state has $\zeta=0$ and both normalized curvatures strictly positive. It is off the diagonal, so $A>0$ while $Z=0$ for the limiting state. By compactness and continuity $C>Z$ for all sufficiently small positive $\alpha$. Time translation multiplies $C$ and $Z$ by the same positive factor. Continuity now gives equality at an interior ratio, hence the strict oscillation condition on an open set.`+
+ '\n\n'+t`For any prescribed finite count first take enough alternating sample points in the limiting orbit for each component. The union is still at finite rescaled radii. Compact-interval dependence transfers their strict signs to every sufficiently small positive $b$. Between successive crossings there is an interior extremum, strict by analyticity. This argument does not exchange the small-radius limit with the limit at infinity of one expander.`,
+ t`在缩放极限中 $V'+HV=2u$，故 ${w}。令 ${amplitudes}，积分得 ${radial}。事实上缩放后方程的极限阻尼为 $1+1/m-2\gamma=\beta>0$，强迫项为 $C-Z+C\cos(2\theta)+o(1)$。由 $mh_2/H=1-\zeta+kX$ 及 $mh_3/H=1-\zeta-pX$ 得 ${tan}。径向交替变号的充分条件为 ${oscill}。仅凭这个振幅判据本身，不能判定其等号情形的符号。`+
+ '\n\n'+t`存在满足 $C=Z$ 的比值。在 $\alpha=1$ 处有 $C=0<Z$。当 $\alpha\downarrow0$ 时，将时间零点移到首次到达 $Y=1/(2p)$ 的截面。因 $Y\to0$，必能到达。原时间趋于无穷，因为 $\alpha=0$ 的极限轨道在任意有限区间上恒有 $\tau_3=0,\ Y=1/p$。在 $\alpha=0$ 附近，半径 $r=1$ 时的 $\zeta$ 一致小于一，故指数衰减界一致。截面上任一极限初态均满足 $\zeta=0$，两个归一化曲率严格为正，且不在对角线上。因此该极限初态的振幅满足 $A>0,\ Z=0$。由紧性与连续性，充分小的正 $\alpha$ 满足 $C>Z$。平移时间只使 $C,Z$ 同乘一个正常数。由连续性得内部某个比值取等号，从而在一个开集上成立严格的振荡条件。`+
+ '\n\n'+t`给定任意有限的计数目标，先在极限轨道上为每个分量选取足够多的交替异号点。它们的并集仍位于有限的缩放半径内。紧区间上的连续依赖把严格符号传给每个充分小的正 $b$。相邻变号之间必有内部极值，由解析性可知是严格极值。此论证没有交换小半径极限与单个膨胀子的无穷远极限。`,[],['Simultaneous radial and tangential oscillations','径向与两个切向分量同时振荡']);
+ }
+ if(group){
+ const anis=t`$x_i=h_i/H-(1-\zeta)/m,\qquad y_i=\tau_i/\sum_{j>1}d_j\tau_j-1/m,\qquad i>1$`;
+ const an=t`$a=\zeta^2+(1-\zeta)^2/m+\sum_{i>1}d_i x_i^2,\qquad\dot x_i=(1-a)(y_i-x_i),\qquad\dot y_i=-2(y_i+1/m)(x_i-\sum_{j>1}d_jx_jy_j)$`;
+ const amp=t`$x_i=e^{-\gamma t}\operatorname{Re}(A_i e^{i\omega t})+o(e^{-\gamma t}),\quad C=m\sum d_i|A_i|^2/4,\quad B=m\sum d_i A_i^2/4$`;
+ const test=t`$|C-Z|<\beta|B|/\sqrt{\beta^2+4\omega^2}$`;
+ const lin=t`$\rho_i=\tfrac{m}{2}x_i+o(e^{-\gamma t}),\qquad e^{2\gamma t} W=(C-Z)/\beta+\operatorname{Re}(B e^{2i\omega t}/(\beta+2i\omega))+o(1)$`;
+ put('odeMany',t`Let the surviving dimensions $d_i\ge2$ sum to $m\le8$, with at least two such factors. Still take $d_1=1,\ u=(m+1)/4$ and scale $T_i(0)=\alpha_i/b^2$. There is a nonempty open set of positive ratios with all $\alpha_i$ distinct on which the radial direction and every surviving direction oscillate simultaneously as $b\to0$. Each fixed expander has only finitely many zeros.`+
+ '\n\n'+t`To see this, first assign the factors to two nonempty groups and use a common initial curvature within each group. Their total dimensions play the roles of $p,k$. In the limiting system use ${anis}. The two vectors have weighted sum zero. The equations are ${an}. The preceding convergence proof applies with $L=\sum_{i>1}d_i\log(\tau_i/H^2)$ and $pkX^2$ replaced by $m\sum d_i x_i^2$. The linear part on the weighted sum-zero subspace consists of copies of the same stable planar system.`+
+ '\n\n'+t`There are continuous complex amplitudes with ${amp}. Indeed the nonlinear error in this subsystem is $O(|(x,y)|^2+\zeta |(x,y)|)$. In rotation coordinates its radius has log derivative $-\gamma+O(|(x,y)|+\zeta)$ away from zero. After undoing the rotation and exponential decay, the derivative is integrable uniformly in a small neighborhood. The limiting equations give ${lin}. It suffices that every $A_i\ne0$ and ${test}. In the two-group case the amplitudes are real multiples of a common complex number, so $|B|=C$. The ratio with $C=Z$ obtained above meets all strict conditions. They persist under independent perturbations of the initial ratios.`,
+ t`设保留因子至少两个，各 $d_i\ge2$，总维数 $m\le8$。仍取 $d_1=1,\ u=(m+1)/4$，按 $T_i(0)=\alpha_i/b^2$ 缩放。存在一个非空的正比值开集，其中所有 $\alpha_i$ 两两不同，且当 $b\to0$ 时径向和每个保留方向同时振荡。这里讨论的是一族解的计数，每个固定膨胀子的零点数仍有限。`+
+ '\n\n'+t`先将各因子分为两个非空组，每组内取相同初始曲率，组的总维数分别作为 $p,k$。在极限系统中取 ${anis}，两个向量的加权和均为零。方程为 ${an}。前面的收敛证明仍适用，只需改取 $L=\sum_{i>1}d_i\log(\tau_i/H^2)$，把 $pkX^2$ 换为 $m\sum d_i x_i^2$。在加权和为零的子空间上线性部分是若干个相同的稳定平面系统。`+
+ '\n\n'+t`存在连续的复振幅满足 ${amp}。事实上这个子系统的非线性误差为 $O(|(x,y)|^2+\zeta |(x,y)|)$，故在旋转坐标中，半径非零时其对数导数为 $-\gamma+O(|(x,y)|+\zeta)$。消去旋转与指数衰减后，导数在小邻域内一致可积。极限方程给出 ${lin}。只需各 $A_i\ne0$ 且 ${test}。两组情形下各振幅均为同一复数的实倍数，故 $|B|=C$。上栏得到的 $C=Z$ 的比值满足全部严格条件，对初始比值作独立小扰动后仍成立。`,[],['Several independently scaled factors','多个独立缩放的正 Einstein 因子']);
+ const rate=t`$L_m=\sqrt{(m-1)(9-m)},\quad\liminf_{b\downarrow0}\frac{N_s}{|\log b|}\ge\frac{2L_m}{\pi(m+1)},\quad \liminf_{b\downarrow0}\frac{N_i}{|\log b|}\ge\frac{2L_m}{\pi(m+3)}$`;
+ const coords=t`$F_i=h_i/H,\quad P_i=\tau_i/H^2,\quad D=VH,\quad E=b^2/H^2,\quad w=q-\eta$`;
+ const full=t`$\dot F_i=P_i+\eta E-F_i(1+ED-a-Ew),\quad\sum d_iP_i=1-a+E[D-(m+1)\eta-w]$`;
+ const full2=t`$\dot D=q-D(a+Ew),\quad\dot q=D(a+\eta E)-(1+ED)q,\quad\dot E=2E(a+Ew)$`;
+ put('odeRate',t`Under the strict amplitude conditions above, let $N_s,N_i$ count sign changes at positive radii for the radial and surviving eigenvalues. Then ${rate}. The same lower bounds hold for the numbers of strict interior extrema.`+
+ '\n\n'+t`For positive $b$ use the same normalized time with origin at $r=1$. Set ${coords}. Exact equations give ${full} and ${full2}. Use the state $(\zeta,x,y,D,q,E)$, eliminating $P_i$ by their sum and the fractions $y_i+1/m$. The $y$ equation is unchanged. At the limiting equilibrium $(0,0,0,m/2,1/2,0)$ the linearization is block triangular after ordering $E$ first. Its eigenvalues are $2/m,-2\gamma$, copies of $-\gamma\pm i\omega$, and $0,-1-1/m$ from $(D,q)$.`+
+ '\n\n'+t`For any $\epsilon>0$, differences of two nearby solutions grow at most by a constant times $\exp((2/m+\epsilon)t)$ while both stay sufficiently close to the equilibrium. Use the constant linear semigroup bound with half the slack and absorb the small Jacobian difference by Gronwall. At a fixed late time the error relative to $b=0$ is $O(b^2)$ by the core dependence and $dt/dr=H>0$. Hence up to $t=\sigma|\log b|$ with $\sigma<2/(2/m+\epsilon+\nu)$ the error is uniformly $o(e^{-\nu t})$. This bound closes the neighborhood estimate by continuity. Use $\nu=2\gamma$ for the radial value and $\nu=\gamma$ for a surviving one. Alternating phase samples are spaced by $\pi/(2\omega)$ and $\pi/\omega$, respectively. Taking $\sigma$ up to its bound and $\epsilon\downarrow0$ gives the stated constants.`,
+ t`在上面的严格振幅条件下，记 $N_s,N_i$ 为径向及各保留因子特征值在正半径上的变号次数。则 ${rate}。严格内部极值数也满足相同的下界。`+
+ '\n\n'+t`对 $b>0$ 使用相同的归一化时间并以 $r=1$ 为时间原点。取 ${coords}。精确方程为 ${full} 及 ${full2}。状态变量取 $(\zeta,x,y,D,q,E)$，用 $P_i$ 的加权和与比例 $y_i+1/m$ 消去 $P_i$。$y$ 方程不变。在极限平衡点 $(0,0,0,m/2,1/2,0)$ 处先排列 $E$，线性化即为块三角矩阵。特征值为 $2/m,-2\gamma$，若干对 $-\gamma\pm i\omega$，以及来自 $(D,q)$ 的 $0,-1-1/m$。`+
+ '\n\n'+t`任取 $\epsilon>0$，只要两解都在平衡点的充分小邻域内，其差的增长倍数至多为常数乘 $\exp((2/m+\epsilon)t)$。先给常系数线性半群留一半余量，再用 Gronwall 不等式吸收小的雅可比矩阵偏差。由中心的参数依赖和 $dt/dr=H>0$，在固定的充分晚时刻，与 $b=0$ 的解相差 $O(b^2)$。因此若 $\sigma<2/(2/m+\epsilon+\nu)$，直到 $t=\sigma|\log b|$ 误差均一致为 $o(e^{-\nu t})$，由连续性这也保证解一直留在所取邻域。径向取 $\nu=2\gamma$，保留因子取 $\nu=\gamma$。交替异号的相位取样间距分别为 $\pi/(2\omega)$ 及 $\pi/\omega$。令 $\sigma$ 趋于上界且 $\epsilon\downarrow0$ 即得所列常数。`,[],['Logarithmic lower bounds for the counts','变号数与极值数的对数下界']);
+ }
  if(group){
  const hz=t`$d,m\ge2,\quad D=d+m\le8,\qquad u=(D+1)/(2(d+1))$`;
  const norm=t`$dt=H\,dr,\ X=(h_1-h_2)/H,\ Y=(\tau_1-\tau_2)/(d\tau_1+m\tau_2),\ a=S/H^2=(1+dm X^2)/D$`;
@@ -17926,6 +18087,107 @@ add({id:'EXI04',slug:'jordan-nilsoliton',dim:'1+Σmᵢ',fits:'6+',authors:'Atlas
  block+'。两块分别作用于 $T\\wedge V$ 和 $\\Lambda^2V$。代入 '+conn+' 即得。对每条链用 '+coef+'，得到 '+sj+'，在 $x+y,x-y$ 的单项式基下对角化。'],
  ['Theorem 1.7 covers dimension six. For $n\\ge7$ the atlas checks the following estimate. '+enough[0]+'Summing fourth powers gives '+trace+'. Squaring the operator blocks gives '+norm+'. Finally '+margin+'.',
  '定理 1.7 覆盖六维情形。对 $n\\ge7$，本站核算如下。'+enough[1]+'四次方求和得 '+trace+'。对算子两块平方求迹得 '+norm+'。再用 '+margin+' 即得。']);
+})();
+;
+
+/* census-two-step.js */
+/* Explicit two-step expanders in the atlas normalization. */
+(()=>{
+'use strict';
+const t=String.raw;
+const cite=(id,label)=>({url:'https://arxiv.org/pdf/'+id,label});
+const lo=(page,part)=>cite('1209.3060#page='+page,'J. Lauret & D. Oscari · On nonsingular two-step nilpotent Lie algebras · '+part);
+const refStab=cite('1409.3251#page=2','M. Jablonski, P. Petersen & M. B. Williams · On the linear stability of expanding Ricci solitons · Theorem 1.7(2)');
+const refVol=cite('0704.0095#page=7','E. Breuillard · Geometry of locally compact groups of polynomial growth and shape of large balls · Corollaries 1.6, 1.9');
+const refGrad=cite('0710.3595#page=1','P. Petersen & W. Wylie · On gradient Ricci solitons with symmetry · Theorem 1.1');
+const def=t`$\mathfrak n=V\oplus Z,\quad (\dim V,\dim Z)=(l,q),\qquad\langle[X,Y],z\rangle=\langle J_z X,Y\rangle$`;
+const scale=t`$C=2q/(l+4q),\quad-\sum_a J_a^2=C I,\quad -\operatorname{tr}(J_aJ_b)=lC\delta_{ab}/q$`;
+const ric=t`$\rho_V=-q/(l+4q),\quad\rho_Z=l/(2(l+4q))$`;
+const R=t`$R=-lq/(2(l+4q))$`;
+const sol=t`$\lambda=-1/2,\quad D=\mathrm{Ric}^{\sharp}+I/2=\frac{l+2q}{2(l+4q)}\operatorname{diag}(I,2I)$`;
+const sec=t`$K(X,Y)=-3|[X,Y]|^2/4,\quad K(X,z)=|J_zX|^2/4,\quad K(z,w)=0$`;
+const norm=t`$L=\sum_{a,b}\operatorname{tr}(J_aJ_bJ_aJ_b),\qquad 8|\mathrm{Rm}|^2=3l^2 C^2/q+4lC^2+L$`;
+const check=t`$\nabla_XY=[X,Y]/2,\quad \nabla_X z=\nabla_z X=-J_zX/2,\quad\nabla_z w=0$`;
+const VQ=t`$\operatorname{Vol}B(e,r)\sim c\, r^{l+2q},\quad c>0$`;
+function add(data,ref,verify,detail,mx){
+ const {id,slug}=data,fields={},brief=AtlasBriefs[slug]={};
+ const put=(key,en,zh,short,refs=[])=>{fields[key]=[en,zh,refs];brief[key]=Array.isArray(short)?short:[short,short]};
+ const pair=data.metric;
+ const dim11=id==='EXQ01'||id==='EXQ02'||id==='EXQ03';
+ const rho=dim11?t`$\rho_V=-3/20\ (8),\quad\rho_Z=1/5\ (3)$`:ric;
+ const scalar=dim11?t`$R=-3/5,\quad|\mathrm{Ric}|^2=3/10$`:R;
+ ATLAS_DATA.push({type:'expanding',group:'expanding',family:'homogeneous',compact:false,kahler:null,gradient:false,recordedBy:'Wen-Qi Li',symmetry:'Left translations',spaceTex:data.space,refs:[],...data,
+ formula:data.formula.slice(1,-1),metric:[
+ t`Use the simply connected two-step group with ${def}. The second summand is central. Give the orthogonal sum its complete left-invariant metric. `+pair[0]+t` The soliton field generates automorphisms with differential $\exp(-\tau D)$ at the identity.`,
+ t`取单连通二步幂零群，定义为 ${def}，第二个直和项为中心。正交直和的内积诱导完备左不变度量。`+pair[1]+t`孤立子向量场生成的自同构在单位元处的微分为 $\exp(-\tau D)$。`]});
+ ATLAS_FACTS.push({id,ric:'mixed',end:'other',mode:'strict',sources:[ref,refStab,refVol,refGrad],signs:{scalar:'negative',precision:'exact',operator:'mixed',sectional:'mixed',pic:'fails',pic1:'fails',pic2:'fails'},fields});
+ put('ricci',rho+t`. In an orthonormal central basis the atlas normalization gives ${scale}. `+verify[0]+t` The Ricci blocks are $\sum_a J_a^2/2$ and $(-\operatorname{tr}(J_aJ_b)/4)_{ab}$, so ${sol}. This is a derivation by the grading. The positive central eigenvalue excludes homogeneous gradient rigidity.`,
+ rho+t`。在中心的正交归一基下，图谱的归一化给出 ${scale}。`+verify[1]+t`两个 Ricci 块为 $\sum_a J_a^2/2$ 和 $(-\operatorname{tr}(J_aJ_b)/4)_{ab}$，故 ${sol}。由分次可知它是导子。中心的正特征值排除了齐性梯度孤立子的刚性情形。`,rho,[1,4]);
+ put('range',scalar+t`. Constant globally, with $|\mathrm{Ric}|^2=-R/2$.`,scalar+t`。全局为常数，且 $|\mathrm{Ric}|^2=-R/2$。`,scalar);
+ put('sectional',sec+t`. Here $X,Y$ and $z,w$ are orthonormal pairs in $V$ and $Z$, respectively. `+mx[0],sec+t`。其中 $X,Y$ 与 $z,w$ 分别为 $V$ 和 $Z$ 中的正交归一向量对。`+mx[1],['Both signs and flat planes','有正、负及零截面曲率']);
+ put('operator',t`Both signs occur on simple bivectors. The atlas contraction in the full tensor convention gives ${norm}. `+detail[0]+t` From ${check}, the four-horizontal terms contribute $(3l^2C^2/q+3L)/8$ to $|\mathrm{Rm}|^2$, and the two-horizontal terms contribute $(4lC^2-2L)/8$.`,
+ t`在单二向量上即取到正负两种符号。图谱按四阶张量范数缩并得 ${norm}。`+detail[1]+t`由 ${check}，四个水平方向对 $|\mathrm{Rm}|^2$ 的贡献为 $(3l^2 C^2/q+3L)/8$，两个水平方向的贡献为 $(4l C^2-2L)/8$。`,['Mixed spectrum and curvature norm','混合符号及曲率范数']);
+ put('pic',t`The mean isotropic curvature of an orthonormal four-frame is $4R/[n(n-1)]<0$ for $n=l+q$.`,t`取 $n=l+q$，正交四标架上的平均迷向曲率为 $4R/[n(n-1)]<0$。`,['Weak PIC fails','不满足弱 PIC']);
+ put('volume',VQ+'. The layers have degrees one and two.',VQ+'。两层的分次分别为一和二。',dim11?t`$Q=14$`:t`$Q=l+2q$`,[3]);
+ put('cone','The blow-down is the same graded group with the Carnot–Carathéodory metric induced by the horizontal inner product.','吹降极限为同一分次群，距离为水平内积诱导的 Carnot–Carathéodory 距离。',['Carnot group','Carnot 群'],[3]);
+ put('stability','Strict linear stability for the curvature-normalized Ricci flow follows from the two-step nilsoliton theorem.','由二步幂零孤立子的稳定性定理，对曲率归一化 Ricci 流严格线性稳定。',['Strict linear stability','严格线性稳定'],[2]);
+}
+const loAuthors='J. Lauret & D. Oscari';
+const triples=[
+ ['lo-quadratic-product',['Product of two positive quadrics','两个正定二次型的乘积'],
+ t`$t_1^2+t_2^2+t_3^2=1,\quad 0<t_3\le t_2\le t_1,\quad t_3<t_1$`,
+ t`$(13,t_1\,24,57,68),\ (15,t_2\,26,-37,-48),\ (17,t_3\,28,35,46)$`,
+ t`$(x^2+y^2+z^2)(t_1x^2+t_2y^2+t_3z^2)$`,
+ ['The equal-weight H-type case is omitted. The two factors of the polynomial are unordered.','略去等权的 H 型情形。两个二次因子不分顺序。']],
+ ['lo-quartic-pencil',['Lauret–Oscari quartic pencil','Lauret–Oscari 四次型族'],
+ t`$a=-r,\quad b=-1/r,\quad r\ge1$`,
+ t`$(a\,13,b\,24,58,67),\ (16,25,37,48),\ (18,-27,36,45)$`,
+ t`$x^4+y^4+z^4+(r+1/r)x^2y^2$`,
+ ['The coefficient runs from two to infinity.','混合项系数取遍从二到无穷的范围。']],
+ ['lo-quartic-square',['A deformation of the squared norm quartic','平方范数四次型的变形'],
+ t`$t>1,\quad a=(2t^2+1+\sqrt{4t^2+1})/(2t^2)$`,
+ t`$(-t^2\,13,-t^2\,24,57,68),\ (15,26,37,48),\ (a\,18,27,-36,-a^{-1}\,45)$`,
+ t`$(X^2+y^2+z^2)^2+t^{-2}X^2 z^2,\quad X=tx$`,
+ [t`Direct expansion of the displayed matrix in Proposition 4.3 gives $a+a^{-1}-2=t^{-2}$ in these coordinates. We retain the matrix parameter, distinguishing it from the coefficient printed after the matrix.`,t`按命题 4.3 给出的矩阵直接展开，在所标坐标下得到 $a+a^{-1}-2=t^{-2}$。这里保留矩阵参数，与原文矩阵之后列出的混合项系数区分。`]]
+];
+const min=t`$Y_e=h_i+h_j+k_a,\qquad\min_Y\sum_{e=(ij,a)}(c_e^2 e^{Y_e}-Y_e/10)$`;
+const normalize=[
+ t`For the atlas metric replace each signed coefficient $c_e$ by $c_e e^{Y_e/2}$, where ${min}. The minimum over this linear image exists and is unique in $Y$ by strict convexity and coercivity. The change is diagonal in the two layers. Each vertex meets three edges and each color has four. Differentiating in $h_i,k_a$ gives squared sums $3/10,4/10$ respectively. Disjoint matchings give the vanishing off-diagonal terms.`,
+ t`图谱度量把带符号系数 $c_e$ 换为 $c_e e^{Y_e/2}$，其中 ${min}。在线性像上函数严格凸且强制，故极小点 $Y$ 存在且唯一。该变换对应两层的对角基变换。每个顶点接三条边，每种颜色有四条边。对 $h_i,k_a$ 求导得到平方和分别为 $3/10,4/10$。每色为匹配且不同颜色不共边，故非对角元为零。`];
+triples.forEach(([slug,name,params,edges,pf,comment],i)=>{
+ const ref=lo(i===0?19:20,'Proposition 4.'+(i+1)+' and Lemma 2.19');
+ add({id:'EXQ0'+(i+1),slug,name,space:t`N^{11}\cong\mathbb R^{11}`,dim:'11',fits:'11',year:'2012',authors:loAuthors,
+ summary:[t`A nonsingular two-step nilsoliton with $(l,q)=(8,3)$ and parameters ${params}. The original Pfaffian up to sign is ${pf}. `+comment[0],t`非奇异二步幂零孤立子，$(l,q)=(8,3)$，参数为 ${params}。原括号的 Pfaffian 相差符号为 ${pf}。`+comment[1]],
+ metric:[t`For $xJ_1+yJ_2+zJ_3$ list the three sets of upper triangular entries in order. Each two-digit label denotes a matrix position, preceded by its signed coefficient. The original data are ${edges}. Use the diagonal normalization under Ricci curvature.`,t`按 $xJ_1+yJ_2+zJ_3$ 的三个坐标依次列上三角元。两位数字表示行、列，其前为带符号系数。原始数据为 ${edges}。度量取 Ricci 栏所列的对角归一化。`],
+ formula:pf,keywords:'Lauret Oscari Pfaffian type (3,8) nonsingular two-step nilsoliton'},ref,normalize,
+ ['Use the balanced matrices in the trace.','迹公式中使用已归一化的矩阵。'],
+ [t`For a matched edge of final weight $w_e=c_e^2 e^{Y_e}$ the corresponding horizontal plane has curvature $-3w_e/4$ and either incident mixed plane has curvature $w_e/4$.`,t`取归一化权重 $w_e=c_e^2 e^{Y_e}$，该边的水平面曲率为 $-3w_e/4$，任一端点与对应中心方向的混合平面曲率为 $w_e/4$。`]);
+});
+const repRef=lo(23,'Section 5.1, compact Lie algebra representations and reference [L99]');
+const repProof=[t`The scalar Casimir gives the first identity. Invariance of the trace form and simplicity of the central Lie algebra before making it abelian give the second by taking the trace.`,t`标量 Casimir 算子给出第一式。在把中心李代数改为交换代数之前，由其单性及迹型的不变性，再取迹得到第二式。`];
+const cas=a=>[t`For the chosen basis the adjoint Casimir is $c_{\rm ad}=${a}$. Thus $L=lC^2-lC c_{\rm ad}s^2/2$ by expanding $\sum_{a,b}\|[J_a,J_b]\|^2$.`,t`所取基下伴随表示的 Casimir 常数为 $c_{\rm ad}=${a}$。展开 $\sum_{a,b}\|[J_a,J_b]\|^2$ 得 $L=lC^2-lC c_{\rm ad}s^2/2$。`];
+const plane=M=>[t`The minimum on horizontal planes is $-3M^2/4$ and the maximum on horizontal-central planes is $M^2/4$, with $M=\max_{|z|=1}\|J_z\|_{\rm op}=${M}$. Choose a maximizing pair $X,z$ and $Y=J_z X/M$.`,t`水平面中的最小值为 $-3M^2/4$，水平与中心的混合平面中最大值为 $M^2/4$，其中 $M=\max_{|z|=1}\|J_z\|_{\rm op}=${M}$。取达到最大值的 $X,z$，再取 $Y=J_z X/M$。`];
+for(const odd of [true,false]){
+ const mod=odd?t`$r=3,5,\ldots,\quad l=2(r+1)$`:t`$r=4,6,\ldots,\quad l=r+1$`;
+ const J=t`$q=3,\quad J_z=s\,d\pi_r(z),\quad s^2=6/[r(r+2)(l+12)]$`;
+ const V=odd?['underlying real representation','底实表示']:['invariant real form','不变实形式'];
+ const obs=odd?['Every nonzero central direction acts invertibly. The first case has dimension eleven.','每个非零中心方向对应的算子都可逆。首例维数为十一。']:['Every nonzero central direction gives a one-dimensional kernel. The first case has dimension eight.','每个非零中心方向对应一维核。首例维数为八。'];
+ add({id:odd?'EXQ04':'EXQ05',slug:odd?'su2-odd-nilsoliton':'su2-even-nilsoliton',
+ name:odd?['Odd symmetric powers of SU(2)','SU(2) 的奇次对称幂']:['Even symmetric powers of SU(2)','SU(2) 的偶次对称幂'],
+ space:t`N_{\pi_r}\cong\mathbb R^{l+3}`,dim:odd?'4k+3, k≥2':'2k+4, k≥2',fits:odd?'11+odd':'8+even',year:'1999',authors:'J. Lauret · compact representations',
+ summary:[t`Take the ${V[0]} of $\operatorname{Sym}^r\mathbb C^2$ with ${mod}. `+obs[0],t`取 $\operatorname{Sym}^r\mathbb C^2$ 的${V[1]}，${mod}。`+obs[1]],
+ metric:[t`Identify $Z$ with imaginary quaternions with their usual norm. Put ${J}. The weights on a unit direction are $r,r-2,\ldots,-r$ before scaling, repeated twice upon complexifying the underlying real module for odd degree. Their squares average $r(r+2)/3$, giving Casimir $r(r+2)$.`,t`中心取带通常内积的纯虚四元数空间。令 ${J}。归一化前单位方向的权为 $r,r-2,\ldots,-r$。奇次时底实表示复化后每个权出现两次。权的平方平均为 $r(r+2)/3$，故 Casimir 常数为 $r(r+2)$。`],formula:J,keywords:'SU(2) compact representation two-step nilsoliton binary forms'},repRef,repProof,cas(8),plane('sr'));
+}
+const adj=t`$l=q=\dim\mathfrak k,\quad J_z=s\,\operatorname{ad}_z,\quad s^2=2/5$`;
+add({id:'EXQ06',slug:'adjoint-nilsoliton',name:['The adjoint two-step group','伴随表示的二步幂零群'],space:t`N_{\rm ad}\cong\mathfrak k\oplus\mathfrak k`,dim:'2 dim k',fits:'16+even',authors:'J. Lauret · compact representations',year:'1999',
+ summary:[t`Take a compact simple Lie algebra $\mathfrak k$ of rank at least two. A regular $z$ gives $\dim\ker J_z=\operatorname{rank}\mathfrak k$. Both $\mathrm{Ric}$ eigenvalues are dimension independent, $-1/5$ and $1/10$.`,t`取秩至少二的紧单李代数 $\mathfrak k$。对正则元 $z$ 有 $\dim\ker J_z=\operatorname{rank}\mathfrak k$。两个 Ricci 特征值 $-1/5$ 与 $1/10$ 均与维数无关。`],
+ metric:[t`Each copy has the negative Killing form. Take ${adj}. Only brackets of two vectors in the first copy survive and take values in the second. The unscaled adjoint Casimir is one by the Killing normalization.`,t`两份空间都用负 Killing 型，取 ${adj}。仅保留第一份中两向量之间的括号，取值于第二份。负 Killing 型归一化使未缩放的伴随 Casimir 常数为一。`],formula:adj,keywords:'adjoint compact simple Lie algebra nilsoliton'},repRef,repProof,cas(1),plane(t`s\max_{\alpha}\|\alpha\|`));
+const cliff=t`$q\ge4,\qquad J_z=s\,c(z),\quad c(z)^2=-|z|^2I,\quad s^2=2/(l+4q)$`;
+add({id:'EXQ07',slug:'clifford-higher-centre',name:['H-type groups with larger centre','高维中心的 H 型群'],space:t`N(V,Z)\cong\mathbb R^{l+q}`,dim:'l+q, q≥4',fits:'12+',authors:'A. Kaplan',year:'1981',
+ summary:[t`Choose any nonzero real orthogonal Clifford module of dimension $l$ for $q\ge4$ negative generators. For instance $q=4,l=8$ gives dimension twelve. Lower centre dimensions have separate entries.`,t`取任意非零的 $l$ 维实正交 Clifford 模，负平方生成元个数为 $q\ge4$。例如 $q=4,l=8$ 给出十二维。低维中心另列。`],
+ metric:[t`Use skew-adjoint Clifford multiplication with ${cliff}. All mixed horizontal-central planes have the same positive sectional curvature $s^2/4$.`,t`用斜自伴的 Clifford 乘法，${cliff}。每个水平与中心的混合平面都有相同的正截面曲率 $s^2/4$。`],formula:cliff,keywords:'Kaplan Clifford module generalized Heisenberg H type'},lo(2,'H-type groups, after Kaplan, and Theorem 2.16'),
+ ['Polarize the Clifford relation and take traces.','将 Clifford 关系极化并取迹。'],
+ [t`Anticommutation for distinct indices gives $L=lq(2-q)s^4$.`,t`不同指标的反交换关系给出 $L=lq(2-q)s^4$。`],plane('s'));
 })();
 ;
 
