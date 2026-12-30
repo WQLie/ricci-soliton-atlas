@@ -4,7 +4,9 @@
 
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 31 December 2026 update comprises 93 shrinking, 71 steady and 101 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
+The directory has four sections. The 31 December 2026 update lists 77 [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), 63 [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady), 92 [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) and 63 [Einstein](https://wqlie.github.io/ricci-soliton-atlas/#atlas/einstein) entries. The Einstein section is reserved for constant potentials. It has 28 positive, 15 Ricci-flat and 20 negative entries. Gaussian potentials and nonconstant affine potentials remain with their respective soliton types. Each entry appears once in the directory. Families may overlap, and the 295 entries include one separately marked candidate.
+
+The [toric Kähler–Einstein table](https://wqlie.github.io/ricci-soliton-atlas/#fano/ke) is indexed separately. In the editor, use the original equation type and select the corresponding constant-potential family to add a trivial soliton.
 
 Search by name, geometry or author. Select up to three entries to compare. Numbered references belong to the individual entry or column. A missing value means no result is supplied here. It does not imply a vanishing invariant or an open problem.
 
@@ -82,6 +84,8 @@ Use the ODE subsection under Curvature in the editor to enter the same fields. T
 
 - `python check-radial.py` covers rotational solitons, surfaces and the Ramos example.
 - `python check-bolt.py` checks the angular bounds and the eigenvalue comparisons for the [FIK expanders](https://wqlie.github.io/ricci-soliton-atlas/#fik-expander/odeBounds), canonical bundle steady solitons and projective Koiso–Cao family.
+- `python check-warped-envelope.py` verifies the algebra behind the [global Ricci extrema](https://wqlie.github.io/ricci-soliton-atlas/#positive-warped-expander/odeEnvelope) and the [two-dimensional comparison](https://wqlie.github.io/ricci-soliton-atlas/#positive-warped-expander/odeTwo). The entries give the analytic first-contact and endpoint arguments.
+- `python check-einstein.py` checks the Jacobi and curvature-operator traces of the symmetric spaces. The [symplectic](https://wqlie.github.io/ricci-soliton-atlas/#symplectic-flag-expander/odeThreshold) and [orthogonal](https://wqlie.github.io/ricci-soliton-atlas/#orthogonal-flag-expander/odeThreshold) bundle entries include rational tests for two Ricci sign changes.
 - `python check-flag.py` checks the [Grassmann bundle](https://wqlie.github.io/ricci-soliton-atlas/#grassmann-incidence/odeSystem) profiles and the [multiply warped comparison](https://wqlie.github.io/ricci-soliton-atlas/#positive-warped-expander/odeSmall). `python check-iwasawa.py` computes the Jacobi identity, Ricci tensor and curvature contractions for the Iwasawa models over the rationals.
 - `python check-kahler.py` tests tensor contractions, the curvature operator, FIK shrinkers, Cao profiles and the Koiso–Cao crossing.
 - `python check-profiles.py` tests the explicit steady and Schwarzschild metrics, warped product traces and further Kähler bundle profiles.

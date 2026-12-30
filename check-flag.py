@@ -95,3 +95,21 @@ assert 4-10/u==Q(284,571)<Q(1,2)
 for v in [0,1]:
     assert 2*u*(G.subs(x,4)-v*G.subs(x,0))/P.subs(x,4)-4>Q(251,500)
 print('Gr(2,6): exact inequalities for the two sign changes passed.')
+# Further checks for the two isotropic flag series.
+for eps in [1,-1]:
+    h=r*d+r*(r+eps)/2
+    c=(1+eps)//2
+    I=r+d+eps
+    check(r-1+d+c+r-1+h-d-c-r+1+1-(r+h))
+    check(r-1+d+c+r-1+1-(2*r+d-1+c))
+    check(h-(r*(r+d)-r*(r-eps)/2))
+    check(I-(2*r+d-(r-eps)))
+for k,m,u,lim in [(3,9,Q(2999,1000),Q(2996,2999)),(4,11,Q(733,200),Q(732,733))]:
+    P=x*(4+4*x)**k*(4+7*x/2)*(4+3*x)**k
+    integrand=expand((2+x/2)*P)
+    G=sum((-1)**i*diff(integrand,x,i)/u**(i+1) for i in range(m+1))
+    check(diff(G,x)+u*G-integrand)
+    assert 4-m/u==lim<1
+    for v in [0,1]:
+        assert 2*u*(G.subs(x,20)-v*G.subs(x,0))/P.subs(x,20)-20>Q(10001,10000)
+print('IG(2,6) and OG(2,8): exact double-crossing certificates passed.')

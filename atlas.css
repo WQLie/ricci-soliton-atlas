@@ -263,7 +263,7 @@ footer p{flex-basis:100%}
 .search{width:min(400px,52%)}
 .search input{width:100%;height:33px;padding:4px 8px}
 #showall{margin-left:auto}
-.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:31px 0 28px}
+.shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px;margin:31px 0 28px}
 .shelves h2,.resources h2{font-size:1.33em;border-bottom:1px solid #999;padding-bottom:7px;margin-bottom:7px}
 .shelves h2,.shelves li{display:flex;align-items:baseline;gap:7px;justify-content:space-between}
 .shelves a,.resources a,.head h2 a{color:#164689;text-decoration:none}
@@ -446,3 +446,6 @@ footer p{flex-basis:100%}
  .handbook .chapter .how{margin-left:.7em}
  .reader .entries dt{margin-bottom:4px}
 }
+
+@media(min-width:651px) and (max-width:960px){.shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 36px}}
+.einstein-note{margin:.5em 0 1em;line-height:1.5}

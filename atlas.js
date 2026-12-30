@@ -48,13 +48,31 @@ const sections={
  closed:['Compact Kähler shrinkers','紧致 Kähler 收缩子'],
  open:['Noncompact Kähler shrinkers','非紧 Kähler 收缩子'],
  real:['Non-Kähler constructions','非 Kähler 构造'],
- einstein:['Positive Einstein metrics','正 Einstein 度量'],
+ einstein:['Positive Einstein · constant potential','正 Einstein · 常势函数'],
  operations:['Products and quotients','直积与商空间'],
  pending:['Proposed examples','待核验例子'],
  steady:['Steady Ricci solitons','稳态 Ricci 孤立子'],
  expanding:['Expanding Ricci solitons','膨胀型 Ricci 孤立子']
 };
 function fits(d,n){
+ const cartan=d.slug.match(/^einstein-(real|complex|quaternionic)-(matrix|grassmann)-/);
+ if(cartan){
+  const a={real:1,complex:2,quaternionic:4}[cartan[1]];
+  if(cartan[2]==='matrix'){
+   for(let r=3;r<=n;r++)if(r-1+a*r*(r-1)/2===n)return true;
+  }else for(let p=a===1?3:2;a*p*p<=n;p++)if(n%(a*p)===0)return true;
+  return false;
+ }
+ if(/^(symplectic|orthogonal)-flag-/.test(d.slug)){
+  const e=d.slug.startsWith('symplectic-')?1:-1;
+  for(let r=2;r*(r+e+2)<=n;r++){
+   const q=(n/r-r-e-2)/2; // dim = 2(rq + r(r+e)/2 + r)
+   if(!Number.isInteger(q)||q<(e===1?2:3)||(e===1&&q%2))continue;
+   if(d.type==='steady'&&(r+q+e-1)%r)continue;
+   return true;
+  }
+  return false;
+ }
  if(d.slug.startsWith('grassmann-')){
   for(let r=2;6*r<=n;r++){
    const q=n/(2*r)-1;
@@ -366,7 +384,7 @@ function densityNote(d){
  return `<details class="proof"><summary>${tr('Density calculation','密度计算')}</summary><p>${note}</p><div class="eq">${math(snippets[d.id],true)}</div><p id="density-live">${v?'Θ ≈ '+fmt(v.density)+'     ν ≈ '+fmt(v.nu):''}</p></details>`;
 }
 
-const kindName=k=>({shrinking:tr('Shrinkers','收缩型'),steady:tr('Steady solitons','稳态'),expanding:tr('Expanders','膨胀型')})[k];
+const kindName=k=>({einstein:tr('Einstein metrics','Einstein 度量'),shrinking:tr('Shrinkers','收缩型'),steady:tr('Steady solitons','稳态'),expanding:tr('Expanders','膨胀型')})[k];
 const families={
  classic:['Basic models and products','基本模型与乘积'],
  rotational:['Surfaces and rotational symmetry','曲面与旋转对称'],
@@ -377,12 +395,19 @@ const families={
  asymmetric:['Other constructions','其他构造']
 };
 const familyOf=d=>d.type==='shrinking'?d.group:d.family||({ST01:'rotational',ST02:'rotational',ST03:'kahler',EX01:'classic',EX02:'rotational',EX03:'kahler'}[d.id]||'asymmetric');
-const groupsOf=type=>type==='shrinking'?Object.fromEntries(Object.entries(sections).filter(([k])=>!['steady','expanding'].includes(k))):type==='steady'?{...families,ricciflat:['Ricci-flat metrics','Ricci 平坦度量'],asymmetric:['Flying wings and lower symmetry','飞翼与低对称构造']}:families;
-const familyName=d=>t(groupsOf(d.type)[familyOf(d)]);
+const groupsOf=type=>type==='shrinking'?Object.fromEntries(Object.entries(sections).filter(([k])=>!['steady','expanding'].includes(k))):type==='steady'?{...families,ricciflat:['Ricci-flat · constant potential','Ricci 平坦 · 常势函数'],asymmetric:['Flying wings and lower symmetry','飞翼与低对称构造']}:{...families,einstein:['Negative Einstein · constant potential','负 Einstein · 常势函数']};
+// Navigation categories are disjoint. The soliton equation and editor still use its three signs.
+const shelves=[...types,'einstein'];
+const constantNegative=new Set('negative-einstein real-hyperbolic-expander damek-ricci-expander thompson-einstein-branch bohm-negative toral-ads taub-nut-ads taub-bolt-ads kottler-positive kottler-hyperbolic kottler-extremal'.split(' '));
+const trivial=d=>d.type==='shrinking'?d.group==='einstein':d.type==='steady'?d.family==='ricciflat'||d.slug==='steady-compact-flat-ricci':d.family==='einstein'||constantNegative.has(d.slug);
+const shelf=d=>trivial(d)?'einstein':d.type;
+const shelfGroup=d=>trivial(d)?({shrinking:'positive',steady:'zero',expanding:'negative'})[d.type]:familyOf(d);
+const shelfGroups=type=>type==='einstein'?{positive:['Positive Einstein','正 Einstein'],zero:['Ricci-flat','Ricci 平坦'],negative:['Negative Einstein','负 Einstein']}:Object.fromEntries(Object.entries(groupsOf(type)).filter(([k])=>k!=='einstein'&&k!=='ricciflat'));
+const familyName=d=>t(shelfGroups(shelf(d))[shelfGroup(d)]);
 const classLink=(type,fam)=>'#atlas/'+type+(fam?'/'+fam:'');
-const modelLink=d=>classLink(d.type,familyOf(d));
+const modelLink=d=>classLink(shelf(d),shelfGroup(d));
 const shortTitle=d=>t(d.name).replaceAll('$','');
-const crumbs=d=>`<span class="path"><a href="#atlas">${catalog()}</a> / <a href="#atlas/${d.type}">${kindName(d.type)}</a> / <a href="${modelLink(d)}">${familyName(d)}</a></span>`;
+const crumbs=d=>`<span class="path"><a href="#atlas">${catalog()}</a> / <a href="#atlas/${shelf(d)}">${kindName(shelf(d))}</a> / <a href="${modelLink(d)}">${familyName(d)}</a></span>`;
 let directoryURL='#atlas', returnedFrom='', resultList=[];
 const filterKeys=['type','q','group','dim','compact','kahler','gradient','calc','ric','end','mode','topic',...signKeys];
 function encodeSearch(){
@@ -396,8 +421,11 @@ function encodeSearch(){
 function fromAddress(){
  const [part,q]=location.hash.slice(1).split('?'),[,kind,fam]=part.split('/');
  const p=new URLSearchParams(q||'');
- f=empty();f.type=types.includes(kind)?kind:'all';
- if(f.type!=='all'&&fam&&Object.hasOwn(groupsOf(f.type),fam))f.group=fam;
+ f=empty();f.type=shelves.includes(kind)?kind:'all';
+ if(kind==='shrinking'&&fam==='einstein'){f.type='einstein';f.group='positive'}
+ if(kind==='steady'&&fam==='ricciflat'){f.type='einstein';f.group='zero'}
+ if(kind==='expanding'&&fam==='einstein'){f.type='einstein';f.group='negative'}
+ if(f.type!=='all'&&fam&&Object.hasOwn(shelfGroups(f.type),fam))f.group=fam;
  for(const k of filterKeys.slice(2))if(k!=='group')f[k]=p.get(k)||'';
  f.q=p.get('q')||'';f.list=p.get('list')==='1';
  filtersVisible=filterCount()!==0;
@@ -407,11 +435,11 @@ function submissionNotice(){
  return `<p class="submission">${tr('To suggest an example, email me at','如有希望收录的例子，欢迎来信至')} <a href="mailto:${email}" style="overflow-wrap:anywhere">${email}</a>${zh?'。':'.'}</p>`;
 }
 function directory(){
- return `<div class="shelves">${types.slice(1).map(type=>{
- const set=data.filter(d=>d.type===type);
+ return `<div class="shelves">${shelves.slice(1).map(type=>{
+ const set=data.filter(d=>shelf(d)===type);
  return `<section><h2><a href="${classLink(type)}">${kindName(type)}</a><small>${set.length}</small></h2>
- <ul>${Object.entries(groupsOf(type)).map(([key,name])=>{
-  const n=set.filter(d=>familyOf(d)===key).length;
+ <ul>${Object.entries(shelfGroups(type)).map(([key,name])=>{
+  const n=set.filter(d=>shelfGroup(d)===key).length;
   return n?`<li><a href="${classLink(type,key)}">${t(name)}</a><span>${n}</span></li>`:'';
  }).join('')}</ul></section>`
  }).join('')}</div>
@@ -429,15 +457,16 @@ function directory(){
  ${submissionNotice()}`;
 }
 function catalogue(){
- const head=f.type==='all'?'':`<div class="listtitle"><a href="#atlas">${catalog()}</a> / ${f.group?`<a href="#atlas/${f.type}">${kindName(f.type)}</a> / ${t(groupsOf(f.type)[f.group])}`:kindName(f.type)}</div>`;
- $('#main').innerHTML=`${head}<div class="bar">
+ const head=f.type==='all'?'':`<div class="listtitle"><a href="#atlas">${catalog()}</a> / ${f.group?`<a href="#atlas/${f.type}">${kindName(f.type)}</a> / ${t(shelfGroups(f.type)[f.group])}`:kindName(f.type)}</div>`;
+ const einsteinNote=f.type==='einstein'?'<p class="einstein-note">'+tr('These entries have constant potential. The three groups are distinguished by the sign of the Einstein constant.','本栏只收录势函数为常数的平凡孤立子，按 Einstein 常数的符号分组。')+(f.group&&f.group!=='positive'?'':' <a href="#fano/ke">'+tr('Toric Kähler–Einstein table','环面 Kähler–Einstein 附表')+'</a>')+'</p>':'';
+ $('#main').innerHTML=`${head}${einsteinNote}<div class="bar">
  <label class="search"><input type="search" id="find" value="${esc(f.q)}" placeholder="${f.type!=='all'?tr('Search this list','在本表中检索'):tr('Search by name, author or property','检索名称、作者或性质')}" aria-label="${tr('Search','检索')}"></label>
  ${button('filter',tr('Filters','筛选')+'<span id="fc"></span>','','aria-controls="filters" aria-expanded="'+filtersVisible+'"')}
  <a id="showall" href="#atlas?list=1">${tr('All entries','全部条目')} (${data.length})</a>
  <span id="status" role="status"></span></div>
  <div id="filters" ${filtersVisible?'':'hidden'}>
- ${options('type',tr('Type','类型'),types.slice(1).map(k=>[k,kindName(k)]))}
- ${f.type==='all'?'':options('group',tr('Family','构造族'),Object.entries(groupsOf(f.type)).filter(([k])=>data.some(d=>d.type===f.type&&familyOf(d)===k)).map(([k,p])=>[k,t(p)]))}
+ ${options('type',tr('Type','类型'),shelves.slice(1).map(k=>[k,kindName(k)]))}
+ ${f.type==='all'?'':options('group',tr('Family','构造族'),Object.entries(shelfGroups(f.type)).filter(([k])=>data.some(d=>shelf(d)===f.type&&shelfGroup(d)===k)).map(([k,p])=>[k,t(p)]))}
  ${options('dim',tr('Real dimension','实维数'),Array.from({length:64},(_,i)=>[String(i+1),i+1]))}
  ${options('compact',tr('Compactness','紧致性'),[true,false].map(v=>[String(v),compact({compact:v})]))}
  ${options('kahler','Kähler',[true,false,null].map(v=>[String(v),kahler({kahler:v})]))}
@@ -463,7 +492,7 @@ function pick(d,full=false){
 }
 function section(type,key,set) {
  if(!set.length)return '';
- const name=t(groupsOf(type)[key]);
+ const name=t(shelfGroups(type)[key]);
  const label=f.type==='all'?kindName(type)+' · '+name:name;
  return `<section class="group">
  <div class="row head"><h2>${f.group?name:`<a href="${classLink(type,key)}">${label}</a>`}</h2><span>${tr('Manifold','流形')}</span><span>${tr('Dimension','实维数')}</span><span>${tr('Compact','紧致')}</span><span>${compare()}</span></div>
@@ -480,18 +509,18 @@ function results(replace=false){
  $('#status').hidden=!list;
  if(!list){resultList=[];$('#results').innerHTML=directory();return}
  const parts=f.q.trim().split(/\s+/).map(norm);
- const rows=data.filter(d=>(f.type==='all'||d.type===f.type)&&(!f.group||familyOf(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
+ const rows=data.filter(d=>(f.type==='all'||shelf(d)===f.type)&&(!f.group||shelfGroup(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
    (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic)||!!flagsFor(facts(d),f.topic,false))&&
    signKeys.every(k=>!f[k]||signValue(facts(d),k)===f[k]||(k.startsWith('pic')&&f[k]==='atleast'&&['weak','strict'].includes(signValue(facts(d),k))))&&(!f.ric||facts(d).ric===f.ric||(f.ric==='semipositive'&&['positive','nonnegative','flat'].includes(facts(d).ric)))&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
-   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.recordedBy,d.creditDate,d.status,statusName(d),d.keywords,d.symmetry,d.type,...d.summary,...d.metric,...groupsOf(d.type)[familyOf(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
+   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.recordedBy,d.creditDate,d.status,statusName(d),d.keywords,trivial(d)?'Einstein constant potential 常势函数':'',d.symmetry,d.type,...d.summary,...d.metric,...shelfGroups(shelf(d))[shelfGroup(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
  if(f.q.trim()){
   const priority=d=>Number(!norm([d.slug,...d.name].join(' ')).includes(norm(f.q)));
   rows.sort((a,b)=>priority(a)-priority(b));
  }
  $('#status').innerHTML=tr(rows.length+' entries',rows.length+' 个条目')+' &nbsp; '+button('reset',tr('Reset','重置'));
  resultList=[];
- $('#results').innerHTML=rows.length?types.slice(1).map(type=>Object.keys(groupsOf(type)).map(key=>{
-  const set=rows.filter(d=>d.type===type&&familyOf(d)===key);resultList.push(...set);
+ $('#results').innerHTML=rows.length?shelves.slice(1).map(type=>Object.keys(shelfGroups(type)).map(key=>{
+  const set=rows.filter(d=>shelf(d)===type&&shelfGroup(d)===key);resultList.push(...set);
   return section(type,key,set)
  }).join('')).join('')+(rows.some(d=>d.status==='candidate')?`<p class="note">* ${tr('Proposed example, unverified.','候选例子，尚待核验。')}</p>`:''):`<div class="empty"><h2>${tr('No matching solitons','没有匹配的孤立子')}</h2>${button('reset',tr('Reset search and filters','清除搜索与筛选'))}</div>`;
 }
@@ -519,14 +548,14 @@ function caption(d){
  }
 }
 function detail(d){
- const set=resultList.includes(d)?resultList:data.filter(x=>x.type===d.type&&familyOf(x)===familyOf(d));
+ const set=resultList.includes(d)?resultList:data.filter(x=>shelf(x)===shelf(d)&&shelfGroup(x)===shelfGroup(d));
  const next=set[set.indexOf(d)+1],prev=set[set.indexOf(d)-1],picture=/^(SH0[1-6]|ST0[1-3]|EX0[1-3])$/.test(d.id);
  const sections=handbook(d),first=sections[0],last=sections.at(-1);
  const pages=propertySections(d,facts(d));
  const backList=resultList.includes(d)&&directoryURL!=='#atlas'?`<a href="${esc(directoryURL)}">${tr('Back to results','返回检索结果')}</a>`:crumbs(d);
  $('#main').innerHTML=`<div class="reader" data-slug="${d.slug}">
  <div class="breadcrumb">${backList}${pick(d,true)}</div>
- <section class="heading ${d.type} ${picture?'':'nofigure'}"><div><div class="key">${category(d)} ${statusName(d)?' · '+statusName(d):''}</div>
+ <section class="heading ${d.type} ${picture?'':'nofigure'}"><div><div class="key">${category(d)} ${trivial(d)?tr(' · constant potential',' · 常势函数'):''} ${statusName(d)?' · '+statusName(d):''}</div>
  <h1>${displayTitle(d)}</h1>${creditsHTML(d)}
  <p>${textMath(t(d.summary))}</p></div>
  ${picture?`<figure><canvas id="drawing" aria-hidden="true"></canvas><figcaption>${caption(d)}</figcaption></figure>`:''}</section>
@@ -711,7 +740,7 @@ function jumpTo(key,d){
  if(d&&key==='growth')key=field('volume')?'volume':'section-entropy';
  if(d&&key==='deformations'&&!field(key))key=field('section-stability')?'section-stability':field('section-spectrum')?'section-spectrum':'applications';
  if(d&&!field(key)&&!field('section-'+key)){
-  const related={scalar:['range','odeRicci','odeRange'],range:['odeRange','odeBounds'],ricci:['odeRicci','odeRicciSigns'],operator:['odeOperator'],volume:['avr'],spectrum:['tensorSpectrum','functionSpectrum'],functionSpectrum:['spectrum']};
+  const related={scalar:['range','odeRicci','odeRange'],range:['odeRange','odeBounds'],ricci:['odeEnvelope','odeRicci','odeRicciSigns'],operator:['odeOperator'],volume:['avr'],spectrum:['tensorSpectrum','functionSpectrum'],functionSpectrum:['spectrum']};
   const next=Object.hasOwn(related,key)&&related[key].find(field);
   if(next)key=next;
   else {
@@ -800,6 +829,8 @@ function toricPanel(v,fx,slug){
  return `<dl class="research entries">${[['ricci',ric],['sectional',sec],['operator',op],['range',range],['pic',pic]].map(([k,x])=>`<div><dt>${t(terms[k])}</dt><dd>${x}</dd></div>`).join('')}</dl>${detail}`;
 }
 function fanopage(target){
+ if(target==='ke'){tabKE='1';tabSearch=tabD=tabRic='';tabPage=0;target='';}
+ else if(!target&&tabKE==='1'&&!document.getElementById('tor-ke')){tabKE='';tabPage=0;}
  const row=target?FANO.find(x=>fkey(x)===target):null;
  const comma=n=>n.toLocaleString('en-US'), dims=[...new Set(FANO.map(x=>x[1][0].length))];
  const label=tr('Smooth toric Fano manifolds','光滑环面 Fano 流形');
