@@ -91,6 +91,10 @@ function fits(d,n){
 const displayTitle=d=>textMath(t(d.name));
 const compactNum=d=>d.compact==null?tr('Varies','不定'):yesno(d.compact);
 function creditsHTML(d){
+ if(d.manuscript&&d.authors===d.manuscript.name){
+  const m=d.manuscript;
+  return `<p class="credit">${tr('Discovered by','发现者')} <a href="${esc(m.profile)}">${esc(t(m.discoverer))}</a> · ${esc(t(m.affiliation))}</p>`;
+ }
  const who=d.authors==='Classical'?tr('Classical','经典例子'):d.authors&&d.authors!=='—'?((d.status==='unpublished'||d.permission||d.submittedBy||d.creditDate||d.review||!/(·|Various authors|Product construction|Atlas specialization)/.test(d.authors))?tr('Constructed by ','构造者 '):'')+esc(d.authors):'';
  const primary=[who,esc(d.year||'')].filter(x=>x&&x!=='—').join(' · ');
  const sub=[d.submittedBy&&tr('Submitted by ','投稿人 ')+esc(d.submittedBy),d.creditDate&&tr('Communicated ','来稿日期 ')+esc(d.creditDate)];
@@ -102,6 +106,7 @@ function creditsHTML(d){
  return `<p class="credit">${primary}</p>${detail?`<p class="note attribution">${detail} · <a href="#notes/credits">${tr('Attribution','署名说明')}</a></p>`:''}`;
 }
 function citeConstruction(d){
+ if(d.manuscript&&d.authors===d.manuscript.name&&d.status==='unpublished')return `<p class="attribution">${tr('Original construction','原始构造')} · ${esc(t(d.manuscript.discoverer))} · <i>${esc(t(d.manuscript.title))}</i>${tr(' (unpublished manuscript).','（未发表原稿）。')} <a href="#notes/credits">${tr('Attribution','署名说明')}</a></p>`;
  if(d.status!=='unpublished')return '';
  return `<p class="attribution">${tr('Suggested citation','建议引用')} · ${esc(d.authors)}${d.year?' ('+esc(d.year)+')':''}. <i>${textMath(t(d.name))}</i>. ${tr('Unpublished construction communicated to','未发表构造，收录于')} <a href="https://wqlie.github.io/ricci-soliton-atlas/#${esc(d.slug)}">Atlas of Ricci Solitons</a>${d.creditDate?', '+esc(d.creditDate):''}.</p>`;
 }
@@ -117,6 +122,7 @@ const values=(id,k)=>window.ShrinkerValues.values(id,k)||data.find(o=>o.id===id)
 const textMath=s=>s.split('$').map((v,i)=>i%2?math(v):esc(v)).join('');
 // A common order for the catalogue, the editor, deep links and comparisons.
 const terms={
+ extensionFamily:['Parameters and result','参数与结论'],extensionModel:['Construction','构造'],extensionProof:['Proof','证明'],extensionCheck:['Verification','核查'],extensionTopology:['Topology','拓扑'],
  ...extraTerms,...AtlasODE.terms,
  infinity:['Asymptotic model','无穷远几何'], volume:['Volume growth','体积增长'],
  entropy:['Entropy and density','熵与密度'],density:['Gaussian density','高斯密度'],weightedVolume:['Weighted volume','加权体积'],
@@ -138,6 +144,7 @@ function handbook(d){
   ['stability',tr('Stability','稳定性'),['stability','linear','dynamical','index','fullIndex']],
   ['deformations',tr('Deformations and Rigidity','变形与刚性'),['nullity','fullNullity','infinitesimal','integrability','obstruction','rigidity','uniqueness']],
   ['applications',tr('Applications','应用'),['use']],
+  ['extensions',tr('Related constructions','同法推广'),['extensionFamily','extensionModel','extensionProof','extensionCheck','extensionTopology']],
   ['sources',tr('References','参考文献'),[]]
  ].map(([id,title,keys])=>({id,title,keys,anchor:keys.includes(id)?'section-'+id:id}));
 }
@@ -334,6 +341,9 @@ function propertySections(d,r,preview=false){
   if(id==='spectrum'&&!preview)body+=spectralTool(d);
   if(id==='stability'&&d.type==='shrinking'&&(r.fields.index||r.fields.fullIndex))extra=notes('index',tr('Index conventions','指标约定'));
   if(id==='deformations'&&d.type==='shrinking'&&(r.fields.nullity||r.fields.fullNullity))extra=notes('index',tr('Conventions','约定'));
+  if(id==='extensions'&&body&&d.extensionBy){
+   body=`<p class="credit">${tr('Extension by','推广者')} ${esc(d.extensionBy)} · ${tr('based on','基于')} ${esc(d.manuscript&&d.authors===d.manuscript.name?t(d.manuscript.discoverer):d.authors)}${tr('’s construction','的构造')}</p>`+body;
+  }
   if(body)list.push({...sec,html:sectionTitle(sec,extra)+body});
  }
  return list;
@@ -552,7 +562,7 @@ function results(replace=false){
  const rows=data.filter(d=>(f.type==='all'||shelf(d)===f.type)&&(!f.group||shelfGroup(d)===f.group)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
    (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic)||!!flagsFor(facts(d),f.topic,false))&&
    signKeys.every(k=>!f[k]||signValue(facts(d),k)===f[k]||(k.startsWith('pic')&&f[k]==='atleast'&&['weak','strict'].includes(signValue(facts(d),k))))&&(!f.ric||facts(d).ric===f.ric||(f.ric==='semipositive'&&['positive','nonnegative','flat'].includes(facts(d).ric)))&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
-   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.submittedBy,d.recordedBy,d.creditDate,d.status,statusName(d),d.keywords,trivial(d)?'Einstein constant potential 常势函数':'',d.symmetry,d.type,...d.summary,...d.metric,...shelfGroups(shelf(d))[shelfGroup(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
+   (!f.q.trim()||parts.every(q=>norm([d.id,d.slug,...d.name,d.space,d.authors,d.extensionBy,d.submittedBy,d.recordedBy,d.creditDate,d.status,statusName(d),d.keywords,trivial(d)?'Einstein constant potential 常势函数':'',d.symmetry,d.type,...d.summary,...d.metric,...shelfGroups(shelf(d))[shelfGroup(d)],...Object.values(facts(d).fields).flat(),...Object.values(mergedBriefs(d,facts(d))).flat(),...facts(d).sources.map(s=>s.label),...Object.keys(facts(d).fields).flatMap(k=>terms[k]||[]),...ricLabels[facts(d).ric],...signKeys.flatMap(k=>signValue(facts(d),k)==='unlisted'?[]:[...signNames[k],...scales[k][signValue(facts(d),k)]]),facts(d).fields.scalar?'数量曲率':'',...tags(d).flatMap(k=>stabilityLabels[k])].join(' ')).includes(q))));
  if(f.q.trim()){
   const priority=d=>Number(!norm([d.slug,...d.name].join(' ')).includes(norm(f.q)));
   rows.sort((a,b)=>priority(a)-priority(b));
@@ -584,7 +594,7 @@ const back=()=>`<a class="back" href="${esc(directoryURL)}">${directoryURL==='#a
 const eq=d=>({shrinking:'1/2',steady:'0',expanding:'−1/2'})[d.type];
 const properties=()=>[
  [tr('Manifold','流形'),d=>math(d.spaceTex)],
- [tr('Real dimension','实维数'),d=>math(dimension(d))],
+ [tr('Real dimension','实维数'),d=>d.originalDim?math(d.originalDim)+' &ensp; '+tr('with extensions','含推广')+' '+math(dimension(d)):math(dimension(d))],
  [tr('Symmetry','对称群'),d=>d.symmetry==='Left translations'?tr('Left translations','左平移群'):textMath(d.symmetry)],
  [tr('Compact','紧致'),d=>compactNum(d)],
  ['Kähler',kahler],['λ',eq],[tr('Field','向量场'),d=>d.gradient===false?(d.family==='homogeneous'&&facts(d)?.ric==='mixed'?tr('Non-gradient','非梯度'):tr('General','一般')):tr('Gradient','梯度')]
@@ -663,13 +673,19 @@ function comparison(){
   spectrum:[tr('Spectrum','谱'),keysOf('spectrum')],
   stability:[tr('Stability','稳定性'),keysOf('stability')],
   deformation:[tr('Index, deformations and rigidity','指标、变形与刚性'),['index','fullIndex',...keysOf('deformations')]],
+  extensions:[tr('Related constructions','同法推广'),keysOf('extensions')],
   applications:[tr('Applications','应用'),['use']]
  };
+ if(!rows.some(d=>keysOf('extensions').some(k=>facts(d).fields[k])))delete topics.extensions;
  const current=Object.hasOwn(topics,compareTopic)?compareTopic:'all';
  const keys=topics[current][1].filter(key=>rows.some(d=>facts(d).fields[key]));
  const head=current==='all'?metrics:current==='asymptotics'?metrics.filter((_,i)=>[2,6,8].includes(i)):current==='entropy'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('\\Theta')||name===math('\\nu')):current==='curvature'?metrics.filter(([name],i)=>[2,6].includes(i)||name===math('R_{\\max}')||name===math('\\langle R\\rangle_f')):metrics.filter((_,i)=>i===0||i===2||i===6);
  const flags=current==='all'||current==='curvature'?['ric',...signKeys].filter(k=>rows.some(d=>tagValue(d,k)!=='unlisted')).map(k=>[tagName(k),d=>tagText(d,k)]):[];
- const fields=[...head,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):((AtlasODE.keys.includes(key)&&key!=='odeSource')?tr('Atlas derivation · ','本站推导 · '):'')+t(terms[key]),d=>statement(d,key,true)])];
+ const attribution=keys.some(k=>keysOf('extensions').includes(k))?[
+  [tr('Original construction','原始构造'),d=>esc(d.manuscript&&d.authors===d.manuscript.name?t(d.manuscript.discoverer):(d.authors||'—'))],
+  [tr('Extension by','推广者'),d=>esc(d.extensionBy||'—')]
+ ]:[];
+ const fields=[...head,...attribution,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):((AtlasODE.keys.includes(key)&&key!=='odeSource')?tr('Atlas derivation · ','本站推导 · '):'')+t(terms[key]),d=>statement(d,key,true)])];
  const preset=(ids,label)=>`<a href="#compare/${ids}">${label}</a>`;
  $('#main').innerHTML=`<div class="comparison">${back()}<h1>${compare()}</h1>
  <div class="comparebar">${rows.length<3?`<label><select id="add" aria-label="${tr('Add a soliton','添加孤立子')}"><option value="">＋ ${tr('Add a soliton','添加孤立子')}</option>${data.filter(d=>!chosen.includes(d.slug)).map(d=>`<option value="${d.slug}">${esc(shortTitle(d))}</option>`).join('')}</select></label>`:''}
