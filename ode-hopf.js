@@ -2,14 +2,11 @@
    The signs of the off-diagonal entries correspond to the orientations specified. */
 (()=>{
 const t=String.raw, eq=s=>[s,s],add=window.AtlasODE.add;
-const criterion=[
- t`For any smooth scalar branch $Q$ with a finite end limit, the exact infimum and supremum are the least and greatest of $Q(0),Q(\infty)$ and the values at interior zeros of $Q'$. A limit alone need not be attained. For the scalar curvature use $R'=2f'\rho_s$, for a diagonal Ricci value $\rho_i=\lambda-f'H_i$ use $\rho_i'=-f''H_i-f'H_i'$. For ordered eigenvalues also include crossings. At simple eigenvalues the characteristic polynomial and its partial distance derivative vanish together at stationary points. Apply this test along each radial ray. Global bounds also require taking infima and suprema over base points and, for sectional curvature, over two-planes. The profile still has to be determined.`,
- t`若光滑标量分支 $Q$ 有有限末端极限，则在 $Q(0),Q(\infty)$ 和内点 $Q'=0$ 处的函数值中取最小、最大，即得下确界、上确界。仅由末端极限给出的界未必达到。标量曲率用 $R'=2f'\rho_s$，对角 Ricci 值 $\rho_i=\lambda-f'H_i$ 用 $\rho_i'=-f''H_i-f'H_i'$。排序后的特征值还要计入交点。简单特征值驻点处特征多项式和它对距离的偏导同时为零。以上判据逐条径向射线使用，仍需求解剖面。求全局上下确界还须遍历底空间各点，截面曲率还须遍历各二平面。`];
-add('appleton-steady-four appleton-steady-bundle appleton-steady-nut stolarski-steady wink-line-expander wink-sphere-line wink-many-fano wink-lpp',(put,ref,slug,r)=>{
+add('steady-bolt-one appleton-steady-four appleton-steady-bundle appleton-steady-nut stolarski-steady wink-line-expander wink-sphere-line wink-many-fano wink-lpp',(put,ref,slug,r)=>{
  const nut=slug==='appleton-steady-nut',ap=slug.startsWith('appleton'),st=slug==='stolarski-steady',expand=['wink-line-expander','wink-sphere-line'].includes(slug);
- const name=ap?'Appleton':st?'Stolarski':'Wink';
- const litEn=nut?'The Taub–NUT-like branch has a smooth point and a bounded Hopf radius.':ap?'The noncollapsed steady branch closes over a divisor and has a paraboloidal end.':st?'The construction uses a circle connection over a positive Kähler–Einstein manifold. It distinguishes paraboloid and cigar-paraboloid asymptotics.':expand?'Wink constructs complete expanders with a collapsing circle. The conical calculation below is conditional on the specified asymptotics.':'Wink constructs complete steady metrics. The additional hypotheses of the end estimates must be checked separately.';
- const litZh=nut?'Taub–NUT 型分支在一点光滑闭合，Hopf 圆半径有界。':ap?'非塌缩稳态分支在除子处闭合，具有抛物型末端。':st?'文献使用正 Kähler–Einstein 流形上的圆联络，区分抛物型和雪茄乘抛物型渐近。':expand?'Wink 构造了圆塌缩的完备膨胀子。下列锥端计算以所列渐近条件为前提。':'Wink 构造了完备稳态度量。使用末端估计时须另行核对附加假设。';
+ const one=slug==='steady-bolt-one',name=one?'Ribeiro Jr & Tran':ap?'Appleton':st?'Stolarski':'Wink';
+ const litEn=one?t`Section 5.1 gives $b'/b>a/b^2$, $a^2/b^2<1/2$ and $a(2H_0+2H_1-f')<2$ for negative initial potential Hessian in degree one.`:nut?'The Taub–NUT-like branch has a smooth point and a bounded Hopf radius.':ap?'The noncollapsed steady branch closes over a divisor and has a paraboloidal end.':st?'The construction uses a circle connection over a positive Kähler–Einstein manifold. It distinguishes paraboloid and cigar-paraboloid asymptotics.':expand?'Wink constructs complete expanders with a collapsing circle. The conical calculation below is conditional on the specified asymptotics.':'Wink constructs complete steady metrics. The additional hypotheses of the end estimates must be checked separately.';
+ const litZh=one?t`第 5.1 节证明一次线丛上对任意负的势函数初始二阶导数有 $b'/b>a/b^2$、$a^2/b^2<1/2$ 和 $a(2H_0+2H_1-f')<2$。`:nut?'Taub–NUT 型分支在一点光滑闭合，Hopf 圆半径有界。':ap?'非塌缩稳态分支在除子处闭合，具有抛物型末端。':st?'文献使用正 Kähler–Einstein 流形上的圆联络，区分抛物型和雪茄乘抛物型渐近。':expand?'Wink 构造了圆塌缩的完备膨胀子。下列锥端计算以所列渐近条件为前提。':'Wink 构造了完备稳态度量。使用末端估计时须另行核对附加假设。';
  put('odeSource',litEn,litZh,[1],eq(name));
  const scale=expand?t`$\lambda=-1/2$`:t`$\lambda=0$`;
  const norm=nut?t`$q_1=2,\ \mu_1=2m,\ d_1=2m-2$`:t`$a'(0)=1$`;
@@ -41,9 +38,9 @@ add('appleton-steady-four appleton-steady-bundle appleton-steady-nut stolarski-s
   put('odeTip',bolt+t` Substitute odd and even series in the orbit equations. The mixed eigenvalues at the divisor are $-\sigma_i\pm |q_i|/(2B_i^2)$. The larger is positive precisely for $|q_i|>\mu_i-\lambda B_i^2$. Every normal-base coordinate plane has negative curvature. The divisor has positive scalar curvature intrinsically and supplies a positive plane.`,
   bolt+t` 将奇偶级数代入轨道方程。除子处的混合块特征值是 $-\sigma_i\pm |q_i|/(2B_i^2)$，大者为正当且仅当 $|q_i|>\mu_i-\lambda B_i^2$。法向与底方向构成的坐标平面均为负曲率，除子内蕴标量曲率正，故有正曲率平面。`,[],eq(t`$\mathrm{spec}\,M_i(0)=-\sigma_i\pm |q_i|/(2B_i^2)$`));
   r.signs.sectional=r.signs.operator='mixed';
+  r.signs.pic=r.signs.pic1=r.signs.pic2='fails';
+  r.fields.pic=[t`Atlas calculation. At the core choose two normals followed by two orthonormal tangent directions. The sum of the four cross sectional curvatures is $-4\sigma_i<0$ (both tangents in factor $i$). Reversing one vector if needed makes the remaining isotropic term nonpositive. Even weak PIC fails.`,t`本站推导。在奇异轨道取两个法向和两个正交单位切向。四个混合截面曲率之和为 $-4\sigma_i<0$（两个切向同取自因子 $i$），必要时将一个向量反向使迷向曲率的剩余项非正。因此连弱 PIC 也不成立。`,[]];
  }
- const bound=expand?t`$n=2+\sum_i d_i,\ R(0)=-n/2-2F,\ \rho_s(0)=\rho_0(0)=-1/2-F,\ \rho_i(0)=-1/2$.`:nut?t`$0<R\le-2mF$`:t`$0<R\le -2F$`;
- put('odeRange',bound+(expand?' The normal Ricci sign changes at the parameter −1/2 and the bolt scalar sign at −n/4. ':'. The maximum occurs at the critical orbit. '+(nut?'':t`Normalizing $R(0)=1$ fixes $F=-1/2$. `))+criterion[0],bound+(expand?' 法向 Ricci 符号的参数阈值为 −1/2，奇异轨道标量曲率的阈值为 −n/4。':' 最大值在临界轨道处取得。'+(nut?'':t`归一化为 $R(0)=1$ 时，$F=-1/2$。`))+criterion[1],[],eq(bound));
  if(expand){
   const end=t`$a/s\to c_0>0,\ b_i/s\to c_i>0,\ a'\to c_0,\ b_i'\to c_i,\ \xi/s\to1/2$. $s t_i\to T_i=q_i c_0/(2c_i^2)$, $s^2D_i\to0$, $s^2V_i\to T_i^2-1$. $P_j=\lim s^2r_j-(n-2)$, $s^4U_j\to2P_j$, $s^2\rho_j\to P_j$, $s^2R\to P_0+\sum_i d_iP_i$.`;
   const ode=t`$U_j'+(\xi-H_j)U_j=H_j(H_j^2-\sum_l d_lH_l^2-r_j)-r_j'$`;
@@ -95,8 +92,6 @@ add('buttsworth-steady donovan-r4 donovan-line',(put,ref,slug,r)=>{
  const pr=t`$\Gamma_i=\langle\nabla_{e_i}e_j,e_k\rangle=(x_k-x_i+x_j)/2$, $C_i=-\Gamma_i'-H_i\Gamma_i$, $\sum C_i=0$.`;
  put('odeProof',pr+t` The matrices of the Hodge star are $J$. Its quadratic form vanishes exactly on simple forms, so adding $uJ$ preserves all plane values. The least eigenvalue tends to minus infinity at either end. At its maximum the star form on the lowest eigenspace has minimum at most zero and maximum at least zero, by the one-sided Rayleigh derivatives. A unit vector there therefore has zero star form and realizes the bound. Apply the same argument to the negative operator.`,
  pr+t` Hodge 星算子的各块为 $J$，其二次型恰在简单形式上为零，故加 $uJ$ 保持平面值。最小特征值在两端趋于负无穷。在最大点，由 Rayleigh 商的左右导数，星算子二次型在最小特征空间上最小值非正、最大值非负。故其中有单位向量使该型为零并实现此界。对负算子同理。`,[],['Codazzi and the Hodge star','Codazzi 方程和 Hodge 星算子']);
- const scalar=steady?t`$0<R\le -2f''(0)$`:point?t`$R(0)=-2-4f''(0)$`:t`$R(0)=-2-2f''(0)$`;
- put('odeRange',scalar+'. '+criterion[0],scalar+'。'+criterion[1],[],eq(scalar));
  if(point){
   const tip=t`$a_i=s-u_i s^3/6+O(s^5)$, $h=(\sum u_i)/3$. $U_i,V_i=u_i+O(s^2)$, $C_i=h-u_i+O(s^2)$.`;
   put('odeTip',tip+t` Thus the tip operator has $h$ three times and $2u_i-h$ once each. The sectional interval is $[\min u_i,\max u_i]$ by the Hodge decomposition.`,tip+t` 故极点算子谱为三重 $h$ 及各一重的 $2u_i-h$。由 Hodge 分解，截面值域为 $[\min u_i,\max u_i]$。`,[],eq(t`$u_i=-a_i'''(0)$`));
@@ -105,6 +100,8 @@ add('buttsworth-steady donovan-r4 donovan-line',(put,ref,slug,r)=>{
   put('odeTip',tip+t` Here n is the absolute Euler number. Smoothness forces $u=0$ unless $n=4$ and $v=w$ unless $n=2$. These limits follow by substitution and the bolt Ricci values. Corrections are $O(s)$ or smaller. Since $P>0$ and $U_2+U_3=\lambda-P<0$ at the bolt, both sectional signs occur.`,
   tip+t` 这里 n 是 Euler 数的绝对值。除 $n=4$ 外 $u=0$，除 $n=2$ 外 $v=w$。将光滑展开代入并利用奇异轨道处 Ricci 值得到这些极限，误差为 $O(s)$ 或更小。奇异轨道处 $P>0$ 且 $U_2+U_3=\lambda-P<0$，故截面曲率正负兼有。`,[],eq(t`$P=V_1(0)>0,\quad U_2(0)+U_3(0)<0$`));
   r.signs.sectional=r.signs.operator='mixed';
+  r.signs.pic=r.signs.pic1=r.signs.pic2='fails';
+  r.fields.pic=[t`Atlas calculation. At the core choose two normals followed by two orthonormal tangent directions. The sum of the four cross sectional curvatures is $2(\lambda-P)<0$. Reversing one vector if needed makes the remaining isotropic term nonpositive. Even weak PIC fails.`,t`本站推导。在奇异轨道取两个法向和两个正交单位切向。四个混合截面曲率之和为 $2(\lambda-P)<0$，必要时将一个向量反向使迷向曲率的剩余项非正。因此连弱 PIC 也不成立。`,[]];
  }
  const end=t`$a_i/s,a_i'\to c_i>0$, $d_i=2c_i/(c_j c_k)$, $T_i=(d_i^2-(d_j-d_k)^2)/2$. $s^4U_i\to2(T_i-2)$, $s^2V_i\to(T_j+T_k-T_i)/2-1$, $s^2C_i\to0$, $s^2\rho_i\to T_i-2$, $s^2R\to\sum(T_i-2)$.`;
  if(!steady)put('odeEnd',end+t` Differentiating yields $U_i'+(\xi-H_i)U_i=H_i(H_i^2-\sum H_j^2-r_i)-r_i'$. Multiply by the integrating factor. Since $\xi/s\to1/2$ and $s^3r_i'\to-2T_i$, comparison with that factor divided by $s^4$ gives the radial limit.`,

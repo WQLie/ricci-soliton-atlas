@@ -242,6 +242,7 @@ function propertySections(d,r,preview=false){
   let body=fieldRows(d,r,keys.filter(k=>!AtlasODE.keys.includes(k)&&(k!=='volume'||!d.compact)),preview),extra='';
   if(id==='curvature'){
    extra=notes('curvature');
+   if(AtlasRadialSet.has(d.slug))extra+=notes('radial',tr('Scalar bounds and proof','标量曲率界与证明'));
    const source=fieldRows(d,r,['odeSource'],preview);
    const calculation=fieldRows(d,r,AtlasODE.keys.filter(k=>k!=='odeSource'),preview);
    if(source||calculation){
@@ -616,6 +617,7 @@ function notes(){
  <p>${tr('For a general soliton, R + div X = nλ. If the associated expanding flow is complete for all positive times, the scalar estimate from time ε to time 1 gives R ≥ −n/2 as ε tends to zero.','一般孤立子满足 R + div X = nλ。若膨胀流在所有正时间上完备，从 ε 到时刻 1 使用标量曲率下界并令 ε 趋于零，得 R ≥ −n/2。')} <a href="https://arxiv.org/abs/0706.3081">B.-L. Chen</a></p>
  <p>${tr('Symmetry denotes a group preserving the example. The Kähler column refers to the indicated metric and dimension. For the round cylinders, the sphere factor must be two-dimensional and the Euclidean factor even-dimensional to give a Kähler product.','对称群列出保持该例子的一组对称变换。Kähler 一项针对给定度量与维数。圆柱的球面因子为二维且欧氏因子为偶数维时，乘积度量为 Kähler 度量。')}</p>
  ${Curvature.notes(tr,math,textMath)}
+ ${AtlasRadialNotes(tr,math,textMath)}
  <h2 id="field-density">${tr('Volume and density','体积与密度')}</h2>
  <p>${tr('Write V(r) for the volume of a geodesic ball and ωₙ for the volume of the Euclidean unit ball. On a noncompact model we record the asymptotic volume ratio when the limit exists.','V(r) 表示测地球体积，ωₙ 表示欧氏单位球的体积。对非紧例子，在极限存在时列出渐近体积比。')}</p>
  <div class="eq">${math(String.raw`\mathrm{AVR}=\lim_{r\to\infty}\frac{V(r)}{\omega_n r^n}.`,true)}</div>

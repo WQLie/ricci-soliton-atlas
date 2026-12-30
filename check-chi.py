@@ -37,3 +37,53 @@ for p,H in ((1,Rational(1,2)),(2,P)):
           Rational(1,4) if p==1 else 2*P)
 print("Hopf Ricci contractions, ratio signs, Einstein ratios and end coefficients OK")
 
+# Steady radial Ricci barrier: the excess over the threshold has negative derivative.
+p,v,C,j,X=symbols("p v C j X",positive=True)
+check(((C-v-p**2)**2/j-(C-v)*v).subs(C,(j+1)*v-X),
+      (-(j*v-X)*X-p**2*(2*(j*v-X)-p**2))/j)
+# The bound on the sum of squares only uses the minimum multiplicity.
+g,k=symbols("g k",nonnegative=True)
+check(((j+g)*h+(j+k)*r)**2-j*((j+g)*h**2+(j+k)*r**2),
+      (j+g)*g*h**2+(j+k)*k*r**2+2*(j+g)*(j+k)*h*r)
+
+# Isometric Thompson branch: sum squares using tr D=tau and tr D^2=a*tau.
+t,tau=symbols("t tau",positive=True)
+V=1-(tau-q)*t
+norm=tau**2*(a-q)**2*t**2+(n-1)*a**2-2*a*tau*V+a*tau*V**2
+check(norm,-a*(tau-(n-1)*a)+t**2*(tau**2*(a-q)**2+a*tau*(tau-q)**2))
+check(norm.subs({q:0,t:1/tau}),n*a**2)
+check(norm.subs(t,0),-a*(tau-(n-1)*a))
+check((tau*t)*(-g**2/tau)+t*q*g,t*g*(q-g))
+check((r-g*k/tau)+(1-tau*t)*g*k/tau,r-t*g*k)
+
+# Stenzel: work in r, using u=csch(2r), v=coth(2r), A=(log y)'/2.
+d,u,A,B=symbols("d u A B",positive=True)
+Ar=2*A*((d-1)*v-d*A)
+vr=-2*u**2
+ur=-2*u*v
+Br=2*(1-(d+1)*v*B+d*B**2)
+check((vr-Ar).subs(A,v-B).subs(u**2,v**2-1),Br)
+for sign in [-1,1]:
+    h=A+sign*u
+    rad=-(Ar+sign*ur)-h*h+(d-1)*(v-A)*h
+    check((rad.subs(A,v-B)-Br/2-sign*(d+1)*u*B).subs(u**2,v**2-1),0)
+R=2/(d+2)
+T=-8*(d*d+2)/(3*(d+4)*(d+2)**2)
+check((d+4)*T,2*d*R**2-4*(d+1)*R/3)
+W=(d+1)*v-2*d*B
+# At B''=0, 2(d+1)u^2 B = W B'.
+check(-2*v*W+2*(d+1)*(v**2-1)+d*Br,-2-2*d*(d-1)*v*B+2*d**2*B**2)
+J,T=symbols("J T",positive=True)
+check((2*Br).subs({B:T/2,v:(1+T**2)/(2*T)})-(1-T**2),2-d)
+Jr=2*(d+1)*u+2*J*(v+d*B-1/B)
+check((Jr-2*(d+1-J**2)*u-2*d*J*(2*B-v)).subs(J,Br/(2*u*B)),0)
+Brr=4*(d+1)*u**2*B-2*W*Br
+kar=Brr/2-(d+1)*(ur*B+u*Br)-2*(d-1)*B*(Br/2-(d+1)*u*B)
+check(kar/(d+1),2*u*B*(v+u+(d-1)*B)-(u+v-B)*Br)
+from sympy import cosh,sinh,simplify
+for radius,scale in ((cosh(s)**Rational(1,2),-Rational(1,2)),
+                     (sinh(s)/cosh(s)**Rational(1,2),1)):
+    K=-(diff(radius,s,2)-diff(radius,s)*sinh(s)/(2*cosh(s)))/(radius*cosh(s))
+    assert simplify(K*cosh(s)**3-scale)==0
+print("Steady radial barrier, Thompson norm and compression, Stenzel signs and d=2 OK")
+

@@ -7,6 +7,7 @@ window.AtlasODE=(()=>{
   odeRicci:['Ricci and scalar curvature','Ricci 与标量曲率'],
   odeOperator:['Curvature operator','曲率算子谱'],
   odePlanes:['Sectional curvature','截面曲率'],
+  odeNorm:['Curvature norm','曲率张量范数'],
   odeBounds:['Sharp curvature bounds','精确曲率界'],
   odeBarrier:['Proof of the bounds','全局界的证明'],
   odeAttain:['Attainment and signs','端点与符号'],

@@ -42,6 +42,10 @@
     t`不稳定流出方向使 $y$ 从 $1/\sqrt\tau$ 下降。其下方的正区间内若 $y'=0$ 则 $y''=-w'y<0$，而 $y=0$ 时 $y'=1$，故 $y$ 严格降至零。设 ${form}。由 $\tau\ge a$ 及屏障 $q=a$ 得 $0<q<a$。在任意驻点 $q''=-2(a\tau-q^2)y'>0$，故 $q$ 从极限零严格递增，由方程其极限为 $a$。代回得 ${proof}。`,[],eq(t`$0<q=-y'/y^2<a$`));
    put('odeEnd',t`As $s\to+\infty$, $y\sim1/(as)$, so $s^2 K(N,e_d)\to d(a-d)/a^2$. The curvature operator tends to $0\oplus\mathcal R_0$ in the transported frame.`,
     t`当 $s\to+\infty$，$y\sim1/(as)$，故 $s^2 K(N,e_d)\to d(a-d)/a^2$。在搬运标架中曲率算子趋于 $0\oplus\mathcal R_0$。`,[],eq(t`$s^2K(N,e_d)\to d(a-d)/a^2$`));
+   const norm=t`$t=y^2,\ |\mathrm{Ric}|^2=-aR_0+t^2[\tau^2(a-q)^2+a\tau(\tau-q)^2]$.`;
+   const min=t`$x=\sqrt\tau\,y,\ P=\Lambda^2\mathrm{diag}(x,I),\ \mathcal R_-=\lim_{s\to-\infty}\mathcal R$. $\mathcal R=P\mathcal R_-P+\mathrm{diag}(tqD,(1-x^2)\Lambda^2D/\tau)$.`;
+   put('odeNorm',t`${norm} Squaring the Ricci branches and using the two traces of $D$ gives this identity. Since $t$ decreases and $q$ increases, the squared norm decreases strictly from $na^2$ to $-aR_0$, with neither endpoint attained. The global infima of sectional curvature and of the lowest operator eigenvalue are their respective minima at the Einstein limit. Indeed ${min} The second term is nonnegative. The contraction $P$ preserves simplicity and both limiting minima are negative.`,
+    t`${norm} 将 Ricci 分支平方后按重数求和，并代入 $D$ 的两个迹即得。因 $t$ 递减、$q$ 递增，范数平方从 $na^2$ 严格降至 $-aR_0$，两端均不取到。截面曲率和算子最小特征值的全局下确界分别等于 Einstein 极限处的相应最小值。事实上 ${min} 第二项半正定，压缩映射 $P$ 保持二形式的简单性，且两种极限最小值均为负。`,[],eq(t`$-aR_0<|\mathrm{Ric}|^2<na^2$`));
   }else if(!ein){
    put('odeRange',t`Exactly $-na<R<0$. Both bounds are approached only at infinity. Each Ricci eigenvalue has infimum $-a$ by strict convexity of $-f$ and the Einstein limit. A uniform upper sign for each direction is not inferred.`,
     t`标量曲率精确值域 $(-na,0)$，两界仅在无穷远逼近。由 $-f$ 严格凸及 Einstein 端极限，各 Ricci 特征值的下确界均为 $-a$。各方向的上界符号须另判。`,[],eq(t`$-n/2<R<0$`));
@@ -49,6 +53,10 @@
     t`由 Gauss 方程 $R=R_0/c^2-H^2+\operatorname{tr}L^2+2\rho_N$。本支 $L>0$ 且 $R_0<0$。若从负端起 $R$ 有首个零点，该点必有 $\rho_N>0$，从而 $R'=2f'\rho_N<0$，矛盾。下界来自 $\operatorname{Ric}>-ag$。`,[],['First-zero argument','首次过零判别']);
    put('odeEnd',t`Write $\kappa=\lim c/s>0$. As $s\to+\infty$, $sL\to I$ and $w\sim as$, so $L'\to0$ and $\mathcal R\to0$. For each transported tangential plane, $s^2 K(X,Y)\to K_0(X,Y)/\kappa^2-1$.`,
     t`记 $\kappa=\lim c/s>0$。当 $s\to+\infty$，$sL\to I$ 且 $w\sim as$，故 $L'\to0$，$\mathcal R\to0$。搬运标架内各切向平面满足 $s^2 K(X,Y)\to K_0(X,Y)/\kappa^2-1$。`,[],eq(t`$s^2K_{\rm tan}\to K_0/\kappa^2-1$`));
+   const tails=t`$P_d=(d-a)/\kappa^2-(n-2),\ s^4 K_d\to P_d/a,\ s^2\rho_d\to P_d,\ s^4\rho_N\to\sum_d P_d/a<0,\ s^2R\to\sum_d P_d<0$.`;
+   const radial=t`$K_d=K(N,e_d),\ r_d=(d-a)c^{-2}$, $K_d'+(w-\ell_d)K_d=\ell_d(\ell_d^2-\mathrm{tr}L^2-r_d)-r_d'$.`;
+   put('odeNorm',t`At the conical end, counting multiplicities, ${tails} Thus $s^4|\mathrm{Ric}|^2\to\sum_d P_d^2$. If $d>a+(n-2)\kappa^2$, both that radial plane and that Ricci direction change sign. To see the limits, differentiate the shape equation to get ${radial} As $sc'/c\to1$, the right side is $(P_d+o(1))/s^3$. Comparing the integrating factor integral with that factor divided by $s^4$ gives the radial limit. Contract the Gauss block for the rest.`,
+    t`在锥端，按重数计入各项有 ${tails} 故 $s^4|\mathrm{Ric}|^2\to\sum_d P_d^2$。若 $d>a+(n-2)\kappa^2$，对应径向截面曲率和 Ricci 特征值均变号。将形算子方程微分得 ${radial} 因 $sc'/c\to1$，右端为 $(P_d+o(1))/s^3$。将积分因子法所得积分与积分因子除以 $s^4$ 比较即得径向极限，其余由 Gauss 块缩并得到。`,[],eq(t`$s^4|\mathrm{Ric}|^2\to\sum_d P_d^2$`));
   }else{
    put('odeRange',t`$R=-na$ and all Ricci eigenvalues equal $-a$ everywhere. Sectional and operator extrema are bounded. Optimize over the orbit coordinate with both limiting matrices adjoined for the exact infimum and supremum for a given seed.`,
     t`处处 $R=-na$，所有 Ricci 特征值恒为 $-a$。截面曲率和曲率算子谱均有界。指定初始可解孤立子后，可在轨道参数两端加入极限矩阵再作优化，所得上下确界可能仅在极限处达到。`,[],eq(t`$R=-n/2$`));
@@ -94,6 +102,14 @@
    const exp=t`$p=2(d-1)/(3(d+2))$, $y=r+pr^3+O(r^5)$, $s=r+pr^3/2+O(r^5)$`;
    const tip=t`$(K_a,K_b,K_c)=(-d/(d+2),1,-2(d-1)/(d+2))+O(s^2)$`;
    put('odeTip',t`Expanding the integral at the zero section gives ${exp}. Hence ${tip}.`,t`在零截面展开积分得 ${exp}，故 ${tip}。`,[],eq(t`$K_b(0)=1,\ K_a(0)=-d/(d+2)$`));
+   const radial=t`$d\ge2,\ u=1/\sinh(2r),\ v=\coth(2r),\ B=v-y_r/(2y)$. $B_r=2(1-(d+1)vB+dB^2)$, $c^2 K_{b,a}=B_r/2\pm(d+1)uB$, $c^2 K_c=-(d-1)B_r$.`;
+   const proof=t`$B=2r/(d+2)-8(d^2+2)r^3/[3(d+4)(d+2)^2]+O(r^5)$.`;
+   const tests=t`$B_{rr}=0\Rightarrow B_{rrr}/(4B_r)=-2-2d(d-1)vB+2d^2B^2<0$.`;
+   const four=t`$d=2,\ y=\sinh r,\ k=1/\cosh^3r,\ \mathrm{spec}\,\mathcal R=(2k,-k,-k,0,0,0),\ |\mathrm{Rm}|^2=24k^2$.`;
+   put('odeNorm',t`The radial curvature $K_a$ strictly increases from $-d/(d+2)$ to $0$, $K_b$ strictly decreases from $1$ to $0$ and $K_c$ strictly increases from $-2(d-1)/(d+2)$ to $0$. In real dimension four the full sectional range is $[-1/2,1]$. Indeed ${four} The self-dual block vanishes in the Kähler orientation. Unit simple forms project onto the anti-self-dual sphere of radius $1/\sqrt2$, already covered by the radial planes.`,
+    t`$K_a$ 从 $-d/(d+2)$ 严格升至 $0$，$K_b$ 从 $1$ 严格降至 $0$，$K_c$ 从 $-2(d-1)/(d+2)$ 严格升至 $0$。实四维时全体截面曲率值域为 $[-1/2,1]$。此时 ${four} 取 Kähler 定向，自对偶块为零。单位简单二形式投影到半径为 $1/\sqrt2$ 的反自对偶球面，仅径向平面已覆盖整个球面。`,[],eq(t`$0<K_b\le1,\ -2(d-1)/(d+2)\le K_c<0$`));
+   put('odeProof',t`Differentiating the quadrature gives ${radial} Near zero ${proof} The barrier $B=1/d$ and $B_{rr}>0$ at $B_r=0$ give $0<B<1/d$ and $B_r>0$. Also ${tests} Hence $B_{rr}<0$, so $uB$ decreases by concavity and $c$ increases since $(\log c)_r=(d-1)B$. Compare $2B$ with $\tanh r=v-u$. At equality the derivative of the difference is $2-d$ and for $d=2$ equality holds identically. Thus $2B\le v-u$. For $J=B_r/(2uB)$, $J(0)=1$ and $J_r=2(d+1-J^2)u+2dJ(2B-v)$, negative for $J>1$. Hence $B_r\le2uB$. Substituting this into $c^2(K_a)_r/(d+1)=2uB(v+u+(d-1)B)-(u+v-B)B_r$ gives strict positivity.`,
+    t`对积分式求导得 ${radial} 在零点附近 ${proof} 由屏障 $B=1/d$ 及 $B_r=0$ 时 $B_{rr}>0$，得 $0<B<1/d$ 且 $B_r>0$。又有 ${tests} 故 $B_{rr}<0$，由凹性知 $uB$ 递减，而 $(\log c)_r=(d-1)B$ 说明 $c$ 递增。比较 $2B$ 和 $\tanh r=v-u$，在相等处两者导数之差为 $2-d$，$d=2$ 时两者恒等，故 $2B\le v-u$。设 $J=B_r/(2uB)$，则 $J(0)=1$，$J_r=2(d+1-J^2)u+2dJ(2B-v)$ 在 $J>1$ 时严格为负。故 $B_r\le2uB$。代入 $c^2(K_a)_r/(d+1)=2uB(v+u+(d-1)B)-(u+v-B)B_r$ 即知导数严格为正。`,[],eq(t`$B_r>0,\ B_{rr}<0$`));
   }else if(g2){
    put('odeSource',t`Foscolo–Haskins–Nordström, Theorem C. Only the complete AC metric at the critical parameter is used. The principal orbit is a finite quotient of $\mathrm{SU}(2)^2$.`,t`采用 Foscolo–Haskins–Nordström 定理 C 中临界参数的完备 AC 分支，主轨道为 $\mathrm{SU}(2)^2$ 的有限商。`,[1],eq('FHN · Thm. C'));
    local(t`Use a $\Gamma_{p+q}$-invariant inner product on $\mathfrak{su}(2)\oplus\mathfrak{su}(2)$. Keep the off-diagonal terms. The torsion-free $G_2$ equations select the trajectory among Einstein solutions.`,t`在 $\mathfrak{su}(2)\oplus\mathfrak{su}(2)$ 上取 $\Gamma_{p+q}$ 不变内积，保留非对角项。无挠 $G_2$ 方程在 Einstein 解中选定轨线。`,eq(t`$H'=-\operatorname{tr}L^2$`));
@@ -103,9 +119,9 @@
     t`奇异轨道 $S^2\times S^3$ 的余维为二。由圆周对称性，管状邻域体积密度为 $Cs(1+O(s^2))$，故 $H=1/s+O(s)$，环境曲率有界。`,[],eq(t`$H=1/s+O(s)$`));
   }
   if(rf){
-   put('odeProof',t`Tracing $A$ gives $-H'-\operatorname{tr}L^2=0$. More generally $\operatorname{tr}\mathcal R=R/2=0$, so a nonzero curvature operator has both signs. The same argument applies to sectional curvatures because their values determine the tensor.`,t`取迹得 $\operatorname{tr}A=-H'-\operatorname{tr}L^2=0$。另有 $\operatorname{tr}\mathcal R=R/2=0$，故非零曲率算子有两种符号。截面曲率能决定整个张量，同样有两种符号。`,[],eq(t`$\operatorname{tr}\mathcal R=0$`));
-   put('odeRange',t`Both global sectional extrema are attained, one negative and one positive. The same holds for the extreme operator eigenvalues. Indeed nonflatness gives both signs somewhere, while all curvatures vanish uniformly at infinity. Their numerical extrema remain undetermined.`,
-    t`全局截面曲率最大值为正、最小值为负，均可取到。曲率算子两端特征值同理。非平坦性保证某处存在两种符号，而无穷远处曲率一致趋零。尚未确定极值的具体数值。`,[],eq(t`$\min K<0<\max K$`));
+   if(!st)put('odeProof',t`Tracing $A$ gives $-H'-\operatorname{tr}L^2=0$. More generally $\operatorname{tr}\mathcal R=R/2=0$, so a nonzero curvature operator has both signs. The same argument applies to sectional curvatures because their values determine the tensor.`,t`取迹得 $\operatorname{tr}A=-H'-\operatorname{tr}L^2=0$。另有 $\operatorname{tr}\mathcal R=R/2=0$，故非零曲率算子有两种符号。截面曲率能决定整个张量，同样有两种符号。`,[],eq(t`$\operatorname{tr}\mathcal R=0$`));
+   put('odeRange',t`Both global sectional extrema are attained, one negative and one positive. The same holds for the extreme operator eigenvalues. Indeed nonflatness gives both signs somewhere, while all curvatures vanish uniformly at infinity. The trace of the operator is zero, so any nonflat point gives both signs.`,
+    t`全局截面曲率最大值为正、最小值为负，均可取到。曲率算子两端特征值同理。非平坦性保证某处存在两种符号，而无穷远处曲率一致趋零。算子迹为零，故每个非平坦点均有两种符号。`,[],eq(t`$\min K<0<\max K$`));
    put('odeEnd',t`With the unit cone link $Y$, smooth AC convergence gives $s^2\mathcal R=0\oplus(\mathcal R_Y-I)+o(1)$ in asymptotically conical frames. In particular the radial curvatures are $o(s^{-2})$.`,t`记单位锥截面为 $Y$，由光滑 AC 收敛，在渐近锥标架中 $s^2\mathcal R=0\oplus(\mathcal R_Y-I)+o(1)$，特别地径向曲率为 $o(s^{-2})$。`,[],eq(t`$K_{\rm rad}=o(s^{-2})$`));
    return;
   }

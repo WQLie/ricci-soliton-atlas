@@ -121,7 +121,6 @@ add('gomes-marrocos-expander',(put,ref,s,r)=>{
  row('Planes',t`$\min K\le-1/2$`,'Each listed eigenvalue has a simple eigenvector. The pointwise sectional interval is exactly their convex hull.','各特征值均有简单二向量作为特征向量，逐点截面曲率值域就是这些数的凸包。');
  const tip=t`$b_0=b(0),\ F=f''(0),\ \sigma=((m-1)/b_0^2+1/2)/2$. $V(0)=W(0)=-\sigma,\ U(0)=-1/2-F+m\sigma,\ B(0)=b_0^{-2}$.`;
  row('Tip',t`$V(0)=W(0)<0$`,tip);
- row('Range',['Both signs occur','正负并存'],t`At the zero section $B>0$ and $V<0$. For scalar extrema compare $R(0)=-(m+4)/2-2F$, the limit $-1$ and all interior values at $\rho_s=0$.`,t`零截面有 $B>0$ 和 $V<0$。标量曲率全局界需比较 $R(0)=-(m+4)/2-2F$、极限 $-1$ 及全部 $\rho_s=0$ 处的内点值。`);
  row('End',t`$R\to-1$`,t`$R\to-1,\ |\mathrm{Ric}|^2\to1/2,\ |\mathrm{Rm}|^2\to1$.`);
  row('Proof',t`$R'=2f'\rho_s$`,'The hyperbolic plane contributes a single curvature eigenvalue and a constant scalar shift. The strictly decreasing potential reduces the interior scalar critical point test to radial Ricci zeros.','双曲平面增加一个曲率特征值并使标量曲率平移一个常数。由势函数的严格递减与凹性，内点标量曲率驻点只需检查径向 Ricci 零点。');
  Object.assign(r.signs,{sectional:'mixed',operator:'mixed'});

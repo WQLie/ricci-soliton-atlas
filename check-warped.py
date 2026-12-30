@@ -111,3 +111,45 @@ check(projection-rhs)
 check((b*g*(Wij-U)+m*x*(-h*x-U)-v*U).subs(t,0)-rhs.subs({a:1,t:0}))
 print("Invariant interval identities checked.")
 
+
+# Dissipation of Q=|Rm|^2/4. Work pairwise so internal eigenvalues
+# (including multiplicities) do not need to coincide.
+a_i, a_j, u_i, u_j, v_i, w_ij = sy.symbols("a_i a_j U_i U_j V_i W_ij")
+# For each internal eigenvalue the radial coefficient is 2*h
+# since d_i(d_i-1)/binom(d_i,2) = 2. There is no such term if d_i=1.
+check(2*h*u_i*(v_i-u_i) + 2*h*v_i*(u_i-v_i) + 2*h*(u_i-v_i)**2)
+check(a_i*a_j*(g*u_i*(w_ij-u_i) + h*u_j*(w_ij-u_j)
+               + w_ij*(g*(u_i-w_ij)+h*(u_j-w_ij))
+               + g*(u_i-w_ij)**2+h*(u_j-w_ij)**2))
+kappa, sigma = sy.symbols("kappa sigma")
+# Radial, collapsing internal, spectator radial, and mixed contributions.
+norm_tip = 4*(d*kappa**2+d*(d-1)*kappa**2/2+a_j*sigma**2+d*a_j*sigma**2)
+check(norm_tip-2*d*(d+1)*kappa**2-4*(d+1)*a_j*sigma**2)
+check(norm_tip.subs({d:2,a_j:1,kappa:(u-sy.Rational(1,3))/2,sigma:sy.Rational(1,6)})
+      -3*(u-sy.Rational(1,3))**2-sy.Rational(1,3))
+check(norm_tip.subs({d:1,a_j:2})-4*kappa**2-16*sigma**2)
+print("Curvature norm dissipation pairings and singular orbit multiplicities checked.")
+
+# A steady Ricci barrier obtained by omitting one factor i of dimension e.
+e = sy.Symbol("e")
+other_H, other_S, other_T = H-e*h, S-e*h*h, T-e*t
+Bi = other_T - other_H**2 + other_S
+check((deriv(Bi)+2*other_H*Bi
+       -2*(xi-other_H)*(other_H**2-other_S)).subs(lam,0))
+q_i = v*h
+w0 = dv.subs(lam,0)
+energy = w0+v*H+v**2
+check(deriv(energy).subs(lam,0))
+check((e*v*deriv(q_i)).subs(lam,0)
+      -e*q_i*(energy-(e+1)*q_i)
+      -v**2*(energy-2*w0-2*e*q_i-v**2-Bi))
+# At the bolt B_total=(d-1)u. Removing a surviving block uses
+# T_i(0)=(d+1)*sigma and H*H_i -> d*sigma.
+check((d-1)*u-e*(d+1)*sigma+2*d*e*sigma-(d-1)*(u+e*sigma))
+check(C-2*w-2*e*C/(e+1)-v**2- b
+      -((1-e)*C/(1+e)-2*w-v**2-b))
+# Radial Ricci is driven by the tangential Ricci eigenvalues.
+check(deriv(rs)+xi*rs-(lam*H+v*S))
+check(deriv(ri)-h*(rs-ri)+v*U)
+print("Steady Ricci barrier, initial values and radial comparison identities checked.")
+

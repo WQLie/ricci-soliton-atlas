@@ -163,7 +163,7 @@ function enhance(d,r){
   }
  }
  if(steady){
-  const newer=/^ST2\d\d$/.test(d.id);
+  const newer=/^(?:ST2\d\d|STD0[12]|STT0[12])$/.test(d.id);
   if(newer&&f.range)sign.precision='exact';
   if(r.ric==='flat'){
    sign.scalar='flat';
@@ -336,7 +336,7 @@ function enhance(d,r){
   }
  }
  if(steady&&d.family==='ricciflat'){
-  const low=is('gh-alf euclidean-schwarzschild');
+  const low=is('gh-alf euclidean-schwarzschild taub-bolt');
   const heat=ref('Ambrosio, Honda & Tewodrose · Short-time behavior of the heat kernel and Weyl’s law · Theorem 3.3','1701.03906#page=10');
   if(low)field('tangent',t`The static flow on $\mathbb R^3$. See the heat-kernel argument in Conventions.`,t`$\mathbb R^3$ 上的静止流。热核论证见约定。`,heat,bam);
   field('flim',low?'Atlas deduction. The circle collapses and normalized volume converges locally to a constant multiple of Euclidean volume in dimension three. Heat-kernel convergence gives the static Gaussian flow pair.':'Atlas deduction. Smooth conical asymptotics give pointed measured convergence to the cone above. Convergence of the heat kernels identifies the static metric flow pair based at the cone vertex.',low?'图谱推导。圆纤维塌缩，归一化体积局部收敛到三维欧氏体积的常数倍。热核收敛给出静态高斯流对。':'图谱推导。光滑渐近锥结构给出到上述锥的带点测度收敛，由热核收敛得到以锥顶为基点的静态度量流对。',heat,bam);

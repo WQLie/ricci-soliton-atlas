@@ -51,15 +51,18 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  const sum=t`$\sum_i d_i\kappa_i=\lambda-F${point?'':'+\\sum_j d_j\\sigma_j'},\ \rho_s(0)=\rho_i(0)=\lambda-F,\ ${point?'':'\\rho_j(0)=\\lambda,\\ '}R(0)=n\lambda-(d+1)F$.`;
  put('odeTip',t`${tip} On collapsing directions $i$, ${normal} with ${eta}. `+(point?t`Isotropy acts transitively on unit vectors, so the tip sectional interval is $[\min\kappa_i,\max\kappa_i]$. `:t`For surviving directions $j$, ${fixed}. Evaluate $r_j(0)$ at zero collapsing radii. `)+sum,
  t`${tip} 在塌缩方向 $i$，${normal}，其中 ${eta}。`+(point?t`迷向群在单位向量上可迁，故原点截面曲率区间为 $[\min\kappa_i,\max\kappa_i]$。`:t`在保留方向 $j$，${fixed}。将塌缩半径置零求 $r_j(0)$。`)+sum,[],eq(t`$R(0)=n\lambda-(d+1)F$`));
- if(!point){r.signs.operator=r.signs.sectional='mixed';}
+ if(!point){
+  r.signs.operator=r.signs.sectional='mixed';
+  r.signs.pic=r.signs.pic1=r.signs.pic2='fails';
+  const j=line?'b':'c',sum=t`$-4\sigma_${j}<0$`;
+  r.fields.pic=[t`Atlas calculation. Choose two unit normals and a pair of orthonormal vectors in the surviving $${j}$ summand. The isotropy is transitive on the unit normals and preserves that summand. Hence all four mixed curvatures are $-\sigma_${j}$, with sum ${sum}. Flipping a vector if necessary makes the isotropic cross term nonpositive. Weak PIC fails.`,t`本站推导。取两个正交单位法向，再取保留的 $${j}$ 分量中两个正交单位切向。迷向群保持该分量并在单位法向上可迁，故四个混合截面曲率均为 $-\sigma_${j}$，和为 ${sum}。必要时将一个向量反向，使迷向曲率交叉项非正。故不满足弱 PIC。`,[]];
+ }
  const boltEn=point?'':t` At the singular orbit $U_c(0)<0$ while a horizontal plane has positive curvature. Sectional and operator signs are mixed.`;
  const boltZh=point?'':t` 奇异轨道处 $U_c(0)<0$，水平截面曲率为正，故截面与算子均有正负两种符号。`;
  if(exp){
  const end=t`$a_i/s,\ a_i'\to\ell_i>0,\ \xi/s\to1/2$. $D_i=r_i(\ell)-(n-2)$. $s^4 U_i\to2D_i,\ s^4\rho_s\to2\sum d_iD_i,\ s^2\rho_i\to D_i,\ s^2R\to\sum d_iD_i$.`;
  put('odeEnd',t`Assume the first three limits for a conical profile. The remaining limits follow from the radial equations. ${end} The tangential block of $s^2 B$ tends to the link curvature operator minus the identity. All other blocks tend to zero.`,
  t`若锥型剖面满足下列首组极限，则其后各式成立。${end} $s^2 B$ 的切向块趋于截链曲率算子减去恒等算子，其他块趋于零。`,[],eq(t`$s^2\rho_i\to D_i$`));
- put('odeRange',t`The tip scalar sign is the sign of $-n/2-(d+1)F$. At infinity nonzero $D_i$ and $\sum d_iD_i$ determine the corresponding signs. Opposite endpoint signs force an interior zero.${boltEn} For global scalar extrema compare the tip and zero limit with every interior value at $f'\rho_s=0$. For orbit Ricci use $f''H_i+f'H_i'=0$. No general count of these roots is assumed.`,
- t`起点标量曲率由 $-n/2-(d+1)F$ 定号。末端由非零的 $D_i$ 和 $\sum d_iD_i$ 判定相应符号。两端异号则内点必有零点。${boltZh} 标量曲率全局界需比较起点、末端极限零及全部内点 $f'\rho_s=0$ 处的值。轨道 Ricci 的驻点满足 $f''H_i+f'H_i'=0$。未假定根的数目。`,[],eq(t`$R'=2f'\rho_s$`));
  const deriv=t`$U_i'+(\xi-H_i)U_i=H_i(H_i^2-\mathrm{tr}(S^2)-r_i)-r_i'$.`;
  put('odeProof',t`Differentiate the radial equation to get ${deriv} By homogeneity $s^3r_i'\to-2r_i(\ell)$, so the right side times $s^3$ tends to $D_i$. The integrating factor and l’Hôpital’s rule yield the fourth-order radial limit, even for $D_i=0$. Gauss and Codazzi give the other blocks.`,
  t`微分径向方程得到 ${deriv} 由齐次性 $s^3r_i'\to-2r_i(\ell)$，右侧乘 $s^3$ 后趋于 $D_i$。积分因子及洛必达法则给出径向四阶极限，$D_i=0$ 时也成立。其余分块用 Gauss 与 Codazzi 公式。`,[],eq(t`$s^4 U_i\to 2D_i$`));
@@ -72,8 +75,14 @@ window.AtlasODE.add('wink-twistor-expander wink-hp wink-twistor wink-cayley chi-
  put('odeEnd',t`On the ${type} branch take ${asym} For growing factors $i$, ${end}${circle}`,
  t`在 ${type} 分支上取 ${asym} 对增长因子 $i$ 有 ${end}${circle}`,[],eq(t`$sR\to DL/2,\ s^2\rho_s\to D/4$`));
  const range=t`$R\in(0,C],\ R'<0\ (s>0)$`;
- put('odeRange',t`For these ends, ${range}. Ricci is positive on regular orbits. At $s=0$ it is positive on normal directions and zero on any surviving directions.${boltEn} Every regular orbit satisfies $0<\rho_i<C/d_i$ and $0<\rho_s<C$. For sharp upper bounds compare the initial value and all interior stationary values, using $\rho_i'=-f''H_i-f'H_i'$ and $\rho_s'=-f'''$. No monotonicity of the individual eigenvalues is assumed.`,
- t`在所述末端条件下，${range}。正则轨道处 Ricci 正定。起点处法向为正，若有保留方向则其值为零。${boltZh} 正则轨道上 $0<\rho_i<C/d_i$ 且 $0<\rho_s<C$。要求最优上界需比较初值与全部内点驻值，可用 $\rho_i'=-f''H_i-f'H_i'$ 和 $\rho_s'=-f'''$。未假定单个特征值单调。`,[],eq(t`$R\in(0,C]$`));
+ put('odeRange',t`For these ends, ${range}. Ricci is positive on regular orbits. At $s=0$ it is positive on normal directions and zero on any surviving directions.${boltEn} Every regular orbit satisfies $0<\rho_i<C/d_i$ and $0<\rho_s<C$.`,
+ t`在所述末端条件下，${range}。正则轨道处 Ricci 正定。起点处法向为正，若有保留方向则其值为零。${boltZh} 正则轨道上 $0<\rho_i<C/d_i$ 且 $0<\rho_s<C$。`,[],eq(t`$R\in(0,C]$`));
+ const least=line||acp?'1':tw?'2':spin?'7':'3';
+ const exact=!point&&(line||!acp);
+ const ceiling=t`$p=-f',\ v=\rho_s=p',\ j=${least},\ 0<v<C/(j+1)$`;
+ const test=t`$pv'=\sum d_i\rho_i^2-(C-v)v\le(C-p^2-v)^2/j-(C-v)v$.`;
+ put('odeNorm',t`On each regular orbit ${ceiling}. `+(exact?t`Here $j=d$ and the exact radial Ricci range is $(0,C/(d+1)]$, with equality at the singular orbit alone. `:t`This upper bound need not be sharp. `)+t`Combine equal radii into blocks, each of dimension at least $j$. Since $\sum d_i\rho_i=C-p^2-v$, the potential equation gives ${test} The right hand side is strictly negative for $v\ge C/(j+1)$ on regular orbits. Since $v(0)=C/(d+1)$, such a value is impossible there.`,
+ t`在正则轨道上 ${ceiling}。`+(exact?t`这里 $j=d$，径向 Ricci 的精确值域为 $(0,C/(d+1)]$，仅在奇异轨道取到上界。`:t`此上界未必最优。`)+t`将相同半径合并为一块，每块维数至少为 $j$。由 $\sum d_i\rho_i=C-p^2-v$ 及势函数方程得 ${test} 在正则轨道若 $v\ge C/(j+1)$，则右端严格为负。因 $v(0)=C/(d+1)$，故正则轨道上不可能出现这样的值。`,[],eq(exact?t`$0<\rho_s\le C/(d+1)$`:t`$\rho_s<C/(${least}+1)\quad(s>0)$`));
 
  const w=tw?'w=0':equal?'w=1':t`w=a^2/b^2`;
  const dif=spin?t`$z=b^2/c^2,\ r_b-r_c=(z-1)(22z-6)/(zc^2)$.`:
