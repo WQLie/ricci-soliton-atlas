@@ -16985,8 +16985,9 @@ function solve({d,u,factors,steady,L},fine=1){
  let last,drift=0,traceErr=0,steps=0;
  function sample(r,z){
   const zp=rhs(z),H=dims.map((_,i)=>z[N+i]/z[i]),v=z[2*N],U=H.map((h,i)=>r?-zp[N+i]/z[i]:i?-sg[i]:k);
-  const rho=H.map((h,i)=>l+(r?v*h:i?0:u)),rs=sum(i=>U[i]),R=rs+sum(i=>rho[i]);
-  const row={R,'Ric s':rs};let tr=2*rs;
+  // Use v′ for radial Ricci. The independent sectional sum loses digits near the singular orbit.
+  const rho=H.map((h,i)=>l+(r?v*h:i?0:u)),rs=l+(r?z[2*N+1]:u),rsK=sum(i=>U[i]),R=rs+sum(i=>rho[i]);
+  const row={R,'Ric s':rs};let tr=2*rsK;
   for(let i=0;i<N;i++){
    const m=dims[i],a=i+1;
    row['Ric '+a]=rho[i];row['U'+a]=U[i];
@@ -17000,7 +17001,7 @@ function solve({d,u,factors,steady,L},fine=1){
    }
   }
   if(r){
-   traceErr=Math.max(traceErr,Math.abs(tr-R),Math.abs(rs-l-z[2*N+1]));
+   traceErr=Math.max(traceErr,Math.abs(tr-R),Math.abs(rs-rsK));
    if(steady)drift=Math.max(drift,Math.abs(R+v*v-(d+1)*u));
   }
   const K=Object.entries(row).filter(([a])=>/^[UVW]/.test(a)).map(([,x])=>x);
@@ -17039,7 +17040,7 @@ function mount(node,slug,zh){
  <div class="factors">${factor(2)}</div>
  <div class="actions">${fixed?'':`<button type="button" data-add>${tr('Add factor','增加因子')}</button><button type="button" data-remove disabled>${tr('Remove last','移除末项')}</button>`}
  <button type="submit" class="primary">${tr('Compute','计算')}</button></div>
- <p class="note">${tr('Fourth-order Runge–Kutta with a second run at half step. Bounds below are sampled on [0,L]. A sign bracket detects a crossing. There may be missed roots or interior extrema.','四阶 Runge–Kutta 积分，并将步长减半复算。下表为 [0,L] 上的采样结果。变号区间表示采样点异号，可能遗漏零点和内部极值。')}</p>
+ <p class="note">${tr('Fourth-order Runge–Kutta with a second run at half step. Global bounds use the analytic formulas. The tables sample [0,L] and may miss zeros or interior extrema.','四阶 Runge–Kutta 积分，并将步长减半复算。全局界由解析公式给出。表格仅列出 [0,L] 上的采样结果，可能遗漏零点和内部极值。')}</p>
  <div class="w-answer" role="status"></div></form>`;
  const form=node.querySelector('form'),out=form.querySelector('.w-answer'),box=form.querySelector('.factors');
  const reset=()=>out.replaceChildren();
@@ -17067,8 +17068,9 @@ function mount(node,slug,zh){
     return `<tr><th>${k}</th><td>${fmt(a.initial)}</td><td>${fmt(a.lo)} @ ${fmt(a.atLo)}</td><td>${fmt(a.hi)} @ ${fmt(a.atHi)}</td><td>${fmt(a.end)}</td><td>${a.zeros.map(([x,y])=>'['+fmt(x)+', '+fmt(y)+']').join(' ')||'—'}</td></tr>`;
    }).join('')}</tbody></table></div>`;
    out.innerHTML=`<p><b>${tr('Initial data','初始数据')}</b> · R(0) = ${fmt(rows.R.initial)} · κ = ${fmt(fine.k)} · σ = (${fine.sg.slice(1).map(fmt).join(', ')})</p>
+   <p><b>${tr('Sharp global Ricci bounds','Ricci 曲率全局精确界')}</b> · <a href="#${slug}/${slug==='bdgw-steady'?'odeRicciSigns':'odeEnvelope'}">${tr('Derivation','推导')}</a><br>min = ${steady?'0':'−1/2'} · ${steady||opt.u>=.5?'max':'sup'} = ${fmt(steady?opt.u:Math.max(0,opt.u-.5))}<br>${!steady&&opt.u<.5?tr('Ricci is negative. The minimum occurs on tangents to the singular orbit. The supremum is approached at infinity.','Ricci 负定。最小值在奇异轨道切向取到，上确界仅在无穷远处逼近。'):tr('The minimum and maximum occur on tangents and normals to the singular orbit, respectively.','最小值和最大值分别在奇异轨道的切向与法向取到。')}</p>
    <p><b>${tr('Sharp global bounds for K and the curvature operator','截面曲率与曲率算子全局精确界')}</b><br>inf = ${fmt(Math.min(0,rows['K min'].initial))} · sup = ${fmt(Math.max(0,rows['K max'].initial))} · ${tr('rounded from the analytic formula','由解析公式代入，数值已取舍')}</p>
-   <p>${tr('Sampled extrema','采样极值')} · L = ${opt.L}</p>${tbl(['R','Ric min','Ric max','K min','K max'])}
+   <hr><p><b>${tr('Sampled extrema','采样极值')}</b> · 0 ≤ s ≤ ${opt.L}</p>${tbl(['R','Ric min','Ric max','K min','K max'])}
    <details><summary>${tr('All curvature eigenvalues','全部曲率特征值')}</summary>${tbl(Object.keys(rows).filter(k=>/^(Ric (s|\d)|[UVW])/.test(k)))}</details>
    <p class="note">${steady?tr('Maximum drift of R + |∇f|²','R + |∇f|² 最大漂移')+' ≈ '+fmt(fine.drift):tr('Using a′(L) in place of the limiting slopes gives 𝒜 ≈ ','用 a′(L) 代替极限斜率得 𝒜 ≈ ')+fmt(fine.A)+tr('. This cannot decide the threshold.','。此近似不能判定临界等号。')} ${tr('Largest endpoint difference after step halving','步长减半后的最大末值差')} ≈ ${fmt(delta)} · ${tr('Trace residual','迹残差')} ≈ ${fmt(fine.traceErr)}.</p>`;
   }catch{out.textContent=tr('Profile failed numerical checks. Try a shorter interval or different initial values.','数值核查未通过。请缩短区间或调整初值。')}
