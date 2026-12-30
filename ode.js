@@ -46,3 +46,5 @@ window.AtlasODE=(()=>{
  }
  return {keys,terms,add};
 })();
+for(const apply of window.KottlerRows??[])apply();
+delete window.KottlerRows;

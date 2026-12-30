@@ -5,7 +5,8 @@ const t=String.raw;
 const id='TSG01', space=t`\operatorname{Tot}_{\mathbb P^p\times\mathbb P^q}\!\left(\mathcal O(-1,0)\oplus\mathcal O(-1,-1)\right)`;
 const sources=[
  {label:'Collins, Huang, Tong & Xu · Shrinking Kähler–Ricci solitons on toric Fano fibrations · Theorem 1.2, Lemma 2.7, equation (1.3)',url:'https://arxiv.org/pdf/2609.24884#page=3'},
- {label:'Yu Li & Junsheng Zhang · Scalar curvature bounds and tangent cones for Kähler–Ricci shrinkers · Theorems 1.1–1.2',url:'https://arxiv.org/pdf/2610.05643#page=2'}
+ {label:'Yu Li & Junsheng Zhang · Scalar curvature bounds and tangent cones for Kähler–Ricci shrinkers · Theorems 1.1–1.2',url:'https://arxiv.org/pdf/2610.05643#page=2'},
+ {label:'Esparza & Zhang · A Matsushima theorem, uniqueness and K-polystability · Theorem 1.2 and proof of Proposition 4.2',url:'https://arxiv.org/pdf/2610.03592#page=16'}
 ];
 ATLAS_DATA.push({
  id,slug:'segre-incidence-shrinker',type:'shrinking',group:'open',compact:false,kahler:true,gradient:true,
@@ -37,11 +38,13 @@ ATLAS_FACTS.push({id,ric:'mixed',end:'other',mode:'unlisted',sources,
  t`本站推导。零截面上 `+trace+t`。由 $\nabla R=2\operatorname{Ric}^\sharp\nabla f$，$R$ 的两个法向 Hessian 特征值为 $a(1-a)/2$ 和 $b(1-b)/2$，故横向严格局部极大。`+num,[]],
  range:[t`$(0,R_B]\subset R(X)\subset(0,C_m]$. The dimensional upper bound is due to Li and Zhang. Nonnegativity and the strong minimum principle give strict positivity. The sublevel average below tends to zero.`,
  t`$(0,R_B]\subset R(X)\subset(0,C_m]$。维数上界来自 Li 与 Zhang。由非负性和强极小值原理知严格正，下述子水平集平均值趋于零。`,[2]],
- sectional:[t`Atlas calculation. For $h=p-1$ or $q$, a coordinate projective line of the corresponding factor in $B$ has area $4\pi h$. It is totally geodesic as a fixed component of a subtorus. Its mean Gauss curvature is $1/h$. The normal bundle calculation below also gives a plane with $K\le-1/(4h)$. Both signs occur at every point of $B$ by the Ricci spectrum.`,
- t`本站推导。取 $h=p-1$ 或 $q$，零截面对应因子上的坐标射影直线面积为 $4\pi h$。作为子环面不动集的分支，它是全测地的，平均 Gauss 曲率为 $1/h$。下述法丛计算还给出某平面满足 $K\le-1/(4h)$。由 Ricci 谱知 $B$ 每点均有正负两种截面曲率。`,[]],
- bisectional:[t`Atlas calculation. Along either coordinate line take unit vectors $U$ tangent to the line and $N$ in the second normal summand. Since $B$ is totally geodesic and the fibre rotations preserve the normal connection, the bisectional curvature $D=K(U,N)+K(U,JN)$ integrates to $2\pi\deg\mathcal O(-1,-1)|_{\mathbb P^1}=-2\pi$. Thus $D\le-1/(2h)$ somewhere.`,
- t`本站推导。在上述两类直线上取单位切向量 $U$ 和第二法向直和项中的单位向量 $N$。因 $B$ 全测地且纤维旋转保持法联络，双截曲率 $D=K(U,N)+K(U,JN)$ 的积分为 $2\pi\deg\mathcal O(-1,-1)|_{\mathbb P^1}=-2\pi$。故某处 $D\le-1/(2h)$。`,[]],
- pic:[t`The frame $(U,JU,N,-JN)$ has isotropic curvature $4D$, negative somewhere on each such line. Even weak PIC fails.`,t`标架 $(U,JU,N,-JN)$ 的迷向曲率为 $4D$，在每条上述直线的某处为负，故弱 PIC 也不成立。`,[]],
+ rigidity:[t`The Kähler shrinker is unique up to biholomorphism at fixed scale. The natural $U(p+1)\times U(q+1)$ action and the fibre rotations commute with the soliton field. By the maximal compact subgroup argument on p. 16, we can pull the metric back by an automorphism commuting with the field so that these actions are isometric.`,
+ t`固定尺度后，Kähler 收缩子模双全纯变换唯一。自然的 $U(p+1)\times U(q+1)$ 作用与纤维旋转均和孤立子场交换。由文献第 16 页的极大紧子群论证，可用与该场交换的自同构拉回度量，使这些作用成为等距作用。`,[3]],
+ sectional:[t`Atlas calculation. The zero section is totally geodesic as a fixed component of the fibre torus. Unitary invariance gives a product of Fubini–Study metrics. In the two factors, $h=p-1,q$ respectively, a projective line has area $4\pi h$ and Gauss curvature $1/h$. A plane spanned by one vector in each base factor has zero curvature.`,
+ t`本站推导。零截面是纤维环面不动集的分支，因而全测地。由酉不变性，诱导度量为 Fubini–Study 度量的乘积。对两个因子分别取 $h=p-1,q$，相应射影直线的面积为 $4\pi h$，Gauss 曲率为 $1/h$。从两底因子各取一个向量张成的平面曲率为零。`,[3]],
+ bisectional:[t`Atlas calculation. Take unit vectors $U$ tangent to either base factor and $N$ in a normal summand of degree $e$ on that factor. The fibre rotations preserve the normal splitting and equate $K(U,N)$ and $K(U,JN)$. By the normal curvature equation their sum $D$ integrates over a projective line to $2\pi e$. Unitary symmetry makes $D$ constant, hence $D=e/(2h)$ and $K(U,N)=e/(4h)$. The degree rows for the two normal lines are $(-1,0)$ and $(-1,-1)$.`,
+ t`本站推导。取任一底因子的单位切向量 $U$，及在该因子上次数为 $e$ 的法丛分量中的单位向量 $N$。纤维旋转保持法丛分裂，且使 $K(U,N)=K(U,JN)$。由法曲率方程，两者之和 $D$ 在射影直线上的积分为 $2\pi e$。酉对称性使 $D$ 恒定，故 $D=e/(2h)$、$K(U,N)=e/(4h)$。两条法线丛的双次数依次为 $(-1,0)$ 和 $(-1,-1)$。`,[3]],
+ pic:[t`For the second normal line the frame $(U,JU,N,-JN)$ has isotropic curvature $4D=-2/h$ everywhere on $B$. Even weak PIC fails.`,t`取第二条法线丛，标架 $(U,JU,N,-JN)$ 的迷向曲率在 $B$ 上处处为 $4D=-2/h$，故弱 PIC 也不成立。`,[]],
  operator:[t`On $B$ the operator has both signs. Its kernel everywhere has dimension at least $m(m-1)$ from real forms of type $(2,0)+(0,2)$.`,t`算子在 $B$ 上正负兼有。由实 $(2,0)+(0,2)$ 型二形式知各点核维数至少为 $m(m-1)$。`,[]],
  entropy:[t`Atlas calculation. Set `+vol+t` In anticanonical coordinates the two base simplices at fixed $x,y$ have side parameters $p-1+x+y$ and $q+y$, obtained by adding $x-1,y-1$ times the dual bundle degrees to the base anticanonical degrees. Their product volume is $P$, and their shifted coordinate means average to zero by the two displayed moments. Thus the full toric barycentre equation holds. With `+weights+t` the normalized weighted volume is $e^\nu=e^{-R_B}I(P)$, approximately $0.34831540$ for $(2,1)$. The action coordinates double with the metric, giving $dV/(4\pi)^m=P\,dx\,dy$ after integration over the remaining directions.`,
  t`本站推导。记 `+vol+t` 固定 $x,y$，反典范矩坐标中两个底单形的尺度为 $p-1+x+y$ 与 $q+y$，由底的反典范次数加上 $x-1,y-1$ 分别乘对应对偶线丛次数得到。体积之积为 $P$，两条矩条件也使各底坐标按反典范平移后的加权均值为零，故完整的环面重心方程成立。取 `+weights+t`，归一加权体积为 $e^\nu=e^{-R_B}I(P)$，当 $(p,q)=(2,1)$ 时约为 $0.34831540$。度量加倍时作用坐标亦加倍，对其余方向积分后 $dV/(4\pi)^m=P\,dx\,dy$。`,[1]],

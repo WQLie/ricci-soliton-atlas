@@ -1,5 +1,5 @@
-"""Moment, product-end and spectral identities for the two Zhang sector records.
-Run with SymPy. These tests check identities, not existence or global PDE estimates.
+"""Moment, product-end and spectral identities for Zhang sectors and cigar bundles.
+Run with SymPy. The analytic arguments for heat flow and Hodge theory are in the entries.
 """
 import sympy as s
 
@@ -31,6 +31,30 @@ for pa,pb,pd,expected in [(2,-1,4,1),(3,1,4,1),(1,1,3,0),(2,3,5,-1)]:
     assert P0.subs(val).is_positive_definite
     assert s.sign((lam[0]*lam[1]).subs(val))==expected
     assert P.subs(val).is_positive_definite
+    # The weighted Hodge argument gives one degree-zero factor for a negative
+    # weight and one degree-two factor for a positive weight. No weight-zero
+    # factor contributes. Check the degree-two count against the matrix test.
+    degrees=[([2] if w>0 else [0] if w<0 else []) for w in lam.subs(val)]
+    assert sum(i+j==2 for i in degrees[0] for j in degrees[1])==int(expected<0)
+    assert (min(P[0,0].subs(val),P[1,1].subs(val))==4)==(expected==0)
+
+# Hessian divergence identity div H = -H grad log det G. The third derivative
+# array is fully symmetric and the first two entries of x are moment coordinates.
+g1,g2,g3,u,v,w,z=s.symbols('g1 g2 g3 u v w z')
+gi=s.Matrix([[g1,g2],[g2,g3]]).inv()
+dg=[s.Matrix([[u,v],[v,w]]),s.Matrix([[v,w],[w,z]])]
+divH=sum(((-gi*m*gi).col(j) for j,m in enumerate(dg)),s.zeros(2,1))
+zero(divH+gi*s.Matrix([s.trace(gi*m) for m in dg]))
+# Differentiating Zhang's equation sets grad log det G = lam - 2 G e.
+zero(-gi*(lam-2*gi.inv()*e)+gi*lam-2*e)
+j,a,hj=s.symbols('j a hj',positive=True)
+zero((hj*s.diff(s.exp(-a*j),j,2)+2*s.diff(s.exp(-a*j),j))/s.exp(-a*j)
+     -(-2*a+a*a*hj))
+# Scalar eigenvalue comparison for the covariance contraction 0 <= S <= I.
+r=s.Symbol('r',real=True)
+zero((1-r**2)-(1-r)**2-2*r*(1-r))
+zero(s.integrate(2*s.exp(-a*j),(j,0,s.oo))*2-4/a)
+print('Sector diffusion constants and degree-two sign cases checked.')
 
 # t is the second moment. Interchanging the coordinates gives the other half.
 T=P[1,1]

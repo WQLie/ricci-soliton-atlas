@@ -4,11 +4,11 @@
 const t=String.raw;
 const chtx={label:'Collins, Huang, Tong & Xu · Shrinking Kähler–Ricci solitons on toric Fano fibrations · Theorem 1.2 and (1.3)',url:'https://arxiv.org/pdf/2609.24884#page=3'};
 const ez={label:'Esparza & Zhang · A Matsushima theorem, uniqueness and K-polystability · Theorems 1.1–1.2 and proof of Proposition 4.2',url:'https://arxiv.org/pdf/2610.03592#page=16'};
-const lz={label:'Li & Zhang · Scalar curvature bounds and tangent cones for Kähler–Ricci shrinkers · Theorem 1.1',url:'https://arxiv.org/pdf/2610.05643#page=2'};
+const lz={label:'Li & Zhang · Scalar curvature bounds and tangent cones for Kähler–Ricci shrinkers · Theorems 1.1–1.2, Proposition 4.3 and Section 5',url:'https://arxiv.org/pdf/2610.05643#page=2'};
 function entry(d){
  ATLAS_DATA.push({type:'shrinking',group:'open',kahler:true,gradient:true,compact:false,recordedBy:'Wen-Qi Li',
   year:'2026',status:'preprint',symmetry:'Toric',authors:'Collins–Huang–Tong–Xu (existence theorem)',spaceTex:d.space,refs:[],...d});
- ATLAS_FACTS.push({id:d.id,end:'other',ric:'mixed',mode:'unlisted',sources:[chtx,ez,lz],fields:{
+ ATLAS_FACTS.push({id:d.id,end:d.id==='TFB02'?'cone':'other',ric:'mixed',mode:d.id==='TFB02'?'unstable':'unlisted',sources:[chtx,ez,lz],fields:{
   rigidity:['Uniqueness at fixed scale up to biholomorphism follows from Theorem 1.2.','定理 1.2 给出固定尺度下模双全纯变换的唯一性。',[2]],
   operator:[t`Both signs occur at a point. Real $(2,0)+(0,2)$ forms lie in the kernel, so its dimension is at least $n(n-1)$.`,t`同一点有正负特征值。核包含实 $(2,0)+(0,2)$ 部分，故核维数至少为 $n(n-1)$。`,[]],
   pic:['A negative orthogonal bisectional curvature along the fixed set violates weak PIC by testing a unitary four-frame.','不动集上有负的正交双截曲率，取酉四标架即排除弱 PIC。',[]],
@@ -32,6 +32,14 @@ function density(put,num=''){
  t`本站推导。${moments} 此处 $n$ 是复维数。角变量周期为 $2\pi$，矩坐标对应 $g/2$，故 $dV_g$ 的推前为 $(4\pi)^n dP$。用 $R+|\nabla f|^2=f$ 和 $-\Delta_f(f-n)=f-n$ 分部积分，得 $\langle f\rangle_f=n$ 及 $\langle|\nabla f|^2\rangle_f=\langle(f-n)^2\rangle_f$。${num}`,[],num||t`$\Theta=e^{-n}Z(1)$`);
 }
 
+function scalarMean(put,ruled){
+ const asym=ruled?t`$\ell=d+1,\quad A/V=1+(d+1)^2(\alpha/k-1)/T+O(T^{-2})$.`:t`$\ell=q,\quad A/V=d+O(T^{-1})$.`;
+ const why=ruled?[t`Integrate first in $s$. For large $T$ the upper width is $(k/\alpha)(T-n)+d+1+(c-k\beta/\alpha)t$. Its $(d+1)$st power integrated on $[-1,1]$ gives the leading two terms of $V$ up to a common factor.`,t`先对 $s$ 积分。$T$ 足够大时，上端的宽度是 $(k/\alpha)(T-n)+d+1+(c-k\beta/\alpha)t$。将其 $d+1$ 次幂在 $[-1,1]$ 上积分，即得 $V$ 的前两项，相差一个公因子。`]:[t`For large $T$ the cut removes a fixed bounded region. Integrating first in $s$ up to the affine cap gives a polynomial of degree $q$.`,t`当 $T$ 足够大时，爆破切去一个固定有界区域。先对 $s$ 积分至仿射上限，体积为 $q$ 次多项式。`];
+ const law=t`$A-A'=Q=nV-TV'$.`;
+ put('scalarEnd',t`Atlas calculation. For $V(T)=\operatorname{Vol}\{f<T\}$ and $A(T)=\int_{f<T}R\,dV_g$, ${asym} ${why[0]} By the divergence theorem and coarea applied to $\Delta f=n-R$ and $|\nabla f|^2=f-R$, ${law} Since $V$ is eventually polynomial of degree $\ell$ and $0<A\le C_nV$, the exponential solution is excluded. Thus $A=\sum_{j=0}^\ell Q^{(j)}$ there. This is a sublevel average only.`,
+ t`本站推导。设 $V(T)=\operatorname{Vol}\{f<T\}$，$A(T)=\int_{f<T}R\,dV_g$，则 ${asym} ${why[1]} 将散度定理与余面积公式用于 $\Delta f=n-R$ 及 $|\nabla f|^2=f-R$，得 ${law} 因 $V$ 最终为 $\ell$ 次多项式且 $0<A\le C_nV$，可排除指数齐次解，此时 $A=\sum_{j=0}^\ell Q^{(j)}$。这里仅给出子水平集平均值。`,[lz],asym);
+}
+
 function horizontal(put,en,zh,short){
  put('bisectional',t`Atlas calculation. ${en} On each positive-dimensional projective factor of scale $L$, lines have area $4\pi L$ and holomorphic sectional curvature $1/L$. For a normal summand of degree $e$ against this factor the bisectional value is $e/(2L)$ and the real mixed sectional value is $e/(4L)$. The block unitary groups and fibre rotations commute with the soliton field. By the maximal compact subgroup argument on p. 16, conjugate their joint compact image into the holomorphic isometries, or pull back the metric accordingly. The fixed components are totally geodesic with invariant Fubini–Study factors. The normal Chern curvatures follow from degree and unitary symmetry, including repeated summands. Use the normal curvature equation and rotate each normal by a circle to split a bisectional value into two equal sectional values.`,
  t`本站推导。${zh} 正维射影因子尺度为 $L$ 时，直线面积为 $4\pi L$，全纯截面曲率为 $1/L$。法丛分量在此因子上的次数为 $e$ 时，切法双截曲率为 $e/(2L)$，实混合截面曲率为 $e/(4L)$。坐标块的酉群及纤维旋转均与孤立子场交换。由文献第 16 页的极大紧子群论证，可将其紧像整体共轭至全纯等距群，等价地拉回度量。不动分支全测地，各射影因子带不变的 Fubini–Study 度量。法丛的 Chern 曲率由次数与酉对称性确定，重复分量亦然。由法曲率方程和法向圆旋转，双截曲率分为相等的两个实截面曲率。`,[ez],short);
@@ -49,6 +57,8 @@ entry({id:'TFB01',slug:proj,dim:'2(d+2), d≥2',fits:'8+even',
  keywords:'projective bundle toric Fano fibration CHTX ruled exceptional fibre 射影丛 直纹',related:['chtx-toric','fik-higher','chtx-linear-centres']});
 {
  const put=record(proj);
+ scalarMean(put,true);
+ put('cone',t`The unique metric cone at infinity is homeomorphic to $\mathbb C^{d+1}/\mu_k$. Its metric is not specified here.`,t`唯一的无穷远度量锥同胚于 $\mathbb C^{d+1}/\mu_k$，此处未确定其度量。`,[lz]);
  put('use',t`The map is projective with connected fibres over a normal base. On the exceptional fibre $-K_X$ restricts to $2\zeta+(d+1-k-c)H$ with $\zeta=c_1(\mathcal O(1))$ nef and relatively ample over $\mathbb P^d$. Its degree on other fibres is two. This proves relative ampleness and gives the displayed width by interpolation between the two sections.`,
  t`该射影态射至正规底空间，纤维连通。例外纤维上 $-K_X$ 限制为 $2\zeta+(d+1-k-c)H$，其中 $\zeta=c_1(\mathcal O(1))$ 数值有效且相对于 $\mathbb P^d$ 丰沛。在其余纤维上次数为二。由此有相对丰沛性，两截面间线性插值给出所列宽度。`,[chtx]);
  const spec=t`$s=0,\ t=\pm1:\quad \tfrac12\ [2d],\quad(1-\alpha)/2\ [2],\quad (1\pm\beta)/2\ [2]$.`;
@@ -59,6 +69,8 @@ entry({id:'TFB01',slug:proj,dim:'2(d+2), d≥2',fits:'8+even',
  put('scalar',t`$R_\pm=n-\alpha\pm\beta$ at the two critical sections. Numerical moment solutions give ${ex} The ruled normal Ricci pair on the lower section has opposite signs in these two computations.`,
  t`两临界截面上有 $R_\pm=n-\alpha\pm\beta$。矩方程的数值解为 ${ex} 在这两组数值计算中，下截面上直纹法向的 Ricci 特征值符号相反。`,[],t`$R_\pm=n-\alpha\pm\beta$`);
  const at=t`$L_\pm=d+1-k\pm c,\quad N_\pm=\mathcal O(-k)\oplus\mathcal O(\pm c)$.`;
+ put('scalar',t`At each critical component, $\nabla^2 R=2\operatorname{Ric}^\sharp\nabla^2 f$. A normal slope $w$ thus gives $w(1-w)/2$. The upper section is a strict transverse local maximum. The lower section is a saddle if $\beta<1$ and a strict transverse local maximum if $\beta>1$. At $\beta=1$ the ruled pair is degenerate.`,
+ t`在每个临界分支上 $\nabla^2 R=2\operatorname{Ric}^\sharp\nabla^2 f$，故法向斜率 $w$ 给出特征值 $w(1-w)/2$。上截面是横向严格局部极大值。下截面在 $\beta<1$ 时为鞍点集，$\beta>1$ 时为横向严格局部极大值，$\beta=1$ 时直纹方向退化。`,[],null,true);
  horizontal(put,at,at,t`$B_{\mathrm{base},s}=-k/(2L_\pm)$`);
  put('sectional',t`On the two sections the base holomorphic sectional value is $1/L_\pm$ and the mixed real values with the noncompact and ruled normals are $-k/(4L_\pm)$ and $\pm c/(4L_\pm)$.`,t`两截面上的底全纯截面曲率为 $1/L_\pm$，与非紧法向及直纹法向的实混合截面曲率分别为 $-k/(4L_\pm)$ 和 $\pm c/(4L_\pm)$。`);
  const vol=t`$\operatorname{Vol}\{f<T\}\sim(4\pi)^n\,2k^d(T/\alpha)^{d+1}/(d+1)!$.`;
@@ -77,6 +89,18 @@ entry({id:'TFB02',slug:vec,dim:'2(p+q+2), p,q≥3',fits:'16+even',
  keywords:'toric CHTX Fano fibration vector bundles unequal bidegree Segre Veronese 负向量丛',related:['segre-incidence-shrinker','chtx-split-vectors','dw-product-vectors']});
 {
  const put=record(vec);
+ const cd={label:'Conlon & Deruelle · Uniqueness of shrinking Kähler–Ricci solitons on resolutions of Kähler cones · Theorem A',url:'https://arxiv.org/abs/2607.26054'};
+ const he={label:'Fei He · Topology of gradient Ricci shrinkers via weighted L² cohomology · Theorem 1.4',url:'https://arxiv.org/pdf/2605.04476#page=4'};
+ const no={label:'Naff & Ozuch · Linear stability and instability of Kähler Ricci solitons · Proposition 12 and proof',url:'https://arxiv.org/pdf/2511.15885#page=8'};
+ put('infinity',t`Atlas deduction. Both summands have negative curvature for the product Fubini–Study metrics. Thus $\mathcal O_{\mathbb P(E)}(1)$ for the bundle $E$ of the entry is positive. The punctured contraction is the complement of the zero section in $\mathcal O_{\mathbb P(E)}(-1)$, whose squared norm is a Kähler cone potential with smooth compact link. Conlon–Deruelle therefore gives a smooth asymptotically conical end. This argument does not prescribe its limiting cone metric.`,
+ t`本站推论。两条直和项在乘积 Fubini–Study 度量下曲率均负，故对本条向量丛 $E$，$\mathcal O_{\mathbb P(E)}(1)$ 为正线丛。去掉顶点的收缩像即 $\mathcal O_{\mathbb P(E)}(-1)$ 去掉零截面，其模平方给出截面光滑紧致的 Kähler 锥势。故由 Conlon–Deruelle 得光滑渐近锥端。此处并未指定其极限锥度量。`,[cd]);
+ put('scalarEnd',t`$|\mathrm{Rm}|=O(r^{-2})$ and $R=O(r^{-2})$ for distance $r$ from a fixed point.`,t`以到定点的距离为 $r$，有 $|\mathrm{Rm}|=O(r^{-2})$，$R=O(r^{-2})$。`,[cd]);
+ put('range',t`$R(X)=(0,R_{\max}]$, with $n-\alpha-\beta\le R_{\max}\le C_n$. Strict positivity and conical decay give attainment. The zero section gives the lower bound on the maximum.`,t`$R(X)=(0,R_{\max}]$，其中 $n-\alpha-\beta\le R_{\max}\le C_n$。由严格正性与锥端衰减可知最大值能取到。零截面给出最大值的下界。`,[cd,lz]);
+ ATLAS_FACTS.find(r=>r.id==='TFB02').signs.precision='partial';
+ put('stability',t`Atlas deduction. The weighted harmonic two-forms represent $H^2(X;\mathbb R)$ by He, since conical decay implies bounded curvature. The bundle retracts onto the base, so the two projective lines detect these classes. The weighted Hodge Laplacian preserves type because the gradient is real holomorphic. The $(2,0)+(0,2)$ part integrates to zero on both lines and hence vanishes. Thus there are two real weighted harmonic $(1,1)$ directions. Naff–Ozuch gives linear instability.`,
+ t`本站推论。由锥端衰减知全曲率有界，可用 He 的定理将加权调和二形式与 $H^2(X;\mathbb R)$ 对应。总空间形变收缩到底空间，两类射影直线可检测全部上同调类。势函数梯度实全纯，故加权 Hodge 算子保型别。$(2,0)+(0,2)$ 分量在两类直线上的积分均为零，因而恒为零。故有两个实加权调和 $(1,1)$ 方向，由 Naff–Ozuch 判据得线性不稳定。`,[cd,he,no]);
+ put('index',t`$\operatorname{ind}\ge1$. Choose a nonzero weighted harmonic $(1,1)$ form perpendicular to the Ricci form. The Weitzenböck formula with cutoffs gives weighted $H^1$ since both curvature and $\nabla^2 f$ are bounded. The corresponding tensor is weighted divergence free with $L_f$ eigenvalue $1$.`,
+ t`$\operatorname{ind}\ge1$。取垂直于 Ricci 形式的非零加权调和 $(1,1)$ 形式。因全曲率和 $\nabla^2 f$ 有界，带截断的 Weitzenböck 公式给出加权 $H^1$ 估计。对应张量加权无散，$L_f$ 特征值为 $1$。`,[he,no],t`$\operatorname{ind}\ge1$`);
  put('use',t`The two Segre–Veronese maps embed the summands as tautological lines in separate vector spaces. Project their joint incidence space to the two vector coordinates. This is projective and contracts precisely the zero section, since either nonzero coordinate recovers the base. Take the normalization of the affine image. The pullback $-K_X=\mathcal O(P,Q)$ is relatively ample since $P,Q>0$.`,
  t`用两组 Segre–Veronese 映射把两个分量实现为不同向量空间中的重言线丛。其联合关联空间到两组向量坐标的投影是射影态射，任一非零坐标都能恢复底点，故恰收缩零截面。以仿射像的正规化为底。因 $P,Q>0$，由底流形拉回的 $-K_X=\mathcal O(P,Q)$ 相对丰沛。`,[chtx]);
  const sp=t`$\tfrac12\ [2p+2q],\quad \tfrac{1-\alpha}2\ [2],\quad \tfrac{1-\beta}2\ [2]$.`;
@@ -117,6 +141,8 @@ for(const [slug,[par,ab,vals,num]] of Object.entries(blowups)){
  put('range',t`Atlas calculation. At critical points $R=f$, so ${S} ${vals} These are fixed-component values. The least of them, $R_B$, is the global minimum of the potential.`,
  t`本站推导。在临界点上 $R=f$，故 ${S} ${vals} 以上为不动分支上的标量曲率值，其中最小者 $R_B$ 是势函数的全局最小值。`,[],vals||S,true);
  const geom=t`$A=\mathbb P^{c-1},\ L=D,\ N=\mathcal O(1)^{\oplus(a+1)}\oplus\mathcal O(-k)^{\oplus q}$. $B=\mathbb P^a\times\mathbb P^{c-1},\ L=(D-h,h),\ N=\mathcal O(1,-1)\oplus\mathcal O(-1-k,1)^{\oplus q}$. $C=\mathbb P^a\times\mathbb P^{q-1},\ L=(D+kh,h),\ N=\mathcal O(-k,-1)\oplus\mathcal O(1+k,1)^{\oplus c}$.`;
+ put('range',t`At each component $\nabla^2 R=2\operatorname{Ric}^\sharp\nabla^2 f$. Its normal eigenvalues are $w(1-w)/2$ for the listed slopes $w$. Thus $A,C$ are strict transverse local maxima of $R$, since each slope there is negative or exceeds one. At $B$ there is a strict transverse local minimum if $\alpha<1$ and $\beta-\alpha<1$.`,
+ t`在上述分支上 $\nabla^2 R=2\operatorname{Ric}^\sharp\nabla^2 f$，故所列斜率 $w$ 给出法向特征值 $w(1-w)/2$。在 $A,C$ 上各斜率均为负或大于一，故两者均为标量曲率的横向严格局部极大值。若 $\alpha<1$ 且 $\beta-\alpha<1$，则 $B$ 为横向严格局部极小值。`,[],null,true);
  horizontal(put,geom+' On the exceptional divisor use the tautological subline and its homomorphisms to the other normal block.',geom+' 在例外除子上用重言子线丛及从它到另一法丛块的同态丛。',t`$B_{\mathrm{tan,nor}}=e/(2L)$`);
  density(put,num);
  if(slug.startsWith('chtx-double')){
@@ -124,6 +150,7 @@ for(const [slug,[par,ab,vals,num]] of Object.entries(blowups)){
   put('volume',t`Atlas calculation. ${avr} Use $f\sim r^2/4$. In the recession cone substitute $y=s-z/k$. The leading Laplace integral factors into the gamma integrals of $y^a$ and $z^{c-1}$ with rates $\beta$ and $\alpha+\beta/k$.`,
   t`本站推导。${avr} 用 $f\sim r^2/4$，在衰退锥上令 $y=s-z/k$，最高次项的 Laplace 积分分解为 $y^a$ 和 $z^{c-1}$ 的 Gamma 积分，速率分别为 $\beta$ 和 $\alpha+\beta/k$。`,[],avr,true);
  }else{
+  scalarMean(put,false);
   const vol=t`$\operatorname{Vol}\{f<T\}\sim (4\pi)^n (d+1)^d(T/\beta)^q/(d!\,q!)$.`;
   put('volume',vol+' For large $s$ the compact simplex is uncut, giving the leading coefficient.',vol+' 当 $s$ 很大时紧单纯形未被截断，积分即得首项。',[],vol,true);
   const dual=t`$k=0,\ q=1:\quad(a,\alpha,\beta)\longleftrightarrow(d-a-1,\beta-\alpha,\beta)$.`;
@@ -144,9 +171,28 @@ for(const [slug,[par,ab,vals,num]] of Object.entries(blowups)){
 }
 {
  const put=record('bccd');
+ const lw={label:'Li & Wang · On Kähler Ricci shrinker surfaces · Theorem 1.2',url:'https://arxiv.org/pdf/2301.09784#page=5'};
+ const ccd={label:'Cifarelli, Conlon & Deruelle · On finite time Type I singularities of the Kähler–Ricci flow on compact Kähler surfaces · (2.16) and proof of Proposition 3.1, pp. 19–20',url:'https://arxiv.org/pdf/2203.04380#page=19'};
+ const angle=t`$\gamma=\pi/a\simeq4.87978$`;
+ const base=t`$z=|z|e^{i\theta}$`;
+ const flow=t`$F=R+|\nabla f|^2,\quad \Phi_s=\exp(2s\nabla f),\quad g_s=e^{-2s}\Phi_s^*g$.`;
+ const pot=t`$F_0=\lim_{s\to\infty}e^{-2s}F\circ\Phi_s=C|z|^{1/a},\quad r_0=2\sqrt{F_0}$.`;
+ const target=t`$dr_0^2+r_0^2d\theta^2/(4a^2)$`;
+ put('cone',t`Atlas calculation. The spatial blow-down is a flat cone of total angle ${angle} radians. This differs from the unscaled pointed limit. Write ${base} on the affine base and set ${flow} In the atlas scale $2\nabla f$ has radial weight $2a$ on the base. By Li–Zhang (4.3), (4.10), (5.1), distances for $g_s$ converge locally uniformly to the pullback of the cone distance, with ${pot} Indeed the limit descends, is rotation invariant and scales by $e^{2s}$ under $\Phi_s$. Also $F-F_0=O(1)$ by integrating the derivative $-2e^{-2s}R\circ\Phi_s$.
+
+On unit balls of the original metric far out, $u=\log(F/F_0)$ satisfies $|u|+|\Delta u|=O(r_0^{-2})$ by $\Delta F=2-R$, $|\nabla F|^2=F-R$ and pluriharmonicity of $\log|z|$. Bounded curvature and a uniform positive injectivity radius give uniform harmonic charts (see Cifarelli–Conlon–Deruelle, p. 20 for the bounds). Interior $W^{2,p}$ estimates with $p>4$ give $|du|=O(r_0^{-2})$. Hence $|dr_0|_g=1+O(r_0^{-1})$.
+
+On fixed annuli away from zero, $|dr_0|_{g_s}\to1$ uniformly by homogeneity. Holomorphicity gives the same norm for $r_0 d\theta/(2a)$ and makes the covectors orthogonal. Projection to ${target} is thus $(1+o(1))$-Lipschitz for curve lengths there. Nearby base points on $r_0=1$ can be joined along $J\nabla f$ with angular speed $a$ and limiting speed $1/2$ in $g_s$. Minimizers between these lifts stay in $1/2<r_0<2$ since leaving costs at least $1/2-o(1)$. Projection gives the matching lower bound on infinitesimal arc length. The link is a circle of length $\int_0^{2\pi}d\theta/(2a)$.`,
+ t`本站推导。空间吹降为总锥角 ${angle} 弧度的平坦锥，须与不缩放的带基点极限区分。记仿射底坐标为 ${base}，置 ${flow} 按本站尺度，$2\nabla f$ 在底上的径向权为 $2a$。由 Li–Zhang 的 (4.3)、(4.10)、(5.1)，$g_s$ 的距离局部一致收敛至锥距离的拉回，且锥半径满足 ${pot} 这是因为极限势下降到底空间，旋转不变，且在 $\Phi_s$ 下乘以 $e^{2s}$。积分导数 $-2e^{-2s}R\circ\Phi_s$ 又得 $F-F_0=O(1)$。
+
+在原度量下远处的单位球内，令 $u=\log(F/F_0)$。由 $\Delta F=2-R$、$|\nabla F|^2=F-R$ 及 $\log|z|$ 的多重调和性，有 $|u|+|\Delta u|=O(r_0^{-2})$。曲率有界且单射半径有统一正下界，故存在统一调和坐标，所用几何界见 Cifarelli–Conlon–Deruelle 第 20 页。由 $p>4$ 的内点 $W^{2,p}$ 估计得 $|du|=O(r_0^{-2})$，故 $|dr_0|_g=1+O(r_0^{-1})$。
+
+由齐次性，在远离原点的固定环带上 $|dr_0|_{g_s}\to1$ 一致成立。由投影的全纯性，$r_0 d\theta/(2a)$ 与 $dr_0$ 等长正交，故投影至 ${target} 的曲线长度至多变为原来的 $1+o(1)$ 倍。在 $r_0=1$ 上沿 $J\nabla f$ 连接相邻底点，角速度为 $a$，在 $g_s$ 下速度趋于 $1/2$。连接这两个提升点的最短测地线不会离开 $1/2<r_0<2$，因为离开至少需要长度 $1/2-o(1)$。投影给出相应的无穷小弧长下界，故锥截面为周长 $\int_0^{2\pi}d\theta/(2a)$ 的圆。`,[lz,ccd,lw],angle);
  const b=t`$(-1,0),(1,-1):\ R=2-a$. $(0,-1):\ R=2-2a$.`;
  put('range',t`Atlas calculation on the three torus fixed points. ${b} The two equal values come from exchanging the two irreducible curves. At their intersection both inward slopes are $a$. The Ricci eigenvalue there is $(1-a)/2$ with multiplicity four. Since $2-2a<1<2-a$ and $R\to1$ at infinity, both global extrema are attained.`,
  t`本站推导。三个环面不动点上的值为 ${b} 交换两条不可约曲线给出两个相等值。在两曲线交点处，两条内向斜率均为 $a$，Ricci 特征值均为 $(1-a)/2$，重数四。因 $2-2a<1<2-a$ 且无穷远处 $R\to1$，故全局最大值与最小值均能取到。`,[],b,true);
+ put('range',t`The scalar Hessian has pairs $w(1-w)/2$ by differentiating $\nabla R=2\operatorname{Ric}^\sharp\nabla f$ at a critical point. The outer points have slopes $-a,2a$ and are strict local maxima. The intersection has slopes $a,a$ and is a strict local minimum. This does not identify the global extremizers.`,
+ t`在临界点微分 $\nabla R=2\operatorname{Ric}^\sharp\nabla f$ 可得标量曲率 Hessian 的成对特征值 $w(1-w)/2$。两个外端点的斜率均为 $-a,2a$，故为严格局部极大值点。交点处斜率为 $a,a$，故为严格局部极小值点。这里未确定全局极值点。`,[],null,true);
 }
 })();
 

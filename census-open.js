@@ -396,11 +396,11 @@
     space:r`\pi:X^m\longrightarrow Y^q,\qquad 0<q\le m`,
     dim:'2m, m ≥ 2',fits:'4+even',symmetry:'Tᵐ',keywords:'CHTX toric Fano fibration noncompact Reeb Monge Ampere 环面 Fano 纤维化',
     summary:[
-      r`This is an existence theorem covering many entries, including FIK and BCCD. Take a smooth toric $X$ and an equivariant surjective projective morphism to normal affine toric $Y$, with $\pi_*\mathcal O_X=\mathcal O_Y$ and $-K_X$ relatively ample.`,
-      r`这是覆盖 FIK、BCCD 等多条记录的存在性定理。令光滑环面簇 $X$ 到正规仿射环面簇 $Y$ 的等变射影态射为满射，且 $\pi_*\mathcal O_X=\mathcal O_Y$，反典范类 $-K_X$ 相对丰沛。`],
+      r`This theorem includes FIK and BCCD. Take a smooth toric $X$ and a surjective toric projective morphism to a normal affine toric cone $Y$, with $\pi_*\mathcal O_X=\mathcal O_Y$ and $-K_X$ relatively ample. The cone of character weights of $\mathbb C[Y]$ must contain no line. A torus factor would give opposite nonzero weights, precluding a Reeb vector.`,
+      r`此定理包含 FIK 和 BCCD。取光滑环面簇 $X$ 到正规仿射环面锥 $Y$ 的满射环面等变射影态射，要求 $\pi_*\mathcal O_X=\mathcal O_Y$ 且反典范类 $-K_X$ 相对丰沛。$\mathbb C[Y]$ 的特征权锥不能含直线。若有代数环面直因子，则存在互为相反数的非零权，因而不存在 Reeb 向量。`],
     metric:[
-      r`Choose the Reeb vector minimizing $\int_P e^{-\langle\xi,y\rangle}dy$ on the anticanonical moment polyhedron $P$. The strictly convex minimization problem is equivalent to the first equation. The second is the equation for the symplectic potential in the paper’s conventions.`,
-      r`在反典范矩多面体 $P$ 上取使 $\int_P e^{-\langle\xi,y\rangle}dy$ 最小的 Reeb 向量。这个严格凸的极小化问题等价于第一式。第二式为原文归一化下辛势满足的方程。`],
+      r`Minimize $\int_P e^{-\langle\xi,y\rangle}dy$ on the Reeb cone for the anticanonical moment polyhedron $P$. Strict convexity gives the first equation. The second uses the paper’s normalization. The convex symplectic potential satisfies $\nabla u(P^\circ)=\mathbb R^m$ and the Guillemin boundary conditions.`,
+      r`给定反典范矩多面体 $P$，在 Reeb 锥上极小化 $\int_P e^{-\langle\xi,y\rangle}dy$。由严格凸性得到第一式。第二式使用原文归一化。凸辛势满足 $\nabla u(P^\circ)=\mathbb R^m$ 和 Guillemin 边界条件。`],
     formula:r`\begin{gathered}\int_P y\,e^{-\langle\xi,y\rangle}\,dy=0\\ \det D^2u=\exp(\langle y,\nabla u\rangle-u-\langle\xi,y\rangle)\end{gathered}`,
     fields:{volume:growth,use:[
       'Wang–Zhu also construct the parabolic toric case by exhaustion with singular solitons. Their parabolic condition requires a one-dimensional recession cone. These two constructions can overlap.',

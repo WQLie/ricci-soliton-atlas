@@ -147,7 +147,7 @@ add('steady-bolt-one',(put,ref,slug,r)=>{
 
 (()=>{
 const t=String.raw,add=AtlasODE.add,eq=s=>[s,s];
-const rt=ref=>ref('E. Ribeiro Jr & H. Tran · Steady conformally Kähler Ricci solitons · Theorem 1.1, ``5–6 (preprint)','https://arxiv.org/pdf/2610.40994#page=25');
+const rt=ref=>ref('E. Ribeiro Jr & H. Tran · Steady conformally Kähler Ricci solitons · Theorem 1.1, Sections 5–6 (preprint)','https://arxiv.org/pdf/2610.40994#page=25');
 const dw=ref=>ref('Y. Deng & G. Wang · Classification of cohomogeneity one steady gradient Ricci solitons · Theorems 1.1 and 1.3 (preprint)','https://arxiv.org/pdf/2611.08206#page=4');
 add('appleton-steady-four stolarski-steady',(put,ref,slug,r)=>{
  const gen=slug==='stolarski-steady',cite=[rt(ref),dw(ref)];

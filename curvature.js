@@ -155,7 +155,7 @@ function enhance(d,r){
    both('scalarEnd',t`$R\to 1$`);
    field('ricciEnd',t`The smooth cylinder limit has eigenvalues $1/2,1/2,0,0$.`,t`光滑圆柱极限的特征值为 $1/2,1/2,0,0$。`);
    field('operatorEnd',t`The limiting spectrum is $1/2$ once and $0$ five times.`,t`极限谱为 $1/2$（一重）与零（五重）。`);
-   both('cone',t`$\mathbb R^2$`);
+   // The metric cone is determined in toric-fibres.js.
   }
   if(s==='fik'){
    both('scalarEnd',t`$r^2R=2-\sqrt2$`);
@@ -338,12 +338,21 @@ function enhance(d,r){
  if(steady&&d.family==='ricciflat'){
   const low=is('gh-alf euclidean-schwarzschild taub-bolt');
   const heat=ref('Ambrosio, Honda & Tewodrose · Short-time behavior of the heat kernel and Weyl’s law · Theorem 3.3','1701.03906#page=10');
+  if(is('tangherlini-steady')){
+   field('tangent',t`The static cone over $(N,h)$ of dimension $d+1$, Euclidean for a unit round sphere.`,t`静态切流为 $(N,h)$ 上的 $d+1$ 维锥，单位圆球面情形即为欧氏空间。`,heat,bam);
+   field('flim',t`Atlas calculation. On each fixed annulus the rescaled circle diameters converge uniformly to zero and the horizontal metrics converge smoothly to the cone metric. The omitted central ball has diameter $O(\varepsilon)$ at radius $\varepsilon$. The volume formula gives the cone measure up to constant normalization. Under pointed measured convergence, heat kernels converge at positive times. Uniform Gaussian tails from nonnegative Ricci curvature give first-moment convergence, and compact time intervals away from zero give the averaged heat-kernel comparison as in the static case in Conventions.`,
+   t`本站推导。缩放后各固定环带上圆周直径一致趋零，水平度量光滑趋于锥度量。删去的半径 $\varepsilon$ 的中心球直径为 $O(\varepsilon)$。由体积公式，归一化测度趋于锥体积的常数倍。带点测度收敛给出正时间热核收敛，非负 Ricci 曲率下的一致高斯尾界给出一阶矩收敛。在远离零的紧时间区间上即得约定中静态流的平均热核比较。`,heat,bam);
+   both('limitMeasure',t`$d\nu_{-\tau}=\frac{|S^d|}{\operatorname{Vol}_h(N)}(4\pi\tau)^{-(d+1)/2} e^{-r^2/(4\tau)}r^d dr\,dV_h$`);
+   field('collapse',t`Circle collapse from $d+2$ to $d+1$ dimensions. The original asymptotic volume ratio is zero.`,t`圆方向塌缩，维数从 $d+2$ 降到 $d+1$。原空间渐近体积比为零。`);
+   field('uniqueLimit','The same limit holds along every rescaling sequence.','任意缩放序列都得到同一极限。');
+  }else{
   if(low)field('tangent',t`The static flow on $\mathbb R^3$. See the heat-kernel argument in Conventions.`,t`$\mathbb R^3$ 上的静止流。热核论证见约定。`,heat,bam);
   field('flim',low?'Atlas deduction. The circle collapses and normalized volume converges locally to a constant multiple of Euclidean volume in dimension three. Heat-kernel convergence gives the static Gaussian flow pair.':'Atlas deduction. Smooth conical asymptotics give pointed measured convergence to the cone above. Convergence of the heat kernels identifies the static metric flow pair based at the cone vertex.',low?'图谱推导。圆纤维塌缩，归一化体积局部收敛到三维欧氏体积的常数倍。热核收敛给出静态高斯流对。':'图谱推导。光滑渐近锥结构给出到上述锥的带点测度收敛，由热核收敛得到以锥顶为基点的静态度量流对。',heat,bam);
   if(low)both('limitMeasure',t`$d\nu_{-\tau}=(4\pi\tau)^{-3/2}e^{-|x|^2/(4\tau)}dx$`);
   else both('limitMeasure',t`$d\nu_{-\tau}=\mathrm{AVR}^{-1}(4\pi\tau)^{-n/2}e^{-r^2/(4\tau)}dV_C$`);
   field('uniqueLimit','Unique by convergence of the entire rescaling family.','全体缩放序列收敛，极限唯一。');
   field('collapse',low?'Collapsed from four to three dimensions.':'Noncollapsed. Smooth away from the cone vertex.',low?'由四维塌缩到三维。':'非塌缩，锥顶之外光滑。');
+  }
  }
  if(is('hamilton-cigar cigar-screw cigar-calabi-yau steady-cigar-line schafer-k3 schafer-acyl schafer-elliptic schafer-torus-cube')){
    field('collapse','Collapsed. The limiting Gaussian factor has lower dimension.','塌缩，极限高斯因子的维数降低。');

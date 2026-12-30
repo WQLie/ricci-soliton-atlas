@@ -76,11 +76,42 @@ def calc(name,n,I,x,y,init,kind='blow'):
         if d==q==1:
             assert abs(t-2*r)<1e-30 and abs(2*mp.exp(r)*(1-r)-(2-r))<1e-30
             assert abs(density-mp.exp(r-2)*mp.expm1(r)/r**2)<1e-30
+            # In g the angular speed on the base is t/2 and the limiting
+            # orbit speed at cone radius one is 1/2.
+            assert abs(mp.pi/r-mp.mpf('4.87978')) < mp.mpf('5e-6')
+            assert abs(2*mp.pi/t-mp.pi/r)<mp.mpf('1e-30')
+        if q==1 and k==0:
+            # Independent centring and stellar subdivision in the dual chart.
+            # Critical components exchange A <-> C and B stays fixed.
+            rr=t-r
+            I2=blowup(d,c-1,1,0)
+            Z2=lambda u,v:I2(u,v)*mp.exp((a+1)*u+v)
+            assert abs(Z2(rr,t)-Z(r,t))<mp.mpf('1e-28')
+            assert abs(mp.diff(lambda u:Z2(u,t),rr))<mp.mpf('1e-28')
+            assert abs(mp.diff(lambda v:Z2(rr,v),t))<mp.mpf('1e-28')
+            other=[n+c*rr-t,n-t,n-(a+1)*rr+a*t]
+            assert all(abs(u-v)<mp.mpf('1e-28') for u,v in zip(fixed,reversed(other)))
     if kind=='proj':
         d,k,c=name
         assert r>1 and t>0
         fixed=[n-r-t,n-r+t]
         leading=2*k**d/(fac(d+1)*r**(d+1))
+        # Direct integration of the sublevel polynomial for large cutoff T.
+        # Check both leading coefficients against the coarea expansion.
+        ell=d+1
+        def integral(T):
+            def by_t(v):
+                cap=1+(T-n-t*v)/r
+                L=d+1-k+c*v
+                return ((L+k*cap)**ell-L**ell)/(k*fac(ell))
+            return mp.quad(by_t,[-1,1])
+        vals=[integral(T) for T in range(20,21+ell)]
+        while len(vals)>2:
+            vals=[v-u for u,v in zip(vals,vals[1:])]
+        v0=(vals[1]-vals[0])/fac(ell)
+        v1=vals[0]/fac(ell-1)-ell*(20+mp.mpf(ell-1)/2)*v0
+        assert abs(v0-leading)<mp.mpf('1e-28')
+        assert abs(v1/v0+ell-ell**2*(r/k-1))<mp.mpf('1e-26')
     if kind=='vec':
         assert r>1 and t>1
         fixed=[n-r-t]
