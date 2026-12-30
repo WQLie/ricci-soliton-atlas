@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "shen-jacobian-flop",
+  "base": "new",
+  "change": {
+    "name": [
+      "The relative Jacobian and its ordinary flop",
+      "相对 Jacobian 及其普通 flop"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "6",
+    "fits": "6",
+    "spaceTex": "X\\dashrightarrow X^+,\\qquad h^{1,1}=h^{2,1}=2",
+    "compact": true,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Ce Shen",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "Campedelli relative Jacobian Calabi–Yau SO(3) flop SU(3) holonomy 光滑群作用 紧化 亏格二",
+    "summary": [
+      "Shen constructs a smooth simply connected projective Calabi–Yau threefold with an effective smooth $\\mathrm{SO}(3)$ action. A single ordinary flop gives another simply connected Calabi–Yau threefold with the same Hodge numbers but no such action.",
+      "Shen 构造了带有效光滑 $\\mathrm{SO}(3)$ 作用的单连通光滑射影 Calabi–Yau 三维簇。一次普通 flop 得到另一个单连通 Calabi–Yau 三维簇，Hodge 数相同，却不再容许这样的作用。"
+    ],
+    "metric": [
+      "The new input is the geometric realization using a compactified relative Jacobian of genus-two curves on a numerical Campedelli surface and its flop. On both sides Yau’s theorem supplies a Ricci-flat Kähler representative of each Kähler class. The holonomy is the full $\\mathrm{SU}(3)$.",
+      "新构造利用数值 Campedelli 曲面上亏格二曲线族的紧化相对 Jacobian 及其 flop。由 Yau 定理，两侧的每个 Kähler 类都含有 Ricci 平坦 Kähler 代表，完整群均为整个 $\\mathrm{SU}(3)$。"
+    ],
+    "formula": "[\\omega]=\\alpha,\\qquad\\operatorname{Ric}(\\omega)=0,\\qquad\\operatorname{Hol}(g_\\omega)=\\mathrm{SU}(3)",
+    "ric": "flat",
+    "end": "compact",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=0$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=0$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ],
+      "rigidity": [
+        "Both isometry groups are finite by the Bochner argument. The smooth $\\mathrm{SO}(3)$ action on $X$ is therefore not isometric. On $X^+$ the only nontrivial compact connected Lie group acting smoothly and effectively is $S^1$.",
+        "由 Bochner 论证，两侧等距群均有限，故 $X$ 上的光滑 $\\mathrm{SO}(3)$ 作用不保度量。在 $X^+$ 上，可作有效光滑作用的非平凡紧连通 Lie 群只有 $S^1$。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Ce Shen · A Calabi–Yau threefold with a smooth effective SO(3) action · Thms. A and B, p. 1 and §5 (arXiv:2612.43211v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.43211v1#page=1"
+      }
+    ]
+  }
+}

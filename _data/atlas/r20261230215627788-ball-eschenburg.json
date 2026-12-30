@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "slug": "ball-eschenburg",
+  "base": "new",
+  "change": {
+    "name": [
+      "Four positively curved metrics on each Eschenburg space in a sequence",
+      "一列各带四个正截面曲率度量的 Eschenburg 空间"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "E_{p,q}=\\mathrm{SU}(3)/\\!/S^1_{p,q}",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$\\operatorname{Isom}_0=T^3$",
+    "authors": "Gavin Ball",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "Eschenburg biquotient nearly parallel G2 positive sectional curvature 双商 正截面曲率",
+    "summary": [
+      "Infinitely many pairwise non-homotopy-equivalent Eschenburg spaces each admit four proper nearly parallel $G_2$ metrics. On each space they have distinct volumes at fixed Einstein constant and cohomogeneity four.",
+      "在无穷多个同伦型两两不同的 Eschenburg 空间上，每个空间都得到四个真近乎平行 $G_2$ 度量。固定 Einstein 常数时，同一空间上四个度量的体积互异，余齐性均为四。"
+    ],
+    "metric": [
+      "Vary both the circle foliation of $\\mathrm{SU}(3)$ and the transverse structure near the squashed structure on $N_{1,1}$. For a sufficiently large multiple $k$ of $30$, put $n=k^3+2$, $d=k^2$. Use left weights $p=(1,0,-1)$ and inverse right weights from $q=(-n,-n-d,2n+d)$.",
+      "从 $N_{1,1}$ 上沿纤维压缩的结构出发，同时改变 $\\mathrm{SU}(3)$ 上的圆叶状结构及其横截结构。取充分大的 $30$ 的正倍数 $k$，令 $n=k^3+2$、$d=k^2$。圆作用的左权为 $p=(1,0,-1)$，右侧乘以权 $q=(-n,-n-d,2n+d)$ 所定矩阵的逆。"
+    ],
+    "formula": "d\\varphi=4{*}_h\\varphi,\\qquad\\operatorname{Ric}_h=6h,\\qquad g=12h",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact",
+      "sectional": "positive"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=7/2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=7/2$。",
+        [
+          1
+        ]
+      ],
+      "sectional": [
+        "The four metrics all have strictly positive sectional curvature by local smooth convergence to the squashed metric on $N_{1,1}$.",
+        "由局部光滑收敛到 $N_{1,1}$ 上的压缩度量，四个度量均有严格正截面曲率。",
+        [
+          1
+        ]
+      ],
+      "rigidity": [
+        "The four metrics lie in different connected components after volume normalization. The order of $H^4(E_{p,q};\\mathbb Z)$ is $3n^2+3nd+d^2-1$ and distinguishes the spaces as $k$ increases.",
+        "归一化体积后，四个度量位于不同的连通分支。四阶整系数上同调群的阶为 $3n^2+3nd+d^2-1$，随 $k$ 严格递增，从而区分这些空间。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Gavin Ball · A bifurcation in nearly parallel G₂ geometry · Cor. B, p. 3 and §3.5.2, Eq. (56), p. 25 (arXiv:2612.25742v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.25742v1#page=3"
+      }
+    ]
+  }
+}

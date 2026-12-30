@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "slug": "liu-prescribed-cone",
+  "base": "new",
+  "change": {
+    "name": [
+      "Ricci-flat Kähler metrics with prescribed asymptotic cone",
+      "指定渐近锥的 Ricci 平坦 Kähler 度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2n, n≥2",
+    "fits": "4+even",
+    "spaceTex": "X\\longrightarrow X^\\prime,\\qquad X_0=\\{z_1z_2^2+z_3^2+z_4^2=-1\\}\\subset\\mathbb C^4",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Junbang Liu",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "Calabi–Yau prescribed cone valuation smoothing Chiu Conlon Rochon Sun Zhang 指定渐近锥 光滑化 赋值",
+    "summary": [
+      "Under Assumption 2.1, each real Kähler class on $X$ contains a complete Ricci-flat metric with the prescribed cone at infinity. In complex dimension three this includes the constant smoothing $X_0$ left open by Chiu, Conlon and Rochon.",
+      "在假设 2.1 下，$X$ 的每个实 Kähler 类都含有具有指定无穷远锥的完备 Ricci 平坦度量。复三维的具体例子包括 Chiu、Conlon 和 Rochon 留下的常数项光滑化 $X_0$。"
+    ],
+    "metric": [
+      "Take a proper bimeromorphic map from a connected smooth Kähler manifold to a connected normal affine variety. Require $K_X^{\\otimes m}$ to be algebraically trivial for some $m>0$ and a negative valuation on the affine ring whose graded algebra agrees with the prescribed Ricci-flat Kähler cone $C$ with its Reeb grading. Correct a representative of the class by a global potential.",
+      "从连通光滑 Kähler 流形到连通正规仿射簇取固有双亚纯映射。要求某个 $m>0$ 使 $K_X^{\\otimes m}$ 代数平凡，且仿射坐标环上存在负赋值，其伴随分次代数与给定 Ricci 平坦 Kähler 锥 $C$ 的坐标环按 Reeb 分次同构。用全局势函数修正给定类的代表。"
+    ],
+    "formula": "\\operatorname{gr}_v R(X^\\prime)\\simeq R(C),\\qquad \\omega=\\omega_\\alpha+i\\partial\\bar\\partial u,\\qquad\\operatorname{Ric}(\\omega)=0",
+    "ric": "flat",
+    "end": "other",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=0$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=0$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ],
+      "volume": [
+        "Volume growth is Euclidean in real dimension $2n$.",
+        "在实维 $2n$ 下具有欧氏体积增长。",
+        [
+          1
+        ]
+      ],
+      "cone": [
+        "All pointed blow-downs converge in the Gromov–Hausdorff sense to $C$. For $X_0$ the cone is given by $z_1z_2^2+z_3^2+z_4^2=0$. This conclusion does not specify smooth convergence at a singular link.",
+        "所有带点缩小极限均按 Gromov–Hausdorff 意义收敛到 $C$。对 $X_0$，锥方程为 $z_1z_2^2+z_3^2+z_4^2=0$。此结论未给出奇异链环处的光滑收敛。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Junbang Liu · Complete Ricci-flat Kähler metrics with prescribed asymptotic cones · Thm. 1.1, Ex. 1.2, pp. 2–3 and Assumption 2.1 (arXiv:2612.13279v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.13279v1#page=2"
+      }
+    ]
+  }
+}

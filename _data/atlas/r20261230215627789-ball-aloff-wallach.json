@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "slug": "ball-aloff-wallach",
+  "base": "new",
+  "change": {
+    "name": [
+      "Inhomogeneous nearly parallel metrics on Aloff–Wallach spaces",
+      "Aloff–Wallach 空间上的非齐性近乎平行度量"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "N_{k,\\ell}=\\mathrm{SU}(3)/S^1_{k,\\ell,-k-\\ell}",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$\\mathrm U(2)\\times S^1$",
+    "authors": "Gavin Ball",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "Aloff Wallach nearly parallel G2 bifurcation cohomogeneity two 分岔 正截面曲率 非齐性",
+    "summary": [
+      "For distinct coprime positive integers $k,\\ell$ with $|k-\\ell|/(k+\\ell)$ sufficiently small, Ball constructs an inhomogeneous proper nearly parallel $G_2$ metric of cohomogeneity two.",
+      "当不同的正整数 $k,\\ell$ 互素且 $|k-\\ell|/(k+\\ell)$ 充分小时，Ball 构造了余齐性二的非齐性真近乎平行 $G_2$ 度量。"
+    ],
+    "metric": [
+      "Allow the right circle subgroup of $\\mathrm{SU}(3)$ to vary near the one defining $N_{1,1}$. In a transverse slice, the three solutions off the homogeneous branch are permuted transitively by the left Weyl group. They give one new isometry class.",
+      "在定义 $N_{1,1}$ 的圆子群附近改变 $\\mathrm{SU}(3)$ 的右圆作用。在横截切片中，左 Weyl 群传递地置换齐性分支以外的三个解，因此得到一个新的等距类。"
+    ],
+    "formula": "d\\varphi=4{*}_h\\varphi,\\qquad\\operatorname{Ric}_h=6h,\\qquad g=12h",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact",
+      "sectional": "positive"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=7/2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=7/2$。",
+        [
+          1
+        ]
+      ],
+      "sectional": [
+        "The inhomogeneous metric has positive sectional curvature.",
+        "所得非齐性度量具有正截面曲率。",
+        [
+          1
+        ]
+      ],
+      "rigidity": [
+        "For all large $n$, this gives a third class on $N_{n,n+1}$ up to isometry and scaling, in addition to the two known homogeneous classes.",
+        "对充分大的 $n$，在 $N_{n,n+1}$ 上，除两个已知的齐性类外，按等距和缩放取商后又得到第三个类。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Gavin Ball · A bifurcation in nearly parallel G₂ geometry · Cor. C, p. 3 and §3.5.1 (arXiv:2612.25742v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.25742v1#page=3"
+      }
+    ]
+  }
+}

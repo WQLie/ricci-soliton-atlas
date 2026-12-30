@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "slug": "egaps-seven",
+  "base": "new",
+  "change": {
+    "name": [
+      "Nearly parallel seven-manifolds with small diameter",
+      "直径任意小的七维近乎平行流形"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "M^7",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Aravind Aikot et al. (EGAPS Collaboration)",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "G2 small diameter collapse EGAPS Atiyah–Hitchin scale separation Lean 七维 小直径 塌缩",
+    "summary": [
+      "For every $\\varepsilon>0$ the EGAPS collaboration gives a closed, connected smooth seven-manifold with a nearly parallel $G_2$ metric $h$ of Einstein constant $6$ and diameter below $\\varepsilon$.",
+      "对任意 $\\varepsilon>0$，EGAPS 合作组给出一个七维闭连通光滑流形，其近乎平行 $G_2$ 度量 $h$ 的 Einstein 常数为 $6$，直径小于 $\\varepsilon$。"
+    ],
+    "metric": [
+      "The construction resolves the collapsing geometry with Atiyah–Hitchin regions and solves the nearly parallel equation. The small diameter is achieved while keeping the Einstein constant fixed.",
+      "构造用 Atiyah–Hitchin 区域消解塌缩几何中的奇性，再求解近乎平行方程。在 Einstein 常数固定的条件下，直径可任意小。"
+    ],
+    "formula": "d\\varphi=4{*}_h\\varphi,\\qquad\\operatorname{Ric}_h=6h,\\qquad g=12h",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=7/2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=7/2$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "use": [
+        "The preprint announces a formal proof. The authors supply Lean 4 sources for the nearly parallel statement. This entry checks the stated theorem and the scope of the exported result, without independently rebuilding the proof or assuming fixed topology.",
+        "预印本公布了形式化证明，作者提供了近乎平行结构存在性的 Lean 4 源码。此处核对了定理陈述和导出结论的范围，未独立编译证明，也未假定拓扑固定。",
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Aravind Aikot, Fien Apers, Valentina Bevilacqua, Huai-Dong Cao, Niccolò Cribiori, G. Bruno De Luca, Nicolò De Ponti, Lorenzo Foscolo, Andrea Mondino, Muthusamy Rajaguru, Filippo Revello, Hassaan Saleem, Alessandro Tomasiello, Georgios Tringas, Joeri Van der Veken, Vincent Van Hemelryck, Thomas Van Riet, Victoria Venken, Timm Wrase & Marco Zambon · Collapsing Einstein spaces, spectral gaps and scale separation · Theorem, p. 3, Eqs. (2), (5) and Ref. [52] (arXiv:2612.27348v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.27348v1#page=3"
+      },
+      {
+        "label": "EGAPS Collaboration · Lean 4 sources · EinsteinSmallDiameter.G2Export.targetG2",
+        "url": "https://github.com/math-physics-collaboration/einstein-diameter-lean"
+      }
+    ]
+  }
+}

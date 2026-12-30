@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "slug": "kerr-four-sphere",
+  "base": "new",
+  "change": {
+    "name": [
+      "Kerr gluing on the four-sphere",
+      "四维球面上的 Kerr 粘合"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "S^4",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$S^1$",
+    "authors": "Tong Liu, Huixin Tan, Wenjiao Yan & Wenjin Zhang / Mingyang Li & Song Sun",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "Kerr AF collapse Besse Yau S4 circle gluing four-sphere 四维球面 塌缩",
+    "summary": [
+      "Two constructions on the standard smooth $S^4$ give non-round positive Einstein metrics. With $\\operatorname{Ric}_h=3h$, the volumes can tend to zero. The moduli space has infinitely many connected components.",
+      "在标准光滑 $S^4$ 上，两项构造都给出了非圆正 Einstein 度量。固定 $\\operatorname{Ric}_h=3h$ 后，体积可趋于零，模空间有无穷多个连通分支。"
+    ],
+    "metric": [
+      "Liu, Tan, Yan and Zhang glue in a Riemannian Kerr space for all sufficiently large even $N$. Li and Sun match Kerr to two incomplete Einstein pieces and vary the conformal structure of a neck torus to prescribe the limiting interval.",
+      "Liu、Tan、Yan 和 Zhang 对每个充分大的偶数 $N$ 粘入黎曼 Kerr 空间。Li 和 Sun 将 Kerr 空间与两段不完备 Einstein 度量拼合，通过改变颈部环面的共形结构指定极限区间。"
+    ],
+    "formula": "\\operatorname{Ric}_h=3h,\\qquad g=6h",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=2$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "sectional": [
+        "Each metric of Theorem 1.2 in [1] has a plane of negative sectional curvature. Its connected isometry group is $S^1$.",
+        "文献 [1] 定理 1.2 的每个度量都有截面曲率为负的二平面，等距群的单位连通分支为 $S^1$。",
+        [
+          1
+        ]
+      ],
+      "volume": [
+        "In [1], $(N^2+1)^2\\operatorname{Vol}(h_N)$ tends to a finite positive constant. In [2] the diameter can be arbitrarily small even at fixed Einstein constant.",
+        "在 [1] 中，$(N^2+1)^2\\operatorname{Vol}(h_N)$ 趋于有限正常数。[2] 还给出固定 Einstein 常数下直径任意小的度量。",
+        [
+          1,
+          2
+        ]
+      ],
+      "rigidity": [
+        "Both papers obtain infinitely many components modulo pullback and scale. No disjointness between their two sets of metrics is assumed.",
+        "两篇论文均得到按拉回和缩放取商后仍有无穷多个连通分支。两种构造所得度量是否重合，这里不作断言。",
+        [
+          1,
+          2
+        ]
+      ],
+      "use": [
+        "For every $0<T\\leq\\frac23\\arctan\\sqrt{3/5}$, Li and Sun obtain a sequence converging to $[-T,T]$ at scale $h$. The circle has weights $(1,2)$ on $\\mathbb C^2$. Up to scale, the only nonflat four-dimensional blow-up limit is Kerr on $S^2\\times\\mathbb R^2$.",
+        "对每个 $0<T\\leq\\frac23\\arctan\\sqrt{3/5}$，Li 和 Sun 得到在 $h$ 尺度下收敛到 $[-T,T]$ 的序列。圆作用在 $\\mathbb C^2$ 上的权为 $(1,2)$。忽略缩放后，唯一的非平坦四维放大极限是 $S^2\\times\\mathbb R^2$ 上的 Kerr 空间。",
+        [
+          2
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Tong Liu, Huixin Tan, Wenjiao Yan & Wenjin Zhang · Positive Einstein metrics on spheres · Thm. 1.2, Eq. (1.2), p. 2 (arXiv:2612.45148v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.45148v1#page=2"
+      },
+      {
+        "label": "Mingyang Li & Song Sun · Einstein metrics on the four-sphere from Kerr · Thm. 1.1, Cors. 1.2 and 1.4, pp. 1–2 (arXiv:2612.45232v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.45232v1#page=1"
+      }
+    ]
+  }
+}

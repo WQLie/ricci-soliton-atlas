@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "slug": "hopf-sphere-join",
+  "base": "new",
+  "change": {
+    "name": [
+      "Hopf deformation on higher-dimensional spheres",
+      "高维球面上的 Hopf 变形"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "n≥10",
+    "fits": "10+",
+    "spaceTex": "S^{q+8},\\quad q\\ge 2",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$\\mathrm{Sp}(2)\\times\\mathrm{Sp}(1)\\times\\mathrm{SO}(q+1)$",
+    "authors": "Tong Liu, Huixin Tan, Wenjiao Yan & Wenjin Zhang",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "cohomogeneity one sphere Sp(2) Hopf nonround quaternionic 余齐性一 四元数",
+    "summary": [
+      "Every standard sphere $S^n$ with $n\\ge10$ carries a non-round cohomogeneity-one Einstein metric from this construction. It covers in particular all even $n\\ge14$.",
+      "这一构造在每个 $n\\ge10$ 的标准球面 $S^n$ 上给出非圆的余齐性一 Einstein 度量，特别包括所有 $n\\ge14$ 的偶数维。"
+    ],
+    "metric": [
+      "On the principal orbit $S^7\\times S^q$, split the round metric of $S^7$ into vertical and horizontal parts for the quaternionic Hopf fibration. The two singular orbits are $S^q$ and $S^7$. The metric $h$ has Einstein constant $n-1$ and $g=2(n-1)h$.",
+      "主轨道为 $S^7\\times S^q$。将 $S^7$ 的圆度量按四元数 Hopf 纤维化分成垂直与水平两部分，两条奇异轨道为 $S^q$ 和 $S^7$。度量 $h$ 的 Einstein 常数为 $n-1$，取 $g=2(n-1)h$。"
+    ],
+    "formula": "h=dt^2+a^2g_V+b^2g_H+c^2g_{S^q},\\qquad n=q+8",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=n/2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=n/2$。",
+        [
+          1
+        ]
+      ],
+      "sectional": [
+        "For $q\\ge6$, Proposition 9.6 gives $b^{\\prime\\prime}>0$ somewhere, hence negative radial-horizontal sectional curvature there.",
+        "当 $q\\ge6$ 时，命题 9.6 给出某处 $b^{\\prime\\prime}>0$，故该处径向与水平方向张成的截面曲率为负。",
+        [
+          1
+        ]
+      ],
+      "use": [
+        "Along the normal geodesic, $a$ and $b$ increase and $c$ decreases. The ratio $a/b$ decreases strictly from $1$ to a value below $1/\\sqrt5$. The $S^7$ factor changes shape as well as size.",
+        "沿法测地线，$a,b$ 递增，$c$ 递减。比值 $a/b$ 从 $1$ 严格递减到小于 $1/\\sqrt5$ 的值，因此 $S^7$ 因子的形状也在变化。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Tong Liu, Huixin Tan, Wenjiao Yan & Wenjin Zhang · Positive Einstein metrics on spheres · Thm. 1.3, Eq. (1.3), Prop. 9.6 (arXiv:2612.45148v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.45148v1#page=3"
+      }
+    ]
+  }
+}

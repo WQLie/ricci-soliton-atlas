@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "slug": "ma-honeycomb",
+  "base": "new",
+  "change": {
+    "name": [
+      "Honeycomb Calabi–Yau threefolds and resolved quotients",
+      "蜂窝型 Calabi–Yau 三维簇及其商的消解"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "6",
+    "fits": "6",
+    "spaceTex": "N\\longrightarrow\\{z_0z_1z_2=P(\\eta)\\},\\quad Y_\\Gamma\\longrightarrow N/\\Gamma",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Tengfei Ma",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "honeycomb generalized Gibbons–Hawking crepant resolution ALF ALG Calabi–Yau 蜂窝 消解 四次体积增长",
+    "summary": [
+      "Ma constructs complete Ricci-flat Kähler metrics of bounded curvature and quartic volume growth on smooth crepant resolutions. The construction includes the full symmetric group quotient and three intermediate cases.",
+      "Ma 在光滑的保典消解上构造了完备 Ricci 平坦 Kähler 度量，曲率有界，体积按四次幂增长。构造包括对称群全商的消解以及三种中间情形。"
+    ],
+    "metric": [
+      "The resolution $N$ has a singular $T^2$ fibration with a honeycomb discriminant. Take nonnegative integer multiplicities with positive total degree and nonzero $\\eta_i$ with distinct squares. Resolve the induced group action in stages along the fixed curves. The symmetry of the roots is needed for the involution step.",
+      "消解 $N$ 上有奇异 $T^2$ 纤维化，判别集呈蜂窝型。取非负整数重数，使总次数为正，非零的 $\\eta_i$ 的平方两两互异。沿群作用的不动曲线分步消解，涉及对合的一步需要根的对称性。"
+    ],
+    "formula": "P(\\eta)=\\eta^{k_0}\\prod_{i=1}^n(\\eta^2-\\eta_i^2)^{k_i},\\qquad \\operatorname{Ric}(\\omega_{\\rm CY})=0",
+    "ric": "flat",
+    "end": "other",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=0$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=0$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ],
+      "volume": [
+        "Ball volumes grow like $r^4$ in real dimension six. The asymptotic volume ratio is zero.",
+        "在实六维中，球体积按 $r^4$ 增长，渐近体积比为零。",
+        [
+          1
+        ]
+      ],
+      "cone": [
+        "The tangent cone at infinity is $\\mathbb R^4/\\Gamma$ for $\\Gamma=1,\\mathbb Z_3,\\mathbb Z_2,\\mathfrak S_3$, respectively. The trivial group gives $N$ itself.",
+        "分别取 $\\Gamma=1,\\mathbb Z_3,\\mathbb Z_2,\\mathfrak S_3$，无穷远切锥均为相应的 $\\mathbb R^4/\\Gamma$。平凡群的情形给出 $N$ 本身。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Tengfei Ma · Honeycomb-type noncompact Calabi–Yau threefolds · Eq. (1.2), Thm. 1.1 and Cor. 1.2, pp. 2–4 (arXiv:2612.30307v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.30307v1#page=3"
+      }
+    ],
+    "avr": "0"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "qu-toric-links",
+  "base": "new",
+  "change": {
+    "name": [
+      "Toric Sasaki–Einstein links of maximal volume degree",
+      "归一化体积代数次数最大的环面 Sasaki–Einstein 流形"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "5",
+    "fits": "5",
+    "spaceTex": "\\#_k(S^2\\times S^3),\\quad k\\ge1",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$T^3$",
+    "authors": "Yang Qu",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "Sasaki Einstein toric normalized volume algebraic degree Reeb rank 五维 极多边形 代数次数",
+    "summary": [
+      "For every $k=b_2\\ge1$, Qu realizes the sharp degree $2k^2+k+1$ for the normalized volume of smooth simply connected toric Sasaki–Einstein links in the class of Theorem C. The examples attaining the bound have Reeb rank three.",
+      "对每个 $k=b_2\\ge1$，Qu 在定理 C 所述的光滑单连通环面 Sasaki–Einstein 链环类中，构造了归一化体积的代数次数达到上界 $2k^2+k+1$ 的例子。达到上界的例子具有秩三的 Reeb 流。"
+    ],
+    "metric": [
+      "Choose lattice polygons with $k+3$ vertices satisfying the edge and lattice conditions. The minimizing polar area determines the Reeb vector of the toric cone. The construction controls the number field of the minimum. Write $\\operatorname{Ric}_h=4h$.",
+      "取满足边与格点条件的 $k+3$ 边格多边形。极多边形面积取最小时的中心确定环面锥的 Reeb 向量，构造同时控制该最小值生成的数域。取 $\\operatorname{Ric}_h=4h$。"
+    ],
+    "formula": "v=\\operatorname{Vol}(h)/\\pi^3,\\qquad [\\mathbb Q(v):\\mathbb Q]=2k^2+k+1\\ \\text{(maximum)},\\qquad g=8h",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=5/2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=5/2$。",
+        [
+          1
+        ]
+      ],
+      "volume": [
+        "For $k=2$, the two pentagons $O$ and $P_{11}$ in Table 1 give rank-three metrics with degrees $8$ and $11$. Their different normalized volumes rule out equivalence even up to scale.",
+        "当 $k=2$ 时，表 1 的五边形 $O$ 和 $P_{11}$ 给出两个秩三例子，体积的代数次数分别为 $8$ 和 $11$。归一化体积不同，故即使允许缩放也不等价。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Yang Qu · Sharp algebraic degrees of minimum polar areas and toric Sasaki–Einstein volumes · Thm. C, §1.2, Table 1 and Thm. 11.1, pp. 43–44 (arXiv:2612.46570v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.46570v1#page=6"
+      }
+    ]
+  }
+}

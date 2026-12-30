@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "slug": "circle-instanton-four",
+  "base": "new",
+  "change": {
+    "name": [
+      "Circle-invariant Einstein metrics on four-manifolds",
+      "四维流形上的圆不变 Einstein 度量"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "\\mathbb{CP}^2,\\quad \\#_k(S^2\\times S^2),\\quad p\\mathbb{CP}^2\\#q\\overline{\\mathbb{CP}}{}^2",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$\\operatorname{Isom}_0=S^1$",
+    "authors": "Tong Liu, Huixin Tan & Wenjiao Yan",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "Chen–Teo Kerr CP2 S2×S2 Besse Berger non-Hermitian connected sums circle S1 连通和 射影平面 引力瞬子",
+    "summary": [
+      "On each fixed manifold in the list, $k\\ge1$ or $1\\le p\\le q\\le2p+1$, the authors obtain infinitely many inequivalent positive Einstein metrics. Their connected isometry group is a circle, and none is Hermitian for any complex structure.",
+      "对所列每个固定流形，取 $k\\ge1$ 或 $1\\le p\\le q\\le2p+1$，作者构造了无穷多个互不等价的正 Einstein 度量。等距群的单位连通分支是圆群，这些度量对任何复结构都不是 Hermitian 度量。"
+    ],
+    "metric": [
+      "For every sufficiently large even $N$, insert gravitational instantons at short orbits in a collapsing space. A single Chen–Teo filling gives $\\mathbb{CP}^2$. For the mixed projective sums use $q-p$ Chen–Teo and $2p+1-q$ Kerr pieces. For $\\#_k(S^2\\times S^2)$ use $k+1$ Kerr pieces with matching rotation signs.",
+      "对每个充分大的偶数 $N$，沿塌缩空间的短轨道粘入引力瞬子。一次 Chen–Teo 填充得到 $\\mathbb{CP}^2$。射影平面的混合连通和使用 $q-p$ 个 Chen–Teo 块和 $2p+1-q$ 个 Kerr 块。$\\#_k(S^2\\times S^2)$ 使用 $k+1$ 个旋转参数同号的 Kerr 块。"
+    ],
+    "formula": "\\operatorname{Ric}_{h_N}=3h_N,\\qquad g_N=6h_N",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=2$。",
+        [
+          1
+        ]
+      ],
+      "volume": [
+        "For fixed gluing data and order, $\\operatorname{Vol}(h_N)\\sim C N^{-4}$ with $C>0$. The topology is fixed as $N$ varies.",
+        "固定粘合数据和次序后，$\\operatorname{Vol}(h_N)\\sim C N^{-4}$，其中 $C>0$。改变 $N$ 时流形的拓扑不变。",
+        [
+          1
+        ]
+      ],
+      "rigidity": [
+        "The metrics meet infinitely many connected components of the positive Einstein moduli space. For large $N$ these components contain no toric or Hermitian representative.",
+        "这些度量分布在正 Einstein 模空间的无穷多个连通分支中。对充分大的 $N$，相应分支中没有环面不变或 Hermitian 代表。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Tong Liu, Huixin Tan & Wenjiao Yan · Infinitely many positive S¹ Einstein metrics on four-manifolds · Thm. 1.1, Cors. 1.2–1.4 and gluing data, pp. 2–5 (arXiv:2612.46732v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.46732v1#page=2"
+      }
+    ]
+  }
+}

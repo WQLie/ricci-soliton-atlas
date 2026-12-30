@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "li-bolt-sums",
+  "base": "new",
+  "change": {
+    "name": [
+      "Boundary sums of AdS–Taub–Bolt spaces",
+      "AdS–Taub–Bolt 空间的边界连通和"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "M_m=\\operatorname{int}(\\mathop{\\#}_{\\partial}^{m}\\overline M),\\qquad D^2\\to\\overline M\\to S^2",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Gang Li",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "conformally compact Poincaré Einstein Taub Bolt boundary connected sum Yamabe Betti number 无穷远 共形紧致 边界连通和",
+    "summary": [
+      "Gang Li constructs smooth complete conformally compact Einstein four-manifolds with $b_2=m$ unbounded and conformal boundary $S^3$. The boundary Yamabe constants have a uniform positive lower bound even as $m$ grows.",
+      "Gang Li 构造了一族光滑完备的共形紧致 Einstein 四维流形，第二 Betti 数 $b_2=m$ 无上界，共形边界均为 $S^3$。随着 $m$ 增大，边界的 Yamabe 常数仍有一致正下界。"
+    ],
+    "metric": [
+      "Take $m\\ge2$ copies of a nondegenerate AdS–Taub–Bolt filling on the interior of the disk bundle of absolute Euler number one. Iterate the Mazzeo–Pacard gluing at infinity, choosing the losses in the boundary Yamabe constants to have a summable geometric bound.",
+      "取绝对 Euler 数为一的圆盘丛内部上的非退化 AdS–Taub–Bolt 填充，使用 $m\\ge2$ 个副本。在无穷远处反复作 Mazzeo–Pacard 粘合，使边界 Yamabe 常数的每步损失受一个可求和的等比数列控制。"
+    ],
+    "formula": "\\operatorname{Ric}_{h_m}=-3h_m,\\qquad g_m=6h_m,\\qquad b_2(M_m)=m",
+    "ric": "negative",
+    "end": "other",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=-\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=-\\tfrac12g$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=-2$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=-2$。",
+        [
+          1
+        ]
+      ],
+      "infinity": [
+        "For any fixed $0<Y<\\overline Y$ in Eq. (1), the construction keeps $Y(S^3,[\\widehat h_m])>Y$. The boundary conformal class may vary. The individual fillings remain nondegenerate.",
+        "对式 (1) 中任意固定的 $0<Y<\\overline Y$，构造保证 $Y(S^3,[\\widehat h_m])>Y$。边界共形类允许变化，各填充保持非退化。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Gang Li · Unbounded Second Betti Numbers of Conformally Compact Einstein Manifolds with Uniformly Positive Yamabe Constants at Conformal Infinity · Thms. 1.1, 1.3 and 1.4, §3, proof on pp. 9–10 (arXiv:2612.24855v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.24855v1#page=9"
+      }
+    ]
+  }
+}

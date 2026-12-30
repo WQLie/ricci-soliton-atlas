@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "tops-g2",
+  "base": "new",
+  "change": {
+    "name": [
+      "Twisted connected sums from projecting tops",
+      "由 projecting tops 构造的扭曲连通和"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "M=(S^1\\times V_+)\\cup_F(S^1\\times V_-),\\qquad V_\\pm=Z_\\pm\\setminus S_\\pm",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Andreas P. Braun, Elli Heyes & Magdalena Larfors",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "twisted connected sum TCS G2 K3 projecting tops perpendicular matching special holonomy 扭曲连通和 特殊完整群",
+    "summary": [
+      "Braun, Heyes and Larfors give new matching data for compact Ricci-flat manifolds of holonomy $G_2$. In the perpendicular construction they report $3{,}155$ distinct Betti pairs from families of K3-fibred building blocks.",
+      "Braun、Heyes 和 Larfors 给出了构造紧致 $G_2$ 完整群 Ricci 平坦流形所需的新匹配数据。在垂直匹配情形，他们从 K3 纤维化构造块族得到 $3{,}155$ 组不同的 Betti 数对。"
+    ],
+    "metric": [
+      "Use the block families satisfying the genericity condition of Proposition 4.12. Perpendicular primitive embeddings of the polarizing lattices allow a hyperkähler rotation of the K3 ends. Exchange the circle factors and apply the twisted connected sum theorem of Kovalev and Corti–Haskins–Nordström–Pacini for a sufficiently long neck.",
+      "使用命题 4.12 中满足一般性条件的构造块族。极化格的垂直本原嵌入使 K3 端可以作超 Kähler 旋转。交换两个圆因子，在颈部充分长时应用 Kovalev 及 Corti、Haskins、Nordström、Pacini 的扭曲连通和定理。"
+    ],
+    "formula": "b_2=\\operatorname{rk}K_++\\operatorname{rk}K_-,\\qquad b_3=23+2h^{1,2}(Z_+)+2h^{1,2}(Z_-)+b_2",
+    "ric": "flat",
+    "end": "compact",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=0$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=0$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ],
+      "use": [
+        "Among $119{,}705$ block families, Table 1 reports $580{,}058{,}984$ perpendicular matching pairs, including self-pairs. These are input data for gluing. Multiple pairs can give the same Betti numbers or topology. The enumeration has not been rerun here.",
+        "表 1 在 $119{,}705$ 个构造块族中列出 $580{,}058{,}984$ 个垂直匹配对，含自配对。此数统计粘合输入，多对输入可能得到相同的 Betti 数或拓扑。这里未独立重跑枚举。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Andreas P. Braun, Elli Heyes & Magdalena Larfors · Classification of projecting tops with applications for G₂ manifolds · Thm. 2.4, Props. 4.9 and 4.12, §5.1, Eq. (52), Table 1, pp. 24–27 (arXiv:2612.38081v1, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.38081v1#page=24"
+      }
+    ]
+  }
+}

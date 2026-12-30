@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "zhou-nearly-kahler",
+  "base": "new",
+  "change": {
+    "name": [
+      "Nearly Kähler metrics on the product of two spheres",
+      "二球面与四球面乘积上的近 Kähler 度量"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "6",
+    "fits": "6",
+    "spaceTex": "S^2\\times S^4",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$\\mathrm U(2)\\ (2\\nmid k),\\quad \\mathrm{SO}(3)\\times S^1\\ (2\\mid k)$",
+    "authors": "Yuanbo Zhou",
+    "year": "2026",
+    "status": "preprint",
+    "keywords": "nearly Kähler S2 S4 Taub–NUT circle surgery cohomogeneity two 近凯勒 手术 余齐性二",
+    "summary": [
+      "For every sufficiently large integer $k$, Zhou constructs a strict nearly Kähler metric $h_k$ on $S^2\\times S^4$. The metrics are pairwise non-isometric at the same Einstein constant and have cohomogeneity two.",
+      "对每个充分大的整数 $k$，Zhou 在 $S^2\\times S^4$ 上构造了严格近 Kähler 度量 $h_k$。这些度量的 Einstein 常数相同，两两不等距，余齐性为二。"
+    ],
+    "metric": [
+      "Perform circle surgery starting from homogeneous $S^3\\times S^3$. The resulting unit sphere bundle over $\\mathbb{CP}^1$ has trivial underlying oriented real rank-five bundle. Its connected isometry group is $\\mathrm U(2)$ for odd $k$ and $\\mathrm{SO}(3)\\times S^1$ for even $k$.",
+      "从齐性 $S^3\\times S^3$ 出发作圆作用手术。所得单位球面丛以 $\\mathbb{CP}^1$ 为底，对应的定向实秩五向量丛平凡。等距群的单位连通分支在 $k$ 为奇数时是 $\\mathrm U(2)$，在 $k$ 为偶数时是 $\\mathrm{SO}(3)\\times S^1$。"
+    ],
+    "formula": "M_k=S(\\mathbb R\\oplus\\mathcal O(k)\\oplus\\mathcal O(-k-2)),\\qquad\\operatorname{Ric}_{h_k}=5h_k,\\qquad g_k=10h_k",
+    "ric": "positive",
+    "end": "compact",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=\\tfrac12g$ in the atlas scale. The soliton potential is constant.",
+        "按图谱的尺度，$\\operatorname{Ric}_g=\\tfrac12g$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In the atlas scale, $R_g=3$ everywhere.",
+        "按图谱的尺度，处处有 $R_g=3$。",
+        [
+          1
+        ]
+      ],
+      "use": [
+        "The limit of $h_k$ is the diagonal circle quotient of $S^3\\times S^3$, diffeomorphic to $S^2\\times S^3$. At either fixed section, $k^2h_k$ has pointed limit $\\mathbb C\\times\\mathrm{TN}$ with the one-centre Taub–NUT metric.",
+        "$h_k$ 塌缩到 $S^3\\times S^3$ 的对角圆商，微分同胚于 $S^2\\times S^3$。在任一固定截面上取基点，$k^2h_k$ 的带点极限为 $\\mathbb C$ 与单中心 Taub–NUT 空间的乘积。",
+        [
+          1
+        ]
+      ]
+    },
+    "sources": [
+      {
+        "label": "Yuanbo Zhou · A gluing construction for nearly Kähler and nearly parallel G₂-structures · Thm. 1.1, Eqs. (1.1)–(1.2), p. 2 and Props. 11.1–11.2 (arXiv:2612.29430v2, preprint · statement and construction checked / 预印本，核对定理陈述及构造)",
+        "url": "https://arxiv.org/pdf/2612.29430v2#page=2"
+      }
+    ]
+  }
+}
