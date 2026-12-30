@@ -93,3 +93,20 @@ for(const fine of [1,2,4]){
  }
 }
 console.log('Turning-point and sign-bracket regressions passed at three step sizes.');
+
+// The integral and derivative approaches use separate observables on the same mesh.
+for(const fine of [1,2,4]){
+ for(const [u,sgn] of [[.8,1],[.9,-1]]){
+  const {depth,bands}=solve({d:1,u,L:10,steady:false,factors:[[2,.01,1]]},fine);
+  assert.ok(depth&&depth.err<5e-6);
+  assert.equal(Math.sign(depth.diff),sgn);
+  const {P,N,M,B}=bands['Ric s'].variation;
+  assert.ok(P>0&&N>0&&B>0&&M>0);
+  assert.equal(Math.sign(B*B-M**3),sgn);
+  assert.ok(Math.abs(depth.diff-(B*B-M**3)/(M*B))<1e-10);
+  assert.ok(Math.abs(depth.first-bands['Ric s'].turns[0].value)<5e-6);
+  assert.ok(Math.abs(depth.last-bands['Ric s'].turns[2].value)<5e-6);
+ }
+ assert.equal(solve({d:1,u:.8,L:.012,steady:false,factors:[[2,.01,1]]},fine).depth,null);
+}
+console.log('Both orderings of the radial minima checked.');

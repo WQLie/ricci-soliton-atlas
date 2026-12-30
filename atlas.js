@@ -220,20 +220,58 @@ function leadSentence(s){
   }
  }
 }
+// Keep blank-line paragraphs from the editor. Give long equations their own line.
+function argumentHTML(raw){
+ const blocks=raw.trim().split(/\n\s*\n/);
+ if(blocks.length===1&&raw.length<125)return textMath(raw);
+ return blocks.map(block=>{
+  const parts=block.split('$');
+  return '<span class="argument">'+parts.map((v,i)=>{
+   if(i%2===0)return esc(v);
+   if(v.length<94&&!(parts.length===3&&!parts[0].trim()&&!parts[2].trim()))return math(v);
+   const punctuation=parts[i+1]?.match(/^[.,。，]/)?.[0]||'';
+   if(punctuation)parts[i+1]=parts[i+1].slice(1);
+   return '<span class="formula-line">'+math(v)+punctuation+'</span>';
+  }).join('')+'</span>';
+ }).join('');
+}
+function calculations(d,r,preview){
+ const all=AtlasODE.keys.filter(k=>k!=='odeSource'&&r.fields[k]);
+ if(all.length<12)return fieldRows(d,r,all,preview);
+ const sections=[
+  [tr('Equations and curvature bounds','方程与曲率界'),'odeSystem odeRicci odeOperator odePlanes odeNorm odeBounds odeBarrier odeAttain odeParameters odeSigns odeRicciSigns odeEnvelope odeTwo odeSmall odeRadial odeExpansion odeExtrema odeThreshold odeTail odeRange odeProof odeTip odeEnd'],
+  [tr('Zeros and critical points','零点与驻点'),'odeTurns odeSphere odeCrossing odeMinimum odeCircle odeCounts odeFast odeExplicit odeOpen'],
+  [tr('Small singular orbits','小奇异轨道'),'odeZoom odeThree odeCoreCount odeCritical odeBoundary odeBridge odeEquality odeOuter odeOuterSphere odeLower'],
+  [tr('Radial minima','径向极小值'),'odeValues odeSwitch odeDepth'],
+  [tr('Oscillation and its critical amplitude','振荡与临界振幅'),'odeUnequal odeRadialWave odeBorder odeCoefficient odeContact odeTransfer odeMany odeMultiBorder odeMultiContact odeRate odeSpiral']
+ ];
+ const pending=new Set(all);
+ const rows=sections.map(([label,group])=>{
+  const keys=group.split(' ').filter(k=>pending.delete(k));
+  if(!keys.length)return '';
+  const body=keys.map(k=>{
+   const title=propertyLabel(d,r,k),field=r.fields[k],links=field[2].map(i=>refLink(d,i,r)).join(' ');
+   const link=preview?'&sect;':`<a href="#${d.slug}/${k}" title="${tr('Link to this section','本节链接')}" aria-label="${esc(title)}">&sect;</a>`;
+   return `<div id="field-${k}"><dt>${link}</dt><dd><details class="answer"><summary>${title}</summary><div class="explanation">${argumentHTML(t(field))}${links?' <span class="citations">'+links+'</span>':''}</div></details></dd></div>`;
+  }).join('');
+  return `<h4>${label}</h4><dl class="research entries derivations">${body}</dl>`;
+ }).join('');
+ return rows+fieldRows(d,r,[...pending],preview);
+}
 function answer(d,r,k,brief,preview){
  const field=r.fields[k],label=flagsFor(r,k,false),signs=flagsFor(r,k,!preview);
  if(!field)return signs;
  const raw=t(field),cites=field[2].map(i=>refLink(d,i,r)).join(' ');
  const note=cites?` <span class="citations">${cites}</span>`:'';
  const expand=(lead,body)=>`<details class="answer"><summary>${lead}</summary><div class="explanation">${body}${note}</div></details>`;
- const more=(signs?signs+' &ensp; ':'')+textMath(raw);
+ const more=(signs?signs+' &ensp; ':'')+argumentHTML(raw);
  if(brief&&t(brief)&&t(brief)!==raw)return expand(textMath(t(brief)),more);
  if(label&&k!=='range'){
   if(raw===label||raw===label+'.'||raw===label+'。')return signs+note;
-  return expand(label,(preview?'':signs+' &ensp; ')+textMath(raw));
+  return expand(label,(preview?'':signs+' &ensp; ')+argumentHTML(raw));
  }
  const pair=leadSentence(raw);
- if(pair&&raw.length>(zh?32:70))return expand((signs?signs+' &ensp; ':'')+textMath(pair[0]),textMath(pair[1]));
+ if(pair&&raw.length>(zh?32:70))return expand((signs?signs+' &ensp; ':'')+textMath(pair[0]),argumentHTML(pair[1]));
  return more+note;
 }
 function propertyLabel(d,r,k){
@@ -272,11 +310,12 @@ function propertySections(d,r,preview=false){
    extra=notes('curvature');
    if(AtlasRadialSet.has(d.slug))extra+=notes('radial',tr('Scalar bounds and proof','标量曲率界与证明'));
    const source=fieldRows(d,r,['odeSource'],preview);
-   const calculation=fieldRows(d,r,AtlasODE.keys.filter(k=>k!=='odeSource'),preview);
+   const calculation=calculations(d,r,preview);
    if(!calculation&&body&&d.recordedBy)body+=`<p class="note">${tr('Entered by ','录入者 ')}${esc(d.recordedBy)}</p>`;
    if(source||calculation){
-    if(!preview&&r.fields.odeSystem)extra+=` <a class="how" href="#${d.slug}/odeSystem">${tr('ODE and proof','ODE 与推导')}</a>`;
-    body+=`<div class="ode"><h3>${tr('Curvature calculations via ODEs','由常微分方程计算曲率')}</h3>${source}`;
+    if(!preview&&WarpedLab.has(d.slug))extra+=' <a class="how" href="#'+d.slug+'/calculator">'+tr('Calculator','计算器')+'</a>';
+    if(!preview&&r.fields.odeSystem)extra+=` <a class="how" href="#${d.slug}/odeSystem">${tr('ODE','常微分方程')}</a>`;
+    body+=`<div class="ode"><h3>${tr('Curvature from the ODE','从常微分方程计算曲率')}</h3>${source}`;
     if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong>${d.recordedBy?' · '+tr('Entered by ','录入者 ')+esc(d.recordedBy):''}</p>${calculation}`;
     body+='</div>';
    }
@@ -447,6 +486,7 @@ function directory(){
  <h2 id="resources-title">${tr('Tables and notes','附表与说明')}</h2>
  <ul>
  <li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a></li>
+ <li><a href="#nil7">${tr('Seven-dimensional nilsolitons','七维幂零孤立子')}</a></li>
  <li><a href="#notes/curvature">${tr('Curvature conventions and positivity conditions','曲率约定与正性条件')}</a></li>
  <li><a href="#atlas?topic=odeSystem">${tr('Curvature calculations via ODEs','由常微分方程计算曲率')}</a></li>
  <li><a href="#notes/limits">${tr('Tangent cones and tangent flows at infinity','无穷远处的切锥与切流')}</a></li>
@@ -523,6 +563,16 @@ function results(replace=false){
   const set=rows.filter(d=>shelf(d)===type&&shelfGroup(d)===key);resultList.push(...set);
   return section(type,key,set)
  }).join('')).join('')+(rows.some(d=>d.status==='candidate')?`<p class="note">* ${tr('Proposed example, unverified.','候选例子，尚待核验。')}</p>`:''):`<div class="empty"><h2>${tr('No matching solitons','没有匹配的孤立子')}</h2>${button('reset',tr('Reset search and filters','清除搜索与筛选'))}</div>`;
+ if((f.type==='expanding'||f.type==='all')&&(!f.group||f.group==='homogeneous')&&!f.compact&&!f.kahler&&!f.gradient&&!f.topic&&!f.mode&&!f.ric&&!f.end&&!f.calc&&(!f.dim||+f.dim===7)&&!signKeys.some(k=>f[k])){
+  const q=f.q.trim(),raw=q.replace(/^[\s(]*Gong\s*/i,'');
+  const hits=/^[\d(][A-Za-z0-9()= −-]+$/.test(raw)?NilSeven.rows.filter(r=>NilSeven.match(raw,r)):[];
+  if(hits.length||(!q&&f.type==='expanding'&&f.group==='homogeneous')){
+   const more=hits.length&&hits.length<=9?hits.map(r=>`<a href="${NilSeven.slug(r)}">${NilSeven.tag(r)}</a>`).join(' · '):'';
+   const entry=`<p class="nil-link"><a href="#nil7">${tr('Seven-dimensional nilsolitons','七维幂零孤立子')}</a>${more?' &ensp; '+more:''}</p>`;
+   if(hits.length&&!rows.length){$('#results').innerHTML=entry;$('#status').innerHTML=tr('Supplementary table','附表')+' &nbsp; '+button('reset',tr('Reset','重置'))}
+   else $('#results').insertAdjacentHTML('afterbegin',entry);
+  }
+ }
 }
 function tray(){
  if(!$('#tray'))return;
@@ -535,9 +585,9 @@ const eq=d=>({shrinking:'1/2',steady:'0',expanding:'−1/2'})[d.type];
 const properties=()=>[
  [tr('Manifold','流形'),d=>math(d.spaceTex)],
  [tr('Real dimension','实维数'),d=>math(dimension(d))],
- [tr('Symmetry','对称群'),d=>textMath(d.symmetry)],
+ [tr('Symmetry','对称群'),d=>d.symmetry==='Left translations'?tr('Left translations','左平移群'):textMath(d.symmetry)],
  [tr('Compact','紧致'),d=>compactNum(d)],
- ['Kähler',kahler],['λ',eq],[tr('Field','向量场'),d=>d.gradient===false?tr('General','一般'):tr('Gradient','梯度')]
+ ['Kähler',kahler],['λ',eq],[tr('Field','向量场'),d=>d.gradient===false?(d.family==='homogeneous'&&facts(d)?.ric==='mixed'?tr('Non-gradient','非梯度'):tr('General','一般')):tr('Gradient','梯度')]
 ];
 function caption(d){
  switch(d.id) {
@@ -546,6 +596,11 @@ function caption(d){
  case 'ST01':return tr('Surface of revolution of the cigar metric','雪茄度量的旋转曲面');
  default:return tr('Schematic illustration','几何示意图');
  }
+}
+function nilTables(d){
+ const link={'closed-g2-n4':['nil7/257A','257A'],'closed-g2-n12':['gong-147e1','147E1 (t = 2)'],'gong-147e1':['closed-g2-n12','N₁₂ (t = 2)'],'nil-seven-qrs':['nil7/1357QRS1-m1','1357QRS1 (t = −1)']}[d.slug];
+ if(!link&&!['gong-1357s','gong-147e'].includes(d.slug))return '';
+ return `<p class="nil-link"><a href="#nil7">${tr('Seven-dimensional nilsolitons','七维幂零孤立子')}</a>${link?' · <a href="#'+link[0]+'">'+link[1]+'</a>':''}</p>`;
 }
 function detail(d){
  const set=resultList.includes(d)?resultList:data.filter(x=>shelf(x)===shelf(d)&&shelfGroup(x)===shelfGroup(d));
@@ -563,10 +618,10 @@ function detail(d){
  ${contents(d.slug,[first,...pages,last])}
  ${sectionTitle(first,d.type==='shrinking'&&!pages.some(p=>p.id==='limits')?` <a class="how" href="#notes/limits">${tr('Tangent flow','无穷远切流')}</a>`:'')}
  <dl class="facts">${properties().map(([k,v])=>`<div><dt>${k}</dt><dd>${v(d)}</dd></div>`).join('')}</dl>
- <div id="field-metric"><p>${textMath(t(d.metric))}</p>${d.formula?`<div class="eq">${math(d.formula,true)}</div>`:''}</div>
+ <div id="field-metric"><p>${argumentHTML(t(d.metric))}</p>${d.formula&&!t(d.metric).includes("$"+d.formula+"$")?`<div class="eq">${math(d.formula,true)}</div>`:''}</div>
  ${d.compact?fieldRows(d,facts(d),['volume'],false):''}
  ${pages.map(s=>s.html).join('')}
- ${also(d)}
+ ${nilTables(d)}${also(d)}
  ${sectionTitle(last)}${citeConstruction(d)}
  <ol class="refs">${sources(d).map(r=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a></li>`).join('')}</ol></section>
  <div class="breadcrumb neighbours">${prev?`<a href="#${prev.slug}">‹ ${displayTitle(prev)}</a>`:'<span></span>'}${next?`<a href="#${next.slug}">${displayTitle(next)} ›</a>`:''}</div></div>`;
@@ -715,18 +770,18 @@ function route(keep=false){
   compareTopic=topic||'all';
   if(target){chosen=selection(target);pref('compare',chosen.join(','));}
  }
- const page=['compare','notes','fano','admin'].includes(slug)?slug:d?'entry':'atlas';
+ const page=['compare','notes','fano','nil7','admin'].includes(slug)?slug:d?'entry':'atlas';
  if(lastPage==='atlas'&&!keep){lastScroll=window.scrollY;returnedFrom=directoryURL}
  if(page==='atlas'&&!keep){fromAddress();if(returnedFrom!==encodeSearch())lastScroll=0;}
  const scroll=keep?window.scrollY:page==='atlas'?lastScroll:0;
  lastPage=page;
  document.documentElement.lang=zh?'zh-Hans':'en';
- document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='notes'?methods()+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
+ document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='notes'?methods()+' · ':page==='nil7'?(NilSeven.rows.find(r=>r.code===target)?.code||tr('Seven-dimensional nilsolitons','七维幂零孤立子'))+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
  nav(page);
  if(page==='admin')editor.open(target);else if(page==='entry'){
    const same=$('.reader[data-slug]')?.dataset.slug===slug;
    if(!same||keep)detail(d);
-  }else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
+  }else if(page==='nil7')NilSeven.render({target,tr,math,esc,exportFile});else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
    if(keep||!target||$('.handbook[data-row]')?.dataset.row!==target)fanopage(target);
    if(topic&&$('.handbook[data-row]')){if(topic==='limits')location.hash='notes/limits';else jumpTo(topic);return}
   }else catalogue();
@@ -1046,7 +1101,7 @@ function start(){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
  const task=fetch(new URL('changes.json',location.href),{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const target=location.hash.slice(1).split('/')[0];
- const first=target!=='admin'&&(!target||['atlas','compare','fano','notes'].includes(target)||get(target));
+ const first=target!=='admin'&&(!target||['atlas','compare','fano','nil7','notes'].includes(target)||get(target));
  if(first)route();
  task.then(log=>{
   clearTimeout(timer);

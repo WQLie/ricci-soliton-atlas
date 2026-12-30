@@ -75,6 +75,16 @@ function solve({d,u,factors,steady,L},fine=1){
    }
    if(Object.hasOwn(slopes,key)){
     const cur=bands[key]??={turns:[]},dv=slopes[key];
+    if(!steady && key==='Ric s' && Number.isFinite(obj.end)){
+     // Piecewise-linear Stieltjes sums, independent of derivative interpolation.
+     const v=cur.variation??={P:0,N:0,M:0,B:0,drops:0,dir:0};
+     const delta=val-obj.end;
+     if(delta>0){v.P+=delta;v.dir=1}
+     if(delta<0){
+      if(v.dir!==-1)v.drops++;
+      v.dir=-1;v.N-=delta;v.M-=delta*v.P;v.B-=delta*v.P*v.P;
+     }
+    }
     if(Math.abs(dv)>1e-10*(1+Math.abs(val))){
      if(cur.dv*dv<0){
       const dt=r-cur.r,t=cur.dv/(cur.dv-dv);
@@ -94,7 +104,15 @@ function solve({d,u,factors,steady,L},fine=1){
   y=step(y,h);s+=h;sample(s,y);
  }
  const A=steady?null:sum(i=>mu[i]/last.slope[i]**2-(n-2));
- return {results,bands,A,k,sg,drift,traceErr,scale,steps,slopes:last.slope};
+ let depth=null;
+ const radial=bands['Ric s'],v=radial?.variation,turns=radial?.turns;
+ if(v&&u>.5&&v.dir===1&&v.drops===2&&v.B>0&&v.M>0&&turns.length===3&&
+     turns[0].min&&!turns[1].min&&turns[2].min&&turns[0].value<0&&turns[2].value<0){
+  const base=results['Ric s'].initial-v.N;
+  const first=base+v.M*v.M/v.B,last=base+v.B/v.M;
+  if(first<0&&last<0)depth={first,last,diff:last-first,err:Math.max(Math.abs(first-turns[0].value),Math.abs(last-turns[2].value))};
+ }
+ return {results,bands,A,k,sg,drift,traceErr,scale,steps,depth,slopes:last.slope};
 }
 const fmt=x=>x===0?'0':Number(x.toPrecision(6)).toString();
 const has=slug=>Object.hasOwn(presets,slug);
@@ -105,7 +123,7 @@ function mount(node,slug,zh){
  const input=(k,label,x,min,max,step='any',ro=false)=>`<label>${label}<input type="number" name="${k}" value="${x}" min="${min}" max="${max}" step="${step}" required ${ro?'readonly':''}></label>`;
  const factor=i=>`<div class="w-grid factor">${input('m',tr('Dimension ','维数 ')+i,e,K===0?1:2,12,1,fixed)}${input('b','b'+i+'(0)',2,steady ? .25 : .001,10)}${input('theta','K'+i,K,K<0?-3:K===0?0:.01,K<0?-.01:K===0?0:3,'any',fixed||K===0)}</div>`;
  node.innerHTML=`<form class="w-lab"><p>${tr('The first factor is a collapsing unit sphere of dimension d. Enter u = −f″(0), the final radius L and the dimension, initial radius and intrinsic sectional curvature of each remaining space form.','首因子为塌缩的 d 维单位球面。输入 u = −f″(0)、截断距离 L 及其余每个空间形式的维数、初始半径、内蕴截面曲率。')}</p>
- ${slug==='positive-warped-expander'||slug==='s2-r2-expander'?`<div class="actions">${tr('Examples','示例')} <button type="button" data-sample="1">d = 1, u = 4/5</button>${fixed?'':'<button type="button" data-sample="2">d = 2, u = 5/6</button>'}</div>`:''}
+ ${slug==='positive-warped-expander'||slug==='s2-r2-expander'?`<div class="actions">${tr('Examples','示例')} <button type="button" data-sample="1">d = 1, u = 4/5</button><button type="button" data-sample="3">d = 1, u = 9/10</button>${fixed?'':'<button type="button" data-sample="2">d = 2, u = 5/6</button>'}</div>`:''}
  <div class="w-grid">${input('d','d',d,radial,12,1,lock)}${input('u','u',u,.01,8)}${input('L','L',25,1,100)}</div>
  <div class="factors">${factor(2)}</div>
  <div class="actions">${fixed?'':`<button type="button" data-add>${tr('Add factor','增加因子')}</button><button type="button" data-remove disabled>${tr('Remove last','移除末项')}</button>`}
@@ -122,7 +140,7 @@ function mount(node,slug,zh){
    form.querySelector('[data-add]').disabled=false;
    form.querySelector('[data-remove]').disabled=true;
   }
-  for(const [field,x] of Object.entries({d:mode,u:mode===1 ? .8 : 5/6,L:10,m:2,b:mode===1 ? .01 : .001,theta:1})){
+  for(const [field,x] of Object.entries({d:mode===2?2:1,u:mode===2?5/6:mode===3 ? .9 : .8,L:10,m:2,b:mode===2 ? .001 : .01,theta:1})){
    form.querySelector('[name="'+field+'"]').value=x;
   }
   form.requestSubmit();
@@ -161,6 +179,15 @@ function mount(node,slug,zh){
     const td=(render)=>turns.map(render).join('<br>')||'—';
     return `<tr><th>${name}${stable?'':' *'}</th><td>${zs.length}</td><td>${td(t=>t.min?tr('min','极小'):tr('max','极大'))}</td><td>${td(t=>'['+fmt(t.left)+', '+fmt(t.right)+']')}</td><td>${td(t=>fmt(t.value)+' @ '+fmt(t.at))}</td></tr>`;
    }).join('');
+   let comparison='';
+   if(fine.depth&&['positive-warped-expander','s2-r2-expander'].includes(slug)){
+    const {first,last,diff,err}=fine.depth,other=coarse.depth;
+    const margin=other?Math.max(1e-7,err,other.err,Math.abs(first-other.first),Math.abs(last-other.last)):Infinity;
+    const label=agrees&&Math.abs(diff)>8*margin
+      ?diff>0?tr('The first is lower.','首个较低。'):tr('The last is lower.','末个较低。')
+      :tr('The ordering is unresolved at this precision.','当前精度不能判定次序。');
+    comparison=`<p class="depth"><a href="#${slug}/odeDepth">${tr('Radial minima by integration','积分法比较径向极小值')}</a> · ${tr('first','首个')} ≈ ${fmt(first)} · ${tr('last','末个')} ≈ ${fmt(last)}<br>${tr('Last minus first','末个减首个')} ≈ ${fmt(diff)}${tr(". ","。")}${label}${tr(" ","")}${tr('Numerical estimate on [0,L] only.','仅为 [0,L] 上的数值估计。')}</p>`;
+   }
    const bands=`<p><b>${tr('Ricci eigenvalues on the sampled interval','采样区间内的 Ricci 特征值')}</b></p>
     <div class="w-table w-turns"><table><thead><tr>${cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${bandBody}</tbody></table></div>
     <p class="note">${tr('Ric s is radial. Ric 1 is the collapsing sphere. Rows count sampled sign changes only. Turning points use derivative signs and linear interpolation of the derivative. Tangencies and closely spaced events can be missed.','Ric s 为径向，Ric 1 为塌缩球面方向。只统计采样变号。极值位置由导数变号区间和导数线性插值估计，可能遗漏相切零点或间距很小的零点和极值。')} ${agrees?tr('Both step sizes give matching brackets.','两种步长所得区间逐一相交。'):tr('* The two step sizes disagree. Treat marked rows as unresolved.','* 两种步长的结果不一致，带星号的分量尚不能判定。')}</p>`;
@@ -168,7 +195,7 @@ function mount(node,slug,zh){
    <p><b>${tr('Sharp global Ricci bounds','Ricci 曲率全局精确界')}</b> · <a href="#${slug}/${slug==='bdgw-steady'?'odeRicciSigns':'odeEnvelope'}">${tr('Derivation','推导')}</a><br>min = ${steady?'0':'−1/2'} · ${steady||opt.u>=.5?'max':'sup'} = ${fmt(steady?opt.u:Math.max(0,opt.u-.5))}<br>${!steady&&opt.u<.5?tr('Ricci is negative. The minimum occurs on tangents to the singular orbit. The supremum is approached at infinity.','Ricci 负定。最小值在奇异轨道切向取到，上确界仅在无穷远处逼近。'):tr('The minimum and maximum occur on tangents and normals to the singular orbit, respectively.','最小值和最大值分别在奇异轨道的切向与法向取到。')}</p>
    <p><b>${tr('Sharp global bounds for K and the curvature operator','截面曲率与曲率算子全局精确界')}</b><br>inf = ${fmt(Math.min(0,rows['K min'].initial))} · sup = ${fmt(Math.max(0,rows['K max'].initial))} · ${tr('rounded from the analytic formula','由解析公式代入，数值已取舍')}</p>
    <hr><p><b>${tr('Sampled extrema','采样极值')}</b> · 0 ≤ s ≤ ${opt.L}</p>${tbl(['R','Ric min','Ric max','K min','K max'])}
-   ${bands}${analysisLinks}
+   ${bands}${comparison}${analysisLinks}
    <details><summary>${tr('All curvature eigenvalues','全部曲率特征值')}</summary>${tbl(Object.keys(rows).filter(k=>/^(Ric (s|\d)|[UVW])/.test(k)))}</details>
    <p class="note">${steady?tr('Maximum drift of R + |∇f|²','R + |∇f|² 最大漂移')+' ≈ '+fmt(fine.drift):tr('Using a′(L) in place of the limiting slopes gives 𝒜 ≈ ','用 a′(L) 代替极限斜率得 𝒜 ≈ ')+fmt(fine.A)+tr('. This cannot decide the threshold.','。此近似不能判定临界等号。')} ${tr('Largest endpoint difference after step halving','步长减半后的最大末值差')} ≈ ${fmt(delta)} · ${tr('Trace residual','迹残差')} ≈ ${fmt(fine.traceErr)}.</p>`;
   }catch{out.textContent=tr('Profile failed numerical checks. Try a shorter interval or different initial values.','数值核查未通过。请缩短区间或调整初值。')}

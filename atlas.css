@@ -449,3 +449,95 @@ footer p{flex-basis:100%}
 
 @media(min-width:651px) and (max-width:960px){.shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 36px}}
 .einstein-note{margin:.5em 0 1em;line-height:1.5}
+
+/* A single disclosure label per result in longer derivations. */
+.handbook .ode h4{font-size:1em;line-height:1.4;margin:1.3em 0 .35em;font-weight:600}
+.handbook .ode .derivations{margin:0 0 1em}
+.handbook .derivations>div{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.45rem;align-items:baseline;padding:7px 0}
+.handbook .derivations dt{font-weight:400;margin:0}
+.handbook .derivations dt a{display:inline-block;width:100%;color:#60738a;text-align:center;text-decoration:none}
+.derivations summary{color:#174777}
+.handbook .derivations .explanation{border:0;margin:8px 0 6px;padding:3px 0;max-width:80ch;line-height:1.7}
+.handbook:lang(zh) .derivations .explanation{line-height:1.85;max-width:45em}
+.argument{display:block}
+.argument+.argument{margin-top:.75em}
+.formula-line{display:block;max-width:100%;overflow:auto;scrollbar-width:thin;padding:.5em 0;text-align:center;white-space:nowrap}
+.formula-line .katex{white-space:nowrap}
+.handbook .formula-line .katex{display:inline-block;max-width:none;overflow:visible;vertical-align:middle;padding:0}
+#field-metric,.handbook .explanation{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#field-metric .argument>.katex{max-width:100%;display:inline-block;vertical-align:middle;overflow:auto;scrollbar-width:thin}
+.handbook .derivations summary:focus-visible,.handbook .derivations dt a:focus-visible{outline:2px solid #335882}
+.handbook .derivations summary:hover,.handbook .derivations dt a:hover{text-decoration:underline;text-underline-offset:.18em}
+.w-answer .depth{border-block:1px solid #ddd;padding:.7em 0;line-height:1.65;font-variant-numeric:tabular-nums}
+@media(max-width:650px){
+ .handbook .derivations>div{gap:.25rem;padding:9px 0}
+ .handbook .derivations .answer[open] .explanation{margin-left:0;max-width:100%}
+ .handbook .ode h4{margin-top:1.2em}
+ .formula-line{text-align:left}
+ .handbook .derivations .argument{line-height:1.72}
+ .w-table{scrollbar-width:thin;box-shadow:inset -7px 0 8px -10px #5d6572}
+}
+@media print{
+ .handbook .derivations dt{display:none}
+ .handbook .derivations>div{display:block;break-inside:auto}
+ .handbook .derivations summary{break-after:avoid}
+}
+
+/* Let KaTeX break short expressions at relation signs within prose. */
+.handbook .derivations .answer .argument>.katex{display:inline;overflow:visible;vertical-align:baseline;white-space:normal}
+.derivations .argument{line-break:strict}
+.argument .katex .base{overflow-wrap:normal}
+
+/* Nilsoliton supplement */
+.nil-seven{font-size:17px;line-height:1.56}
+.nil-seven h1{font-size:1.82em;line-height:1.25;margin:.6em 0 .35em}
+.nil-seven h2{font-size:1.26em;line-height:1.3;border-bottom:1px solid #aaa;margin:1.35em 0 .55em;padding-bottom:.32em}
+.nil-seven p{margin:.65em 0}
+.nil-seven .breadcrumb{gap:.6em;flex-wrap:wrap}
+.nil-seven .nil-also,.nil-link{font-size:16px}
+.nil-link{margin:1em 0}
+.nil-seven .katex{font-size:1.03em}
+.nil-seven .eq{font-size:1em;max-width:100%;overflow:auto}
+.nil-filters{display:flex;flex-wrap:wrap;align-items:end;gap:.9em;margin:1.3em 0 .8em}
+.nil-filters label{display:grid;gap:.18em;min-width:0;font-size:.94em}
+.nil-filters :is(select,input){min-width:0;max-width:100%;height:2.16em;padding:3px 7px;background:#fff;border:1px solid #aaa;font:inherit;color:inherit}
+.nil-filters button{line-height:2em}
+#nil-count,.nil-seven .attribution{font-size:.95em;color:#444}
+.nil-paper{overflow:auto;margin:.55em 0 1.15em;max-height:66vh;border-block:1px solid #aaa}
+.nil-list{border-spacing:0;min-width:100%;white-space:nowrap;font-size:1em;line-height:1.45;font-variant-numeric:tabular-nums}
+.nil-list :is(td,th){min-width:0;width:auto;text-align:right;border:none;border-bottom:1px solid #e1e1e1;padding:.45em .7em}
+.nil-list thead th{position:sticky;top:0;background:white;z-index:2;border-bottom-color:#bbb}
+.nil-list tr>th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+.nil-list thead tr>th:first-child{z-index:3}
+.nil-list tbody th{font-weight:400}
+.nil-list tbody tr:is(:hover,:focus-within)>:is(th,td){background:#f3f6fa}
+.nil-list a{text-decoration:none}
+.nil-list a:hover{text-decoration:underline}
+.nil-seven details{margin:1em 0}
+.nil-seven summary{cursor:pointer;color:#164689}
+.nil-seven .nil-caution{padding:.35em 0 .35em .85em;border-left:2px solid #9aabbd}
+.nil-seven .nil-brackets,.nil-seven .nil-poly{list-style:none;padding:0;max-width:100%;margin:.65em 0}
+.nil-brackets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));column-gap:.75em}
+.nil-brackets li,.nil-poly li{overflow:auto;padding:.35em 0;scrollbar-width:thin}
+.nil-fields>div{margin:.68em 0;align-items:baseline}
+.nil-seven dd{min-width:0;max-width:100%;overflow:auto}
+@media(max-width:650px){
+ .nil-seven{font-size:16px}
+ .nil-seven h1{font-size:1.53em}
+ .nil-filters{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:.6em .8em}
+ .nil-filters button{justify-self:start}
+ .nil-list{font-size:.95em}
+ .nil-list :is(td,th){padding:.6em .34em}
+ .nil-list tbody th:first-child{white-space:normal;line-height:1.25}
+ .nil-list thead th:first-child{min-width:0;width:auto}
+ .nil-list thead small{display:none}
+ .nil-list thead th{font-size:.94em}
+ .nil-seven .breadcrumb:not(.neighbours){font-size:.92em}
+ .nil-seven .attribution{font-size:.91em}
+ .nil-fields dt{margin:.8em 0 .1em}
+ .nil-fields dd{margin:0}
+}
+@media print{
+ .nil-paper{max-height:none;overflow:visible}
+ .nil-filters,.nil-seven .breadcrumb{display:none}
+}
