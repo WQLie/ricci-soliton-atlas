@@ -26,7 +26,7 @@ add(exp,(put,ref,slug,r)=>{
  const estimate=t`$\sum_i d_i vH_i=G+(d+1)u-1/2+w\le j/2+w$.`;
  const bolt=t`$G(0)=1-2u\ge0,\quad w(0)=u-1/2$.`;
  const zero=t`$w=-2d\kappa u s^2/(d+3)+O(s^4)$`;
- const moving=gm?['All sums use only the varying factors. Their conical limits follow from the two-factor growing branch with $d=1,\ \mu_2=m-1,\ N=m+2$. ','下列求和只计变化因子。其锥端极限由双重翘曲递增分支取 $d=1,\ \mu_2=m-1,\ N=m+2$ 得到。']:['',''];
+ const moving=gm?['All sums use only the varying factors. Their conical limits follow from the two-factor growing branch with $d=1,\\ \\mu_2=m-1,\\ N=m+2$. ','下列求和只计变化因子。其锥端极限由双重翘曲递增分支取 $d=1,\\ \\mu_2=m-1,\\ N=m+2$ 得到。']:['',''];
  const proof=[t`${moving[0]}${hyp} ${sys} The identities follow by differentiating the trace and using $${q}'=-2vw$. If $w\ge0$ and $G\le0$ under the displayed threshold, ${estimate} Since at least two varying blocks contribute strictly positive summands on regular orbits, $\rho_i<w$ for $d_i\ge j$. Smaller dimensions can only occur on surviving factors with $\mu_i\le0$, where $\rho_i<0$. Thus $G'>0$. Also ${bolt} At $u=1/2$ the potential equation $v''+(L+v)v'=(1/2+\sum d_iH_i^2)v$ gives ${zero} with $\kappa>0$. Thus $${q}-r$ starts strictly positive. At a first return to zero we need $w\ge0$. On the interval where $${q}\ge r$, any $G\le0$ implies $w\ge0$ and $G'>0$, so $G$ stays strictly positive off the core, excluding that return. The negative sign and zero limit of $${q}$ give the range. For $u>1/2$ the negative second derivative of scalar curvature at zero excludes a minimum there.`,
  t`${moving[1]}${hyp} ${sys} 由迹方程求导及 $${q}'=-2vw$ 得上式。在所列阈值下若 $w\ge0$ 且 $G\le0$，则 ${estimate} 正则轨道上至少有两个变化块，各求和项严格正，故 $d_i\ge j$ 时 $\rho_i<w$。维数较小的只能是 $\mu_i\le0$ 的保留因子，此时 $\rho_i<0$。故 $G'>0$。又 ${bolt} 当 $u=1/2$，由势函数方程 $v''+(L+v)v'=(1/2+\sum d_iH_i^2)v$ 得 ${zero}，其中 $\kappa>0$。于是 $${q}-r$ 从严格正值出发。若首次回到零，此时必有 $w\ge0$。但在 $${q}\ge r$ 的区间上，$G\le0$ 就有 $w\ge0$ 且 $G'>0$，故 $G$ 离开中心后保持严格正，排除回零。结合 $${q}$ 为负并趋零即得值域。若 $u>1/2$，标量曲率在零点二阶导数为负，故不可能在那里取最小值。`];
  extend(r,'range',...short);
@@ -35,7 +35,7 @@ add(exp,(put,ref,slug,r)=>{
  if(gm) AtlasBriefs[slug].odeThreshold=eq(bound);
  const sharp=t`$\sup\mathrm{spec}\,\mathrm{Ric}^{\sharp}=\max(0,u-1/2)$`;
  if(nonpos){
-  const scope=neg?['Assume $-1/2<T_i(0)\le0$ on every surviving factor. ','假设各保留因子均满足 $-1/2<T_i(0)\le0$。']:['',''];
+  const scope=neg?['Assume $-1/2<T_i(0)\\le0$ on every surviving factor. ','假设各保留因子均满足 $-1/2<T_i(0)\\le0$。']:['',''];
   const claim=[t`${scope[0]}Then ${sharp}, attained exactly in normal directions at the core when $u\ge1/2$ and never attained otherwise. If $u\le1/2$, Ricci is strictly negative at every positive radius and scalar curvature increases strictly. For $u>1/2$ Ricci has both signs at the core.`,
   t`${scope[1]}有 ${sharp}，当 $u\ge1/2$ 仅在中心法向取到，否则不取到。若 $u\le1/2$，正半径处 Ricci 严格负，标量曲率严格递增。若 $u>1/2$，中心 Ricci 正负兼有。`];
   const aux=t`$X=H_1,\ Y_i=H_i\ (i>1),\ Z=\sum_{i>1}d_iY_i^2,\ F=T_1-(d-1)X^2-Z$.`;
@@ -95,6 +95,36 @@ add('ivey-dancer-wang ivey-diagonal-quotient ivey-bundle-twist',(put,ref,slug,r)
  extend(r,'ricci','Atlas calculation. '+cond[0],'本站推导。'+cond[1]);
  put(cover?'odeParameters':'odeRicciSigns',cond[0]+' '+proof[0],cond[1]+' '+proof[1],[],cover?eq(cap):['A sufficient radius condition for the sharp maximum','给出精确上界的半径充分条件']);
 });
+/* Small positive Einstein constants on the noncollapsing factors. */
+add('positive-warped-expander negative-warped-expander s2-r2-expander gomes-marrocos-expander',(put,ref,slug,r)=>{
+ const gm=slug==='gomes-marrocos-expander',circ=gm||slug==='s2-r2-expander';
+ const cond=t`$u=-f''(0)>0,\ M=\max(1,\kappa),\ c=1/(6d+4),\quad -1/2<T_j(0)\le c^2/M\ (j>1)$`;
+ const scope=gm?[t`Use only the moving factors, $d=1,\ \kappa=U(0),\ T_2=(m-1)/b^2$. The extra hyperbolic eigenvalue is $-1/2$. `,t`只计变化因子，$d=1,\ \kappa=U(0),\ T_2=(m-1)/b^2$。固定双曲因子另给特征值 $-1/2$。`]:['',''];
+ const ans=t`$\min\rho=-1/2,\quad\sup\rho=\max(0,u-1/2)$`;
+ const claim=[scope[0]+'A sufficient initial condition is '+cond+'. Then '+ans+'. The upper endpoint is attained exactly on the normal space of the core if $u\\ge1/2$, and is unattained otherwise. For $u\\le1/2$ Ricci is strictly negative at every positive radius, so scalar curvature increases strictly. For $u>1/2$ the core has both signs.',
+ scope[1]+'若初值满足 '+cond+'，则 '+ans+'。上端点在 $u\\ge1/2$ 时仅由中心法向取到，否则不取到。$u\\le1/2$ 时所有正半径处 Ricci 严格负，故标量曲率严格递增。$u>1/2$ 时中心有正负两种符号。这是充分条件。'];
+ extend(r,'ricci',...claim.map(s=>'\n\n'+s));
+ const v=t`$v=-f',\ X=H_1,\ Y_j=H_j,\ T_i=\mu_i/a_i^2,\ S=\sum d_i H_i^2,\ s_0=M^{-1/2}$`;
+ const lower=t`$X\ge\sqrt M\cot(\sqrt M s)\ge\max(1/(2s),1/s-Ms)$`;
+ const damp=t`$\xi'\le1/2-d/s^2+2dM,\quad \xi\le d/s+(1/2+2dM)s\le(3d+1)/s$`;
+ const rad=t`$U_j'+(\xi-Y_j)U_j=Y_j(T_j+Y_j^2-S)$`;
+ const rho=t`$\rho_j=U_j+T_j-(d_j-1)Y_j^2-\sum_{i\ne j}d_iY_j H_i$`;
+ const core=t`$\rho_1'=X(w-\rho_1)-vU_1,\quad w'+\xi w=\sum d_iH_i\rho_i,\quad w=\rho_s$`;
+ const circle=[t`Since $d=1$, $\rho_1=U_1-X\sum_{j>1}d_j Y_j$, so $\rho_1\ge0$ implies $U_1>0$.`,t`因 $d=1$，$\rho_1=U_1-X\sum_{j>1}d_j Y_j$，所以 $\rho_1\ge0$ 推出 $U_1>0$。`];
+ const extras=t`$Z=\sum_{j>1}d_jY_j^2,\ V=(1-(a_1')^2)/a_1^2,\ P=(d-1)V-Z$`;
+ const aux=t`$U_1'+(\xi-X)U_1=XP,\quad V'=2X(U_1-V)$`;
+ const box=t`$P'+2XP=2(d-1)XU_1+2\sum_{j>1}d_jY_j[U_j-(X-Y_j)Y_j]$`;
+ const general=[circle[0]+' For $d\\ge2$ instead, put '+extras+'. Then '+aux+t`. Once $U_1,V\le0$, they stay nonpositive by the two equations, and $\rho_1<0$. This includes $\kappa\le0$ by the maximum principle for the two components on $[\epsilon,s]$ followed by $\epsilon\downarrow0$. For $\kappa>0$ work until $a_1'$ first returns to one. Until then $a_1\le s$ and $X>Y_j$: before $s_0$ use $(X-Y_j)'+\xi(X-Y_j)=T_1-T_j>0$, and afterwards at a putative contact use $T_j<Y_j^2=X^2\le T_1$.`+
+ '\n\n'+t`At the first zero of $U_1$, $P\le0$. Then `+box+t` preserves $P,U_1\le0$, giving $\rho_1=U_1+P-\sum_{j>1}d_jY_j(X-Y_j)<0$. If $a_1'$ returns to one, then $U_1\le0$ and $V=0$, covering the rest. Thus at any positive radius $\rho_1\ge0$ requires $U_1>0$.`,
+ circle[1]+' 若 $d\\ge2$，改记 '+extras+'，则 '+aux+t`。一旦 $U_1,V\le0$，二者由方程保持非正，且 $\rho_1<0$。这包括 $\kappa\le0$，只需在 $[\epsilon,s]$ 对两个分量用最大值原理再令 $\epsilon\downarrow0$。若 $\kappa>0$，先考虑 $a_1'$ 首次回到一之前。此时 $a_1\le s$ 且 $X>Y_j$。在 $s_0$ 前用 $(X-Y_j)'+\xi(X-Y_j)=T_1-T_j>0$，其后若首次相等则 $T_j<Y_j^2=X^2\le T_1$，仍矛盾。`+
+ '\n\n'+t`在 $U_1$ 的首个零点有 $P\le0$。再由 `+box+t` 保持 $P,U_1\le0$，从而 $\rho_1=U_1+P-\sum_{j>1}d_jY_j(X-Y_j)<0$。若 $a_1'$ 回到一，此时 $U_1\le0$ 且 $V=0$，后续已证。故正半径处 $\rho_1\ge0$ 必有 $U_1>0$。`];
+ const mid=circ?circle:[general[0].replace('Since $d=1$','If $d=1$'),general[1].replace('因 $d=1$','若 $d=1$')];
+ put('odeSmall',claim[0]+'\n\n'+v+t`. Applying the interval comparison to the internal averages gives $U_1\le M$. Up to $s_0$, comparison with the sine solution (differentiate the Wronskian) gives `+lower+'. Since $\\xi-d/s\\to0$, '+damp+t`. For $\mu_j>0$, $Y_j'+\xi Y_j\ge1/2$ gives $Y_j\ge cs$. Then `+rad+t` has strictly negative right side since $X^2>T_j$. Thus $U_j<0$ and `+rho+t` is negative by $dXY_j\ge dc/2>c^2/M$.`+
+ '\n\n'+t`At $s_0$, $a_j'>b_j c/\sqrt M\ge\sqrt{\mu_j}$, hence $T_j<Y_j^2$. As $d_j\ge2$, the same radial equation keeps $U_j<0$, making $a_j'$ strictly increasing and $\rho_j<0$ thereafter. This also gives $D_j<0$. For nonpositive factors the strict signs follow directly from the two equations. `+mid[0]+'\n\n'+core+t`. A nonnegative maximum at a positive radius among all Ricci eigenvalues is impossible for $\rho_1$ by the first equation and for $w$ by the second. Use decay of the moving components and the core values. The minimum follows from $v',vH_i>0$.`,
+ claim[1]+'\n\n'+v+t`。对内部平均块用区间比较得 $U_1\le M$。在 $s_0$ 前与正弦解比较（微分 Wronskian）给出 `+lower+'。因 $\\xi-d/s\\to0$，有 '+damp+t`。对 $\mu_j>0$，由 $Y_j'+\xi Y_j\ge1/2$ 得 $Y_j\ge cs$。因 $X^2>T_j$，`+rad+t` 右端严格负。故 $U_j<0$，且由 $dXY_j\ge dc/2>c^2/M$ 知 `+rho+' 严格负。'+
+ '\n\n'+t`在 $s_0$，$a_j'>b_j c/\sqrt M\ge\sqrt{\mu_j}$，故 $T_j<Y_j^2$。因 $d_j\ge2$，同一径向方程保持 $U_j<0$，使 $a_j'$ 严格递增，$\rho_j$ 始终为负。亦得 $D_j<0$。非正因子由上述两式直接定号。`+mid[1]+'\n\n'+core+t`。若所有 Ricci 特征值的非负最大值在正半径处取到，第一式排除 $\rho_1$，第二式排除 $w$。结合变化分量的衰减和中心值即可。最小值由 $v',vH_i>0$ 得到。`,[],['Exact Ricci extrema for small positive Einstein constants','保留因子 Einstein 常数较小时的 Ricci 精确极值']);
+});
+
 })();
 
 /* The radial scalar argument uses no product decomposition of an orbit. */

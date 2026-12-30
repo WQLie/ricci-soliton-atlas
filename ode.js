@@ -14,6 +14,7 @@ window.AtlasODE=(()=>{
   odeParameters:['Parameter domain','参数范围'],
   odeSigns:['Sign changes','曲率变号'],
   odeRicciSigns:['Signs by factor','各因子的符号'],
+  odeSmall:['Small Einstein constants','小 Einstein 常数'],
   odeRadial:['Radial signs','径向曲率符号'],
   odeExpansion:['Next order at infinity','末端的下一阶'],
   odeExtrema:['Critical points and extrema','驻点与全局极值'],

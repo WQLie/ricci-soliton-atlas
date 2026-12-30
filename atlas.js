@@ -55,6 +55,13 @@ const sections={
  expanding:['Expanding Ricci solitons','膨胀型 Ricci 孤立子']
 };
 function fits(d,n){
+ if(d.slug.startsWith('grassmann-')){
+  for(let r=2;6*r<=n;r++){
+   const q=n/(2*r)-1;
+   if(Number.isInteger(q)&&(d.slug!=='grassmann-steady'||(r+q-1)%r===0))return true;
+  }
+  return false;
+ }
  if(d.slug==='free-two-step')return n>=6&&Number.isInteger((Math.sqrt(8*n+1)-1)/2);
  if(d.slug==='pasquier-bn'){for(let m=3;m*(m+3)<=n;m++)if(m*(m+3)===n)return true;return false}
  if(d.slug==='pasquier-cn'){for(let k=2;k*(k+3)<=n;k++){const m=(n/k+3*k-3)/4;if(Number.isInteger(m)&&m>=k)return true}return false}
@@ -81,7 +88,7 @@ function citeConstruction(d){
  return `<p class="attribution">${tr('Suggested citation','建议引用')} · ${esc(d.authors)}${d.year?' ('+esc(d.year)+')':''}. <i>${textMath(t(d.name))}</i>. ${tr('Unpublished construction communicated to','未发表构造，收录于')} <a href="https://wqlie.github.io/ricci-soliton-atlas/#${esc(d.slug)}">Atlas of Ricci Solitons</a>${d.creditDate?', '+esc(d.creditDate):''}.</p>`;
 }
 const statusName=d=>d.status==='unpublished'?tr('Unpublished construction','未发表构造'):d.status==='candidate'?tr('Public draft · unverified','公开工作稿 · 待核验'):d.status==='preprint'?tr('Preprint','预印本'):'';
-const dimension=d=>d.dim.replaceAll('≤','\\le ').replaceAll('≥','\\ge ').replaceAll('−','-').replaceAll('–','\\text{–}').replaceAll('ℓ','\\ell ').replaceAll('Σ','\\sum ').replaceAll('ᵢ','_i');
+const dimension=d=>(['iwasawa-division','iwasawa-outer'].includes(d.slug)?tr('11\\text{ or }23','11\\text{ 或 }23'):d.dim).replaceAll('≤','\\le ').replaceAll('≥','\\ge ').replaceAll('−','-').replaceAll('–','\\text{–}').replaceAll('ℓ','\\ell ').replaceAll('Σ','\\sum ').replaceAll('ᵢ','_i');
 const labSlugs=['sphere','spherical-space-form','complex-projective','sphere-product','fik-p2-1','fik-p2-2','fik-higher','koiso-cao-projective','twisted-cylinder','general-cylinder','toric-einstein-four','cigar-product','steady-cigar-line','lai-noncollapsed','real-hyperbolic-expander','heisenberg-expander'];
 const hasCalc=d=>Calculator.has(d.slug)||WarpedLab.has(d.slug)||['EX01','SH01'].includes(d.id)||labSlugs.includes(d.slug);
 
@@ -250,6 +257,7 @@ function propertySections(d,r,preview=false){
    const calculation=fieldRows(d,r,AtlasODE.keys.filter(k=>k!=='odeSource'),preview);
    if(!calculation&&body&&d.recordedBy)body+=`<p class="note">${tr('Entered by ','录入者 ')}${esc(d.recordedBy)}</p>`;
    if(source||calculation){
+    if(!preview&&r.fields.odeSystem)extra+=` <a class="how" href="#${d.slug}/odeSystem">${tr('ODE and proof','ODE 与推导')}</a>`;
     body+=`<div class="ode"><h3>${tr('Curvature calculations via ODEs','由常微分方程计算曲率')}</h3>${source}`;
     if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong>${d.recordedBy?' · '+tr('Entered by ','录入者 ')+esc(d.recordedBy):''}</p>${calculation}`;
     body+='</div>';
@@ -396,7 +404,7 @@ function fromAddress(){
 }
 function submissionNotice(){
  const email='51255500054@stu.ecnu.edu.cn';
- return `<p class="submission">${tr('If you have an example you would like to see in the atlas, please email me at','如有希望收录的例子，欢迎直接发邮件给我。')} <a href="mailto:${email}" style="overflow-wrap:anywhere">${email}</a>${zh?'':'.'}</p>`;
+ return `<p class="submission">${tr('To suggest an example, email me at','如有希望收录的例子，欢迎来信至')} <a href="mailto:${email}" style="overflow-wrap:anywhere">${email}</a>${zh?'。':'.'}</p>`;
 }
 function directory(){
  return `<div class="shelves">${types.slice(1).map(type=>{
@@ -407,7 +415,6 @@ function directory(){
   return n?`<li><a href="${classLink(type,key)}">${t(name)}</a><span>${n}</span></li>`:'';
  }).join('')}</ul></section>`
  }).join('')}</div>
- ${submissionNotice()}
  <section class="resources" aria-labelledby="resources-title">
  <h2 id="resources-title">${tr('Tables and notes','附表与说明')}</h2>
  <ul>
@@ -418,7 +425,8 @@ function directory(){
  <li><a href="#notes/index">${tr('Morse index, nullity and infinitesimal deformations','Morse 指标、零度与无穷小变形')}</a></li>
  <li><a href="#notes/scope">${tr('Scope of the shrinker catalogue','收缩子目录的收录范围')}</a></li>
  <li><a href="#notes/credits">${tr('Submissions and attribution','投稿与署名')}</a></li>
- </ul></section>`;
+ </ul></section>
+ ${submissionNotice()}`;
 }
 function catalogue(){
  const head=f.type==='all'?'':`<div class="listtitle"><a href="#atlas">${catalog()}</a> / ${f.group?`<a href="#atlas/${f.type}">${kindName(f.type)}</a> / ${t(groupsOf(f.type)[f.group])}`:kindName(f.type)}</div>`;
@@ -1028,4 +1036,3 @@ function start(){
 }
 start();
 })();
-

@@ -4,7 +4,7 @@
 
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 90 shrinker, 70 steady and 96 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
+The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 31 December 2026 update comprises 93 shrinking, 71 steady and 101 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
 
 Search by name, geometry or author. Select up to three entries to compare. Numbered references belong to the individual entry or column. A missing value means no result is supplied here. It does not imply a vanishing invariant or an open problem.
 
@@ -81,6 +81,8 @@ In the Curvature section the Literature row identifies inputs from the cited pap
 Use the ODE subsection under Curvature in the editor to enter the same fields. The optional **Calculations entered by** field credits data entry separately from construction and submission. The bilingual records in the ode-*.js modules are registered by ode.js. The checks below use Python with SymPy and mpmath. They check identities, asymptotic coefficients and selected parameter values independently of the text. Global sign and remainder arguments are given in the entries.
 
 - `python check-radial.py` covers rotational solitons, surfaces and the Ramos example.
+- `python check-bolt.py` checks the angular bounds and the eigenvalue comparisons for the [FIK expanders](https://wqlie.github.io/ricci-soliton-atlas/#fik-expander/odeBounds), canonical bundle steady solitons and projective Koiso–Cao family.
+- `python check-flag.py` checks the [Grassmann bundle](https://wqlie.github.io/ricci-soliton-atlas/#grassmann-incidence/odeSystem) profiles and the [multiply warped comparison](https://wqlie.github.io/ricci-soliton-atlas/#positive-warped-expander/odeSmall). `python check-iwasawa.py` computes the Jacobi identity, Ricci tensor and curvature contractions for the Iwasawa models over the rationals.
 - `python check-kahler.py` tests tensor contractions, the curvature operator, FIK shrinkers, Cao profiles and the Koiso–Cao crossing.
 - `python check-profiles.py` tests the explicit steady and Schwarzschild metrics, warped product traces and further Kähler bundle profiles.
 

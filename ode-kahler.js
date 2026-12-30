@@ -95,8 +95,8 @@ add('koiso-cao',(put,ref)=>{
 });
 
 const planes=[
- t`Exact pointwise bounds follow by optimizing this quadratic. Take $u\ge0$ by orientation. For fixed $u,v$, take $h=|v|$ or, when $m\ge3$, also $h=1-u$. Optimize each quadratic on the two triangles $0\le\pm v\le1-u$ using vertices, edge and interior stationary points. These data are realizable. The two projection angles $\beta,\gamma$ have $\cos(\beta-\gamma)=u+h$ and $\cos(\beta+\gamma)=u-h$. Choose horizontal Kähler angle with cosine $v/h$ when $h>0$. We leave parameter-dependent extrema over $x$ in this form.`,
- t`逐点精确界可由二次式求得。调整定向使 $u\ge0$。固定 $u,v$ 时只需取 $h=|v|$，若 $m\ge3$ 再取 $h=1-u$。在三角形 $0\le\pm v\le1-u$ 上比较顶点、边上及内部驻点即可。这些参数都能实现，两个投影角满足 $\cos(\beta-\gamma)=u+h$、$\cos(\beta+\gamma)=u-h$，若 $h>0$ 令水平 Kähler 角的余弦为 $v/h$。依赖参数的全局极值仍需对 $x$ 优化。`];
+ t`Exact pointwise bounds follow by optimizing this quadratic. Take $u\ge0$ by orientation. For fixed $u,v$, take $h=|v|$ or, when $m\ge3$, also $h=1-u$. Optimize each quadratic on the two triangles $0\le\pm v\le1-u$ using vertices, edge and interior stationary points. These data are realizable. The two projection angles $\beta,\gamma$ have $\cos(\beta-\gamma)=u+h$ and $\cos(\beta+\gamma)=u-h$. Choose horizontal Kähler angle with cosine $v/h$ when $h>0$.`,
+ t`逐点精确界可由二次式求得。调整定向使 $u\ge0$。固定 $u,v$ 时只需取 $h=|v|$，若 $m\ge3$ 再取 $h=1-u$。在三角形 $0\le\pm v\le1-u$ 上比较顶点、边上及内部驻点即可。这些参数都能实现，两个投影角满足 $\cos(\beta-\gamma)=u+h$、$\cos(\beta+\gamma)=u-h$，若 $h>0$ 令水平 Kähler 角的余弦为 $v/h$。`];
 const start=t`$F=Y/x,\ Y=x^{-\ell}e^{\alpha x}\int_a^x (m-2\lambda t)t^\ell e^{-\alpha t}dt$.`;
 const bolt=t`$x=a+ks^2/4+O(s^4)$, $A(a)=\lambda+k(\ell/a-\alpha)/2,\ B(a)=-k/(2a),\ C(a)=1/a$. $Q(x(s))=Q(a)+kQ'(a)s^2/4+O(s^4)$.`;
 const tip=(put,v='')=>put('odeTip',bolt+' Apply this to smooth branches.'+v,bolt+' 该展开适用于各光滑分支。'+v,[],eq(t`$Y(a)=0,\ Y'(a)=k,\ B(a)<0<C(a)$`));
@@ -110,8 +110,8 @@ add('fik-expander',(put,ref,slug,r)=>{
  put('odeRange',...range,[],eq(t`$R(a)=k/p-m,\quad R(\infty)=0$`));
  r.fields.range=['Atlas derivation. '+range[0],'本站推导。'+range[1],[]];r.signs.precision='exact';
  const ode=t`$G=F-p,\ Z=Y'-p,\ xG'=m(1-p)-(m+x/p)G$, $Z'+(\ell/x+1/p)Z=\ell G/x$, $R'=-Z/p^2$.`;
- put('odeProof',t`${ode} Thus $G$ starts negative. For $p<1$ it crosses zero once, and $Z>0$ at the crossing since $Z=G+xG'$. An integrating factor then gives $Z>0$ throughout. For $p\ge1$, $G<0$ and the weighted $Z$ strictly decreases from the sign of $k-p$. Its eventual sign follows from the end formula. These two signs are precisely those of $\rho_H,\rho_0$. The scalar ranges follow by integration. At all radii the remaining operator signs can be tested by $B,C$ and the trace and determinant of $M$.`,
- t`${ode} 起初 $G<0$。当 $p<1$ 时它恰好过零一次，且交点处 $Z=G+xG'>0$。用积分因子可知 $Z$ 全程为正。当 $p\ge1$ 时 $G<0$，乘积分因子后的 $Z$ 严格递减，初值符号由 $k-p$ 给出，末端符号由展开确定。$G,Z$ 的符号分别给出 $\rho_H,\rho_0$ 的符号，积分即得标量值域。算子各块的符号可逐点由 $B,C$ 及矩阵 $M$ 的迹和行列式判定。`,[],['Ricci signs and scalar turning point','Ricci 符号与标量曲率转折点']);
+ put('odeProof',t`${ode} Thus $G$ starts negative. For $p<1$ it crosses zero once, and $Z>0$ at the crossing since $Z=G+xG'$. An integrating factor then gives $Z>0$ throughout. For $p\ge1$, $G<0$ and the weighted $Z$ strictly decreases from the sign of $k-p$. Its eventual sign follows from the end formula. These two signs are precisely those of $\rho_H,\rho_0$. The scalar ranges follow by integration.`,
+ t`${ode} 起初 $G<0$。当 $p<1$ 时它恰好过零一次，且交点处 $Z=G+xG'>0$。用积分因子可知 $Z$ 全程为正。当 $p\ge1$ 时 $G<0$，乘积分因子后的 $Z$ 严格递减，初值符号由 $k-p$ 给出，末端符号由展开确定。$G,Z$ 的符号分别给出 $\rho_H,\rho_0$ 的符号，积分即得标量值域。`,[],['Ricci signs and scalar turning point','Ricci 符号与标量曲率转折点']);
  tip(put);
  const end=t`$d=1-p\ne0$, $F=p+mpd/x-m\ell p^2d/x^2+O(x^{-3})$. $A\sim m\ell p^2d/x^3$, $B\sim mpd/(2x^2)$, $C\sim d/x$. $\rho_0\sim m\ell pd/(2x^2)$, $\rho_H\sim md/(2x)$, $R\sim m\ell d/x$.`;
  const flat=t`$p=1,\ Q=e^{a-x}(a/x)^m$. $F=1-Q$, $C=Q/x,\ B=-(x+m)C/2,\ A=(x^2+2\ell x+m\ell)C/2$. $\rho_0=(x+\ell)Q/2$, $\rho_H=-Q/2$, $R=xQ$.`;
@@ -162,4 +162,99 @@ add('calabi-canonical',(put,ref)=>{
  const end=t`$s=2\sqrt{x}+s_0+O(x^{1/2-m})$, $q=4^{m+1}a^m(s-s_0)^{-2m-2}(1+O(s^{-2m}))$.`;
  put('odeEnd',end+' Every nonzero curvature eigenvalue is a constant multiple of this function.',end+' 所有非零曲率特征值均为该函数的常数倍。',[],eq(t`$|\mathrm{Rm}|=O(s^{-2m-2})$`));
 });
+
+/* Global optimization on the real Grassmannian. Profile conventions as above. */
+add('fik-expander koiso-cao-projective cao-steady-canonical',(put,ref,slug,r)=>{
+ const exp=slug==='fik-expander',kc=slug==='koiso-cao-projective';
+ const f=r.fields,brief=AtlasBriefs[slug]??={};
+ function row(k,en,zh,v){f[k]=[en,zh,[]];brief[k]=Array.isArray(v)?v:eq(v)}
+ const init=t`$A_0=\lambda+k(\ell/a-\alpha)/2,\ C_0=1/a,\ D_0=k/(2a)$`;
+ const opRange=t`$\min\operatorname{spec}\mathcal R=-D_0,\quad\max\operatorname{spec}\mathcal R=L_+(a)$`;
+ const km=kc?t`$\left[-\frac{k}{4a},\max\{A_0,C_0\}\right]$`:t`$\left[-\frac{k}{4a},A_0\right]$`;
+ const lo=t`$K_-=\min\left\{-D_0/2,\frac{A_0 C_0-4D_0^2}{A_0+C_0+4D_0}\right\}$`;
+ const hi=t`$K_+=\max(A_0,C_0)$`,high=t`$K_+=(D_0^2-A_0 C_0)/(2D_0-A_0-C_0)$`,test=t`$D_0>\max(A_0,C_0)$`;
+ const bounds=exp?['The full sectional interval is $[K_-,K_+]$. '+lo+'. Use '+high+' if '+test+', and '+hi+' otherwise. For $p\\le1$ this simplifies to '+km+'.',
+ '截面曲率值域为 $[K_-,K_+]$。'+lo+'。若 '+test+' 则 '+high+'，否则 '+hi+'。当 $p\\le1$ 时简化为 '+km+'。']:
+ ['The full sectional interval is '+km+'.','截面曲率值域为 '+km+'。'];
+ if(exp){
+  const expRic=t`$\rho_H=(F/p-1)/2,\quad \rho_0=(Y'/p-1)/2,\quad h=(k/p-1)/2$`;
+  const expSpan=t`$\min\rho=-1/2,\quad\sup\rho=\max(0,h)$`;
+  const ex=t`$(m,k,p)=(2,4,8),\ (A_0,C_0,D_0)=(3/4,1/2,1),\quad K\in[-29/42,5/6]$`;
+  row('ricci','Atlas calculation. '+expRic+'. '+expSpan+t`. The lower endpoint occurs on the horizontal space at the zero section. The upper one is attained exactly for $p\le k$, in the normal space there. Ricci is negative definite for $p>k$, nonpositive with a normal kernel on the zero section for $p=k$, and takes both signs for $p<k$.`,
+  '本站推导。'+expRic+'。'+expSpan+t`。下端由零截面的水平空间取到。上端当且仅当 $p\le k$ 时由该处法向取到。若 $p>k$ 则 Ricci 负定，$p=k$ 时非正且仅在零截面有法向核，$p<k$ 时正负兼有。`,expSpan);
+  put('odeRicciSigns',expRic+t`. For $p\le1$, $A>0$ by the block estimate, hence $Y'$ decreases from $k$ to $p$. For $p>1$, $A(a)>0$ and the tail is negative. Every zero of $A$ has $\dot A=2\ell B<0$. Thus the unique minimum of $\rho_0$ occurs at this zero, followed by strict increase to zero. Its supremum is $\max(0,h)$.`+
+   '\n\n'+t`For $p\ge1$ the horizontal range is $[-1/2,0)$. For $p<1$ the maximum occurs at the unique zero of $B$, where $F=Y'<k$. In all cases positivity of $Y'$ follows at a hypothetical first zero from $Y''=1+\ell Y/x^2>0$.`,
+   expRic+t`。当 $p\le1$，由矩阵块估计有 $A>0$，故 $Y'$ 从 $k$ 严格递减到 $p$。当 $p>1$，$A(a)>0$ 而末端为负。每个零点均有 $\dot A=2\ell B<0$。故 $\rho_0$ 在该唯一零点达到最小值，此后严格递增至零。其上确界为 $\max(0,h)$。`+
+   '\n\n'+t`当 $p\ge1$，水平特征值的值域为 $[-1/2,0)$。当 $p<1$，其最大值在 $B$ 的唯一零点取得，此处 $F=Y'<k$。全部情形都有 $Y'>0$，否则在首个零点 $Y''=1+\ell Y/x^2>0$，矛盾。`,[],['Radial minimum and horizontal maximum','径向最小值与水平最大值']);
+  bounds[0]+=' For example, '+ex+'. The minimum is below the mixed value $-1/2$ and the maximum exceeds both coordinate holomorphic curvatures.';
+  bounds[1]+=' 例如 '+ex+'。最小值低于混合平面的 $-1/2$，最大值超过两个坐标方向的全纯截面曲率。';
+ }else if(kc){
+  const span=t`$\bigcup_x\operatorname{spec}\mathrm{Ric}^\sharp=[(1-c)/2,(1+c)/2],\quad c=k\alpha$`;
+  row('ricci','Atlas calculation. '+span+t`. The normal eigenvalue $(1-\alpha Y')/2$ sweeps this interval by strict concavity. The horizontal branch lies in $(0,1/2]$. The estimate on $\alpha$ below proves strict positivity for $k=1$ and mixed sign for every $k\ge2$.`,
+  '本站推导。'+span+t`。由严格凹性知法向特征值 $(1-\alpha Y')/2$ 取遍此区间。水平特征值在 $(0,1/2]$ 内。下方对 $\alpha$ 的估计表明 $k=1$ 时严格正定，$k\ge2$ 时正负兼有。`,span);
+ }else{
+  row('ricci',t`Atlas calculation. With $R(a)=1$, $\rho_0=Y'/(2m)$ decreases strictly from $1/2$ to zero. The horizontal eigenvalue $F/(2m)$ vanishes precisely on the zero section and is maximized at the unique zero of $B$.`,t`本站推导。取 $R(a)=1$，则 $\rho_0=Y'/(2m)$ 自 $1/2$ 严格递减至零。水平特征值 $F/(2m)$ 只在零截面为零，在 $B$ 的唯一零点取最大值。`,t`$0\le\mathrm{Ric}\le g/2$`);
+ }
+ const name=exp?['Both extrema occur on the zero section','两端都在零截面取到']:eq(km);
+ const setup=kc?t`$a=m-k,\ b=m+k$`:exp?t`$a=k-m$`:t`$k=m$`;
+ row('sectional','Atlas calculation. '+setup+', '+init+'. '+bounds[0]+' Both endpoints occur at $x=a$.','本站推导。'+setup+'，'+init+'。'+bounds[1]+' 两端均在 $x=a$ 取到。',name);
+ row('operator',opRange+'. Both endpoints occur on the zero section. No interval assertion is made for the spectrum.',opRange+'。两端均在零截面达到。这里不断言谱填满区间。',t`$-k/(2a)\leq\mathcal R\leq L_+(a)$`);
+ const ob=t`$B(a)=-k/(2a)$`;
+ row('bisectional','The normal and horizontal complex lines at $x=a$ have orthogonal bisectional curvature '+ob+'.','在 $x=a$ 处，法向与水平复直线的正交双截曲率为 '+ob+'。',ob);
+ row('pic',t`With $U$ normal and $V$ horizontal unit vectors at $x=a$, the frame $(U,JU,V,-JV)$ has isotropic curvature $4B(a)=-2k/a$. This excludes weak PIC, PIC1 and PIC2.`,t`在 $x=a$ 取单位法向量 $U$ 和单位水平向量 $V$。标架 $(U,JU,V,-JV)$ 的迷向曲率为 $4B(a)=-2k/a$，排除弱 PIC、PIC1 和 PIC2。`,t`$4B(a)=-2k/a<0$`);
+ Object.assign(r.signs,{sectional:'mixed',operator:'mixed',pic:'fails',pic1:'fails',pic2:'fails'});
+ const sys=t`$\dot Q=x\,dQ/dx,\ z=-\alpha x,\ D=-B,\ \delta=A-2B,\ \gamma=C-2B$`;
+ const ds=t`$\dot A=-(\ell+z)A+2\ell B,\quad \dot B=\delta,\quad\dot C=-\gamma$`;
+ const dep=t`$A=m C/2+(m-2+z)D,\quad\delta=m\gamma/2+zD$`;
+ const barrier=t`$|B|\le D_0,\quad A\le A_0,\quad C\le C_0$`;
+ put('odeBounds',init+'. '+bounds[0]+' '+opRange+'. Both kinds of extrema are attained at $x=a$. Connectedness of the real Grassmann bundle gives the entire sectional interval.',
+ init+'。'+bounds[1]+' '+opRange+'。两类极值均在 $x=a$ 达到。实 Grassmann 丛连通，故截面曲率取遍两端之间的值。',[],name);
+ let deriv,comparison;
+ if(kc){
+  const weights=t`$\ell/m<\alpha<\ell\log(b/a)/(2k)<m\ell/(ab)$`;
+  deriv=[t`Pair the weights at $m\pm t$. The number $\ell\log((m+t)/(m-t))/(2t)$ increases strictly from $\ell/m$ by its power series. The moment condition therefore gives `+weights+t`, with the last estimate by the geometric series. Thus $A(b)<A(a)$. At any interior critical point $\ddot A=-3zA>0$ as $A>0$ by concavity of $Y$. Also $\dot B>0$ for $B\le0$, and once $B>0$ we have $\dot\delta=-(m+1+z)\delta-2zB$, preserving $\delta>0$. Hence $B$ increases to $k/(2b)$ and $A_0\ge2B$ throughout. Finally $0<C\le1/a$.`,
+  t`将 $m\pm t$ 的权配对。由幂级数，$\ell\log((m+t)/(m-t))/(2t)$ 从 $\ell/m$ 严格递增，故由矩条件得 `+weights+t`，末个不等式用等比级数。于是 $A(b)<A(a)$。由 $Y$ 严格凹知 $A>0$，在 $A$ 的内驻点必有 $\ddot A=-3zA>0$。在 $B\le0$ 时 $\dot B>0$，而 $B>0$ 后 $\dot\delta=-(m+1+z)\delta-2zB$ 保持 $\delta>0$。故 $B$ 递增至 $k/(2b)$，全程有 $A_0\ge 2B$。又 $0<C\le1/a$。`];
+  comparison=[t`Since $\alpha<1$ and $F<1$, $2D/C=m-x(1-\alpha F)/(1-F)<m+z$ for $D>0$. Also $c=k\alpha>1$ exactly for $k\ge2$ by the lower bound on $\alpha$.`,
+  t`由 $\alpha<1$ 及 $F<1$，当 $D>0$ 时 $2D/C=m-x(1-\alpha F)/(1-F)<m+z$。另由 $\alpha$ 的下界可知 $c=k\alpha>1$ 当且仅当 $k\ge2$。`];
+ }else{
+  const mono=t`$\dot\delta=-(m+1+z)\delta+2zD$`;
+  const phase=exp?[t`For $p\ge1$ the equation for $F$ gives $F<p$ and $F'>0$ (at a stationary point $xF''=1-F/p>0$). For $p<1$ one has $F<1$ and one maximum. Indeed $F$ crosses $p$ once, after which all stationary points are strict maxima, and the tail decreases.`,
+  t`当 $p\ge1$，$F$ 方程给出 $F<p$ 且 $F'>0$，因为驻点处 $xF''=1-F/p>0$。当 $p<1$，有 $F<1$，且恰有一个最大点。事实上 $F$ 恰穿过 $p$ 一次，其后各驻点均为严格极大点，尾部递减。`]:['The unique maximum of $F$ is proved in the scalar calculation.','标量曲率计算证明 $F$ 有唯一极大点。'];
+  deriv=[phase[0]+' While $D>0$, '+mono+t` keeps $\delta>0$, so $D$ decreases and $A$ decreases whenever positive. If $B$ becomes positive, then $Y'>0$ gives $2B<F/x<1/a$. On this branch $A_0\ge1/a$, so $\dot A<0$ at $A=A_0$. In every case $C\le1/a$.`,
+   phase[1]+' 当 $D>0$，'+mono+t` 保持 $\delta>0$，所以 $D$ 递减，且 $A$ 在正值段递减。若 $B$ 变正，则由 $Y'>0$ 得 $2B<F/x<1/a$。此分支 $A_0\ge1/a$，故在 $A=A_0$ 时 $\dot A<0$。总有 $C\le1/a$。`];
+  const comp=exp?t`$2D/C=m+x(1-F/p)/(1-F)\le m+z$`:t`$2D/C=m-xF/[m(1-F)]<m+z$`;
+  comparison=[(exp?'For $p\\le1$ and ':'For ')+'$D>0$, $C>0$ and '+comp+'.',(exp?'在 $p\\le1$ 情形，':'')+'当 $D>0$，有 $C>0$ 且 '+comp+'。'];
+ }
+ put('odeBarrier','Write '+sys+'. Differentiate the profile and subtract the two Ricci formulas to obtain '+ds+' and '+dep+'.\n\n'+deriv[0]+t` Comparing the diagonal entries and absolute off-diagonal sizes with their initial values gives $L_+\le L_+(a)$ by the Rayleigh quotient. This dominates $B,C/2$ since $L_+(a)\ge\sqrt\ell D_0$ and $m C_0/2\ge C_0$.`,
+ '记 '+sys+'。微分剖面方程并将两个 Ricci 公式相减得 '+ds+' 及 '+dep+'。\n\n'+deriv[1]+t` 对称矩阵块的对角元按上界比较，非对角元取绝对值比较，Rayleigh 商给出 $L_+\le L_+(a)$。又 $L_+(a)\ge\sqrt\ell D_0$ 且 $m C_0/2\ge C_0$，故此界也控制 $B,C/2$。`,[],eq(barrier));
+
+ const ratio=t`$t=D/C,\quad A/C\ge m/2+2t^2-2t\ge (2\ell/m)t^2$`;
+ const pin=t`$w=B/C,\quad\dot w=m/2+(1-m-z)w-2w^2$`;
+ const root=t`$q>0,\quad q-\ell/q=m-2+z$`;
+ const crit=t`$\dot w/w=-1-1/q<-z/(q+\ell/q)$`;
+ const restrict=exp?['Here take $p\\le1$. ','本段限于 $p\\le1$。']:['',''];
+ put('odeSigns',restrict[0]+comparison[0]+' For $D>0$ we have '+ratio+t`. The second difference is $2(t-m/2)^2/m$, and both inequalities cannot be equalities at once. Thus $M$ is positive definite. For $B>0$ put `+pin+'. With '+root+t` the smaller eigenvalue is $mC/2-qB$. At a first contact with $w=m/(2q)$ one would have `+crit+t`, strictly below the logarithmic derivative of the barrier. This is impossible since $w$ starts at zero. For $B=0$ use the identity for $A$.`+
+  '\n\n'+t`Exactly $2\ell$ eigenvalues are negative where $B<0$. For $B>0$ all sections are positive, since the kernel consists only of anti-invariant forms, none of which is simple and nonzero. When $B=0$ mixed sections vanish.`,
+  restrict[1]+comparison[1]+'在 $D>0$ 处有 '+ratio+t`。第二步差为 $2(t-m/2)^2/m$，两步不能同时取等号，故 $M$ 正定。若 $B>0$，令 `+pin+'。取 '+root+t`，较小特征值为 $mC/2-qB$。若首次触及 $w=m/(2q)$，则 `+crit+t`，小于屏障的对数导数。因 $w$ 从零出发，这是不可能的。在 $B=0$ 处用 $A$ 的恒等式。`+
+  '\n\n'+t`因此 $B<0$ 时恰有 $2\ell$ 个负特征值。$B>0$ 时核仅由反不变形式组成，其中没有非零简单二形式，故实截面曲率全正。$B=0$ 时混合截面曲率为零。`,[],exp?['Operator signs for $p\\le1$','$p\\le1$ 的算子符号']:['Operator signs on both sides of $B=0$','$B=0$ 两侧的算子符号']);
+ const quad=t`$J(u)=A_0u^2+2D_0u(1-u)+C_0(1-u)^2$`;
+ const hpoly=t`$H(u)=Au^2-4Du(1-u)+C(1-u)^2$`;
+ put('odeAttain',t`Orient so $u\ge0$. For radial and horizontal unit vectors $U,V$, the pair $\sqrt{u}\,U+\sqrt{1-u}\,V,\ \sqrt{u}\,JU\pm\sqrt{1-u}\,JV$ realizes $h=1-u,\ v=\pm h$. If $B<0$, $1-u^2-h^2\ge2uh$ gives $K\le A_0u^2+2D_0uh+C_0h^2$. Maximize `+quad+t` on $[0,1]$. The maximum is realized at $a$ by $v=-h=u-1$. To minimize when $C\ge0$ take $h=|v|$, then $v=h$. For $C<0$ take $v=h$ directly. The result is $-D/2$ plus a homogeneous quadratic in $u,h$, so the minimum is the lesser of $-D/2$ and the minimum of `+hpoly+t`. At $a$ these alternatives correspond to a mixed plane and a complex line with radial weight $u=(C_0+2D_0)/(A_0+C_0+4D_0)$.`+
+  '\n\n'+restrict[0]+t`For $B<0$, $AC>B^2$ yields $H\ge-D/2$ by the determinant $(A+D/2)(C+D/2)-9D^2/4>0$. It also gives $\max J=\max(A_0,C_0)$. Where $B\ge0$, the operator is nonnegative. Using $2B\le A_0$ gives $K\le\max(A_0,C_0)(1+3(u+h)^2)/4$.`,
+  t`定向使 $u\ge0$。取径向与水平单位向量 $U,V$，则正交单位向量对 $\sqrt{u}\,U+\sqrt{1-u}\,V,\ \sqrt{u}\,JU\pm\sqrt{1-u}\,JV$ 实现 $h=1-u,\ v=\pm h$。当 $B<0$，由 $1-u^2-h^2\ge2uh$ 得 $K\le A_0u^2+2D_0uh+C_0h^2$。在 $[0,1]$ 上最大化 `+quad+t`，于 $a$ 取 $v=-h=u-1$ 即实现上界。求最小值时，若 $C\ge0$ 先取 $h=|v|$ 再取 $v=h$，若 $C<0$ 直接取 $v=h$。结果是 $-D/2$ 加上 $u,h$ 的齐次二次式，故最小值为 $-D/2$ 与 `+hpoly+t` 最小值两者中较小者。在 $a$ 处分别对应混合平面和径向权 $u=(C_0+2D_0)/(A_0+C_0+4D_0)$ 的复直线。`+
+  '\n\n'+restrict[1]+t`当 $B<0$，$AC>B^2$ 给出行列式 $(A+D/2)(C+D/2)-9D^2/4>0$，故 $H\ge-D/2$，也有 $\max J=\max(A_0,C_0)$。若 $B\ge0$，算子非负，且由 $2B\le A_0$ 得 $K\le\max(A_0,C_0)(1+3(u+h)^2)/4$。`,[],['Mixed planes and tilted complex lines','混合平面与倾斜复直线']);
+ if(!exp)return;
+ const derivH=t`$\dot H=\delta u[3-(m+2)u]-zAu^2\ge\delta u[3-(m+2+z)u]>0$`;
+ const limit=t`$u^{-1}=1+m/2+zD/\gamma\ge1+m/2+z/3$`;
+ put('odeExtrema',t`For $p>1$ we have $D,\delta>0$. Write $H=-2D+\delta u^2+\gamma(1-u)^2$. If $\gamma\le0$ its minimum is $C$ and $\dot C\ge0$. If $\gamma>0$ the minimizing $u=\gamma/(\delta+\gamma)$ satisfies `+limit+t` because $2D=mC+1-F/p>mC$ implies $\gamma\le3D$. Differentiate the minimum using $\dot\gamma=-\gamma-2\delta$ and the equation for $\delta$ to get `+derivH+t`. Thus the minimum cannot fall below its initial value. The other candidate $-D/2$ also increases. This proves the sharp lower bound for every wide cone.`,
+  t`当 $p>1$，有 $D,\delta>0$。写成 $H=-2D+\delta u^2+\gamma(1-u)^2$。若 $\gamma\le0$，则最小值为 $C$，且 $\dot C\ge0$。若 $\gamma>0$，最小点 $u=\gamma/(\delta+\gamma)$ 满足 `+limit+t`，因为 $2D=mC+1-F/p>mC$ 推出 $\gamma\le3D$。利用 $\dot\gamma=-\gamma-2\delta$ 和 $\delta$ 的方程对最小值求导得 `+derivH+t`。故最小值不低于初值，另一候选 $-D/2$ 也递增。这就给出每个宽锥的精确下界。`,[],['Why the minimum stays on the zero section for $p>1$','为何 $p>1$ 时最小值仍在零截面']);
+ const eig=t`$0<e=\ell/q<1,\quad L_-=mC/2-eD,\quad L_+=mC/2+qD$`;
+ const dd=t`$\dot t/t=1/e-1>z/(q+e)$`;
+ const qq=t`$\dot t/t=-1-1/q<-z/(q+e)$`;
+ put('odeThreshold',t`Suppose $p>1$. With `+root+' we have '+eig+t`. Hence $L_-\ge mC/2-D=\rho_H\ge-1/2>-D_0$ and $C/2\ge L_-/m$ when $C<0$. The eigenvalue $B$ attains $-D_0$. The function $C$ changes from positive to negative exactly once since $F$ increases to $p$.`+
+ '\n\n'+t`On $C>0$, $L_-$ crosses once from positive to negative if $ke(a)<m$, and is negative in the interior otherwise. At equality it vanishes at $a$. Indeed $t=D/C$ tends to infinity, and at $t=m/(2e)$ one has `+dd+t`, above the logarithmic derivative of the threshold (use $z=(1-e)(q+1)$). On $C<0$, $L_+$ crosses once from positive to negative. At $t=D/(-C)=m/(2q)$ one has `+qq+t`. The final sign follows from $\det M\sim m^2\ell p^2(1-p)^2/(4x^4)$ and negative trace. Thus all real sections are strictly negative sufficiently far out.`,
+ t`设 $p>1$。取 `+root+'，则 '+eig+t`。故 $L_-\ge mC/2-D=\rho_H\ge-1/2>-D_0$，且 $C<0$ 时 $C/2\ge L_-/m$。特征值 $B$ 达到 $-D_0$。由于 $F$ 递增至 $p$，$C$ 恰从正变负一次。`+
+ '\n\n'+t`在 $C>0$ 段，若 $ke(a)<m$ 则 $L_-$ 恰由正变负一次，否则内部为负，等号时在 $a$ 为零。事实上 $t=D/C$ 趋向无穷，且在 $t=m/(2e)$ 处有 `+dd+t`，大于阈值的对数导数，这里用 $z=(1-e)(q+1)$。在 $C<0$ 段，$L_+$ 恰由正变负一次。在 $t=D/(-C)=m/(2q)$ 处有 `+qq+t`。末端由 $\det M\sim m^2\ell p^2(1-p)^2/(4x^4)$ 及迹为负定号，故充分远处实截面曲率全负。`,[],['Wide cones and the two eigenvalue crossings','宽锥的两个特征值与过零条件']);
+});
+
 })();
