@@ -418,24 +418,17 @@
       sources:[CHTX]
     },true);
   }
-  blow('chtx-plane-point',['Blowup of ℙ² × ℂ at one point','射影平面与复直线乘积的一点爆破'],
+  blow('chtx-plane-point',['Blowup of ℙ² × ℂ at a point or along a line','射影平面与复直线乘积沿点或直线的爆破'],
     r`\operatorname{Bl}_{(p,0)}(\mathbb P^2\times\mathbb C)`,'6','6',[
-      r`A threefold application of the toric theorem. The central fibre consists of $\mathrm{Bl}_p\mathbb P^2$ and a new $\mathbb P^2$ meeting along a line. Other fibres are copies of $\mathbb P^2$.`,
-      r`这是环面存在定理的复三维应用。中心纤维由 $\mathrm{Bl}_p\mathbb P^2$ 和新出现的 $\mathbb P^2$ 沿直线相交而成。其余纤维均为 $\mathbb P^2$。`],
+      r`Two presentations give the same threefold. Write $[u:v]\mapsto [u:tv]$ with $u\in\mathbb C^2$ and $v\in\mathbb C$. The graph closure blows up the ideal $(u_1,u_2,t)$ in the chart $v=1$. The inverse $[U:V]\mapsto[tU:V]$ blows up $(V,t)$ along a line. The central fibre consists of $\mathrm{Bl}_p\mathbb P^2$ and a new $\mathbb P^2$ meeting along a line. Other fibres are copies of $\mathbb P^2$.`,
+      r`两种爆破给出同一个三维复流形。取 $[u:v]\mapsto [u:tv]$，其中 $u\in\mathbb C^2$，$v\in\mathbb C$。其图闭包在 $v=1$ 图中沿理想 $(u_1,u_2,t)$ 爆破一点。逆向映射 $[U:V]\mapsto[tU:V]$ 沿理想 $(V,t)$ 爆破一条直线，得到同一图闭包。中心纤维由 $\mathrm{Bl}_p\mathbb P^2$ 和新出现的 $\mathbb P^2$ 沿直线相交而成。其余纤维均为 $\mathbb P^2$。`],
     r`-K_X=3H-2E,\qquad \int_P y\,e^{-\langle\xi,y\rangle}\,dy=0`,[
       r`Here $H$ is the pullback hyperplane class and $E$ is exceptional. The anticanonical degrees on a transformed line through $p$ and on an exceptional line are $1,2$, proving relative ampleness. Their areas are $4\pi,8\pi$.`,
       r`$H$ 是超平面类的拉回，$E$ 是例外除子。反典范类在过 $p$ 的直线的严格变换及例外直线上次数为 $1,2$，从而相对丰沛。两条曲线的面积为 $4\pi,8\pi$。`]);
-  blow('chtx-plane-line',['Blowup of ℙ² × ℂ along a line','射影平面与复直线乘积沿直线的爆破'],
-    r`\operatorname{Bl}_{\mathbb P^1\times\{0\}}(\mathbb P^2\times\mathbb C)`,'6','6',[
-      r`Here the centre is a line in the central fibre. The two components after blowup are $\mathbb P^2$ and $\mathbb F_1$. The exceptional ruled surface is the projectivization of $\mathcal O(1)\oplus\mathcal O$.`,
-      r`爆破中心为中心纤维内的一条直线。爆破后的两个分支为 $\mathbb P^2$ 与 $\mathbb F_1$。例外直纹面是 $\mathcal O(1)\oplus\mathcal O$ 的射影化。`],
-    r`-K_X=3H-E,\qquad \int_P y\,e^{-\langle\xi,y\rangle}\,dy=0`,[
-      r`The restriction of $3H-E$ to the transformed plane is $2H$. On the exceptional divisor $H-E$ is nef and relatively ample over the line. Thus $3H-E$ is ample on both components, as required by the toric theorem.`,
-      r`$3H-E$ 限制到严格变换的平面上为 $2H$。在例外除子上，$H-E$ 数值有效，且相对于底直线丰沛。故 $3H-E$ 在两个分支上均丰沛，符合环面定理的要求。`]);
   blow('chtx-linear-centres',['Linear centres in a projective-space fibration','射影空间纤维化沿线性子空间的爆破'],
     r`\operatorname{Bl}_{\mathbb P^a\times\{0\}}(\mathbb P^d\times\mathbb C^q)`,'2(d + q), d + q ≥ 4','8+even',[
-      r`Choose a coordinate plane $0\le a<d$, $1\le q\le a+1$. The affine base is $Y=\mathbb C^q$. This generalizes the BCCD surface and the two threefolds listed separately. For example $(d,a,q)=(2,1,2)$ gives quartic volume growth in real dimension eight.`,
-      r`取坐标子空间 $0\le a<d$，要求 $1\le q\le a+1$，仿射底为 $Y=\mathbb C^q$。这是 BCCD 曲面和另列两个三维例子的高维推广。例如 $(d,a,q)=(2,1,2)$ 给出实八维、体积四次增长的例子。`],
+      r`Choose a coordinate plane $0\le a<d$, $1\le q\le a+1$. The affine base is $Y=\mathbb C^q$. This generalizes the BCCD surface and the threefold with point and line presentations. For example $(d,a,q)=(2,1,2)$ gives quartic volume growth in real dimension eight.`,
+      r`取坐标子空间 $0\le a<d$，要求 $1\le q\le a+1$，仿射底为 $Y=\mathbb C^q$。这是 BCCD 曲面和上述同一三维例子的两种表示的高维推广。例如 $(d,a,q)=(2,1,2)$ 给出实八维、体积四次增长的例子。`],
     r`-K_X=(d+1)H-(d-a+q-1)E,\qquad \int_P y\,e^{-\langle\xi,y\rangle}\,dy=0`,[
       r`The exceptional normal data are $\mathcal O(1)^{\oplus(d-a)}\oplus\mathcal O^{\oplus q}$. On both central components $H-E$ is nef and positive on contracted lines. In $-K_X$ the residual coefficient of $H$ is $a+2-q>0$. This proves relative ampleness.`,
       r`中心的法丛为 $\mathcal O(1)^{\oplus(d-a)}\oplus\mathcal O^{\oplus q}$。在两个中心分支上，$H-E$ 数值有效且在爆破收缩的直线上为正。反典范类中余下的 $H$ 系数为 $a+2-q>0$，故反典范类相对丰沛。`]);

@@ -9,10 +9,13 @@ const tr=(a,b)=>zh?b:a, t=pair=>pair[+zh];
 const types=['all','shrinking','steady','expanding'];
 const labels=()=>[tr('All','全部'),tr('Shrinking','收缩型'),tr('Steady','稳态'),tr('Expanding','膨胀型')];
 const title='Atlas of Ricci Solitons';
+// Both projections of this graph give the same threefold.
+const canonicalSlug=s=>s==='chtx-plane-line'?'chtx-plane-point':s;
+const selection=s=>[...new Set(s.split(',').map(canonicalSlug).filter(get))].slice(0,3);
 const get=slug=>data.find(d=>d.slug===slug);
 const math=(s,b=false)=>katex.renderToString(s,{displayMode:b,throwOnError:true});
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);
+let chosen=selection(pref('compare')||'');
 const empty=()=>({...Object.fromEntries(signKeys.map(k=>[k,''])),group:'',gradient:'',topic:'',list:false,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
 const {curvKeys,decayKeys,flowKeys,signKeys,scales,signValue,signNames,extraTerms}=window.Curvature;
 
@@ -667,10 +670,13 @@ function toggle(slug){
  changed();
 }
 function route(keep=false){
+ const oldPath=location.hash.split('?')[0];
+ const newPath=oldPath.replace(/(^#|[\/,])chtx-plane-line(?=$|[\/,])/g,'$1chtx-plane-point');
+ if(newPath!==oldPath)history.replaceState(null,'',newPath+location.hash.slice(oldPath.length));
  const [slug,target,topic]=location.hash.slice(1).split('?')[0].split('/'), d=get(slug);
  if(slug==='compare'&&!keep){
   compareTopic=topic||'all';
-  if(target){chosen=[...new Set(target.split(',').filter(get))].slice(0,3);pref('compare',chosen.join(','));}
+  if(target){chosen=selection(target);pref('compare',chosen.join(','));}
  }
  const page=['compare','notes','fano','admin'].includes(slug)?slug:d?'entry':'atlas';
  if(lastPage==='atlas'&&!keep){lastScroll=window.scrollY;returnedFrom=directoryURL}
@@ -997,7 +1003,7 @@ const editor=window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs
  history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>route());
 function start(){
- if(location.protocol==='file:'){editor.apply(window.ATLAS_SNAPSHOT);chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);route();return}
+ if(location.protocol==='file:'){editor.apply(window.ATLAS_SNAPSHOT);chosen=selection(pref('compare')||'');route();return}
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
  const task=fetch(new URL('changes.json',location.href),{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const target=location.hash.slice(1).split('/')[0];
@@ -1006,7 +1012,7 @@ function start(){
  task.then(log=>{
   clearTimeout(timer);
   const count=editor.apply(log);
-  if(count)chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);
+  if(count)chosen=selection(pref('compare')||'');
   if(!first)route();
   else if(count&&lastPage==='atlas'){
     const focus=document.activeElement===$('#find'),at=focus?$('#find').selectionStart:0;

@@ -4,7 +4,7 @@
 
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 88 shrinker, 64 steady and 87 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
+The three indexes cover [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady) and [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) Ricci solitons. The 30 December 2026 update comprises 90 shrinker, 67 steady and 90 expanding entries. It includes families, construction rules, special cases and one separately marked candidate. Families can overlap. Positive Einstein metrics form a general branch with selected examples. Entries specify a gradient or general vector field presentation. The count of entries is not a count of isometry classes.
 
 Search by name, geometry or author. Select up to three entries to compare. Numbered references belong to the individual entry or column. A missing value means no result is supplied here. It does not imply a vanishing invariant or an open problem.
 
@@ -87,6 +87,8 @@ Use the ODE subsection under Curvature in the editor to enter the same fields. T
 - `python check-warped.py` checks the coupled curvature equations, the radial sign argument, divergence identities and critical cone expansion.
 - `python check-bundles.py`, `python check-hopf.py` and `python check-chi.py` test bundle and homogeneous orbit formulas.
 - `python check-global.py` checks the steady bundle comparisons, four-dimensional curvature blocks, the two-radius Ricci bound and the expanding scalar identities. See the [degree-one bolt](https://wqlie.github.io/ricci-soliton-atlas/#steady-bolt-one/odeExtrema) and the [scalar bounds on conical ends](https://wqlie.github.io/ricci-soliton-atlas/#notes/radial).
+- `python check-zhang.py` and `python check-filiform.py` test the steady sector models, the twisted cigar quotient and the three nilpotent series.
+- `python check-toric-fibres.py` computes numerical toric moments, fixed-component scalar values and densities. `python check-segre.py` checks rational enclosures for the Segre example.
 - `python check-degree.py` checks the high-degree comparison and triaxial bolt identities. `python check-sharp.py` checks the scalar and Ricci comparison formulas for expanders. `python check-next.py` tests the new homogeneous examples by the Koszul formula.
 - `python check-nuts.py` checks the Einstein equation, curvature eigenvalues and regularity parameters of the NUT and bolt metrics.
 - `python check-rank.py` checks weighted moment signs for the five representative horospherical models and approximates the scalar extrema.

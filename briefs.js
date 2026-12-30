@@ -84,7 +84,7 @@ const one='fik-p2-1 fik-p2-2 fik-higher ke-quadric-lines li-p2-rank-two ccd-cubi
 const two='dw-conifold dw-flag-threefold chtx-double-blowup-three chtx-double-blowup';
 const base='ke-root-lines li-equal-sums yang-flag-line cifarelli-unequal';
 const products='dw-product-line dw-product-vectors';
-const conditional='chtx-plane-point chtx-plane-line chtx-linear-centres wz-quadric';
+const conditional='chtx-plane-point chtx-linear-centres wz-quadric';
 const ac=[one,two,base,products].join(' ');
 set(ac,{spectrum:discrete,nullity:finite});
 set([ac,conditional,'chtx-toric'].join(' '),{rigidity:['Unique Kähler shrinker at fixed scale up to biholomorphism','固定尺度后 Kähler 收缩子模双全纯唯一']});

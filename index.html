@@ -2650,24 +2650,17 @@ add({...rule,slug:'finite-quotients',name:['Free finite quotients','自由有限
       sources:[CHTX]
     },true);
   }
-  blow('chtx-plane-point',['Blowup of ℙ² × ℂ at one point','射影平面与复直线乘积的一点爆破'],
+  blow('chtx-plane-point',['Blowup of ℙ² × ℂ at a point or along a line','射影平面与复直线乘积沿点或直线的爆破'],
     r`\operatorname{Bl}_{(p,0)}(\mathbb P^2\times\mathbb C)`,'6','6',[
-      r`A threefold application of the toric theorem. The central fibre consists of $\mathrm{Bl}_p\mathbb P^2$ and a new $\mathbb P^2$ meeting along a line. Other fibres are copies of $\mathbb P^2$.`,
-      r`这是环面存在定理的复三维应用。中心纤维由 $\mathrm{Bl}_p\mathbb P^2$ 和新出现的 $\mathbb P^2$ 沿直线相交而成。其余纤维均为 $\mathbb P^2$。`],
+      r`Two presentations give the same threefold. Write $[u:v]\mapsto [u:tv]$ with $u\in\mathbb C^2$ and $v\in\mathbb C$. The graph closure blows up the ideal $(u_1,u_2,t)$ in the chart $v=1$. The inverse $[U:V]\mapsto[tU:V]$ blows up $(V,t)$ along a line. The central fibre consists of $\mathrm{Bl}_p\mathbb P^2$ and a new $\mathbb P^2$ meeting along a line. Other fibres are copies of $\mathbb P^2$.`,
+      r`两种爆破给出同一个三维复流形。取 $[u:v]\mapsto [u:tv]$，其中 $u\in\mathbb C^2$，$v\in\mathbb C$。其图闭包在 $v=1$ 图中沿理想 $(u_1,u_2,t)$ 爆破一点。逆向映射 $[U:V]\mapsto[tU:V]$ 沿理想 $(V,t)$ 爆破一条直线，得到同一图闭包。中心纤维由 $\mathrm{Bl}_p\mathbb P^2$ 和新出现的 $\mathbb P^2$ 沿直线相交而成。其余纤维均为 $\mathbb P^2$。`],
     r`-K_X=3H-2E,\qquad \int_P y\,e^{-\langle\xi,y\rangle}\,dy=0`,[
       r`Here $H$ is the pullback hyperplane class and $E$ is exceptional. The anticanonical degrees on a transformed line through $p$ and on an exceptional line are $1,2$, proving relative ampleness. Their areas are $4\pi,8\pi$.`,
       r`$H$ 是超平面类的拉回，$E$ 是例外除子。反典范类在过 $p$ 的直线的严格变换及例外直线上次数为 $1,2$，从而相对丰沛。两条曲线的面积为 $4\pi,8\pi$。`]);
-  blow('chtx-plane-line',['Blowup of ℙ² × ℂ along a line','射影平面与复直线乘积沿直线的爆破'],
-    r`\operatorname{Bl}_{\mathbb P^1\times\{0\}}(\mathbb P^2\times\mathbb C)`,'6','6',[
-      r`Here the centre is a line in the central fibre. The two components after blowup are $\mathbb P^2$ and $\mathbb F_1$. The exceptional ruled surface is the projectivization of $\mathcal O(1)\oplus\mathcal O$.`,
-      r`爆破中心为中心纤维内的一条直线。爆破后的两个分支为 $\mathbb P^2$ 与 $\mathbb F_1$。例外直纹面是 $\mathcal O(1)\oplus\mathcal O$ 的射影化。`],
-    r`-K_X=3H-E,\qquad \int_P y\,e^{-\langle\xi,y\rangle}\,dy=0`,[
-      r`The restriction of $3H-E$ to the transformed plane is $2H$. On the exceptional divisor $H-E$ is nef and relatively ample over the line. Thus $3H-E$ is ample on both components, as required by the toric theorem.`,
-      r`$3H-E$ 限制到严格变换的平面上为 $2H$。在例外除子上，$H-E$ 数值有效，且相对于底直线丰沛。故 $3H-E$ 在两个分支上均丰沛，符合环面定理的要求。`]);
   blow('chtx-linear-centres',['Linear centres in a projective-space fibration','射影空间纤维化沿线性子空间的爆破'],
     r`\operatorname{Bl}_{\mathbb P^a\times\{0\}}(\mathbb P^d\times\mathbb C^q)`,'2(d + q), d + q ≥ 4','8+even',[
-      r`Choose a coordinate plane $0\le a<d$, $1\le q\le a+1$. The affine base is $Y=\mathbb C^q$. This generalizes the BCCD surface and the two threefolds listed separately. For example $(d,a,q)=(2,1,2)$ gives quartic volume growth in real dimension eight.`,
-      r`取坐标子空间 $0\le a<d$，要求 $1\le q\le a+1$，仿射底为 $Y=\mathbb C^q$。这是 BCCD 曲面和另列两个三维例子的高维推广。例如 $(d,a,q)=(2,1,2)$ 给出实八维、体积四次增长的例子。`],
+      r`Choose a coordinate plane $0\le a<d$, $1\le q\le a+1$. The affine base is $Y=\mathbb C^q$. This generalizes the BCCD surface and the threefold with point and line presentations. For example $(d,a,q)=(2,1,2)$ gives quartic volume growth in real dimension eight.`,
+      r`取坐标子空间 $0\le a<d$，要求 $1\le q\le a+1$，仿射底为 $Y=\mathbb C^q$。这是 BCCD 曲面和上述同一三维例子的两种表示的高维推广。例如 $(d,a,q)=(2,1,2)$ 给出实八维、体积四次增长的例子。`],
     r`-K_X=(d+1)H-(d-a+q-1)E,\qquad \int_P y\,e^{-\langle\xi,y\rangle}\,dy=0`,[
       r`The exceptional normal data are $\mathcal O(1)^{\oplus(d-a)}\oplus\mathcal O^{\oplus q}$. On both central components $H-E$ is nef and positive on contracted lines. In $-K_X$ the residual coefficient of $H$ is $a+2-q>0$. This proves relative ampleness.`,
       r`中心的法丛为 $\mathcal O(1)^{\oplus(d-a)}\oplus\mathcal O^{\oplus q}$。在两个中心分支上，$H-E$ 数值有效且在爆破收缩的直线上为正。反典范类中余下的 $H$ 系数为 $a+2-q>0$，故反典范类相对丰沛。`]);
@@ -4380,6 +4373,328 @@ add({id:'EXN04',slug:'lauret-oscari-pencil',name:['Lauret–Oscari · nonsingula
  operator:[t`Atlas characteristic polynomial for $\mathcal R/b^2$. ${cp} Mixed forms give eight pairs $0,1/2$. Forms between the quaternionic summands give $0,\pm h/2$ with multiplicities $8,4,4$. Each summand contributes three anti-self-dual values $-1/2$. The two $IJ$ forms and the central area form give $1/2$ and the factor $s^2-s/2-h^2$. On the pair of unit $I$ forms the diagonal is $-1\pm3t/2$ with coupling of magnitude $h$, and likewise for $J$.`,
  t`本站计算。$\mathcal R/b^2$ 的特征多项式为 ${cp} 混合形式给出八对 $0,1/2$。两个四元数分量之间给出 $0,\pm h/2$，重数为 $8,4,4$。每个分量贡献三个反自对偶值 $-1/2$。两个 $IJ$ 形式和中心面积元给出 $1/2$ 及因子 $s^2-s/2-h^2$。两个单位 $I$ 形式上对角为 $-1\pm3t/2$，耦合绝对值为 $h$，$J$ 同理。`,[]]
 },[lo,stable,jpw]);
+})();
+;
+
+/* census-segre.js */
+/* A toric specialization with a positive-dimensional exceptional stratum away from the vertex. */
+(()=>{
+'use strict';
+const t=String.raw;
+const id='TSG01', space=t`\operatorname{Tot}_{\mathbb P^p\times\mathbb P^q}\!\left(\mathcal O(-1,0)\oplus\mathcal O(-1,-1)\right)`;
+const sources=[
+ {label:'Collins, Huang, Tong & Xu · Shrinking Kähler–Ricci solitons on toric Fano fibrations · Theorem 1.2, Lemma 2.7, equation (1.3)',url:'https://arxiv.org/pdf/2609.24884#page=3'},
+ {label:'Yu Li & Junsheng Zhang · Scalar curvature bounds and tangent cones for Kähler–Ricci shrinkers · Theorems 1.1–1.2',url:'https://arxiv.org/pdf/2610.05643#page=2'}
+];
+ATLAS_DATA.push({
+ id,slug:'segre-incidence-shrinker',type:'shrinking',group:'open',compact:false,kahler:true,gradient:true,
+ authors:'Collins–Huang–Tong–Xu (existence theorem)',status:'preprint',recordedBy:'Wen-Qi Li',year:'2026',
+ name:['Segre cone · a two-stage incidence resolution','Segre 锥的两步关联消解'],
+ dim:'2(p+q+2), p≥2, q≥1',fits:'10+even',spaceTex:space,space,refs:[],symmetry:'Toric',
+ keywords:'Segre cone determinantal rank one CHTX toric Fano fibration projective products 分裂向量丛 秩一矩阵锥 环面',
+ summary:[t`Let $B=\mathbb P^p\times\mathbb P^q$ and $m=p+q+2$. The two line summands have different degrees on the second factor. The map to the affine cone of rank at most one matrices contracts entire copies of $\mathbb P^q$ even over some smooth points. This entry applies the toric existence theorem to this bundle.`,
+ t`令 $B=\mathbb P^p\times\mathbb P^q$，$m=p+q+2$。两个线丛在第二因子上的次数不同。到秩至多为一的仿射矩阵锥的映射在部分光滑点上也收缩整条 $\mathbb P^q$。此条目由本站将环面存在定理应用于该丛得到。`],
+ metric:[t`Let $x,y\ge0$ be the two fibre moment coordinates shifted to vanish on their respective zero divisors. Use anticanonical coordinates before doubling the metric to soliton constant $1/2$. The following weighted moments determine the two speeds $a,b>0$.`,
+ t`用反典范矩坐标，沿两个纤维方向平移至各自的零因子上取零，记作 $x,y\ge0$。随后将度量加倍使孤立子常数为 $1/2$。下列加权矩确定两个正速度 $a,b$。`],
+ formula:t`\begin{gathered}P(x,y)=\frac{(p-1+x+y)^p(q+y)^q}{p!\,q!}\\ \int_{\mathbb R_+^2}(x-1,y-1)P(x,y)e^{-ax-by}\,dx\,dy=0\end{gathered}`,
+ related:['chtx-toric','chtx-split-vectors','dw-product-vectors']
+});
+const trace=t`$R_B=m-a-b$`;
+const eigen=t`$\tfrac12\ [2p+2q],\quad \tfrac{1-a}{2}\ [2],\quad \tfrac{1-b}{2}\ [2]$.`;
+const rates=t`$a=1+p\,\mathbb E[x/(p-1+x+y)]$, $b=1+p\,\mathbb E[y/(p-1+x+y)]+q\,\mathbb E[y/(q+y)]$.`;
+const num=t`$(p,q)=(2,1):\quad (a,b)\simeq (1.60833160,2.04653910),\quad R_B\simeq 1.34512930$.`;
+const weights=t`$f=R_B+ax+by=R+|\nabla f|^2$`;
+const vol=t`$P_\infty=(x+y)^p y^q/(p!\,q!)$, $I(Q)=\int_{\mathbb R_+^2}Qe^{-ax-by}\,dx\,dy$.`;
+ATLAS_FACTS.push({id,ric:'mixed',end:'other',mode:'unlisted',sources,
+ signs:{sectional:'mixed',operator:'mixed',scalar:'positive',precision:'bounds',pic:'fails',pic1:'fails',pic2:'fails'},
+ fields:{
+ use:[t`Atlas construction. Over $([u],[v])$ take $z\in\mathbb Cu$ and $W\in\mathbb C(u\otimes v)$. Forget the two lines to obtain $Y=\{[z\mid W]\in\mathbb C^{(p+1)\times(q+2)}:\operatorname{rank}[z\mid W]\le1\}$. The incidence conditions are closed in $B\times Y$, giving a projective toric map. If $W\ne0$ both lines are determined. At $W=0$ the fibre is $\mathbb P^q$ if $z\ne0$ and $B$ otherwise. The Segre cone is normal since its coordinate ring is the invariant ring for opposite scalar weights on the two vector factors. Hence the birational map has $\pi_*\mathcal O_X=\mathcal O_Y$. The relative anticanonical class $(p-1)H_1+qH_2$ comes from an ample class on $B$, so the toric theorem applies.`,
+ t`本站构造。在 $([u],[v])$ 上取 $z\in\mathbb Cu$、$W\in\mathbb C(u\otimes v)$。忘掉两条直线得到 $Y=\{[z\mid W]\in\mathbb C^{(p+1)\times(q+2)}:\operatorname{rank}[z\mid W]\le1\}$。关联条件在 $B\times Y$ 中闭，因而得到环面等变射影映射。$W\ne0$ 时两条直线唯一确定。$W=0$ 时若 $z\ne0$，纤维为 $\mathbb P^q$，否则为 $B$。Segre 锥的坐标环是两个向量因子取相反标量权重的不变环，故正规。于是该双有理映射满足 $\pi_*\mathcal O_X=\mathcal O_Y$。反典范类 $(p-1)H_1+qH_2$ 来自 $B$ 的充足类，故相对充足，可用环面存在定理。`,[1]],
+ ricci:[t`Atlas calculation. The Ricci spectrum on $B$, with real multiplicities in brackets, is `+eigen+t` The two normal rotations have weights $a,b$ at soliton constant one. After doubling the metric their Hessian eigenvalues are $a/2,b/2$. The potential is constant and critical on $B$. For expectation under the displayed normalized weight, integration by parts against $x$ and $y$ gives `+rates+t` Thus $a,b>1$ and $a+b<m$. In fact $b>a$, since for $b\le a$ swapping $x,y$ would give $\mathbb E[y]>\mathbb E[x]$ by the strictly increasing factor $(q+y)^q$.`,
+ t`本站推导。零截面 $B$ 上的 Ricci 谱及其实重数为 `+eigen+t` 孤立子常数为一时法向旋转权重为 $a,b$，度量加倍后势函数的法向 Hessian 特征值为 $a/2,b/2$。零截面是势函数的临界子流形。以所示权重归一后取期望，分别对 $x,y$ 分部积分得 `+rates+t` 故 $a,b>1$ 且 $a+b<m$。实际上 $b>a$，否则交换 $x,y$，由 $(q+y)^q$ 严格递增将有 $\mathbb E[y]>\mathbb E[x]$。`,[]],
+ scalar:[t`Atlas calculation. On the zero section `+trace+t`. The identity $\nabla R=2\operatorname{Ric}^\sharp\nabla f$ gives the two normal Hessian eigenvalues $a(1-a)/2$ and $b(1-b)/2$ for $R$, so this is a strict transverse local maximum. `+num,
+ t`本站推导。零截面上 `+trace+t`。由 $\nabla R=2\operatorname{Ric}^\sharp\nabla f$，$R$ 的两个法向 Hessian 特征值为 $a(1-a)/2$ 和 $b(1-b)/2$，故横向严格局部极大。`+num,[]],
+ range:[t`$(0,R_B]\subset R(X)\subset(0,C_m]$. The dimensional upper bound is due to Li and Zhang. Nonnegativity and the strong minimum principle give strict positivity. The sublevel average below tends to zero.`,
+ t`$(0,R_B]\subset R(X)\subset(0,C_m]$。维数上界来自 Li 与 Zhang。由非负性和强极小值原理知严格正，下述子水平集平均值趋于零。`,[2]],
+ sectional:[t`Atlas calculation. For $h=p-1$ or $q$, a coordinate projective line of the corresponding factor in $B$ has area $4\pi h$. It is totally geodesic as a fixed component of a subtorus. Its mean Gauss curvature is $1/h$. The normal bundle calculation below also gives a plane with $K\le-1/(4h)$. Both signs occur at every point of $B$ by the Ricci spectrum.`,
+ t`本站推导。取 $h=p-1$ 或 $q$，零截面对应因子上的坐标射影直线面积为 $4\pi h$。作为子环面不动集的分支，它是全测地的，平均 Gauss 曲率为 $1/h$。下述法丛计算还给出某平面满足 $K\le-1/(4h)$。由 Ricci 谱知 $B$ 每点均有正负两种截面曲率。`,[]],
+ bisectional:[t`Atlas calculation. Along either coordinate line take unit vectors $U$ tangent to the line and $N$ in the second normal summand. Since $B$ is totally geodesic and the fibre rotations preserve the normal connection, the bisectional curvature $D=K(U,N)+K(U,JN)$ integrates to $2\pi\deg\mathcal O(-1,-1)|_{\mathbb P^1}=-2\pi$. Thus $D\le-1/(2h)$ somewhere.`,
+ t`本站推导。在上述两类直线上取单位切向量 $U$ 和第二法向直和项中的单位向量 $N$。因 $B$ 全测地且纤维旋转保持法联络，双截曲率 $D=K(U,N)+K(U,JN)$ 的积分为 $2\pi\deg\mathcal O(-1,-1)|_{\mathbb P^1}=-2\pi$。故某处 $D\le-1/(2h)$。`,[]],
+ pic:[t`The frame $(U,JU,N,-JN)$ has isotropic curvature $4D$, negative somewhere on each such line. Even weak PIC fails.`,t`标架 $(U,JU,N,-JN)$ 的迷向曲率为 $4D$，在每条上述直线的某处为负，故弱 PIC 也不成立。`,[]],
+ operator:[t`On $B$ the operator has both signs. Its kernel everywhere has dimension at least $m(m-1)$ from real forms of type $(2,0)+(0,2)$.`,t`算子在 $B$ 上正负兼有。由实 $(2,0)+(0,2)$ 型二形式知各点核维数至少为 $m(m-1)$。`,[]],
+ entropy:[t`Atlas calculation. Set `+vol+t` In anticanonical coordinates the two base simplices at fixed $x,y$ have side parameters $p-1+x+y$ and $q+y$, obtained by adding $x-1,y-1$ times the dual bundle degrees to the base anticanonical degrees. Their product volume is $P$, and their shifted coordinate means average to zero by the two displayed moments. Thus the full toric barycentre equation holds. With `+weights+t` the normalized weighted volume is $e^\nu=e^{-R_B}I(P)$, approximately $0.34831540$ for $(2,1)$. The action coordinates double with the metric, giving $dV/(4\pi)^m=P\,dx\,dy$ after integration over the remaining directions.`,
+ t`本站推导。记 `+vol+t` 固定 $x,y$，反典范矩坐标中两个底单形的尺度为 $p-1+x+y$ 与 $q+y$，由底的反典范次数加上 $x-1,y-1$ 分别乘对应对偶线丛次数得到。体积之积为 $P$，两条矩条件也使各底坐标按反典范平移后的加权均值为零，故完整的环面重心方程成立。取 `+weights+t`，归一加权体积为 $e^\nu=e^{-R_B}I(P)$，当 $(p,q)=(2,1)$ 时约为 $0.34831540$。度量加倍时作用坐标亦加倍，对其余方向积分后 $dV/(4\pi)^m=P\,dx\,dy$。`,[1]],
+ volume:[t`Atlas calculation. $\operatorname{AVR}=I(P_\infty)$, approximately $0.25392447$ for $(2,1)$. Here $P_\infty$ is the top homogeneous part of $P$, and $I$ is defined in the entropy calculation. For `+weights+t` the normalized volume $V(t)$ of $\{f<t\}$ is the integral of $P$ over $ax+by<t-R_B$ in the first quadrant. Homogeneity gives leading term $I(P_\infty)t^m/m!$. Bounded $R$ gives $2\sqrt f=d(o,\cdot)+O(1)$ by integrating $|\nabla f|/\sqrt f=\sqrt{1-R/f}$ along gradient curves outside a compact set. Thus $t\sim r^2/4$ gives the ball volume ratio.`,
+ t`本站推导。$\operatorname{AVR}=I(P_\infty)$，当 $(p,q)=(2,1)$ 时约为 $0.25392447$。其中 $P_\infty$ 是 $P$ 的最高次齐次项，$I$ 在熵计算中定义。取 `+weights+t`，则 $\{f<t\}$ 的归一体积 $V(t)$ 为 $P$ 在第一象限 $ax+by<t-R_B$ 上的积分。齐次性给出首项 $I(P_\infty)t^m/m!$。由 $R$ 有界，在紧集外沿梯度线积分 $|\nabla f|/\sqrt f=\sqrt{1-R/f}$ 得 $2\sqrt f=d(o,\cdot)+O(1)$。以 $t\sim r^2/4$ 即得球体积比。`,[2]],
+ scalarEnd:[t`Atlas calculation. For $t>R_B$ let $A(t)$ be the integral of $R$ over $\{f<t\}$ with the same normalization as $V(t)$. Integrating $\Delta f=m-R$ and applying coarea gives $A-A'=mV-tV'$. The right side is a polynomial of degree at most $m-1$. Since $0\le A\le C_mV$, the exponential homogeneous term vanishes. Hence $A/V=O(t^{-1})$ and $\inf_X R=0$. This controls the mean only.`,
+ t`本站推导。对 $t>R_B$ 令 $A(t)$ 为 $\{f<t\}$ 上 $R$ 的积分，归一化同 $V(t)$。积分 $\Delta f=m-R$ 并用余面积公式得 $A-A'=mV-tV'$。右端为次数至多 $m-1$ 的多项式。因 $0\le A\le C_mV$，指数齐次解的系数为零。故 $A/V=O(t^{-1})$ 且 $\inf_XR=0$。这里控制的是平均值。`,[2]],
+ infinity:[t`The spatial tangent cone at infinity is unique, with underlying topological space $Y$. Smooth convergence away from the vertex is not asserted. The contraction has positive-dimensional fibres away from the vertex.`,t`空间无穷远切锥唯一，其底层拓扑空间为 $Y$。收缩映射在顶点外也有正维纤维，这里未断言在顶点外光滑收敛。`,[2]]
+}});
+})();
+;
+
+/* census-filiform.js */
+/* Filiform nilsolitons. Real dimension is n throughout, independent of bracket conventions. */
+(()=>{
+'use strict';
+const t=String.raw,src=(label,url)=>({label,url});
+const nik=src('Y. Nikolayevsky · Einstein solvmanifolds with a simple Einstein derivation · Section 4, (8)–(9), Table 1 and the proof for V(n) on p. 9','https://arxiv.org/pdf/0707.4595#page=7');
+const pay=q=>src('T. L. Payne · The existence of soliton metrics for nilpotent Lie groups · Theorem '+(q?'35':'25')+' and Corollary 36','https://arxiv.org/pdf/0809.5068#page='+(q?'44':'33'));
+const jpw=src('M. Jablonski, P. Petersen & M. B. Williams · On the linear stability of expanding Ricci solitons · Theorem 1.7(1)','https://arxiv.org/pdf/1409.3251#page=2');
+const criterion=src('M. Jablonski, P. Petersen & M. B. Williams · Linear stability of algebraic Ricci solitons · Proposition 2.9 and Corollary 2.12','https://arxiv.org/pdf/1309.6017#page=9');
+const growth=src('E. Breuillard · Geometry of locally compact groups of polynomial growth and shape of large balls · Corollaries 1.6, 1.9 and (4)','https://arxiv.org/pdf/0704.0095#page=8');
+const nil=t`$D=\mathrm{Ric}^\sharp+I/2,\quad (d\Phi_\tau)_e=\exp(-\tau D)$.`;
+const vol=t`$\operatorname{Vol} B(e,r)\sim c r^{1+n(n-1)/2},\quad c>0$.`;
+function add(data,fields,sources){
+ const q=data.id==='EXF02',witt=data.id==='EXF03';
+ ATLAS_DATA.push({type:'expanding',group:'expanding',family:'homogeneous',compact:false,kahler:null,gradient:false,recordedBy:'Wen-Qi Li',symmetry:'Nilpotent',spaceTex:data.space,refs:[],...data});
+ const signs={scalar:'negative',precision:'exact',operator:'mixed',sectional:'mixed',pic:'fails',pic1:'fails',pic2:'fails'};
+ ATLAS_FACTS.push({id:data.id,ric:'mixed',end:'other',mode:witt?'unlisted':'strict',sources:[...sources,jpw,growth,...(witt?[]:[criterion])],signs,fields:{
+ ...fields,
+ pic:[t`The orthonormal four-frame average $4R/(n(n-1))$ is negative, excluding weak PIC.`,t`正交四标架上的迷向曲率平均值 $4R/(n(n-1))$ 为负，排除弱 PIC。`,[]],
+ infinity:['The left translations identify curvature tensors at every point. The norms of curvature and Ricci are constant and positive.','左平移把各点的曲率张量对应起来。曲率张量与 Ricci 张量的范数为正常数。',[]],
+ volume:[t`${vol} The lower central series has layer dimensions $2,1,\ldots,1$ in degrees $1$ through $n-1$. Apply the Bass–Guivarc’h formula and ball volume asymptotics.`,t`${vol} 下中心列从第 $1$ 层到第 $n-1$ 层的维数依次为 $2,1,\ldots,1$，代入 Bass–Guivarc’h 公式及球体积渐近定理即得。`,[sources.length+2]],
+ cone:['The pointed metric blow-down is the associated graded Carnot group with its horizontal length metric. '+(witt?'In the associated grading only the brackets with the first generator survive. This gives the standard filiform group.':'Here the given group is already stratified, with horizontal layer spanned by $T,E_1$.'),'度量的指向吹降极限为相伴分次 Carnot 群，赋予水平长度度量。'+(witt?'相伴分次中只有与首个生成元的括号保留，得到标准丝状群。':'该群本身已有分层，水平层由 $T,E_1$ 张成。'),[sources.length+2]],
+ stability:fields.stability||[(q?'In dimension six':'In dimensions five and six')+' the metric is strictly linearly stable for the curvature-normalized Ricci flow by Theorem 1.7(1).','由定理 1.7(1)，'+(q?'六维':'五维及六维')+'成员对曲率归一化 Ricci 流严格线性稳定。',[sources.length+1]]
+ }});
+}
+const weights=t`$C=m(m^2-1)/12,\quad s^2=1/[2(C+1)],\quad w_i=s\sqrt{i(m-i)},\quad s>0$.`;
+const chain=t`[T,E_i]=w_iE_{i+1}\quad(1\le i<m)`;
+const coord=t`$K(T,E_i)=(w_{i-1}^2-3w_i^2)/4,\quad w_0=w_m=0$.`;
+const ops=t`$A=\operatorname{ad}_T|_V=S+H,\quad S^*=S,\ H^*=-H,\quad M=-S^2-[S,H]$.`;
+const eig=t`$\sigma_i=s(i-(m+1)/2),\qquad i=1,\ldots,m$.`;
+const why=[t`On homogeneous polynomials of degree $m-1$, identify $E_i$ with $\sqrt{\binom{m-1}{i-1}}x^{m-i}y^{i-1}$. Then $S=s(y\partial_x+x\partial_y)/2$ is diagonal in monomials in $x+y,x-y$ with eigenvalues ${eig}`,
+ t`在 $m-1$ 次齐次多项式空间中，将 $E_i$ 对应于 $\sqrt{\binom{m-1}{i-1}}x^{m-i}y^{i-1}$。则 $S=s(y\partial_x+x\partial_y)/2$ 在 $x+y,x-y$ 的单项式基中对角化，特征值为 ${eig}`];
+for(const q of [false,true]){
+ const b=q?t`$b^2=2/(m+4),\ b>0,\ Z\perp V\oplus\mathbb RT$.`:'';
+ const extra=q?t`,\qquad [E_i,E_{m+1-i}]=(-1)^{i+1}bZ\quad(1\le i\le m/2)`:'';
+ const ric=q?t`$\rho_T=-Cs^2,\quad \rho_i=s^2(i-(m+1)/2)-b^2/2,\quad \rho_Z=mb^2/4$.`:t`$\rho_T=-Cs^2,\quad \rho_i=s^2(i-(m+1)/2)$.`;
+ const T=q?t`$t=b^2/4,\quad F=F_0-tCs^2+(3m^2+5m)t^2/2$.`:t`$F=F_0$.`;
+ const norm=t`$F=|\mathrm{Rm}|^2/4=\operatorname{tr}\mathcal R^2,\quad C_4=C(3m^2-7)/20,\quad F_0=s^4[(C^2+C_4)/2+C]$.`;
+ const test=t`$2\sqrt{F}+\rho_{\max}<\operatorname{tr} D/2=n/4+R/2$.`;
+ const stab=q?[t`For $m\ge6$, $\rho_{\max}=mt$ and $\operatorname{tr} D/2>(m+1)/4-mt/2$. For $m=6$, $F<169/400$ gives $2\sqrt F+mt<8/5$ and the right side exceeds $8/5$. For even $m\ge8$, $F<5/8$. At $m=8$ use $mt=1/3$ and thereafter $mt<1/2$ to conclude.`,
+ t`当 $m\ge6$ 时，$\rho_{\max}=mt$ 且 $\operatorname{tr} D/2>(m+1)/4-mt/2$。在 $m=6$ 时 $F<169/400$，从而 $2\sqrt F+mt<8/5$，右端大于 $8/5$。对偶数 $m\ge8$ 有 $F<5/8$，在 $m=8$ 用 $mt=1/3$，之后用 $mt<1/2$ 即得。`]:
+ [t`For $m\ge6$ use $\rho_{\max}=(m-1)s^2/2\le1/8$ and $\operatorname{tr}D/2>m/4$.`,
+ t`当 $m\ge6$ 时，用 $\rho_{\max}=(m-1)s^2/2\le1/8$ 及 $\operatorname{tr} D/2>m/4$ 即得。`];
+ const scalar=q?t`$R=-Cs^2-mb^2/4`:t`$R=-Cs^2`;
+ const metric=t`$V=\operatorname{span}(E_1,\ldots,E_m)$. ${weights} ${b} ${nil}`;
+ const op=q?t`$\displaystyle\begin{pmatrix}M&\beta JS\\\beta JS&\beta^2 I\end{pmatrix}\oplus\big[-\Lambda^2 S-\beta^2(\Lambda^2 J+2\omega\otimes\omega)\big]\oplus0$.`:t`$\mathcal R=M\oplus(-\Lambda^2 S)$`;
+ const js=t`$\beta=b/2,\quad JE_i=(-1)^{i+1}E_{m+1-i},\quad \omega(u,v)=\langle Ju,v\rangle$.`;
+ const qder=t`$JS=-SJ,\ JH=HJ$. $\nabla_Tu=Hu,\ \nabla_u T=-Su,\ \nabla_u v=\langle Su,v\rangle T+\beta\omega(u,v)Z,\ \nabla_Zu=\nabla_u Z=-\beta Ju$.`;
+ const qspec=t`$\det((z-\beta^2)(zI-M)-\beta^2S^2)$.`;
+ const block=t`$\operatorname{diag}(p_i^2-\beta^2)-2\beta^2\mathbf1\mathbf1^t$`;
+ const k=t`$j=(m-1)/2,\qquad \operatorname{range} K=[\lambda_{\min}(M),s^2j^2]$.`;
+ add({id:q?'EXF02':'EXF01',slug:q?'filiform-central':'filiform-standard',dim:q?'n=2r≥6, m=n-2':'n=m+1, m≥4',fits:q?'6+even':'5+',
+ name:q?['Naturally graded filiform nilsolitons of type Q','Q 型自然分次丝状幂零孤立子']:['Standard filiform nilsolitons','标准丝状幂零孤立子'],
+ authors:q?'T. L. Payne':'J. Lauret · T. L. Payne',year:q?'2008':'2002 / 2008',space:q?t`N(\mathfrak m_1(n)),\quad n=m+2`:t`N(\mathfrak m_0(n)),\quad n=m+1`,
+ summary:q?[t`The second naturally graded filiform series has step $n-1$ and even dimension $n$. The alternating central bracket pairs the opposite ends of the chain.`,t`第二类自然分次丝状李代数的维数 $n$ 为偶数，幂零步数为 $n-1$。交错的中心括号将链中位置对称的基向量配对。`]:
+ [t`A codimension-one abelian ideal and a single Jordan chain give step $n-1$ in dimension $n$. The four-dimensional case has a separate entry.`,t`余维一的交换理想与一条 Jordan 链给出维数 $n$、步数 $n-1$ 的幂零群。四维情形另列。`],
+ metric:['Use the complete left-invariant metric on the simply connected group. The displayed basis is orthonormal. The automorphisms $\\Phi_\\tau$ generate the soliton field. '+metric,
+ '取单连通群上的完备左不变度量，所列基正交归一。自同构族 $\\Phi_\\tau$ 给出孤立子向量场。'+metric],
+ formula:chain+extra,keywords:'filiform nilsoliton naturally graded high step Lauret Payne '+(q?'Qn m1':'Ln m0'),related:[q?'filiform-standard':'filiform-central','nil-four-expander','truncated-witt']
+ },{
+ stability:[t`Strict linear stability for the curvature-normalized Ricci flow in every listed dimension. Theorem 1.7(1) covers $n\le6$. For larger dimensions the atlas applies Corollary 2.12. By Cauchy–Schwarz on the curvature contraction, it suffices that ${test} Squaring the operator blocks below gives ${norm} ${T} Here $\operatorname{tr} S^4=s^4 C_4$, and $C_4\le C^2$ gives $F_0<1/4$. ${stab[0]}`,
+ t`全部所列维数的成员对曲率归一化 Ricci 流严格线性稳定。定理 1.7(1) 覆盖 $n\le6$。更高维由本站应用推论 2.12 得到。对曲率缩并用 Cauchy–Schwarz 不等式，充分条件为 ${test} 对所列曲率算子分块平方取迹得 ${norm} ${T} 其中 $\operatorname{tr} S^4=s^4 C_4$，由 $C_4\le C^2$ 得 $F_0<1/4$。${stab[1]}`,[3,5]],
+ ricci:[t`Atlas normalization of the Ricci vector in Payne’s construction. ${ric} The chain contributes $(w_{i-1}^2-w_i^2)/2$ on $E_i$. The derivation identity holds since $D_T=s^2=D_{i+1}-D_i$.`+(q?t` Also $D_i+D_{m+1-i}=1-b^2=D_Z$. Jacobi follows from $w_i=w_{m-i}$.`:''),
+ t`将 Payne 构造中的 Ricci 向量归一化得 ${ric} 链在 $E_i$ 上贡献 $(w_{i-1}^2-w_i^2)/2$。由 $D_T=s^2=D_{i+1}-D_i$ 可验导子恒等式。`+(q?t` 又有 $D_i+D_{m+1-i}=1-b^2=D_Z$。由 $w_i=w_{m-i}$ 得 Jacobi 恒等式。`:''),[1]],
+ range:[scalar+t`,\quad |\mathrm{Ric}|^2=-R/2$`,scalar+t`,\quad |\mathrm{Ric}|^2=-R/2$`,[]],
+ sectional:q?[t`Atlas calculation. ${coord} In addition $K(T,Z)=0$ and $K(u,Z)=b^2/4$ for unit $u\in V$. On orthonormal $u,v\in V$, $K(u,v)=-\det(S|_{\operatorname{span}(u,v)})-3b^2\omega(u,v)^2/4$, using the compression of $S$ to the plane.`,
+ t`本站推导。${coord} 另有 $K(T,Z)=0$，且对单位 $u\in V$，$K(u,Z)=b^2/4$。对正交单位向量 $u,v\in V$，将 $S$ 正交压缩到该平面后有 $K(u,v)=-\det(S|_{\operatorname{span}(u,v)})-3b^2\omega(u,v)^2/4$。`,[]]:
+ [t`Atlas calculation. ${k} ${coord} The operator endpoints are the same. The first block has only simple bivectors. Its maximum is at most $s^2j$ since $[S,H]$ has diagonal $(w_i^2-w_{i-1}^2)/2$ and no other entries. Testing $M$ on an extreme eigenvector of $S$ gives $-s^2j^2$. The second block has eigenvalues $-\sigma_i\sigma_l$ for $i<l$. Opposite extreme eigenvectors span a maximizing plane.`,
+ t`本站推导。${k} ${coord} 曲率算子的两个端点相同。第一块中的二向量均可分解。因 $[S,H]$ 为对角阵，对角元为 $(w_i^2-w_{i-1}^2)/2$，该块上端至多 $s^2j$。用 $S$ 的极端特征向量测试 $M$ 得 $-s^2j^2$。第二块特征值为 $-\sigma_i\sigma_l$，$i<l$。对应两端特征值的两个 $S$ 特征向量张成最大平面。`,[]],
+ operator:q?[t`Atlas calculation. ${ops} ${js} In the order $(T\wedge V,V\wedge Z),\Lambda^2V,T\wedge Z$ the operator is ${op} This follows from Koszul, with all unlisted covariant derivatives zero. ${qder} The first block has characteristic polynomial ${qspec} ${why[0]} Let $p_i$ enumerate the positive eigenvalues of $S$ with unit eigenvectors $u_i$. On $u_i\wedge Ju_i$ the second block is ${block}. For each pair $i<l$, the four remaining values are $\pm p_i p_l\pm\beta^2$ with independent signs.`,
+ t`本站推导。${ops} ${js} 按 $(T\wedge V,V\wedge Z),\Lambda^2V,T\wedge Z$ 排列，曲率算子为 ${op} 由 Koszul 公式可得 ${qder} 其余协变导数为零。第一块特征多项式为 ${qspec} ${why[1]} 记 $S$ 的正特征值为 $p_i$，相应单位特征向量为 $u_i$。第二块在 $u_i\wedge Ju_i$ 张成的子空间上为 ${block}，每对 $i<l$ 另给四个特征值 $\pm p_i p_l\pm\beta^2$，两符号独立。`,[]]:
+ [t`Atlas calculation. ${ops} On $(T\wedge V)\oplus\Lambda^2V$, ${op}. Use $\nabla_Tu=Hu,\ \nabla_u T=-Su,\ \nabla_u v=\langle Su,v\rangle T,\ \nabla_TT=0$ for $u,v\in V$. ${why[0]}`,
+ t`本站推导。${ops} 在 $(T\wedge V)\oplus\Lambda^2V$ 上有 ${op}。对 $u,v\in V$，用 $\nabla_Tu=Hu,\ \nabla_u T=-Su,\ \nabla_u v=\langle Su,v\rangle T,\ \nabla_TT=0$ 即得。${why[1]}`,[]]
+ },[pay(q),nik]);
+}
+
+const vec=t`$P=(1,2,\ldots,n),\quad \alpha_{ij}=\varepsilon_{i+j}-\varepsilon_i-\varepsilon_j,\quad c_{ij}=(j-i)e^{\alpha_{ij}\cdot h}$.`;
+const solve=t`$h\perp P,\qquad \sum_{i<j,\ i+j\le n}c_{ij}^2\alpha_{ij}=2\rho$.`;
+const re=t`$\rho_i=-1/2+3i/[2(2n+1)]$.`;
+const m5=t`$n=5:\quad (c_{12}^2,c_{13}^2,c_{14}^2,c_{23}^2)=(3,3,2,2)/11$.`;
+const cp=t`$(z-2)^2(z^3+4z^2-40z-112)(z^5+10z^4-68z^3-560z^2+616z+1792)$.`;
+const conn=t`$2B_i E_j=c_{ij}E_{i+j}-c_{i,j-i}E_{j-i}-c_{j,i-j}E_{i-j}$. $\mathcal R_{ij,kl}=\langle([B_i,B_j]-c_{ij}B_{i+j})E_l,E_k\rangle$.`;
+const planes=t`$4K(E_i,E_j)=c_{i,j-i}^2-3c_{ij}^2\quad(i<j)$.`;
+const sum=t`$2\sum\alpha_{ij}+\alpha_{1m}+\sum_{i=1}^{m-1}\alpha_{i,i+2}=2(2n+1)\rho,\quad m=\lfloor n/2\rfloor$.`;
+const sc=t`$R=-n(n-1)/[4(2n+1)],\quad |\mathrm{Ric}|^2=-R/2$.`;
+add({id:'EXF03',slug:'truncated-witt',dim:'n≥5',fits:'5+',name:['Truncated Witt nilsolitons','截断 Witt 幂零孤立子'],
+ authors:'Y. Nikolayevsky',year:'2007',space:t`N(V(n))`,
+ summary:[t`Nikolayevsky proves existence in all dimensions in the proof of Theorem 2. We start at dimension five, where the truncation first differs from the standard filiform algebra. Its nilpotency step is $n-1$.`,
+ t`Nikolayevsky 在定理 2 的证明中给出全维数的存在性。此处从五维起列，这时截断 Witt 代数开始区别于标准丝状代数。幂零步数为 $n-1$。`],
+ metric:[t`Atlas normalization on the simply connected group with its complete left-invariant metric. The bracket below uses the algebraic basis. Take $E_i=e^{-h_i}e_i$ orthonormal. With standard coordinate vectors $\varepsilon_i$ set ${vec} Thus $[E_i,E_j]=c_{ij}E_{i+j}$. Omit terms outside the index range. The metric is determined by ${solve} Here ${re} The soliton field generates the automorphisms ${nil} For example, ${m5}`,
+ t`本站在单连通群上取归一化完备左不变度量。下列括号使用代数基。令 $E_i=e^{-h_i}e_i$ 正交归一，记标准坐标向量为 $\varepsilon_i$，取 ${vec} 则 $[E_i,E_j]=c_{ij}E_{i+j}$，下标越界的项略去。度量由 ${solve} 确定，其中 ${re} 孤立子场生成自同构族 ${nil} 例如 ${m5}`],
+ formula:t`[e_i,e_j]=(j-i)e_{i+j}\qquad (1\le i<j,\ i+j\le n)`,keywords:'Nikolayevsky truncated Witt graded filiform V(n) nilsoliton',related:['filiform-standard','filiform-central','nil-four-expander']
+},{
+ ricci:[t`Atlas calculation. ${re} In the orthonormal basis the nilpotent Ricci formula gives $2\operatorname{diag}\mathrm{Ric}^\sharp=\sum c_{ij}^2\alpha_{ij}$ with zero off-diagonal entries. Thus $D$ is a positive multiple of the grading and the soliton equation holds. The Ricci kernel is one-dimensional for $n\equiv1\pmod3$ and trivial otherwise. To verify existence of the stated normalization, count coordinates as in Section 4.1 to get ${sum} All coefficients in this representation are positive. The $\alpha_{ij}$ span $P^\perp$ since the brackets with index one together with $(2,3)$ force every orthogonal vector to be proportional to $P$. Thus $\sum c_{ij}^2-4\rho\cdot h$ is strictly convex and coercive on $P^\perp$. Indeed it is a sum of exponentials minus positive linear terms in the corresponding spanning coordinates. Its unique minimum solves the displayed system.`,
+ t`本站推导。${re} 在上述正交归一基下，幂零群 Ricci 公式给出 $2\operatorname{diag}\mathrm{Ric}^\sharp=\sum c_{ij}^2\alpha_{ij}$，非对角元为零。因此 $D$ 是分次导子的正倍数，孤立子方程成立。当 $n\equiv1\pmod3$ 时 Ricci 的核为一维，其余情形核为零。为验证归一化的存在性，按原文第 4.1 节逐坐标计数得 ${sum} 此表示中各系数均为正。与全部 $\alpha_{ij}$ 正交时，仅用首个指标为一的各项和 $(2,3)$ 项即知该向量与 $P$ 成比例，故 $\alpha_{ij}$ 张成 $P^\perp$。于是 $\sum c_{ij}^2-4\rho\cdot h$ 在 $P^\perp$ 上严格凸且强制。事实上它按上述张成系的坐标分解为指数函数减去正系数线性函数之和，唯一极小点即解所列方程。`,[1]],
+ range:[sc,sc,[]],
+ sectional:[t`Atlas calculation. ${planes} In particular $4K(E_1,E_2)=-3c_{12}^2<0$ and $4K(E_1,E_n)=c_{1,n-1}^2>0$.`,t`本站推导。${planes} 特别地 $4K(E_1,E_2)=-3c_{12}^2<0$ 且 $4K(E_1,E_n)=c_{1,n-1}^2>0$。`,[]],
+ operator:[t`Atlas calculation by the Koszul formula, with $B_i=\nabla_{E_i}$ on invariant fields. ${conn} For $n=5$ the characteristic polynomial of $44\mathcal R$ is ${cp}`,
+ t`本站由 Koszul 公式推导。在左不变向量场上取 $B_i=\nabla_{E_i}$，则 ${conn} 当 $n=5$ 时 $44\mathcal R$ 的特征多项式为 ${cp}`,[]]
+},[nik]);
+})();
+;
+
+/* census-zhang.js */
+/* Toric steady solitons on C^2.  The atlas potential is f = -F in Zhang's conventions.
+   Use v2 for the theorem numbers. The asymptotic curvature and spectrum arguments
+   below are deductions from the moment estimates, not attributed to the preprint. */
+(()=>{
+'use strict';
+const t=String.raw;
+const src=(name,page)=>({label:'W. Zhang · Complete Kähler Steady Solitons on Complex Surfaces with Nonnegative Bisectional Curvature · '+name+' (preprint, v2)',url:'https://arxiv.org/pdf/2612.24669v2#page='+page});
+const construction=src('Definitions 6.1–6.2 and Theorem 6.3',53);
+const asymptotics=src('Proposition 6.9 and its proof, pp. 60–64',60);
+const stability={label:'L. Lavoyer & A. Thompson · Linear stability of steady and expanding Kähler–Ricci solitons · Theorem A (preprint)',url:'https://arxiv.org/pdf/2609.21472#page=1'};
+const classification=src('Theorem 1.1(iii), Figure 1 and Lemma 5.13',3);
+const positive=src('Proposition 2.5 and Lemmas 2.6, 6.14',7);
+const space=t`\mathbb C^2`;
+const matrix=t`$P=\begin{pmatrix}A&B\\B&D\end{pmatrix}>0,\ Q=P^{-1},\ e=(1,1)^t,\ 4e^tQe=1$.`;
+const angles=t`$x\in[0,\infty)^2,\ \theta_i\in\mathbb R/2\pi\mathbb Z$.`;
+const equation=t`$\log\det G+2e^t\nabla U=\lambda^t x+\log\det Q$.`;
+const metric=t`$G=D^2U,\ H=G^{-1},\ \lambda=2Qe,\ f=-\lambda^t x$.`;
+const weights=t`$\lambda_1=2(D-B)/\det P,\quad \lambda_2=2(A-B)/\det P,\quad \lambda_1+\lambda_2=1/2$.`;
+const cone=t`$\cos\beta=-B/\sqrt{AD}$.`;
+const R=t`$R=1-\lambda^t H\lambda,\quad 0<R\le1$.`;
+const vol=t`$\operatorname{Vol}B_r(0)=2\pi^2\beta\sqrt{\det P}\,r^2+O(r)$.`;
+const ends=t`$x_i\ge x_j=t,\ T=P_{jj},\ q=Q_{ii},\ h=Q_{ij}/q,\ u=x_i+ht,\ C=T(1-e^{-2t/T})$.`;
+const gC=t`$g_c=C^{-1}dt^2+C(d\theta_j-h\,d\theta_i)^2$.`;
+const metricEnd=t`$g=q\,du^2+q^{-1}d\theta_i^2+g_c+O(e^{-a x_i})$.`;
+const K=t`$k=-C''/2=2e^{-2t/T}/T$.`;
+const scalar=t`$R=4e^{-2t/T}/T+O(e^{-a x_i})$.`;
+const cluster=t`$[0,4/\min(A,D)]$.`;
+const fs=t`$\sigma(-\Delta_f)=\sigma_{\mathrm{ess}}(-\Delta_f)=[1/4,\infty)$.`;
+const conjugate=t`$-\Delta_f=-\Delta+\nabla_{\nabla f}$`;
+const V=t`$V=(1+R)/4$.`;
+const tensor=t`$\sigma_{\mathrm{ess}}(-\Delta_f-2\mathring R)=[\delta,\infty),\quad\delta=1/4-1/\min(A,D)$.`;
+const vector=t`$\psi=e^{-x_1/A}+e^{-x_2/D}$.`;
+const trial=t`$\chi((u-L^2)/L)\eta(t/L)e^{i\xi u}e^{-t/T}g_c$.`;
+const common={
+ scalar:[t`${R} Use Zhang’s $F=-f$ and the Gram matrix $H$ of the rotation fields.`,
+  t`${R} 这里使用张文的 $F=-f$ 和旋转场的 Gram 矩阵 $H$。`,[1]],
+ range:[t`$R(M)=(0,1]$. Atlas calculation. On an interior ray $H\to P$ and $\lambda^tP\lambda=1$, so the infimum is zero. The maximum occurs exactly where the soliton field vanishes. This is the origin if both weights are nonzero, and the entire coordinate axis of the zero weight otherwise.`,
+  t`$R(M)=(0,1]$。本站推导。沿内部射线 $H\to P$ 且 $\lambda^tP\lambda=1$，故下确界为零。最大值恰在孤立子向量场为零处取得。两权均非零时只有原点，一权为零时为相应的整条坐标轴。`,[1]],
+ cone:[t`The full spatial blow-down is the Euclidean sector of angle $\beta$, ${cone} In moment coordinates it is the quadrant with metric $Q$. The torus orbits have uniformly bounded diameter.`,
+  t`空间吹降收敛到开角为 $\beta$ 的欧氏扇形，${cone} 在矩坐标中即带度量 $Q$ 的第一象限。环面轨道的直径一致有界。`,[1,2]],
+ volume:[t`${vol} Atlas calculation. The distance from the origin is $|x|_Q+O(1)$ uniformly by the proof of Proposition 6.9. Integrate $dx\,d\theta$ over the moment sector between the corresponding inner and outer radii, using $y=Q^{1/2}x$ and $dx=\sqrt{\det P}\,dy$.`,
+  t`${vol} 本站推导。由命题 6.9 的证明，至原点的距离一致等于 $|x|_Q+O(1)$。用相应内外半径的扇形夹住球的矩像，对 $dx\,d\theta$ 积分，其中 $y=Q^{1/2}x$，$dx=\sqrt{\det P}\,dy$。`,[2]],
+ infinity:[t`Each half of the moment quadrant has a local product expansion. Atlas calculation. For $\{i,j\}=\{1,2\}$ set ${ends} Then ${gC} ${metricEnd} Indeed Proposition 6.9 gives $G=Q+\operatorname{diag}(\Phi''_{P_{\ell\ell}}(x_\ell))+O(e^{-a(x_1+x_2)})$ to every fixed derivative order, with $\Phi''_T(t)=1/C-1/T$. Drop the exponentially small $i$ entry and complete the square. The angle differential is single-valued even for nonintegral $h$. Near $t=0$, in polar radius $\sqrt{2t}$, the same estimate holds in smooth coordinates. The moment error is smooth and matrix inversion inserts $H$ on both sides of that error, so each singular angular differential appears multiplied by $t$. This yields the expansion through two derivatives for some $a>0$.`,
+  t`矩象限的两半分别有局部直积展开。本站推导。对 $\{i,j\}=\{1,2\}$ 取 ${ends} 则 ${gC} ${metricEnd} 命题 6.9 给出 $G=Q+\operatorname{diag}(\Phi''_{P_{\ell\ell}}(x_\ell))+O(e^{-a(x_1+x_2)})$，对任意固定阶导数亦成立，其中 $\Phi''_T(t)=1/C-1/T$。略去指数小的第 $i$ 项后配方即得。即使 $h$ 非整数，角微分的组合仍单值。在 $t=0$ 附近用极径 $\sqrt{2t}$ 对应的光滑坐标，矩方向误差光滑，求逆时误差两侧各乘逆矩阵，使奇异的角微分各带一个因子 $t$。因此上述展开及其前两阶导数估计对某个 $a>0$ 成立。`,[2]],
+ scalarEnd:[t`The cluster set of $R$ at infinity is ${cluster} Atlas calculation. In the end notation above the cigar factor has Gauss curvature ${K} Hence ${scalar} Fixing $t$ gives every positive value in the indicated interval as a limit. Letting both moments diverge gives zero.`,
+  t`标量曲率在无穷远的聚值集是 ${cluster} 本站推导。沿用末端展开记号，雪茄因子的 Gauss 曲率为 ${K} 故 ${scalar} 固定 $t$ 得上述区间内每个正值为极限，两矩坐标同时趋于无穷得零。`,[2]],
+ ricciEnd:[t`Atlas calculation. Up to $O(e^{-a x_i})$ the real Ricci eigenvalues are $(0,0,k,k)$, by the same product expansion. Here ${K}`,
+  t`本站推导。由同一直积展开，实 Ricci 特征值为 $(0,0,k,k)$，误差为 $O(e^{-a x_i})$，其中 ${K}`,[2]],
+ operatorEnd:[t`Atlas calculation. Up to $O(e^{-a x_i})$ the curvature operator has eigenvalues $(0,0,0,0,0,k)$ and $|\mathrm{Rm}|^2=4k^2$ from the single curved factor. The sectional extrema are $0,k$ to the same accuracy.`,
+  t`本站推导。由唯一弯曲的因子得曲率算子特征值为 $(0,0,0,0,0,k)$ 且 $|\mathrm{Rm}|^2=4k^2$，误差为 $O(e^{-a x_i})$。截面曲率的两端值分别为 $0,k$，误差同阶。`,[2]],
+ functionSpectrum:[t`${fs} Atlas calculation. Act on $L^2(e^{-f}dV_g)$ by ${conjugate}. Multiplication by $e^{-f/2}$ conjugates this operator to $-\Delta+V$ with ${V} Since $R>0$, the threshold cannot be an eigenvalue. For any $\xi\in\mathbb R^2$, localize $e^{i\xi^t x}$ with a nonzero smooth cutoff supported on a moment ball of radius $L$ about $L^2 e$, dilated from a fixed unit ball. Here $H\to P$ with derivatives and $R\to0$ uniformly. On invariant functions $\Delta=\operatorname{div}_x(H\nabla_x)$, so after normalization the residual at $1/4+\xi^tP\xi$ tends to zero. The supports escape compact sets.`,
+  t`${fs} 本站推导。在 $L^2(e^{-f}dV_g)$ 上取 ${conjugate}。乘以 $e^{-f/2}$ 后共轭为 $-\Delta+V$，其中 ${V} 因 $R>0$，谱底不是特征值。对任意 $\xi\in\mathbb R^2$，取单位球内非零光滑紧支函数，平移伸缩到以 $L^2 e$ 为心、半径 $L$ 的矩坐标球，用其截断 $e^{i\xi^t x}$。其上 $H$ 连同导数一致趋于 $P$，$R$ 一致趋零。不变函数上 $\Delta=\operatorname{div}_x(H\nabla_x)$，故归一化后在 $1/4+\xi^tP\xi$ 的残差趋零，支集逃离任意紧集。`,[2]],
+ tensorSpectrum:[t`${tensor} Atlas calculation on weighted symmetric two-tensors. Use $e^{-f/2}$ to conjugate as in the function spectrum. This gives the rough Laplacian with sign $-\Delta$ plus $V-2\mathring R$, where $\mathring R(g)=\mathrm{Ric}$. Put $W=V-2\lambda_{\max}(\mathring R)$ and ${vector} By Kato’s inequality and the scalar ground state identity the quadratic form dominates the integral of $[(-\Delta+W)\psi/\psi]|h_0|^2$ for every compactly supported tensor $h_0$. At infinity this quotient has lower limit at least $\delta$. Indeed if both moments diverge, $W\to1/4$ and $\Delta e^{-x_j/T}/e^{-x_j/T}\to1/T$ for each $j$. If $t=x_j$ stays bounded, the other exponential is negligible and the product expansion gives $W=1/4-3e^{-2t/T}/T+o(1)$, since $\lambda_{\max}(\mathring R)=k+o(1)$. On the model $\Delta e^{-t/T}/e^{-t/T}=(1-3e^{-2t/T})/T$. This proves the exterior lower bound for the essential spectrum. For the reverse inclusion take $T=\min(A,D)$ and use ${trial} Here $\chi,\eta$ are smooth compactly supported cutoffs equal to one near zero. On the local product $g_c$ is parallel and $\mathring R(g_c)=k g_c$. Thus the uncut expression solves the model equation at $\delta+\xi^2/q$. The normalized cutoff errors are $O(1/L)$ in $u$ and exponentially small in $t$ on the support of $\eta'$. The metric errors are exponentially small there and throughout the support since $x_i=L^2+O(L)$. The tensors descend under the angle periods and are smooth at $t=0$. This gives a Weyl sequence for every real $\xi$.`,
+  t`${tensor} 本站推导。加权对称二阶张量算子经与函数谱相同的 $e^{-f/2}$ 共轭得到粗 Laplace 算子 $-\Delta$ 加 $V-2\mathring R$，约定 $\mathring R(g)=\mathrm{Ric}$。取 $W=V-2\lambda_{\max}(\mathring R)$ 及 ${vector} 由 Kato 不等式和标量基态恒等式，任一紧支张量 $h_0$ 的二次型下界为 $[(-\Delta+W)\psi/\psi]|h_0|^2$ 的积分。该商在无穷远的下极限至少为 $\delta$。事实上，两矩坐标均发散时 $W\to1/4$，且各项 $\Delta e^{-x_j/T}/e^{-x_j/T}\to1/T$。若 $t=x_j$ 有界，另一指数项可略，由直积展开有 $\lambda_{\max}(\mathring R)=k+o(1)$，故 $W=1/4-3e^{-2t/T}/T+o(1)$。模型上 $\Delta e^{-t/T}/e^{-t/T}=(1-3e^{-2t/T})/T$，即得本质谱的外域下界。反向取 $T=\min(A,D)$，使用 ${trial} 其中 $\chi,\eta$ 是零附近为一的光滑紧支截断函数。局部直积中 $g_c$ 平行且 $\mathring R(g_c)=k g_c$，故未截断的表达式在 $\delta+\xi^2/q$ 处满足模型特征方程。归一化后 $u$ 方向截断误差为 $O(1/L)$，$t$ 方向在 $\eta'$ 的支集上指数小。整个支集上 $x_i=L^2+O(L)$，故度量误差亦指数小。该张量在角周期下单值且在 $t=0$ 光滑。于是每个实数 $\xi$ 都给出 Weyl 列。`,[2,3]],
+ stability:[t`Linear stability on compactly supported symmetric two-tensors with measure $e^{-f}dV_g$ follows from Lavoyer–Thompson, Theorem A. The preprint uses the opposite sign for the potential.`,
+  t`由 Lavoyer–Thompson 定理 A，在测度 $e^{-f}dV_g$ 下对紧支对称二阶张量线性稳定。该文势函数与本站符号相反。`,[3]],
+ fullIndex:[t`Zero for the negative directions of $-\Delta_f-2\mathring R$ on all compactly supported symmetric two-tensors, by the stated stability theorem.`,
+  t`由上述稳定性定理，$-\Delta_f-2\mathring R$ 在所有紧支对称二阶张量上的负方向指标为零。`,[3]],
+ gap:[t`The tensor essential threshold vanishes exactly when one tip weight vanishes. Atlas calculation. $P\lambda=2e$ and $\lambda^tP\lambda=1$ give $P_{jj}\ge4$ by Cauchy–Schwarz. Equality holds exactly when $\lambda$ is parallel to the $j$th coordinate vector. Then stability is non-strict. A positive essential threshold alone leaves possible discrete spectrum below it.`,
+  t`张量本质谱底为零当且仅当原点有零权。本站推导。由 $P\lambda=2e$ 及 $\lambda^tP\lambda=1$ 用 Cauchy–Schwarz 不等式得 $P_{jj}\ge4$，等号恰在 $\lambda$ 平行于第 $j$ 个坐标向量时成立，此时线性稳定但无正谱隙。本质谱底为正时，仍须另查其下的离散谱。`,[2,3]]
+};
+for(const acute of [true,false]){
+ const id=acute?'STZ01':'STZ02',slug=acute?'zhang-acute-sector':'zhang-obtuse-sector';
+ const branch=acute?t`$B<0,\ A\ne D$`:t`$B>0$`;
+ const data={id,slug,type:'steady',group:'steady',family:'kahler',dim:'4',fits:'4',compact:false,kahler:true,gradient:true,space,spaceTex:space,symmetry:'T²',authors:'Wenjia Zhang',status:'preprint',year:'2026',recordedBy:'Wen-Qi Li',refs:[],
+  name:acute?['Zhang · acute sectors with unequal weights','Zhang · 不等权锐角扇形稳态孤立子']:['Zhang · obtuse sectors','Zhang · 钝角扇形稳态孤立子'],
+  summary:acute?[t`Every pair of aperture $0<\beta<\pi/2$ and tip Ricci ratio $\rho>1$ occurs. The equal-weight edge belongs to the Kähler flying wings, the ray edge to the Apostolov–Cifarelli family and the right angle to cigar products.`,
+    t`任意开角 $0<\beta<\pi/2$ 和原点 Ricci 特征值比 $\rho>1$ 均可实现。等权边对应 Kähler 飞翼，射线边对应 Apostolov–Cifarelli 族，直角边对应两雪茄之积。`]:
+    [t`A complete toric family with $\pi/2<\beta<\pi$ and holomorphic bisectional curvature of both signs. The origin can have two positive weights, a zero weight or weights of opposite signs.`,
+    t`开角 $\pi/2<\beta<\pi$ 的完备环面不变族，全纯双截曲率正负兼有。原点可有两个正权、一个零权或两个异号权。`],
+  metric:[t`Take ${matrix} Here ${branch}. In moment and angle coordinates ${angles} Set ${metric} The end-normalized symplectic potential in Zhang’s Theorem 6.3 solves ${equation}`,
+    t`取 ${matrix} 此处要求 ${branch}。矩坐标和角坐标为 ${angles} 令 ${metric} 张文在末端归一化的辛势满足 ${equation}`],
+  formula:t`g=dx^tG\,dx+d\theta^t H\,d\theta,\quad f=-\lambda^tx,\quad \cos\beta=-B/\sqrt{AD}`,
+  keywords:'toric steady Kähler sector aperture moment quadrant Zhang bisectional tip weights',
+  related:acute?['zhang-obtuse-sector','kahler-flying-wing','ac-steady-cao','cigar-product']:['zhang-acute-sector','ac-steady-nut','cigar-product']
+ };
+ const signs={scalar:'positive',precision:'exact',sectional:acute?'positive':'mixed',operator:acute?'nonnegative':'mixed',pic:acute?'weak':'fails',pic1:acute?'weak':'fails',pic2:acute?'weak':'fails'};
+ const fields=acute?{
+  ricci:[t`Positive definite. At the origin the real spectrum is $(\lambda_1,\lambda_1,\lambda_2,\lambda_2)$ with ${weights} Up to interchanging coordinates, $(\lambda_1,\lambda_2)=(1,\rho)/(2+2\rho)$.`,
+    t`正定。原点处实谱为 $(\lambda_1,\lambda_1,\lambda_2,\lambda_2)$，其中 ${weights} 交换坐标后可取 $(\lambda_1,\lambda_2)=(1,\rho)/(2+2\rho)$。`,[1,4]],
+  sectional:['Every real two-plane has positive sectional curvature by Theorem 6.3.','定理 6.3 给出所有实二平面的截面曲率严格正。',[1]],
+  operator:[t`Positive on real $(1,1)$-forms by Proposition 2.5 and Lemma 2.6. Strict sectional positivity excludes splitting. The real kernel is the two-dimensional complementary Kähler block.`,
+    t`由命题 2.5 和引理 2.6，实 $(1,1)$ 块正定，因为严格正截面曲率排除分裂。实核为二维的正交补块。`,[5]],
+  bisectional:['Positive holomorphic bisectional curvature follows by writing it as a sum of real sectional curvature terms, with the holomorphic sectional case included.','全纯双截曲率可写成实截面曲率项之和，故严格正，也包含两复直线重合的情形。',[1]],
+  pic:['The nonnegative curvature operator implies weak PIC2. A unitary frame gives equality for PIC by the Kähler identities.','非负曲率算子推出弱 PIC2。由 Kähler 恒等式，酉标架给出 PIC 的等号。',[5]],
+  uniqueness:[t`The normalized pair $(\beta,\rho)$ determines the metric up to biholomorphic isometry among complete gradient steady Kähler surfaces with nonnegative holomorphic bisectional curvature and positive Ricci curvature. See Theorem 1.1(iii).`,
+    t`在全纯双截曲率非负且 Ricci 正定的完备梯度稳态 Kähler 曲面中，归一化后 $(\beta,\rho)$ 唯一决定双全纯等距类，见定理 1.1(iii)。`,[4]]
+ }:{
+  ricci:[t`At the origin the real spectrum is $(\lambda_1,\lambda_1,\lambda_2,\lambda_2)$ with ${weights} Atlas calculation. Comparing $B$ with $\min(A,D)$ gives positive definite, rank two or indefinite Ricci at the origin according as $B$ is smaller, equal or larger. These are pointwise tests.`,
+    t`原点处实谱为 $(\lambda_1,\lambda_1,\lambda_2,\lambda_2)$，其中 ${weights} 本站推导。当 $B$ 小于、等于或大于 $\min(A,D)$ 时，原点 Ricci 分别为正定、秩二或不定。此判别限于原点。`,[1]],
+  bisectional:['On each coordinate axis the bisectional curvature of the tangent and normal complex lines is negative somewhere. Some pair of lines at the origin has positive bisectional curvature.','每条坐标轴上均有一点，切向与法向两复直线的全纯双截曲率为负。原点存在双截曲率为正的一对复直线。',[1]],
+  sectional:['Atlas calculation. A negative orthogonal bisectional value is the sum of two real sectional values, so at least one is negative. Positive scalar curvature gives a positive plane at the same point.','本站推导。负的正交双截曲率是两个实截面曲率之和，故至少一个截面为负。由标量曲率正知同一点还有正截面。',[1]],
+  operator:['Atlas calculation. The curvature operator is indefinite wherever sectional curvature takes both signs. Its kernel contains the real two-dimensional complement of the real $(1,1)$-forms.','本站推导。在截面曲率正负兼有的点，曲率算子不定。其核包含实 $(1,1)$ 形式的二维实正交补。',[1]],
+  pic:['Negative orthogonal bisectional curvature violates weak PIC on a Kähler surface, hence also weak PIC1 and PIC2.','在 Kähler 曲面上，负的正交双截曲率排除弱 PIC，因而也排除弱 PIC1 和 PIC2。',[1,5]],
+  uniqueness:[t`For fixed $P$, uniqueness in Theorem 6.3 concerns solutions of the moment equation with the specified facet behavior and end normalization of Definition 6.2. No classification by $(\beta,\rho)$ is asserted here.`,
+    t`固定 $P$ 时，定理 6.3 的唯一性限于有指定侧面展开并满足定义 6.2 末端归一化的矩方程解。这里未按 $(\beta,\rho)$ 分类。`,[1]]
+ };
+ ATLAS_DATA.push(data);
+ ATLAS_FACTS.push({id,ric:acute?'positive':'other',end:'other',mode:'linear',sources:acute?[construction,asymptotics,stability,classification,positive]:[construction,asymptotics,stability,src('Sign computation following Definition 6.12',65),positive],signs,
+  fields:{...JSON.parse(JSON.stringify(common)),...fields}});
+}
+
+// The rank-one Kähler quotient uses only rank-two lattices and nontrivial holonomy.
+const quotient=t`$(w,z)\sim(\chi(a)w,z+a),\ a\in\Lambda,\quad \Lambda\subset\mathbb C,\ \operatorname{rank}_{\mathbb Z}\Lambda=2$.`;
+const geo=t`$w=\sinh(s/2)e^{i\theta},\quad s\ge0,\quad b=2\tanh(s/2)$.`;
+const flat=t`$(\mathbb R_\theta\times\mathbb C)/(\Gamma_\chi)$`;
+const locus=t`$E=\mathbb C/\Lambda,\ A=\operatorname{Area}(E)$.`;
+const spect=t`$L=-\Delta_f-2\mathring R,\qquad \sigma(L)=[1/4,\infty)\cup\{|\xi|^2:\xi\in\Lambda^*\}$.`;
+const dual=t`$\Lambda^*=\{\xi:\langle\xi,a\rangle\in2\pi\mathbb Z\ \forall a\in\Lambda\}$.`;
+const transport=t`$F=-f,\quad\Delta_f F=1,\quad\Delta_f e^{-F/2}\le-e^{-F/2}/4$.`;
+const qspace=t`(\mathbb C_{\rm cig}\times\mathbb C)/\Lambda`;
+ATLAS_DATA.push({id:'STZ03',slug:'zhang-cigar-holonomy',type:'steady',group:'steady',family:'cohom',dim:'4',fits:'4',compact:false,kahler:true,gradient:true,space:qspace,spaceTex:qspace,symmetry:'T³',
+ authors:'R. Hamilton (cigar) · A. Deruelle & W. Zhang (classification)',year:'2011 / 2026',recordedBy:'Wen-Qi Li',refs:[],
+ name:['Cigar bundles over elliptic curves','椭圆曲线上的雪茄丛'],
+ summary:[t`${quotient} The character $\chi:\Lambda\to S^1$ is nontrivial. The core is an elliptic curve. Trivial holonomy gives the direct product. A finite cover splits as a product exactly when $\chi$ has finite image.`,
+  t`${quotient} 取非平凡特征 $\chi:\Lambda\to S^1$，中心为椭圆曲线。平凡特征给直积。存在分裂为直积的有限覆盖当且仅当 $\chi$ 的像有限。`],
+ metric:[t`The action is free and properly discontinuous by translation in the flat coordinate. The character records the normal holonomy up to inversion. Passing to a finite cover restricts it to a finite-index sublattice. In Zhang’s rank-one classification a real linear term on the flat factor must vanish on $\Lambda$, hence everywhere. The normalization $R+|\nabla f|^2=1$ fixes the cigar scale at four.`,
+  t`平坦坐标上的平移保证作用自由且正常不连续。法丛的平行移动由该特征或其逆给出。有限覆盖对应把特征限制在有限指数子格上。在 Zhang 的秩一分类中，平坦方向的实线性项须在 $\Lambda$ 上为零，因而恒零。归一化 $R+|\nabla f|^2=1$ 确定雪茄尺度为四。`],
+ formula:t`g=\frac{4|dw|^2}{1+|w|^2}+|dz|^2,\qquad f=-\log(1+|w|^2)`,
+ keywords:'flat line bundle elliptic curve holonomy lattice cigar quotient cohomogeneity one',related:['cigar-screw','steady-cigar-line','hamilton-cigar','cigar-calabi-yau']});
+ATLAS_FACTS.push({id:'STZ03',ric:'nonnegative',end:'cylinder',mode:'linear',
+ signs:{scalar:'positive',precision:'exact',sectional:'nonnegative',operator:'nonnegative',pic:'weak',pic1:'weak',pic2:'weak'},
+ sources:[src('Theorem 1.1(ii) and Section 5.3',3),src('Appendix A.1',68),{label:'A. Deruelle · Steady gradient soliton with curvature in L¹ · Theorem 1.1',url:'https://arxiv.org/pdf/1101.0460#page=1'},stability,{label:'R. Bamler · Compactness theory of the space of super Ricci flows · Definitions 5.4–5.8 and 6.2',url:'https://arxiv.org/pdf/2008.09298'}],
+ fields:{
+ scalar:[t`$R=\operatorname{sech}^2(s/2)$ with $s$ the distance to the elliptic curve.`,t`$R=\operatorname{sech}^2(s/2)$，其中 $s$ 为到椭圆曲线的距离。`,[]],
+ range:[t`$R(M)=(0,1]$. The maximum locus is the full elliptic curve.`,t`$R(M)=(0,1]$。最大值集为整条椭圆曲线。`,[]],
+ ricci:[t`$(R/2,R/2,0,0)$. The flat factor gives the parallel kernel.`,t`$(R/2,R/2,0,0)$。平坦因子给出平行的核分布。`,[]],
+ sectional:[t`$K_p\in[0,R(p)/2]$. Multiply the cigar curvature by the squared area of the projection of a unit plane onto that factor.`,t`$K_p\in[0,R(p)/2]$。将单位平面投影到雪茄因子，所得面积平方乘雪茄曲率即为截面曲率。`,[]],
+ operator:[t`$R/2$ once and zero five times. Only the cigar area form contributes.`,t`$R/2$ 一重，零五重。只有雪茄面积形式有贡献。`,[]],
+ pic:['Weak PIC2 follows from operator nonnegativity. Taking the two factor frames in succession gives equality for PIC.','曲率算子非负推出弱 PIC2。顺次取两个因子的标架即得 PIC 等号。',[]],
+ odeSource:['Theorem 1.1(ii) and Appendix A.1 of Zhang give the quotients of complex Ricci rank one and the scale. Deruelle treats the nonnegatively curved class with integrable scalar curvature.','Zhang 的定理 1.1(ii) 和附录 A.1 给出 Ricci 复秩为一的商及尺度。Deruelle 处理非负截面曲率且标量曲率可积的情形。',[1,2,3]],
+ odeSystem:[t`${geo} Thus $g=ds^2+b^2d\theta^2+|dz|^2$, $b'=1-b^2/4,\ b(0)=0,\ f'=-b/2$.`,
+  t`${geo} 此时 $g=ds^2+b^2d\theta^2+|dz|^2$，$b'=1-b^2/4,\ b(0)=0,\ f'=-b/2$。`,[]],
+ odeNorm:[t`$-b''/b=b'/2=R/2$, so $|\mathrm{Ric}|^2=R^2/2,\ |\mathrm{Rm}|^2=R^2$. All nonzero curvature eigenvalues decrease strictly for $s>0$ since $R'=-bR/2$.`,
+  t`$-b''/b=b'/2=R/2$，故 $|\mathrm{Ric}|^2=R^2/2,\ |\mathrm{Rm}|^2=R^2$。因 $R'=-bR/2$，所有非零曲率特征值在 $s>0$ 上严格递减。`,[]],
+ odeTip:[t`$b=s-s^3/12+O(s^5)$ and $R=1-s^2/4+s^4/24+O(s^6)$.`,t`$b=s-s^3/12+O(s^5)$，$R=1-s^2/4+s^4/24+O(s^6)$。`,[]],
+ odeEnd:[t`$R=4e^{-s}-8e^{-2s}+12e^{-3s}+O(e^{-4s})$.`,t`$R=4e^{-s}-8e^{-2s}+12e^{-3s}+O(e^{-4s})$。`,[]],
+ volume:[t`Atlas calculation. Set ${locus} The tube $\{s<r\}$ has volume $8\pi A\log\cosh(r/2)$. Integrating with density $2\pi A b\,ds$ gives $\int R\,dV=4\pi A$ and $\int|\mathrm{Rm}|^2dV=2\pi A$.`,
+  t`本站推导。记 ${locus} 管状邻域 $\{s<r\}$ 的体积为 $8\pi A\log\cosh(r/2)$。用密度 $2\pi A b\,ds$ 积分得 $\int R\,dV=4\pi A$ 及 $\int|\mathrm{Rm}|^2dV=2\pi A$。`,[]],
+ infinity:[t`The limiting cross-section is a flat three-torus ${flat}, with metric $4d\theta^2+|dz|^2$. The lattice $\Gamma_\chi$ is generated by $(2\pi,0)$ and $(\arg\chi(a),a)$ for $a\in\Lambda$.`,
+  t`极限截面是平坦三维环面 ${flat}，度量为 $4d\theta^2+|dz|^2$。格 $\Gamma_\chi$ 由 $(2\pi,0)$ 及 $(\arg\chi(a),a)$（$a\in\Lambda$）生成。`,[]],
+ cone:[t`The spatial blow-down is a ray. Each level has diameter at most $2\pi+\operatorname{diam}E$ by choosing nearest lifts on the flat torus.`,
+  t`空间吹降为射线。在平坦环面上取最近提升，每个水平集的直径至多为 $2\pi+\operatorname{diam}E$。`,[]],
+ tangent:[t`Atlas calculation with a pole on $E$. The collapsed backward tangent is a static line with Gaussian measures of variance $2|t|$.`,t`本站推导，基点取在 $E$ 上。塌缩反向切流为静态直线，配方差 $2|t|$ 的高斯测度。`,[5]],
+ flim:[t`The lifted conjugate diffusion in the steady frame has generator $\Delta_f$. Here ${transport} At backward time $\tau=T|t|$ project to $(F-\tau)/\sqrt T$. Slice distortion is $O(T^{-1/2})$ by the level diameter bound and $|s-F|\le2\log 2$. Use the same Brownian motion for the projected martingale and the line. The squared increment error in expectation is at most $(2/T)\int_0^\infty e^{-v/4}\,dv$ from any starting point, since $(1-|\nabla F|)^2\le e^{-F/2}$. As in the Hamilton cigar calculation, this controls the averaged transport error for every rescaling sequence.`,
+  t`稳态坐标中，提升的共轭扩散生成元为 $\Delta_f$。此时 ${transport} 反向时间 $\tau=T|t|$ 时投影到 $(F-\tau)/\sqrt T$。由水平集直径界及 $|s-F|\le2\log 2$ 得切片距离畸变为 $O(T^{-1/2})$。投影鞅与直线扩散使用同一布朗运动，因 $(1-|\nabla F|)^2\le e^{-F/2}$，从任一点出发的增量误差平方期望至多为 $(2/T)\int_0^\infty e^{-v/4}\,dv$。同雪茄条目的计算，这给出每个缩放序列的平均运输误差控制。`,[5]],
+ functionSpectrum:[t`${fs} Atlas calculation for $-\Delta_f=-\Delta+\nabla_{\nabla f}$. Conjugation by $e^{-f/2}$ gives $-\Delta+(1+R)/4$. Positivity of $R$ excludes an eigenfunction at the threshold. Radial plane waves cut off on intervals of length $L$ about $s=L^2$ give Weyl sequences since $b'/b,R\to0$.`,
+  t`${fs} 本站推导。乘以 $e^{-f/2}$ 共轭得 $-\Delta+(1+R)/4$。$R>0$ 排除谱底特征函数。在以 $s=L^2$ 为中心、长度 $L$ 的区间截断径向平面波，由 $b'/b,R\to0$ 得 Weyl 列。`,[]],
+ tensorSpectrum:[t`${spect} Atlas calculation in $L^2(e^{-f}dV_g)$, with ${dual} In the same conjugation the cigar trace block has potential $1/4-3R/4$. All complementary blocks have potential at least $1/4$ since $\mathring R$ is nonpositive there. Radial waves give $[1/4,\infty)$ in the essential spectrum. Cigar trace Fourier modes $e^{im\theta+i\langle\xi,z\rangle}$ require $\chi(a)^m e^{i\langle\xi,a\rangle}=1$ for every $a\in\Lambda$. The radial operator $H=-\partial_s^2-(b'/b)\partial_s+1/4-3R/4$ has ground state $\psi=\operatorname{sech}(s/2)$. Hence $m\ne0$ costs at least $m^2/b^2\ge1/4$ in the quadratic form. For $m=0$, $\xi\in\Lambda^*$ and the radial operator is shifted by $|\xi|^2$. Before the shift, zero is the only spectral value below $1/4$, as proved below.`,
+  t`${spect} 本站推导。取 $L^2(e^{-f}dV_g)$，记 ${dual} 同一共轭后，雪茄因子的迹块势为 $1/4-3R/4$。其余块上 $\mathring R$ 非正，故势至少为 $1/4$。径向平面波给出本质谱中的 $[1/4,\infty)$。迹块 Fourier 模式 $e^{im\theta+i\langle\xi,z\rangle}$ 要求对各 $a\in\Lambda$ 有 $\chi(a)^m e^{i\langle\xi,a\rangle}=1$。径向算子 $H=-\partial_s^2-(b'/b)\partial_s+1/4-3R/4$ 有基态 $\psi=\operatorname{sech}(s/2)$，故 $m\ne0$ 时角向项贡献至少 $m^2/b^2\ge1/4$。当 $m=0$ 时 $\xi\in\Lambda^*$，径向算子平移 $|\xi|^2$。平移前低于阈值的特征值仅有基态，证明见下。`,[]],
+ gap:[t`The first positive tensor spectral value is $\min(1/4,\min_{0\ne\xi\in\Lambda^*}|\xi|^2)$. Atlas calculation. The potentials at infinity tend to $1/4$, so lower spectrum is discrete by exterior comparison. Divide a radial eigenfunction of $H$ by $\psi$ and call the result $y$. The ground state transform has form $-\partial_s^2-p\partial_s$ with $p=(\log(b\psi^2))'=(2-\cosh s)/\sinh s$. For a positive eigenvalue, $v=\sqrt b\,\psi y'$ is nonzero and square-integrable by the energy identity. Differentiating the radial equation gives $-v''+(p^2/4-p'/2)v=\lambda v$ with potential $1/4+3/(4\sinh^2s)$. Since $v=O(s^{3/2})$ at the core, integration with cutoffs at zero and infinity gives $\lambda\ge1/4$.`,
+  t`张量正谱下端为 $\min(1/4,\min_{0\ne\xi\in\Lambda^*}|\xi|^2)$。本站推导。各块势在无穷远趋于 $1/4$，外域比较给出其下谱离散。把 $H$ 的径向特征函数除以 $\psi$ 记为 $y$，基态变换后的算子为 $-\partial_s^2-p\partial_s$，其中 $p=(\log(b\psi^2))'=(2-\cosh s)/\sinh s$。若特征值为正，则 $v=\sqrt b\,\psi y'$ 非零，由能量等式知其平方可积。对径向方程求导得 $-v''+(p^2/4-p'/2)v=\lambda v$，势为 $1/4+3/(4\sinh^2s)$。因中心附近 $v=O(s^{3/2})$，在零和无穷远截断积分得 $\lambda\ge1/4$。`,[]],
+ stability:['Linearly stable by Lavoyer–Thompson, Theorem A. The unreduced weighted tensor operator has a zero mode.','Lavoyer–Thompson 定理 A 给出线性稳定性。未约化的加权张量算子有零模。',[4]],
+ fullIndex:['Zero negative directions on all compactly supported symmetric two-tensors.','在全部紧支对称二阶张量上负方向指标为零。',[4]],
+ fullNullity:[t`One in weighted $L^2$. Only $m=0,\ \xi=0$ and the radial ground state contribute. Undoing the conjugation gives $R\,g_{\rm cig}=2\mathrm{Ric}$, where $g_{\rm cig}$ is the curved metric block. This is the unreduced kernel.`,
+  t`加权 $L^2$ 中为一。仅 $m=0,\ \xi=0$ 的径向基态有贡献。撤销共轭得到 $R\,g_{\rm cig}=2\mathrm{Ric}$，其中 $g_{\rm cig}$ 是弯曲因子的度量块。此处取未约化的核。`,[]]
+ }});
+
 })();
 ;
 
@@ -13817,7 +14132,7 @@ const one='fik-p2-1 fik-p2-2 fik-higher ke-quadric-lines li-p2-rank-two ccd-cubi
 const two='dw-conifold dw-flag-threefold chtx-double-blowup-three chtx-double-blowup';
 const base='ke-root-lines li-equal-sums yang-flag-line cifarelli-unequal';
 const products='dw-product-line dw-product-vectors';
-const conditional='chtx-plane-point chtx-plane-line chtx-linear-centres wz-quadric';
+const conditional='chtx-plane-point chtx-linear-centres wz-quadric';
 const ac=[one,two,base,products].join(' ');
 set(ac,{spectrum:discrete,nullity:finite});
 set([ac,conditional,'chtx-toric'].join(' '),{rigidity:['Unique Kähler shrinker at fixed scale up to biholomorphism','固定尺度后 Kähler 收缩子模双全纯唯一']});
@@ -13912,6 +14227,160 @@ set('euclidean-schwarzschild',{stability:['Negative Lichnerowicz direction and a
 set('narrow-cone-surface wide-cone-surface cao-kahler-expander kahler-canonical-expander negative-sum-expander projective-sum-expander expander-curve-line hirzebruch-jung-expander quotient-curve-expander',{stability:['Strictly linearly stable (preprint)','严格线性稳定（预印本）']});
 set('measure-disc-expander measure-spiral-cylinder measure-spiral-plane',{rigidity:['Singular initial measure rules out a gradient model','奇异初始测度排除梯度结构'],use:['Transverse Radon measures','横截 Radon 测度']});
 set('heisenberg-expander nil-four-expander graph-nilsoliton quaternionic-heisenberg-expander free-two-step heisenberg-solv-four damek-ricci-expander',{stability:['Strictly linearly stable for normalized flow','归一化流下严格线性稳定']});
+})();
+;
+
+/* toric-fibres.js */
+/* Applications and fixed component geometry. Moment map for g/2, Riemannian values for g. */
+(()=>{
+'use strict';
+const t=String.raw;
+const chtx={label:'Collins, Huang, Tong & Xu · Shrinking Kähler–Ricci solitons on toric Fano fibrations · Theorem 1.2 and (1.3)',url:'https://arxiv.org/pdf/2609.24884#page=3'};
+const ez={label:'Esparza & Zhang · A Matsushima theorem, uniqueness and K-polystability · Theorems 1.1–1.2 and proof of Proposition 4.2',url:'https://arxiv.org/pdf/2610.03592#page=16'};
+const lz={label:'Li & Zhang · Scalar curvature bounds and tangent cones for Kähler–Ricci shrinkers · Theorem 1.1',url:'https://arxiv.org/pdf/2610.05643#page=2'};
+function entry(d){
+ ATLAS_DATA.push({type:'shrinking',group:'open',kahler:true,gradient:true,compact:false,recordedBy:'Wen-Qi Li',
+  year:'2026',status:'preprint',symmetry:'Toric',authors:'Collins–Huang–Tong–Xu (existence theorem)',spaceTex:d.space,refs:[],...d});
+ ATLAS_FACTS.push({id:d.id,end:'other',ric:'mixed',mode:'unlisted',sources:[chtx,ez,lz],fields:{
+  rigidity:['Uniqueness at fixed scale up to biholomorphism follows from Theorem 1.2.','定理 1.2 给出固定尺度下模双全纯变换的唯一性。',[2]],
+  operator:[t`Both signs occur at a point. Real $(2,0)+(0,2)$ forms lie in the kernel, so its dimension is at least $n(n-1)$.`,t`同一点有正负特征值。核包含实 $(2,0)+(0,2)$ 部分，故核维数至少为 $n(n-1)$。`,[]],
+  pic:['A negative orthogonal bisectional curvature along the fixed set violates weak PIC by testing a unitary four-frame.','不动集上有负的正交双截曲率，取酉四标架即排除弱 PIC。',[]],
+  range:[t`$0<R\le C_n$ by Theorem 1.1 and the strong minimum principle for a nonflat shrinker.`,t`由定理 1.1 和非平坦收缩子的强极小值原理有 $0<R\le C_n$。`,[3]]
+ },signs:{scalar:'positive',sectional:'mixed',operator:'mixed',precision:'bounds',pic:'fails',pic1:'fails',pic2:'fails'}});
+}
+function record(slug){
+ const d=ATLAS_DATA.find(x=>x.slug===slug),r=ATLAS_FACTS.find(x=>x.id===d.id);
+ d.recordedBy='Wen-Qi Li';
+ const brief=AtlasBriefs[slug]??={};
+ function ref(s){let i=r.sources.findIndex(x=>x.url===s.url);return i<0?r.sources.push(s):i+1}
+ return function put(key,en,zh,refs=[],short,append=false){
+  const old=append&&r.fields[key];
+  r.fields[key]=[old?old[0]+' '+en:en,old?old[1]+' '+zh:zh,[...new Set([...(old?old[2]:[]),...refs.map(ref)])]];
+  if(short)brief[key]=typeof short==='string'?[short,short]:short;
+ };
+}
+const moments=t`$Z(h)=\int e^{-h(f-n)}\,dP,\quad \Theta=e^{-n}Z(1),\quad\langle R\rangle_f=n-Z''(1)/Z(1)$.`;
+function density(put,num=''){
+ put('density',t`Atlas calculation. ${moments} Here $n$ is complex dimension. Angles have period $2\pi$, and the moment image for $g/2$ gives the pushforward $(4\pi)^n dP$ of $dV_g$. Use $R+|\nabla f|^2=f$ and $-\Delta_f(f-n)=f-n$. Integration by parts gives $\langle f\rangle_f=n$ and $\langle|\nabla f|^2\rangle_f=\langle(f-n)^2\rangle_f$. ${num}`,
+ t`本站推导。${moments} 此处 $n$ 是复维数。角变量周期为 $2\pi$，矩坐标对应 $g/2$，故 $dV_g$ 的推前为 $(4\pi)^n dP$。用 $R+|\nabla f|^2=f$ 和 $-\Delta_f(f-n)=f-n$ 分部积分，得 $\langle f\rangle_f=n$ 及 $\langle|\nabla f|^2\rangle_f=\langle(f-n)^2\rangle_f$。${num}`,[],num||t`$\Theta=e^{-n}Z(1)$`);
+}
+
+function horizontal(put,en,zh,short){
+ put('bisectional',t`Atlas calculation. ${en} On each positive-dimensional projective factor of scale $L$, lines have area $4\pi L$ and holomorphic sectional curvature $1/L$. For a normal summand of degree $e$ against this factor the bisectional value is $e/(2L)$ and the real mixed sectional value is $e/(4L)$. The block unitary groups and fibre rotations commute with the soliton field. By the maximal compact subgroup argument on p. 16, conjugate their joint compact image into the holomorphic isometries, or pull back the metric accordingly. The fixed components are totally geodesic with invariant Fubini–Study factors. The normal Chern curvatures follow from degree and unitary symmetry, including repeated summands. Use the normal curvature equation and rotate each normal by a circle to split a bisectional value into two equal sectional values.`,
+ t`本站推导。${zh} 正维射影因子尺度为 $L$ 时，直线面积为 $4\pi L$，全纯截面曲率为 $1/L$。法丛分量在此因子上的次数为 $e$ 时，切法双截曲率为 $e/(2L)$，实混合截面曲率为 $e/(4L)$。坐标块的酉群及纤维旋转均与孤立子场交换。由文献第 16 页的极大紧子群论证，可将其紧像整体共轭至全纯等距群，等价地拉回度量。不动分支全测地，各射影因子带不变的 Fubini–Study 度量。法丛的 Chern 曲率由次数与酉对称性确定，重复分量亦然。由法曲率方程和法向圆旋转，双截曲率分为相等的两个实截面曲率。`,[ez],short);
+}
+const metric=[t`Use the anticanonical moment image for $g/2$. Each projective slice of dimension $j$ and moment width $L$ contributes $L^j/j!$. Permutation symmetry makes the potential constant on the slice. Take expectations with respect to normalized $e^{-f}dP$.`,
+ t`取 $g/2$ 的反典范矩像。维数 $j$、矩宽度 $L$ 的射影切片贡献因子 $L^j/j!$。置换对称性使势函数在切片上恒定。下式的期望取关于 $e^{-f}dP$ 的归一化测度。`];
+const proj='toric-projective-lift';
+entry({id:'TFB01',slug:proj,dim:'2(d+2), d≥2',fits:'8+even',
+ name:['Ruled exceptional fibre over a scalar quotient','数乘商空间上的直纹例外纤维'],
+ space:t`\mathbb P_{\mathbb P^d}(\mathcal O\oplus\mathcal O(-c))\times_{\mathbb P^d}\operatorname{Tot}\mathcal O(-k)`,
+ summary:[t`Take $c,k\ge1,\ c+k\le d$ and projectivize lines. Contract the negative line bundle to $\mathbb C^{d+1}/\mu_k$ after forgetting the projective coordinate. The general fibre is $\mathbb P^1$. The fibre at the vertex is the whole ruled manifold. This is an atlas application of the toric theorem.`,
+ t`取 $c,k\ge1,\ c+k\le d$，采用直线射影化。忘掉射影纤维坐标后，将负线丛收缩至 $\mathbb C^{d+1}/\mu_k$。一般纤维是 $\mathbb P^1$，顶点纤维是整个直纹流形。此例由本站应用环面存在定理得到。`],
+ metric:[metric[0]+t` Here $n=d+2$, $s\ge0$ is the shifted noncompact moment and $-1\le t\le1$ the ruled coordinate.`,metric[1]+t` 此处 $n=d+2$，$s\ge0$ 为平移后的非紧方向矩坐标，$-1\le t\le1$ 为直纹方向坐标。`],
+ formula:t`\begin{gathered}L=d+1-k+ks+ct,\quad dP=L^d\,ds\,dt/d!\\f=n+\alpha(s-1)+\beta t,\qquad \mathbb E(s,t)=(1,0)\end{gathered}`,
+ keywords:'projective bundle toric Fano fibration CHTX ruled exceptional fibre 射影丛 直纹',related:['chtx-toric','fik-higher','chtx-linear-centres']});
+{
+ const put=record(proj);
+ put('use',t`The map is projective with connected fibres over a normal base. On the exceptional fibre $-K_X$ restricts to $2\zeta+(d+1-k-c)H$ with $\zeta=c_1(\mathcal O(1))$ nef and relatively ample over $\mathbb P^d$. Its degree on other fibres is two. This proves relative ampleness and gives the displayed width by interpolation between the two sections.`,
+ t`该射影态射至正规底空间，纤维连通。例外纤维上 $-K_X$ 限制为 $2\zeta+(d+1-k-c)H$，其中 $\zeta=c_1(\mathcal O(1))$ 数值有效且相对于 $\mathbb P^d$ 丰沛。在其余纤维上次数为二。由此有相对丰沛性，两截面间线性插值给出所列宽度。`,[chtx]);
+ const spec=t`$s=0,\ t=\pm1:\quad \tfrac12\ [2d],\quad(1-\alpha)/2\ [2],\quad (1\pm\beta)/2\ [2]$.`;
+ const rates=t`$\alpha=1+dk\,\mathbb E(s/L)>1,\quad\beta=dc\,\mathbb E((1-t^2)/L)/\mathbb E(1-t^2)>0$.`;
+ put('ricci',t`Atlas calculation. ${spec} Integrate the derivatives of $s$ and $1-t^2$ times the weighted density to get ${rates} Each translated primitive inward moment has quadratic term $r^2/4$ for $g$. Hence a slope $w$ gives a real Ricci pair $(1-w)/2$. Both sections have mixed Ricci curvature.`,
+ t`本站推导。${spec} 分别对 $s$ 和 $1-t^2$ 乘权密度后求导积分得 ${rates} 关于 $g$，沿本原内向矩坐标的二次首项为 $r^2/4$，故斜率 $w$ 对应一对实 Ricci 特征值 $(1-w)/2$。两截面上均正负兼有。`,[],spec);
+ const ex=t`$(d,k,c)=(2,1,1):\ (\alpha,\beta)\simeq(1.59159578,0.73547587)$. $(3,1,2):\ (\alpha,\beta)\simeq(1.71830422,1.65011205)$.`;
+ put('scalar',t`$R_\pm=n-\alpha\pm\beta$ at the two critical sections. Numerical moment solutions give ${ex} The ruled normal Ricci pair on the lower section has opposite signs in these two computations.`,
+ t`两临界截面上有 $R_\pm=n-\alpha\pm\beta$。矩方程的数值解为 ${ex} 在这两组数值计算中，下截面上直纹法向的 Ricci 特征值符号相反。`,[],t`$R_\pm=n-\alpha\pm\beta$`);
+ const at=t`$L_\pm=d+1-k\pm c,\quad N_\pm=\mathcal O(-k)\oplus\mathcal O(\pm c)$.`;
+ horizontal(put,at,at,t`$B_{\mathrm{base},s}=-k/(2L_\pm)$`);
+ put('sectional',t`On the two sections the base holomorphic sectional value is $1/L_\pm$ and the mixed real values with the noncompact and ruled normals are $-k/(4L_\pm)$ and $\pm c/(4L_\pm)$.`,t`两截面上的底全纯截面曲率为 $1/L_\pm$，与非紧法向及直纹法向的实混合截面曲率分别为 $-k/(4L_\pm)$ 和 $\pm c/(4L_\pm)$。`);
+ const vol=t`$\operatorname{Vol}\{f<T\}\sim(4\pi)^n\,2k^d(T/\alpha)^{d+1}/(d+1)!$.`;
+ put('volume',vol+' Integrate the leading power of the moment width. Ball growth has order $2(d+1)$ and the asymptotic volume ratio is zero.',vol+' 积分矩宽度的最高次项即得。测地球体积增长阶为 $2(d+1)$，渐近体积比为零。',[chtx]);
+ density(put,t`$(d,k,c)=(2,1,1):\quad(\Theta,\langle R\rangle_f)\simeq(0.39613110,1.86587122)$.`);
+}
+
+const vec='toric-crossed-degrees';
+entry({id:'TFB02',slug:vec,dim:'2(p+q+2), p,q≥3',fits:'16+even',
+ name:['Two negative summands with interchanged degrees','两条负线丛交换双次数的直和'],
+ space:t`\operatorname{Tot}_{\mathbb P^p\times\mathbb P^q}(\mathcal O(-a,-b)\oplus\mathcal O(-b,-a))`,
+ summary:[t`Take $a>b\ge1,\ \min(p,q)\ge a+b$. Here $n=p+q+2$. Both summands are strictly negative on both factors and their degree vectors are independent. The toric theorem applies to the contraction of the zero section.`,
+ t`取 $a>b\ge1,\ \min(p,q)\ge a+b$，记 $n=p+q+2$。两个分量在两个底因子上均严格负，且双次数向量线性无关。此例由本站对零截面收缩应用环面定理得到。`],
+ metric:[metric[0]+t` Set $P=p+1-a-b,\ Q=q+1-a-b$ and use the shifted fibre moments $x,y\ge0$.`,metric[1]+t` 记 $P=p+1-a-b,\ Q=q+1-a-b$，使用平移后的纤维矩坐标 $x,y\ge0$。`],
+ formula:t`\begin{gathered}U=P+ax+by,\quad V=Q+bx+ay,\quad dP_{\rm mom}=\frac{U^p V^q}{p!q!}\,dx\,dy\\f=n+\alpha(x-1)+\beta(y-1),\quad\mathbb E(x,y)=(1,1)\end{gathered}`,
+ keywords:'toric CHTX Fano fibration vector bundles unequal bidegree Segre Veronese 负向量丛',related:['segre-incidence-shrinker','chtx-split-vectors','dw-product-vectors']});
+{
+ const put=record(vec);
+ put('use',t`The two Segre–Veronese maps embed the summands as tautological lines in separate vector spaces. Project their joint incidence space to the two vector coordinates. This is projective and contracts precisely the zero section, since either nonzero coordinate recovers the base. Take the normalization of the affine image. The pullback $-K_X=\mathcal O(P,Q)$ is relatively ample since $P,Q>0$.`,
+ t`用两组 Segre–Veronese 映射把两个分量实现为不同向量空间中的重言线丛。其联合关联空间到两组向量坐标的投影是射影态射，任一非零坐标都能恢复底点，故恰收缩零截面。以仿射像的正规化为底。因 $P,Q>0$，由底流形拉回的 $-K_X=\mathcal O(P,Q)$ 相对丰沛。`,[chtx]);
+ const sp=t`$\tfrac12\ [2p+2q],\quad \tfrac{1-\alpha}2\ [2],\quad \tfrac{1-\beta}2\ [2]$.`;
+ const rt=t`$\alpha=1+\mathbb E[x(pa/U+qb/V)]>1,\quad\beta=1+\mathbb E[y(pb/U+qa/V)]>1$.`;
+ put('ricci',t`Atlas calculation at the zero section. ${sp} Integrating the derivatives of $x$ and $y$ times the density in their own variables gives ${rt} The normal Hessian pairs are $\alpha/2,\beta/2$ by the primitive circle actions. If $p=q$ then $\alpha=\beta$ by exchange symmetry.`,
+ t`本站推导。零截面上的谱为 ${sp} 分别对 $x,y$ 乘权密度求导积分得 ${rt} 由本原圆作用，法向 Hessian 两对特征值为 $\alpha/2,\beta/2$。若 $p=q$，由交换对称性有 $\alpha=\beta$。`,[],sp);
+ const sc=t`$R_0=n-\alpha-\beta$. $(p,q,a,b)=(3,3,2,1):\ \alpha=\beta\simeq3.14502558,\quad R_0\simeq1.70994883$.`;
+ put('scalar',t`${sc} This is a strict transverse local maximum. At a critical point $\nabla^2 R=2\mathrm{Ric}^{\sharp}\nabla^2 f$, negative on the normals.`,
+ t`${sc} 此为横向严格局部极大值，因为临界点上 $\nabla^2 R=2\mathrm{Ric}^{\sharp}\nabla^2 f$ 在法方向负定。`,[],t`$R_0=n-\alpha-\beta$`);
+ const bp=t`$(L_1,L_2)=(P,Q),\quad(e_{ij})=\begin{pmatrix}-a&-b\\-b&-a\end{pmatrix}$.`;
+ horizontal(put,bp,bp,t`$B_{ij}=e_{ij}/(2L_i)<0$`);
+ put('sectional',t`At the zero section the horizontal holomorphic values are $1/P,1/Q$, the horizontal cross values are zero and the four base–normal values are $e_{ij}/(4L_i)$.`,t`零截面上两底因子内全纯截面曲率为 $1/P,1/Q$，两因子之间为零，四种底法混合截面曲率为 $e_{ij}/(4L_i)$。`);
+ const vol=t`$\operatorname{AVR}=\int_{\mathbb R_+^2}e^{-\alpha x-\beta y}(ax+by)^p(bx+ay)^q\,dx\,dy/(p!q!)$.`;
+ put('volume',t`Atlas calculation. ${vol} Keep the highest degree in $dP_{\rm mom}$ and use $f\sim r^2/4$. Integrating the homogeneous density over a unit sublevel gives its Laplace integral divided by $n!$. For $(3,3,2,1)$ this gives $\operatorname{AVR}\simeq0.14929277$.`,
+ t`本站推导。${vol} 取 $dP_{\rm mom}$ 最高次项，结合 $f\sim r^2/4$。齐次密度在单位次水平集上的积分等于其 Laplace 积分除以 $n!$。对 $(3,3,2,1)$ 得 $\operatorname{AVR}\simeq0.14929277$。`,[chtx]);
+ density(put,t`$dP=dP_{\rm mom}$. $(p,q,a,b)=(3,3,2,1):\ (\Theta,\langle R\rangle_f)\simeq(0.16211619,0.19190825)$.`);
+}
+
+const blowups={
+ 'chtx-plane-point':[t`$(d,a,q,k)=(2,0,1,0)$`,t`$(\alpha,\beta)\simeq(0.78581453,1.33984551)$.`,t`$(R_A,R_B,R_C)\simeq(2.44596902,1.66015449,2.76821645)$.`,t`$(\Theta,\langle R\rangle_f)\simeq(0.44189738,1.94531561)$.`],
+ 'chtx-linear-centres':[t`$k=0$`,t`$(d,a,q)=(2,1,2):\ (\alpha,\beta)\simeq(0.73163082,1.50652499)$.`,t`$(d,a,q)=(2,1,2):\ (R_A,R_B,R_C)\simeq(2.45021165,1.71858083,3.26836918)$.`,t`$(d,a,q)=(2,1,2):\ (\Theta,\langle R\rangle_f)\simeq(0.36724709,2.26237034)$.`],
+ 'chtx-double-blowup-three':[t`$(d,a,q,k)=(2,1,1,1)$`,t`$(\alpha,\beta)\simeq(0.43849373,1.90087356)$.`,t`$(R_A,R_B,R_C)\simeq(1.53762017,1.09912644,2.56150627)$.`,t`$(\Theta,\langle R\rangle_f)\simeq(0.38710997,1.09209413)$.`],
+ 'chtx-double-blowup':[t`$d=m-1,\ q=1$`,'','','']
+};
+for(const [slug,[par,ab,vals,num]] of Object.entries(blowups)){
+ const put=record(slug);
+ const defs=t`$n=d+q,\ c=d-a,\ h=c+q-1,\ D=d+1-kq>h$.`;
+ const domain=t`$s\ge0,\quad0\le z\le D+ks,\quad z+s\ge h$.`;
+ const mass=t`$dP=\dfrac{z^{c-1}(D+ks-z)^a s^{q-1}}{(c-1)!\,a!\,(q-1)!}\,dz\,ds$. $f=n+\alpha(z-c)+\beta(s-q),\quad\mathbb E(z,s)=(c,q)$.`;
+ const fixed=t`$A=(D,0),\ B=(h,0),\ C=(0,h)$.`;
+ const ws=t`$A:\ (-\alpha)^{[a+1]},\,(\beta+k\alpha)^{[q]}$. $B:\ \alpha,\,(\beta-\alpha)^{[q]}$. $C:\ \beta,\,(\alpha-\beta)^{[c]}$.`;
+ const claim=t`$0<\alpha<\beta,\quad\beta>1$.`;
+ put('ricci',t`Atlas calculation. Take ${par} and ${defs} On the moment image for $g/2$, let $s$ sum the shifted fibre coordinates and $z$ sum the $c$ homogeneous coordinates transverse to the centre. The blowup cuts off $z+s<h$, leaving ${domain} Integrating the simplex slices yields ${mass} Expectations use normalized $e^{-f}dP$. The three critical components project to ${fixed} The normal slopes with complex multiplicities are ${ws} These are the derivatives along primitive inward edges. Each slope $w$ gives the real Ricci pair $(1-w)/2$, since the moment starts with $r^2/4$ for $g$. Tangential eigenvalues are $1/2$. Both signs occur at $A$ and $C$. ${ab}`,
+ t`本站推导。取 ${par}，记 ${defs} 在 $g/2$ 的矩像上，令 $s$ 为平移后纤维坐标之和，$z$ 为横于中心的 $c$ 个齐次坐标对应的非负矩坐标之和。爆破切去 $z+s<h$，余下 ${domain} 积分单纯形切片得到 ${mass} 期望取关于 $e^{-f}dP$ 的归一化测度。三个临界分支投影至 ${fixed} 按复重数列出的法向斜率为 ${ws} 这些是沿本原内向边的导数。因矩坐标关于 $g$ 的二次首项为 $r^2/4$，各斜率 $w$ 给出一对实 Ricci 特征值 $(1-w)/2$。切向特征值为 $1/2$。在 $A,C$ 上均正负兼有。${ab}`,[chtx],['Ricci eigenvalues on three fixed components','三个不动分支的 Ricci 特征值']);
+ put('scalar',t`${claim} If $\alpha\le0$, conditioning on $s$ gives $\mathbb E(z\mid s)\ge c(D+ks)/(d+1)$ by comparison with a scaled beta distribution. The lower cut makes this strict for $s<h$, contradicting $\mathbb E z=c$. If $\beta\le\alpha$, conditioning on $\ell=z+s$ gives $\mathbb E(s\mid\ell)\ge q\ell/(c+q)$, since $(D-\ell+(1+k)s)^a e^{(\alpha-\beta)s}$ increases weakly on the allowed interval. The cut is strict for $\ell>D$, again impossible. Finally, given $z$, the gamma law in $s$ of shape $q$ and rate $\beta$ is tilted by a nondecreasing factor and truncated from below, strictly for $z<h$. Thus $q>q/\beta$.`,
+ t`${claim} 若 $\alpha\le0$，固定 $s$ 后与缩放的 Beta 分布比较得 $\mathbb E(z\mid s)\ge c(D+ks)/(d+1)$。当 $s<h$ 时下截使不等式严格，与 $\mathbb E z=c$ 矛盾。若 $\beta\le\alpha$，固定 $\ell=z+s$，因允许区间内 $(D-\ell+(1+k)s)^a e^{(\alpha-\beta)s}$ 非减，得 $\mathbb E(s\mid\ell)\ge q\ell/(c+q)$，且 $\ell>D$ 时严格，亦矛盾。最后固定 $z$，形状 $q$、速率 $\beta$ 的 Gamma 分布乘以非减因子并下截，当 $z<h$ 时严格，故 $q>q/\beta$。`,[],claim,true);
+ const S=t`$R_B=n+(q-1)\alpha-q\beta,\quad R_A=R_B+(D-h)\alpha,\quad R_C=R_B+h(\beta-\alpha)$.`;
+ put('range',t`Atlas calculation. At critical points $R=f$, so ${S} ${vals} These are fixed-component values. The least of them, $R_B$, is the global minimum of the potential.`,
+ t`本站推导。在临界点上 $R=f$，故 ${S} ${vals} 以上为不动分支上的标量曲率值，其中最小者 $R_B$ 是势函数的全局最小值。`,[],vals||S,true);
+ const geom=t`$A=\mathbb P^{c-1},\ L=D,\ N=\mathcal O(1)^{\oplus(a+1)}\oplus\mathcal O(-k)^{\oplus q}$. $B=\mathbb P^a\times\mathbb P^{c-1},\ L=(D-h,h),\ N=\mathcal O(1,-1)\oplus\mathcal O(-1-k,1)^{\oplus q}$. $C=\mathbb P^a\times\mathbb P^{q-1},\ L=(D+kh,h),\ N=\mathcal O(-k,-1)\oplus\mathcal O(1+k,1)^{\oplus c}$.`;
+ horizontal(put,geom+' On the exceptional divisor use the tautological subline and its homomorphisms to the other normal block.',geom+' 在例外除子上用重言子线丛及从它到另一法丛块的同态丛。',t`$B_{\mathrm{tan,nor}}=e/(2L)$`);
+ density(put,num);
+ if(slug.startsWith('chtx-double')){
+  const avr=t`$\operatorname{AVR}=k^d\beta^{-d-1}(1+k\alpha/\beta)^{-c}$.`;
+  put('volume',t`Atlas calculation. ${avr} Use $f\sim r^2/4$. In the recession cone substitute $y=s-z/k$. The leading Laplace integral factors into the gamma integrals of $y^a$ and $z^{c-1}$ with rates $\beta$ and $\alpha+\beta/k$.`,
+  t`本站推导。${avr} 用 $f\sim r^2/4$，在衰退锥上令 $y=s-z/k$，最高次项的 Laplace 积分分解为 $y^a$ 和 $z^{c-1}$ 的 Gamma 积分，速率分别为 $\beta$ 和 $\alpha+\beta/k$。`,[],avr,true);
+ }else{
+  const vol=t`$\operatorname{Vol}\{f<T\}\sim (4\pi)^n (d+1)^d(T/\beta)^q/(d!\,q!)$.`;
+  put('volume',vol+' For large $s$ the compact simplex is uncut, giving the leading coefficient.',vol+' 当 $s$ 很大时紧单纯形未被截断，积分即得首项。',[],vol,true);
+  const dual=t`$k=0,\ q=1:\quad(a,\alpha,\beta)\longleftrightarrow(d-a-1,\beta-\alpha,\beta)$.`;
+  put('use',t`${dual} The graph of $([u:v],t)\mapsto([u:tv],t)$ gives both blowups, with centres $u=0$ and $V=0$ in the respective central fibres. Writing the target coordinates as $[U:V]$, the two descriptions are exchanged by $(z,s)\mapsto(d+1-z,s+z-c)$. This unimodular change preserves the weighted integral. For the line in $\mathbb P^2$ the exceptional surface is $\mathbb F_1$ and $-K_X=3H'-E'$.`,
+  t`${dual} 映射 $([u:v],t)\mapsto([u:tv],t)$ 的图闭包给出两种爆破，中心分别是两侧中心纤维中的 $u=0$ 和 $V=0$。记目标坐标为 $[U:V]$。矩坐标变换 $(z,s)\mapsto(d+1-z,s+z-c)$ 的行列式绝对值为一，保持加权积分。在射影平面沿直线的表示中，例外曲面为 $\mathbb F_1$，$-K_X=3H'-E'$。`,[],null,true);
+ }
+}
+
+{
+ const put=record('chtx-split-vectors');
+ const spec=t`$P=n+1-\sum d_j,\quad U=P+\sum d_j x_j,\quad dP_{\rm mom}=U^n\prod dx_j/n!$. $f=n+r+\sum\alpha_j(x_j-1)$.`;
+ const speed=t`$\alpha_j=1+nd_j\mathbb E(x_j/U)>1$.`;
+ put('ricci',t`Atlas calculation. ${spec} Project away the base simplex. In shifted fibre coordinates $x_j\ge0$ the normalized $e^{-f}dP_{\rm mom}$ has $\mathbb E x_j=1$. Integrate the derivative of $x_j$ times the density to get ${speed} On the zero section the tangent eigenvalue is $1/2$ with real multiplicity $2n$. Each normal contributes $(1-\alpha_j)/2$ twice, by the primitive fibre circle weight.`,
+ t`本站推导。${spec} 积去底单纯形后，在平移的纤维坐标 $x_j\ge0$ 上，归一化的 $e^{-f}dP_{\rm mom}$ 满足 $\mathbb E x_j=1$。对 $x_j$ 乘密度后求导积分得 ${speed} 零截面上切向特征值为 $1/2$，实重数 $2n$。由本原纤维圆作用，每个法向贡献一对 $(1-\alpha_j)/2$。`,[chtx],t`$(1-\alpha_j)/2<0$`);
+ const val=t`$R_0=n+r-\sum\alpha_j=nP\,\mathbb E(1/U)$.`;
+ put('scalar',val+' This is a strict transverse local maximum because the normal Hessian of scalar curvature has pairs $\\alpha_j(1-\\alpha_j)/2$.',val+' 这是横向严格局部极大值，因为标量曲率法向 Hessian 的特征值成对为 $\\alpha_j(1-\\alpha_j)/2$。',[],val,true);
+ horizontal(put,'On the zero section $L=P$ and $e_j=-d_j$.','零截面上 $L=P$ 且 $e_j=-d_j$。',t`$B_j=-d_j/(2P)$`);
+}
+{
+ const put=record('bccd');
+ const b=t`$(-1,0),(1,-1):\ R=2-a$. $(0,-1):\ R=2-2a$.`;
+ put('range',t`Atlas calculation on the three torus fixed points. ${b} The two equal values come from exchanging the two irreducible curves. At their intersection both inward slopes are $a$. The Ricci eigenvalue there is $(1-a)/2$ with multiplicity four. Since $2-2a<1<2-a$ and $R\to1$ at infinity, both global extrema are attained.`,
+ t`本站推导。三个环面不动点上的值为 ${b} 交换两条不可约曲线给出两个相等值。在两曲线交点处，两条内向斜率均为 $a$，Ricci 特征值均为 $(1-a)/2$，重数四。因 $2-2a<1<2-a$ 且无穷远处 $R\to1$，故全局最大值与最小值均能取到。`,[],b,true);
+}
 })();
 ;
 
@@ -16573,10 +17042,13 @@ const tr=(a,b)=>zh?b:a, t=pair=>pair[+zh];
 const types=['all','shrinking','steady','expanding'];
 const labels=()=>[tr('All','全部'),tr('Shrinking','收缩型'),tr('Steady','稳态'),tr('Expanding','膨胀型')];
 const title='Atlas of Ricci Solitons';
+// Both projections of this graph give the same threefold.
+const canonicalSlug=s=>s==='chtx-plane-line'?'chtx-plane-point':s;
+const selection=s=>[...new Set(s.split(',').map(canonicalSlug).filter(get))].slice(0,3);
 const get=slug=>data.find(d=>d.slug===slug);
 const math=(s,b=false)=>katex.renderToString(s,{displayMode:b,throwOnError:true});
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);
+let chosen=selection(pref('compare')||'');
 const empty=()=>({...Object.fromEntries(signKeys.map(k=>[k,''])),group:'',gradient:'',topic:'',list:false,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
 const {curvKeys,decayKeys,flowKeys,signKeys,scales,signValue,signNames,extraTerms}=window.Curvature;
 
@@ -17231,10 +17703,13 @@ function toggle(slug){
  changed();
 }
 function route(keep=false){
+ const oldPath=location.hash.split('?')[0];
+ const newPath=oldPath.replace(/(^#|[\/,])chtx-plane-line(?=$|[\/,])/g,'$1chtx-plane-point');
+ if(newPath!==oldPath)history.replaceState(null,'',newPath+location.hash.slice(oldPath.length));
  const [slug,target,topic]=location.hash.slice(1).split('?')[0].split('/'), d=get(slug);
  if(slug==='compare'&&!keep){
   compareTopic=topic||'all';
-  if(target){chosen=[...new Set(target.split(',').filter(get))].slice(0,3);pref('compare',chosen.join(','));}
+  if(target){chosen=selection(target);pref('compare',chosen.join(','));}
  }
  const page=['compare','notes','fano','admin'].includes(slug)?slug:d?'entry':'atlas';
  if(lastPage==='atlas'&&!keep){lastScroll=window.scrollY;returnedFrom=directoryURL}
@@ -17561,7 +18036,7 @@ const editor=window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs
  history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>route());
 function start(){
- if(location.protocol==='file:'){editor.apply(window.ATLAS_SNAPSHOT);chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);route();return}
+ if(location.protocol==='file:'){editor.apply(window.ATLAS_SNAPSHOT);chosen=selection(pref('compare')||'');route();return}
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
  const task=fetch(new URL('changes.json',location.href),{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const target=location.hash.slice(1).split('/')[0];
@@ -17570,7 +18045,7 @@ function start(){
  task.then(log=>{
   clearTimeout(timer);
   const count=editor.apply(log);
-  if(count)chosen=(pref('compare')||'').split(',').filter(get).slice(0,3);
+  if(count)chosen=selection(pref('compare')||'');
   if(!first)route();
   else if(count&&lastPage==='atlas'){
     const focus=document.activeElement===$('#find'),at=focus?$('#find').selectionStart:0;
