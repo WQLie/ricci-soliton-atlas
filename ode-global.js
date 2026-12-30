@@ -159,8 +159,8 @@ add('appleton-steady-four stolarski-steady',(put,ref,slug,r)=>{
  const op=t`$\max\mathrm{spec}\,\mathcal R=\tfrac12(8+u+\sqrt{u^2+16k^2})$.`;
  const norm=t`$|\mathrm{Rm}|^2(M)=(0,4[\kappa^2+32+12k^2]]$.`;
  const tip=t`$\{(\kappa+4\pm\sqrt{u^2+16k^2})/2,\,(-2\pm k)^{[2]}\}$.`;
- put('odeNorm',scope[0]+' '+op+' '+norm+t` Both maxima occur only on the zero section, with spectrum ${tip} In particular the smaller eigenvalue of the large block is negative there precisely when $\kappa<k^2$. The coordinate planes have sharp extremes $-2,\kappa$.`,
- scope[1]+' '+op+' '+norm+t` 两个最大值仅在零截面取到，该处的谱为 ${tip} 特别地，大块的较小特征值在该处为负恰当 $\kappa<k^2$。坐标平面精确两端为 $-2,\kappa$。`,[],eq(op));
+ put('odeNorm',scope[0]+' '+op+' '+norm+t` Both maxima occur only on the zero section, with spectrum ${tip} The smaller eigenvalue of the large block is positive there since $\kappa>k^2$. The coordinate planes have sharp extremes $-2,\kappa$.`,
+ scope[1]+' '+op+' '+norm+t` 两个最大值仅在零截面取到，该处的谱为 ${tip} 因 $\kappa>k^2$，大块的较小特征值在该处为正。坐标平面精确两端为 $-2,\kappa$。`,[],eq(op));
  const s=t`$X=H_0,\ Y=H_1,\ B=b^{-2},\ t=kaB,\ v=-f',\ p=v',\ \xi=X+2Y+v$. $V=t^2-XY,\ U=-b''/b,\ A=-a''/a=p-2U=vX-2V,\ W=4B-3t^2-Y^2,\ D=t(X-Y)$.`;
  const z=t`$Z=b^2(Y-t),\ E=4-ka(\xi+X),\ Z'=(-v-X+2t)Z+E,\ E'=2t(Y+t)Z$.`;
  const a=t`$2(U-V)=p-vX,\quad(p-vX)'+(\xi+X)(p-vX)=2v(Y^2-t^2)$.`;
@@ -168,13 +168,39 @@ add('appleton-steady-four stolarski-steady',(put,ref,slug,r)=>{
  const j=t`$D'+(4Y+v)D=4t(t^2-B)\le0$.`;
  put('odeBarrier',s+t` The ratio estimate gives $t^2\le B$. Equation (5.6) reads ${z} For $k>2$, $Z$ starts negative and $E(0)=4-2k<0$, so both stay negative. In degree two both vanish. Thus $Y\le t$ and $0\le W<4$ off the core. The equation $(XY)'=2t^2Y+(4B-2t^2)X-2\xi XY$ is strictly negative for $XY\ge2$, the initial value being two. Hence $-2<V<1$. Since ${a} we have $U\le V$. Moreover ${l} At $U=-2$ we get $U'=X(2-XY+4t^2)+2v+Y(4-4t^2+XY+vY)>0$ after substituting $U=(\xi-Y)Y-4B+2t^2$. At the singular endpoint use the same lower bound whenever $U\le-2$. Thus $-2<U\le V$, $-2<A<\kappa$. Finally ${j} Hence $D< D(0)=k$ and $D\ge-tY>-1$. Comparing the two blocks with their core values bounds their largest eigenvalues. Indeed the smaller blocks are bounded above by $1+k$ and the large block has diagonal $A,W$ and coupling $2D$ up to sign. Now $|\mathrm{Rm}|^2/4=A^2+W^2+2U^2+2V^2+12D^2$. Each square is strictly smaller than at zero, and the end limits give decay.`,
  s+t` 比值界给出 $t^2\le B$。原文式 (5.6) 为 ${z} 当 $k>2$，$Z$ 从负值出发，且 $E(0)=4-2k<0$，故二者保持负。二次情形两者恒零。故 $Y\le t$，内部 $0\le W<4$。乘积初值为二，而 $XY\ge2$ 时 $(XY)'=2t^2Y+(4B-2t^2)X-2\xi XY<0$，故 $-2<V<1$。由 ${a} 得 $U\le V$。又 ${l} 在 $U=-2$ 处代入 $U=(\xi-Y)Y-4B+2t^2$ 得 $U'=X(2-XY+4t^2)+2v+Y(4-4t^2+XY+vY)>0$。对奇异端点，凡 $U\le-2$ 同一右端仍是导数下界。于是 $-2<U\le V$，$-2<A<\kappa$。最后 ${j} 从而 $D<D(0)=k$，且 $D\ge-tY>-1$。小块的最大特征值不超过 $1+k$，大块对角为 $A,W$，耦合项绝对值为 $2|D|$，与零截面比较即得谱上界。又 $|\mathrm{Rm}|^2/4=A^2+W^2+2U^2+2V^2+12D^2$，其中各平方项均严格小于初值，末端展开给出衰减。`,cite,eq(j));
+ const res=t`$\min\mathrm{spec}\,\mathcal R=-2-k,\qquad K(M)=[-2,4+u]$.`;
+ const result=t`$b(0)=1,\ K_{\mathrm{base}}=4,\ u=-f''(0)$, `+res;
+ const u0=t`$k\ge3\quad\Longrightarrow\quad u>\tfrac32 k^2-6$.`;
+ put('odeExtrema',scope[0]+' '+result+t` Together with the upper operator endpoint in the norm calculation, all four extrema are attained only at the zero section. No restriction beyond completeness is needed. For higher degrees a necessary bound on the shooting parameter is ${u0} The exact threshold is still implicit.`,
+ scope[1]+' '+result+t` 结合范数栏的算子上端点，四个极值均仅在零截面取得。对参数只要求解完备。高次数时初始参数满足必要条件 ${u0} 这里只给出完备性阈值的下界。`,[],eq(res));
+ const init=t`$Q=ka/b,\ x=Q^2,\ \epsilon=1/k^2,\ j=bQ'/k,\ w=Y/(kt),\ L=(2Y+v)/(kt),\ Z_0=2j+xL$.`;
+ const ode=t`$j_x=-L/2-2\epsilon(1-x)/j,\quad L_x=[w(L-w)-\epsilon]/j,\quad 2xjw_x=\epsilon(4-2x)-Z_0w$.`;
+ const i0=t`$(j,w,L)(0)=(1,2\epsilon,(4+u)\epsilon)$.`;
+ const ctrl=t`$c=1/2+2\epsilon,\quad M=c+(1-4\epsilon)(1-x)^{-2\epsilon}$.`;
+ const av=t`$\alpha=2\epsilon+\tfrac12[c+(1-4\epsilon)/(1-2\epsilon)]\le\alpha(1/9)=79/84<19/20$.`;
+ const zbar=t`$(Z_0)_x\ge-4\epsilon-\epsilon x/j,\quad Z_0\ge 2-\epsilon x[4+(\log 20-19/20)/(19/20)^2]>2-x$.`;
+
+ put('odeThreshold',t`Take $k\ge3$. Using $X,Y,t,v$ from the barrier argument, set ${init} We have $0<Q<1$ at regular points. Equality in the ratio bound would force $Q\equiv1$ by uniqueness for $Q''+(3Y+v)Q'=-4Q(1-Q^2)/b^2$. While $j>0$, use $x'=2kQj/b$ and $2Y'+v'=A-2Y^2$ to obtain ${ode} The core values are ${i0} Suppose $u\le3k^2/2-6$. Start with $j>1-x$ and $Z_0>2-x$, valid near zero since $j_x(0)\ge-3/4-\epsilon$ and $(Z_0)_x(0)=-4\epsilon$. The last equation forces $w\le2\epsilon$ by the sign at and above this level. Set ${ctrl} At $L=M$ the numerator of $L_x$ is bounded above by $2\epsilon(M-c)$ since $M>4\epsilon$. Hence $L\le M$ by linear comparison, including equal initial values. Thus $j_x\ge -M/2-2\epsilon$. Integrating and bounding the average of the increasing $M$ by its average on $(0,1)$ yields $j\ge1-\alpha x$ with ${av} Also $L\ge2w$ and ${zbar} Here we used the same average bound on $x/(1-19x/20)$. Both inequalities persist up to $x=1$. In particular $Q'>k/(20b)$, impossible on a complete end since $b'=bY\le Q<1$.`,
+
+ t`取 $k\ge3$，沿用全局界证明中 $X,Y,t,v$ 的记号，令 ${init} 正则处 $0<Q<1$。若比值上界取等，由 $Q''+(3Y+v)Q'=-4Q(1-Q^2)/b^2$ 的唯一性将有 $Q\equiv1$。在 $j>0$ 处利用 $x'=2kQj/b$ 及 $2Y'+v'=A-2Y^2$ 得 ${ode} 初值为 ${i0} 设 $u\le3k^2/2-6$。从 $j>1-x$ 和 $Z_0>2-x$ 出发，因 $j_x(0)\ge-3/4-\epsilon$ 且 $(Z_0)_x(0)=-4\epsilon$，两式起初成立。末式在 $w\ge2\epsilon$ 时右端为负，故该区间内 $w\le2\epsilon$。取 ${ctrl} 在 $L=M$ 时因 $M>4\epsilon$，$L_x$ 的分子不超过 $2\epsilon(M-c)$。线性比较给出 $L\le M$，也包含等初值情形。故 $j_x\ge-M/2-2\epsilon$。积分并用递增函数 $M$ 在 $(0,1)$ 的平均值控制初段平均值得 $j\ge1-\alpha x$，其中 ${av} 又 $L\ge2w$，故 ${zbar} 此处对 $x/(1-19x/20)$ 使用同一平均值估计。于是两个严格不等式一直保持至 $x=1$。特别地 $Q'>k/(20b)$，因 $b'=bY\le Q<1$，这与完备性矛盾。`,[],eq(u0));
+
+ const march=t`$w(L-w)>\epsilon,\quad L\ge L(0)>3/2-2\epsilon\ge23/18$.`;
+ const touch=t`$2xjw_x/\epsilon=4-3x-(xw+2j)/(L-w)\ge16/7-2x>0$.`;
+ const q0=t`$j\le1-(3/4+\epsilon)x+\epsilon x^2\le J=1-3x/4$.`;
+ const bound=t`$\frac{(A+2)(W+2)}{D^2}\ge(6-4x)\left(\frac{L}{j}+\frac{2\epsilon(1-x)}{j^2}\right)>\frac{(6-4x)(3J/2-\epsilon x/2)}{J^2}\ge9$.`;
+ put('odeSigns',t`For $k\ge3$ on the initial interval $D>0$ we have ${march} Indeed the first inequality holds at zero. Until first contact $L$ increases and $j\le1-23x/36$. At contact $w\le L/2$ gives $w<1/9$, $L-w>7/6$. Hence ${touch} Since $L_x=0$ there this excludes contact. Using $j\le1$ in the first equation now gives ${q0} As $A+2\ge B(k^2Lj+2-2x)$, $W+2\ge B(6-4x)$ and $D=kBj$, ${bound} The final inequality reduces to $3J/4\ge\epsilon(3-2x)$, linear in $x$.`,
+
+ t`当 $k\ge3$ 时，在 $D>0$ 的初段有 ${march} 事实上首式在零处成立。首次触界前 $L$ 递增且 $j\le1-23x/36$。触界时由 $w\le L/2$ 得 $w<1/9$，$L-w>7/6$。故 ${touch} 又此时 $L_x=0$，故无法触界。将 $j\le1$ 代入首个方程得 ${q0} 因 $A+2\ge B(k^2Lj+2-2x)$、$W+2\ge B(6-4x)$ 且 $D=kBj$，故 ${bound} 末步化为关于 $x$ 线性的 $3J/4\ge\epsilon(3-2x)$。`,[],eq(t`$(A+2)(W+2)>9D^2\quad(D>0,\ k\ge3)$`));
  const f=t`$3|D|\le\sqrt{(\kappa-U)(\kappa-V)}$.`;
  const g=t`$3|D|\le\sqrt{(A+2)(W+2)}+\sqrt{(U+2)(V+2)}$.`;
- const a2=gen?[t` For $k=2$, $K(M)=[-2,\kappa]$ and the least operator eigenvalue is $-4$. Indeed $U=V=-D$. For $D\ge0$ both $A,W\ge2D$ by the Ricci signs. For $D<0$ use $|D|<1$. These give ${f} and ${g} The large block is bounded below by $-4I$ and the mixed block reaches $-4$ at the core.`,
- t` 二次情形 $K(M)=[-2,\kappa]$，算子最小特征值为 $-4$。此时 $U=V=-D$。在 $D\ge0$ 时由 Ricci 符号得 $A,W\ge2D$，在 $D<0$ 时用 $|D|<1$。两种情况均得 ${f} 及 ${g} 大块下界为 $-4I$，混合块在零截面取到 $-4$。`]:['',''];
- const h=t`$u\ge3k-3\ \Longrightarrow\ \max K=\kappa$.`;
- put('odeAttain',scope[0]+' '+h+t` In this range $\kappa-1\ge3k$ gives ${f} Indeed, for a simple unit form let $x,y$ be the normal and horizontal area coefficients. The mixed coefficients have squared norm at least $2|xy|$ by simplicity. The entire cross term has magnitude $6|Dxy|$ by Bianchi, absorbed by the shifted mixed squares using the displayed bound. Equality holds on the core normal plane.${a2[0]}`,
- scope[1]+' '+h+t` 此时 $\kappa-1\ge3k$ 给出 ${f} 对单位简单二形式，记法向与水平面积系数为 $x,y$，由简单性知混合系数的平方和至少为 $2|xy|$。由 Bianchi 恒等式，全部交叉项绝对值为 $6|Dxy|$，用上式可由平移后的混合平方项吸收。零截面的法平面取等号。${a2[1]}`,[],eq(h));
+ const second=gen?[t` In degree two $U=V=-D$ and $-1<D\le2$. These imply both tests since $A,W\ge2D$ for $D\ge0$. The large block is then nonnegative, and for $D<0$ its least eigenvalue is greater than $-4$.`,t` 二次情形 $U=V=-D$，且 $-1<D\le2$。当 $D\ge0$ 时还有 $A,W\ge2D$，从而两式均成立，此时大块非负。当 $D<0$ 时大块最小特征值大于 $-4$。`]:['',''];
+
+ put('odeAttain',t`For a unit simple form let $x_1,x_2$ be the normal and horizontal area coefficients. In the mixed pairs $(z_i,w_i)$ simplicity gives $|x_1x_2|\le\sum_i|z_iw_i|$, and by Bianchi the total cross term has magnitude $6|Dx_1x_2|$. Pair the shifted diagonal squares by AM–GM. For the upper and lower bounds it suffices respectively that ${f} ${g} In degree $k\ge3$ the first follows from $\kappa-1>3k$ and the second for $D>0$ from the preceding estimate, including the core by continuity and the strict parameter bound. If $D$ reaches zero it stays nonpositive by its equation. Then $|D|<1$, and $A=p-2U$, $W\ge0$, $-2<U\le V<1$ bound the second test's right side below by $2\sqrt{1-U}+2+U\ge3$. The large block has least eigenvalue greater than $-2$ for $D>0$ by the same determinant bound, and greater than $-4$ otherwise.${second[0]} The mixed blocks have least eigenvalue $-2-k$ at the core alone. The normal and mixed planes realize the sectional endpoints there. Connectedness gives the full interval.`,
+
+ t`取单位简单二形式的法向、水平面积系数 $x_1,x_2$，混合系数按互补方向配为 $(z_i,w_i)$。简单性给出 $|x_1x_2|\le\sum_i|z_iw_i|$，由 Bianchi 恒等式全部交叉项绝对值为 $6|Dx_1x_2|$。将平移后的对角平方项配对用算术几何平均不等式，截面上下界分别只需 ${f} ${g} 当 $k\ge3$，首式由 $\kappa-1>3k$ 推出。对 $D>0$，次式由前一估计推出，在零截面由连续性和严格参数界可得。若 $D$ 达到零，由其方程知此后保持非正。这时 $|D|<1$，由 $A=p-2U$、$W\ge0$、$-2<U\le V<1$ 知次式右端至少为 $2\sqrt{1-U}+2+U\ge3$。大块在 $D>0$ 时由同一行列式估计知最小特征值大于 $-2$，其余情形大于 $-4$。${second[1]} 混合块仅在零截面达到最小特征值 $-2-k$。法平面与混合平面在该处分别达到截面上、下端点，连通性给出整个区间。`,[],eq(res));
+ r.fields.sectional=['Atlas calculation. '+scope[0]+' '+result,'本站推导。'+scope[1]+' '+result,[]];
+ r.fields.operator=['Atlas calculation. '+scope[0]+' '+result+' '+op,'本站推导。'+scope[1]+' '+result+' '+op,[]];
+
 });
 add('bdgw-steady',(put,ref,slug,r)=>{
  const s=t`$S^2\times\mathbb R^2,\ K_{g_2}=4,\ a_2(0)=1,\ u=-f''(0)>0$.`;

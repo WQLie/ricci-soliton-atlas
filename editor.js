@@ -19,7 +19,7 @@ function validate(slug,b,preview=false){
  check(Object.hasOwn(ricLabels,b.ric)&&Object.hasOwn(endLabels,b.end)&&Object.hasOwn(stabilityLabels,b.mode),'Check the property filters.','请检查性质分类。');
  for(const [k,v] of Object.entries(b.signs))check(signKeys.includes(k)&&Object.hasOwn(scales[k],v),'Invalid curvature label','曲率分类值无效');
  check(b.name[0]&&b.dim&&b.spaceTex&&b.summary[0],'Supply a name, real dimension, manifold and short description.','请填写名称、实维数、流形与简介。');
- check(!b.fits||/^[1-9]\d*(?:(?:,[1-9]\d*)*|\+(?:even|odd|four|4|3mod4)?)$/.test(b.fits),'Use a dimension rule such as 4, 4,6 or 4+even.','筛选维数可填 4、4,6 或 4+even 等。');
+ check(!b.fits||/^[1-9]\d*(?:(?:,[1-9]\d*)*|\+(?:even|odd|four|4|2mod4|3mod4)?)$/.test(b.fits),'Use a dimension rule such as 4, 4,6 or 4+even.','筛选维数可填 4、4,6 或 4+even 等。');
  check(b.recordedBy==null||typeof b.recordedBy==='string','Check the name of the person entering the calculations.','请核对计算结果录入者的姓名。');
  const shared=b.status==='unpublished'||b.submittedBy||b.creditDate||b.review||b.permission;
  if(shared){

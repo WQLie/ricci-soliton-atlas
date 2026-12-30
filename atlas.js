@@ -58,7 +58,7 @@ function fits(d,n){
  if(!d.fits)return d.dim==='4'||d.dim==='2'? d.dim==n : d.dim.includes('2m')? n>=4&&n%2===0:n>=+d.dim.slice(-1);
  if(!d.fits.includes('+'))return d.fits.split(',').includes(String(n));
  const [start,rule]=d.fits.split('+');
- return n>=Number(start)&&(!rule||(rule==='even'?n%2===0:rule==='odd'?n%2===1:rule==='3mod4'?n%4===3:n%4===0));
+ return n>=Number(start)&&(!rule||(rule==='even'?n%2===0:rule==='odd'?n%2===1:rule==='2mod4'?n%4===2:rule==='3mod4'?n%4===3:n%4===0));
 }
 const displayTitle=d=>textMath(t(d.name));
 const compactNum=d=>d.compact==null?tr('Varies','不定'):yesno(d.compact);
@@ -245,8 +245,9 @@ function propertySections(d,r,preview=false){
    if(AtlasRadialSet.has(d.slug))extra+=notes('radial',tr('Scalar bounds and proof','标量曲率界与证明'));
    const source=fieldRows(d,r,['odeSource'],preview);
    const calculation=fieldRows(d,r,AtlasODE.keys.filter(k=>k!=='odeSource'),preview);
+   if(!calculation&&body&&d.recordedBy)body+=`<p class="note">${tr('Entered by ','录入者 ')}${esc(d.recordedBy)}</p>`;
    if(source||calculation){
-    body+=`<div class="ode"><h3>${tr('Curvature from the ODE','由 ODE 计算曲率')}</h3>${source}`;
+    body+=`<div class="ode"><h3>${tr('Curvature calculations via ODEs','由常微分方程计算曲率')}</h3>${source}`;
     if(calculation)body+=`<p class="note"><strong>${tr('Atlas derivation','本站推导')}</strong>${d.recordedBy?' · '+tr('Entered by ','录入者 ')+esc(d.recordedBy):''}</p>${calculation}`;
     body+='</div>';
    }
@@ -404,14 +405,17 @@ function directory(){
  }).join('')}</ul></section>`
  }).join('')}</div>
  ${submissionNotice()}
- <div class="resources"><h2>${tr('Tables and references','数据与文献')}</h2>
- <ul><li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a> <span>${tr('8,635 isomorphism classes in complex dimensions 2–6','复维数 2–6，共 8,635 个同构类')}</span></li>
- <li><a href="#notes/curvature">${tr('Curvature conditions','曲率条件')}</a> <span>${tr('Signs, scalar ranges and isotropic curvature','曲率符号、标量曲率值域与迷向曲率')}</span></li>
- <li><a href="#atlas?topic=odeSystem">${tr('Curvature from the ODE','由 ODE 计算曲率')}</a> <span>${tr('Eigenvalues, ranges and expansions','特征值、值域与渐近展开')}</span></li>
- <li><a href="#notes/limits">${tr('Limits at infinity','无穷远极限')}</a> <span>${tr('Metric cones, tangent flows and 𝔽-limits','度量锥、切流与 𝔽 极限')}</span></li>
- <li><a href="#notes/index">${tr('Morse index, nullity and integrability','Morse 指标、零度与可积性')}</a> <span>${tr('Definitions and examples','定义与例子')}</span></li>
- <li><a href="#notes/credits">${tr('Submitting examples','例子投稿')}</a> <span>${tr('Construction credits and unpublished examples','构造者署名与未发表例子')}</span></li>
- <li><a href="#notes/scope">${tr('Scope and sources','收录范围与来源')}</a> <span>${tr('Classification results and references','分类结果与参考文献')}</span></li></ul></div>`;
+ <section class="resources" aria-labelledby="resources-title">
+ <h2 id="resources-title">${tr('Tables and notes','附表与说明')}</h2>
+ <ul>
+ <li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a></li>
+ <li><a href="#notes/curvature">${tr('Curvature conventions and positivity conditions','曲率约定与正性条件')}</a></li>
+ <li><a href="#atlas?topic=odeSystem">${tr('Curvature calculations via ODEs','由常微分方程计算曲率')}</a></li>
+ <li><a href="#notes/limits">${tr('Tangent cones and tangent flows at infinity','无穷远处的切锥与切流')}</a></li>
+ <li><a href="#notes/index">${tr('Morse index, nullity and infinitesimal deformations','Morse 指标、零度与无穷小变形')}</a></li>
+ <li><a href="#notes/scope">${tr('Scope of the shrinker catalogue','收缩子目录的收录范围')}</a></li>
+ <li><a href="#notes/credits">${tr('Submissions and attribution','投稿与署名')}</a></li>
+ </ul></section>`;
 }
 function catalogue(){
  const head=f.type==='all'?'':`<div class="listtitle"><a href="#atlas">${catalog()}</a> / ${f.group?`<a href="#atlas/${f.type}">${kindName(f.type)}</a> / ${t(groupsOf(f.type)[f.group])}`:kindName(f.type)}</div>`;
@@ -556,7 +560,7 @@ function comparison(){
  const parts=handbook(),keysOf=id=>parts.find(s=>s.id===id).keys;
  const topics={
   all:[tr('All properties','全部性质'),parts.flatMap(s=>s.keys)],
-  ode:[tr('Curvature from the ODE','由 ODE 计算曲率'),AtlasODE.keys],
+  ode:[tr('Curvature calculations via ODEs','由常微分方程计算曲率'),AtlasODE.keys],
   curvature:[tr('Curvature','曲率'),[...curvKeys,...decayKeys]],
   asymptotics:[tr('Asymptotic Geometry','渐近几何'),keysOf('asymptotics')],
   limits:[tr('Tangent flows and 𝔽-limits','无穷远切流与 𝔽 极限'),['cone',...flowKeys]],
@@ -601,7 +605,7 @@ function updateCompareAddress(){
 function notes(){
  $('#main').innerHTML=`<div class="reader prose">${back()}<h1>${methods()}</h1>
  ${scopeText()}
- <h2 id="field-credits">${tr('Submitting examples and giving credit','例子投稿与构造者署名')}</h2>
+ <h2 id="field-credits">${tr('Submissions and attribution','投稿与署名')}</h2>
  ${submissionNotice()}
  <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. “Entered by” credits the person who recorded the calculations. Atlas derivations are presented without any claim of priority.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。“录入者”指将计算结果整理入库的人。本站推导不主张首创。')}</p>
  <p>${tr('An unpublished construction can be listed with permission and cited by its entry link. The date records communication to the atlas. The verification label records whether an independent check has been reported. Neither establishes priority or peer review.','未发表的构造经授权可收录，并可引用条目链接。来稿日期记录向本站提供材料的时间，核验标签记录是否已有独立检查。两者均不裁定优先权，也不代表同行评审。')}</p>
@@ -744,7 +748,7 @@ function scopeText(){
  <p>${tr('Sources include original papers, preprints, published corrections, Fanography and the Øbro–Paffenholz polytope files. Numerical observations, deductions and proposed metrics are distinguished from the original existence results. A blank field describes the coverage of this catalogue only.','来源包括原始论文、预印本、勘误、Fanography 和 Øbro–Paffenholz 多面体数据。数值、本站推导和候选度量与文献中的存在性结论分开列出。留空只表示未收录。')}</p>`;
 }
 function indexNotes(){
- return `<h2 id="field-index">${tr('Morse index, nullity and integrability','Morse 指标、零度和可积性')}</h2>
+ return `<h2 id="field-index">${tr('Morse index, nullity and infinitesimal deformations','Morse 指标、零度与无穷小变形')}</h2>
  <p>${tr('For shrinkers take the weighted space of symmetric two-tensors with measure exp(−f) dV. The reduced slice removes Lie derivatives and the Ricci direction. In the Gaussian case the latter is zero.','对收缩子，在测度 exp(−f) dV 下考察对称二阶张量。约化空间剔除 Lie 导数和 Ricci 方向。高斯情形的 Ricci 方向本来就是零。')}</p>
  <div class="eq">${math(String.raw`\mathcal S=\{h:\operatorname{div}_f h=0,\ \langle h,\operatorname{Ric}\rangle_{L^2_f}=0\},\quad L_f=\Delta_f+2\mathrm{Rm}.`,true)}</div>
  <p>${tr('The reduced index is the maximal dimension on which the following form is positive. The nullity is the dimension of its bilinear kernel on this slice. On a compact shrinker the sign agrees with the second variation of ν. On a noncompact shrinker we count weighted operator modes on the stated domain, without asserting a nonlinear stability theorem.','约化指标指下式正定子空间的最大维数，零度指其极化双线性型在约化空间上的核维数。紧致时符号与 ν 二次变分一致。非紧时计算所述定义域内的加权算子模态，不据此断言非线性稳定。')}</p>

@@ -275,7 +275,6 @@ footer p{flex-basis:100%}
 .shelves small{font-size:17px}
 .resources h2{font-size:1.16em}
 .resources li{padding:3px 0;font-size:17px}
-.resources span{color:#555;font-size:15px;margin-left:12px}
 .listtitle{margin:22px 0 0;font-size:16px}
 .listtitle+.bar{margin-top:12px}
 .head h2{font-size:1.12em}
@@ -335,7 +334,6 @@ footer p{flex-basis:100%}
  #showall{font-size:15px}
  .search{width:auto;flex:1 0 70%;min-width:0}
  .search input{font-size:16px}
- .resources span{display:block;margin-left:0}
  .resources li{padding:4px 0}
  footer{gap:6px 12px;font-size:14px}
  .editgrid,.editor .pair{grid-template-columns:minmax(0,1fr)}
