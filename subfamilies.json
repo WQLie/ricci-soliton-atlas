@@ -387,7 +387,10 @@
         "einstein-complex-hyperbolic",
         "einstein-quaternionic-hyperbolic",
         "einstein-cayley-hyperbolic",
-        "lee-stein-negative-ke"
+        "lee-stein-negative-ke",
+        "kobayashi-log-ample-ke",
+        "chen-sha-ke-cusps",
+        "yin-ricci-pinched-ke"
       ]
     },
     {
