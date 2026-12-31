@@ -257,24 +257,23 @@ nav{flex-wrap:wrap}
 
 /* Printed index and entry editor */
 footer{display:flex;flex-wrap:wrap;gap:8px 21px;align-items:baseline;color:#444}
-footer a:first-of-type{margin-left:auto}
+footer .editor-link{margin-left:auto;color:#616161}
+footer .submission{margin-bottom:3px;font-size:16px}
 footer p{flex-basis:100%}
 .bar{margin:25px 0 0;gap:17px;flex-wrap:wrap}
 .search{width:min(400px,52%)}
 .search input{width:100%;height:33px;padding:4px 8px}
 #showall{margin-left:auto}
 .shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px;margin:31px 0 28px}
-.shelves h2,.resources h2{font-size:1.33em;border-bottom:1px solid #999;padding-bottom:7px;margin-bottom:7px}
+.shelves h2,.home-section h2{font-size:1.33em;border-bottom:1px solid #999;padding-bottom:7px;margin-bottom:7px}
 .shelves h2,.shelves li{display:flex;align-items:baseline;gap:7px;justify-content:space-between}
-.shelves a,.resources a,.head h2 a{color:#164689;text-decoration:none}
+.directory a,.head h2 a{color:#164689;text-decoration:none}
 .shelves h2 a,.head h2 a{color:inherit}
-.shelves a:hover,.resources a:hover,.head h2 a:hover{text-decoration:underline;color:#8b251e}
-.shelves ul,.resources ul{padding:0;margin:0;list-style:none}
+.directory a:hover,.head h2 a:hover{text-decoration:underline;color:#8b251e}
+.shelves ul,.comparison-links{padding:0;margin:0;list-style:none}
 .shelves li{line-height:1.35;font-size:17px;padding:5px 0}
 .shelves li span,.shelves small{font:normal 15px/1.4 'Times New Roman',serif;color:#606060;font-variant-numeric:tabular-nums}
 .shelves small{font-size:17px}
-.resources h2{font-size:1.16em}
-.resources li{padding:3px 0;font-size:17px}
 .listtitle{margin:22px 0 0;font-size:16px}
 .listtitle+.bar{margin-top:12px}
 .head h2{font-size:1.12em}
@@ -334,7 +333,6 @@ footer p{flex-basis:100%}
  #showall{font-size:15px}
  .search{width:auto;flex:1 0 70%;min-width:0}
  .search input{font-size:16px}
- .resources li{padding:4px 0}
  footer{gap:6px 12px;font-size:14px}
  .editgrid,.editor .pair{grid-template-columns:minmax(0,1fr)}
  .editor .sourceRow{grid-template-columns:1.3em minmax(0,1fr);gap:3px}
@@ -421,10 +419,59 @@ footer p{flex-basis:100%}
 .w-table table{white-space:nowrap;border-collapse:collapse;font-size:.87em;width:100%;font-variant-numeric:tabular-nums}
 .w-table :is(td,th){padding:.4em .55em;border-bottom:1px solid #ddd;text-align:right}
 .w-table th:first-child{text-align:left;position:sticky;left:0;background:var(--paper,#fff)}
-/* Short reading lists and long mathematical arguments use different measures. */
-.resources ul{columns:2;column-gap:34px}
-.resources li{break-inside:avoid;line-height:1.45;padding:4px 0}
-.resources+.submission{margin:22px 0 0;color:#3e3e3e;font-size:17px}
+/* Catalogue, subject index and worked comparisons. */
+nav a,nav button{white-space:nowrap}
+.bar .search{flex:1;min-width:180px}
+.bar [data-op="filter"]{font-weight:600;text-decoration:none}
+.bar [data-op="filter"]::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg);margin:0 2px 0 9px}
+.bar [data-op="filter"][aria-expanded="true"]::after{transform:translateY(1px) rotate(225deg)}
+#subject-label{font-size:17px;margin:15px 0 0;font-weight:bold}
+#subject-label:not([hidden])+#results .group:first-child{margin-top:12px}
+.totals{display:flex;flex-wrap:wrap;gap:4px 0;margin:13px 0 0;font-size:16px}
+.totals a{color:#444}
+.totals strong{font-size:1.08em;color:#164689;font-variant-numeric:tabular-nums}
+.totals a+a::before{content:"·";margin:0 13px;color:#888}
+.directory .shelves{margin:23px 0 0}
+.shelves .pending{font-size:15px;line-height:1.4;border-top:1px dotted #b2b2b2;margin-top:6px;padding-top:7px}
+.pending a{color:#685639}
+.home-section{margin-top:26px;font-size:17px}
+.home-section h2{font-size:1.29em;margin-bottom:12px;scroll-margin-top:16px}
+.home-section h2:focus{outline:none}
+.property-links,.table-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
+.home-section dt{font-weight:bold;margin-bottom:2px}
+.property-links dd{color:#777;line-height:1.6}
+.property-links a{white-space:nowrap}
+.table-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 30px}
+.table-links dd,.comparison-links span{font-size:16px;color:#494949}
+.comparison-links li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 30px;align-items:baseline}
+.comparison-links li+li{margin-top:8px}
+@media(max-width:960px){
+ .property-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .bar .search{flex:1 0 100%}
+ .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:14px;line-height:1.3;text-wrap:balance}
+ .totals:lang(zh){grid-template-columns:5fr 6fr 7fr}
+ .totals a+a::before{content:none}
+ .totals strong{display:block;font-size:19px;margin-bottom:2px}
+ .totals a+a{border-left:1px solid #ccc;padding-left:5px}
+ .shelves .pending{width:fit-content}
+ footer .editor-link{margin-left:0}
+ .comparison-links li,.table-links{grid-template-columns:minmax(0,1fr)}
+ .home-section{margin-top:24px}
+}
+@media(max-width:620px){
+ .property-links{grid-template-columns:minmax(0,1fr);gap:11px}
+ nav{gap:6px 16px;font-size:15px}
+ nav:lang(en){display:grid;grid-template-columns:auto auto auto;text-align:center;column-gap:16px;justify-content:space-evenly}
+ .home-section dd a{display:inline-block;padding:2px 0}
+}
+@media(max-width:485px){
+ nav:lang(zh){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 0;text-align:center;font-size:clamp(13px,4vw,16px)}
+ nav:lang(en){column-gap:8px;font-size:14px}
+ nav:lang(en) a{white-space:normal}
+ .totals:lang(zh){font-size:clamp(12px,3.6vw,14px)}
+}
 .handbook .entries>div:target,.group .item:focus-within{background:#f6f8fb}
 .handbook .entries>div{scroll-margin-top:18px}
 .handbook .chapter .how{white-space:normal;text-underline-offset:.16em}
@@ -433,8 +480,6 @@ footer p{flex-basis:100%}
 :lang(zh) .entries dd{line-height:1.65}
 .ode h3{margin-top:1.6em;border-bottom:1px solid #c6c6c6;padding-bottom:.36em;font-size:1.12em}
 @media(max-width:700px){
- .resources ul{columns:1}
- .resources+.submission{margin-top:18px;font-size:16px}
  .answer .explanation{font-size:16px}
 }
 @media(max-width:650px){

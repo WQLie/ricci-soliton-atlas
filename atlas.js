@@ -24,13 +24,25 @@ let f=empty(), lastScroll=0, lastPage='', timer;
 const icon=k=>({open:'',arrow:'',back:'',plus:'',close:'×',down:'',filter:''})[k]||'';
 const catalog=()=>tr('Catalogue','目录'), compare=()=>tr('Compare','比较'), methods=()=>tr('Conventions','约定');
 function nav(page){
- const items=[['atlas',catalog()],['compare',compare()+`<span id="count">${chosen.length?' ('+chosen.length+')':''}</span>`],['fano',tr('Toric Fano','环面 Fano')],['notes',methods()]];
+ const items=[['atlas',catalog()],['atlas/properties',tr('By property','按性质查找')],
+  ['compare',compare()+`<span id="count">${chosen.length?' ('+chosen.length+')':''}</span>`],
+  ['atlas/tables',tr('Tables &amp; calculations','专题表与计算')],['notes',tr('About','关于本站')]];
+ const active=page==='entry'?'atlas':['fano','nil7'].includes(page)?'atlas/tables':
+  page==='atlas'&&['#atlas/properties','#atlas/tables'].includes(location.hash)?location.hash.slice(1):page;
  $('#nav').innerHTML=`<div class="mast"><h1><a href="#atlas">${title}</a></h1>
  <div>by <a href="${home}">Wen-Qi Li</a></div></div>
- <nav>${items.map(([id,s])=>`<a href="#${id==='compare'&&chosen.length?'compare/'+chosen.join(','):id}" ${(page==='entry'?'atlas':page)===id?'aria-current="page"':''}>${s}</a>`).join('')}
+ <nav aria-label="${tr('Main navigation','主导航')}">${items.map(([id,s])=>`<a href="#${id==='compare'&&chosen.length?'compare/'+chosen.join(','):id}" ${active===id?'aria-current="page"':''}>${s}</a>`).join('')}
  <button data-op="lang" lang="${zh?'en':'zh-Hans'}">${tr('中文','English')}</button>
  </nav>`;
- $('#foot').innerHTML=`<button data-op="json">${tr('Download catalogue','下载目录')} (JSON)</button><a href="${repo}" target="_blank" rel="noopener">GitHub</a><a href="#admin">${tr('Entry editor','录入后台')}</a>${page==='entry'?`<a href="#admin/${get(location.hash.split('/')[0].slice(1)).slug}">${tr('Edit this entry','编辑此条')}</a>`:''}`;
+ $('#foot').innerHTML=`${page==='atlas'?submissionNotice():''}
+ <a href="#notes/scope">${tr('Coverage','收录范围')}</a>
+ <a href="#notes/normalization">${methods()}</a>
+ <a href="#notes/credits">${tr('Submissions and attribution','投稿与署名')}</a>
+ <a href="#notes/citation">${tr('How to cite','引用方式')}</a>
+ <button data-op="json">${tr('Download catalogue','下载目录')} (JSON)</button>
+ <a href="${repo}" target="_blank" rel="noopener">GitHub</a>
+ ${page==='entry'?`<a href="#admin/${get(location.hash.split('/')[0].slice(1)).slug}">${tr('Edit this entry','编辑此条')}</a>`:''}
+ <a class="editor-link" href="#admin">${tr('Entry editor','录入后台')}</a>`;
 }
 function button(op,name,ico,more=''){
  return `<button class="btn" data-op="${op}" ${more}>${ico?icon(ico):''}${name}</button>`;
@@ -487,42 +499,88 @@ function fromAddress(){
  if(f.type!=='all'&&fam&&Object.hasOwn(shelfGroups(f.type),fam))f.group=fam;
  for(const k of filterKeys.slice(2))if(k!=='group')f[k]=p.get(k)||'';
  f.q=p.get('q')||'';f.list=p.get('list')==='1';
- filtersVisible=filterCount()!==0;
+ // A direct subject link should put the results on the first screen.
+ filtersVisible=filterCount()!==0&&!subjectLabel();
+}
+function subjectLabel(){
+ if(filterCount()!==1)return '';
+ if(f.calc==='1')return tr('Interactive calculators','交互计算');
+ if(f.compact==='true'||f.compact==='false')return compact({compact:f.compact==='true'});
+ if(f.topic==='odeSystem')return tr('Curvature from ODEs','由常微分方程计算曲率');
+ if(Object.hasOwn(terms,f.topic))return tr('Recorded property · ','已收录性质 · ')+t(terms[f.topic]);
+ return '';
 }
 function submissionNotice(){
  const email='51255500054@stu.ecnu.edu.cn';
  return `<p class="submission">${tr('To suggest an example, email me at','如有希望收录的例子，欢迎来信至')} <a href="mailto:${email}" style="overflow-wrap:anywhere">${email}</a>${zh?'。':'.'}</p>`;
 }
+const countText=n=>n.toLocaleString('en-US');
+function propertyIndex(){
+ const field=(key,en,cn)=>['#atlas?topic='+key,en,cn];
+ const groups=[
+  ['Curvature and positivity','曲率与正性',[
+   field('ricci','Ricci','Ricci 曲率'),field('sectional','Sectional','截面曲率'),field('operator','Operator','曲率算子'),field('pic','PIC','PIC')]],
+  ['Spectra','谱与特征值',[
+   field('spectrum','Spectral data','谱数据'),field('functionSpectrum','Functions','函数谱'),field('tensorSpectrum','Tensors','张量谱'),field('gap','Gap','谱隙')]],
+  ['Stability and index','稳定性与指标',[
+   field('stability','Stability results','稳定性结论'),field('index','Morse index','Morse 指标')]],
+  ['Deformations and rigidity','变形与刚性',[
+   field('nullity','Nullity','零度'),field('integrability','Integrability','可积性'),field('rigidity','Rigidity','刚性')]],
+  ['Geometry at infinity','无穷远几何',[
+   field('cone','Tangent cones','切锥'),field('tangent','Tangent flows','切流'),field('flim','𝔽-limits','𝔽 极限')]],
+  ['Topology and symmetry','拓扑与对称性',[
+   ['#atlas?compact=true','Compact','紧致'],['#atlas?compact=false','Noncompact','非紧'],
+   ['#atlas/expanding/homogeneous','Homogeneous expanders','齐性膨胀子']]]
+ ];
+ return `<section class="home-section" aria-labelledby="properties"><h2 id="properties" tabindex="-1">${tr('Browse by property','按性质查找')}</h2>
+ <dl class="property-links">${groups.map(([en,cn,links])=>`<div><dt>${tr(en,cn)}</dt><dd>${links.map(([url,a,b])=>`<a href="${url}">${tr(a,b)}</a>`).join(' · ')}</dd></div>`).join('')}</dl></section>`;
+}
+function tablesIndex(){
+ const odeCount=countText(data.filter(d=>facts(d).fields.odeSystem).length);
+ const calcCount=countText(data.filter(hasCalc).length);
+ const tables=[
+  ['#fano','Toric Kähler–Ricci solitons','环面 Kähler–Ricci 孤立子','Complex dimensions 2–6, density, entropy and curvature','复维数 2 至 6，密度、熵与曲率'],
+  ['#nil7','Seven-dimensional nilsolitons','七维幂零孤立子','Lie brackets, Ricci spectra and curvature operators','Lie 括号、Ricci 谱与曲率算子'],
+  ['#atlas?topic=odeSystem','Curvature from ODEs','由常微分方程计算曲率',odeCount+' entries with ODEs, including extrema and bounds',odeCount+' 个条目列有方程，部分给出极值与曲率界'],
+  ['#atlas?calc=1','Interactive calculators','交互计算','Vary parameters and compute geometric quantities in '+calcCount+' entries',calcCount+' 个条目支持调整参数、计算几何量']
+ ];
+ return `<section class="home-section" aria-labelledby="tables"><h2 id="tables" tabindex="-1">${tr('Tables and calculations','专题表与计算')}</h2>
+ <dl class="table-links">${tables.map(([url,en,cn,a,b])=>`<div><dt><a href="${url}">${tr(en,cn)}</a></dt><dd>${tr(a,b)}</dd></div>`).join('')}</dl></section>`;
+}
+function selectedComparisons(){
+ const examples=[
+  ['fik,bccd/stability','FIK &amp; BCCD','FIK 与 BCCD','Linear stability in real dimension four','实四维的线性稳定性'],
+  ['bryant,hamilton-cigar,schafer-k3/limits','Bryant, Hamilton &amp; Schäfer','Bryant、Hamilton 与 Schäfer','Different tangent flows for the same tangent cone','同一切锥对应的不同切流'],
+  ['complex-projective,sphere-product/deformation','Complex projective spaces and products of spheres','复射影空间与球面直积','Index, nullity and deformations','指标、零度与变形']
+ ];
+ return `<section class="home-section" aria-labelledby="selected"><h2 id="selected">${tr('Selected comparisons','比较示例')}</h2>
+ <ul class="comparison-links">${examples.map(([path,en,cn,a,b])=>`<li><a href="#compare/${path}">${tr(en,cn)}</a><span>${tr(a,b)}</span></li>`).join('')}</ul></section>`;
+}
 function directory(){
- return `<div class="shelves">${shelves.slice(1).map(type=>{
+ return `<div class="directory">
+ <div class="totals">
+ <a href="#atlas?list=1"><strong>${countText(data.length)}</strong> ${tr('catalogue entries','主目录条目')}</a>
+ <a href="#fano"><strong>${countText(window.FANO.length)}</strong> ${tr('toric Fano manifolds','环面 Fano 流形')}</a>
+ <a href="#nil7"><strong>${countText(NilSeven.rows.length)}</strong> ${tr('7D nilsolitons','七维幂零孤立子')}</a>
+ </div>
+ <div class="shelves">${shelves.slice(1).map(type=>{
  const set=data.filter(d=>shelf(d)===type);
+ const pending=set.filter(d=>shelfGroup(d)==='pending').length;
  return `<section><h2><a href="${classLink(type)}">${kindName(type)}</a><small>${set.length}</small></h2>
- <ul>${Object.entries(shelfGroups(type)).map(([key,name])=>{
+ <ul>${Object.entries(shelfGroups(type)).filter(([key])=>key!=='pending').map(([key,name])=>{
   const n=set.filter(d=>shelfGroup(d)===key).length;
   return n?`<li><a href="${classLink(type,key)}">${t(name)}</a><span>${n}</span></li>`:'';
- }).join('')}</ul></section>`
+ }).join('')}</ul>${pending?`<p class="pending"><a href="${classLink(type,'pending')}">${tr('Awaiting verification','待核验例子')} (${pending})</a></p>`:''}</section>`
  }).join('')}</div>
- <section class="resources" aria-labelledby="resources-title">
- <h2 id="resources-title">${tr('Tables and notes','附表与说明')}</h2>
- <ul>
- <li><a href="#fano">${tr('Smooth toric Fano manifolds','光滑环面 Fano 流形')}</a></li>
- <li><a href="#nil7">${tr('Seven-dimensional nilsolitons','七维幂零孤立子')}</a></li>
- <li><a href="#notes/curvature">${tr('Curvature conventions and positivity conditions','曲率约定与正性条件')}</a></li>
- <li><a href="#atlas?topic=odeSystem">${tr('Curvature calculations via ODEs','由常微分方程计算曲率')}</a></li>
- <li><a href="#notes/limits">${tr('Tangent cones and tangent flows at infinity','无穷远处的切锥与切流')}</a></li>
- <li><a href="#notes/index">${tr('Morse index, nullity and infinitesimal deformations','Morse 指标、零度与无穷小变形')}</a></li>
- <li><a href="#notes/scope">${tr('Scope of the shrinker catalogue','收缩子目录的收录范围')}</a></li>
- <li><a href="#notes/credits">${tr('Submissions and attribution','投稿与署名')}</a></li>
- </ul></section>
- ${submissionNotice()}`;
+ ${propertyIndex()}${tablesIndex()}${selectedComparisons()}</div>`;
 }
 function catalogue(){
  const head=f.type==='all'?'':`<div class="listtitle"><a href="#atlas">${catalog()}</a> / ${f.group?`<a href="#atlas/${f.type}">${kindName(f.type)}</a> / ${t(shelfGroups(f.type)[f.group])}`:kindName(f.type)}</div>`;
  const einsteinNote=f.type==='einstein'?'<p class="einstein-note">'+tr('These entries have constant potential. The three groups are distinguished by the sign of the Einstein constant.','本栏只收录势函数为常数的平凡孤立子，按 Einstein 常数的符号分组。')+(f.group&&f.group!=='positive'?'':' <a href="#fano/ke">'+tr('Toric Kähler–Einstein table','环面 Kähler–Einstein 附表')+'</a>')+'</p>':'';
  $('#main').innerHTML=`${head}${einsteinNote}<div class="bar">
  <label class="search"><input type="search" id="find" value="${esc(f.q)}" placeholder="${f.type!=='all'?tr('Search this list','在本表中检索'):tr('Search by name, author or property','检索名称、作者或性质')}" aria-label="${tr('Search','检索')}"></label>
- ${button('filter',tr('Filters','筛选')+'<span id="fc"></span>','','aria-controls="filters" aria-expanded="'+filtersVisible+'"')}
- <a id="showall" href="#atlas?list=1">${tr('All entries','全部条目')} (${data.length})</a>
+ ${button('filter',tr('Advanced filters','高级筛选')+'<span id="fc"></span>','','aria-controls="filters" aria-expanded="'+filtersVisible+'"')}
+ <a id="showall" href="#atlas?list=1">${tr('All entries','全部条目')}</a>
  <span id="status" role="status"></span></div>
  <div id="filters" ${filtersVisible?'':'hidden'}>
  ${options('type',tr('Type','类型'),shelves.slice(1).map(k=>[k,kindName(k)]))}
@@ -538,6 +596,7 @@ function catalogue(){
  ${options('topic',tr('Recorded property','已有性质'),handbook().flatMap(s=>s.keys.map(k=>[k,(AtlasODE.keys.includes(k)?'ODE · ':'')+t(terms[k])])))}
  ${options('calc',tr('Interactive calculation','交互计算'),[['1',tr('Available','可计算')]])}
  <button data-op="reset">${tr('Reset all','全部重置')}</button></div>
+ <p id="subject-label" hidden></p>
  <div id="results"></div><div id="tray"></div>`;
  $('#find').oninput=e=>{f.q=e.target.value;results(true)};
  document.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{
@@ -561,8 +620,15 @@ function section(type,key,set) {
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2010-\u2015\s·_-]/g,'');
 function results(replace=false){
  const address=encodeSearch();
- if(replace)history.replaceState(null,'',address);
+ if(replace){
+  const onSection=['#atlas/properties','#atlas/tables'].includes(location.hash);
+  history.replaceState(null,'',address);
+  if(onSection)nav('atlas');
+ }
  directoryURL=address;
+ const subject=subjectLabel();
+ $('#subject-label').hidden=!subject;
+ $('#subject-label').textContent=subject;
  const list=f.list||!!filterCount()||f.q.trim()||f.type!=='all';
  $('#fc').textContent=filterCount()?' ('+filterCount()+')':'';
  $('#showall').hidden=!!list;
@@ -724,8 +790,13 @@ function updateCompareAddress(){
  history.replaceState(null,'','#compare'+suffix);
 }
 function notes(){
- $('#main').innerHTML=`<div class="reader prose">${back()}<h1>${methods()}</h1>
+ $('#main').innerHTML=`<div class="reader prose">${back()}<h1>${tr('About the atlas','关于本站')}</h1>
+ <p>${tr('The atlas organises Ricci solitons by construction and geometry. The catalogue counts entries, including families that may overlap. The two supplementary tables have their own numbering.','本站按构造方法与几何性质整理 Ricci 孤立子。主目录按条目计数，不同构造族可能重叠。两张专题表分别编号。')}</p>
+ <p class="note"><a href="#notes/scope">${tr('Coverage','收录范围')}</a> · <a href="#notes/normalization">${tr('Normalization','归一化')}</a> · <a href="#notes/curvature">${tr('Curvature','曲率')}</a> · <a href="#notes/limits">${tr('Limits at infinity','无穷远极限')}</a> · <a href="#notes/index">${tr('Index and nullity','指标与零度')}</a> · <a href="#notes/citation">${tr('How to cite','引用方式')}</a> · <a href="#notes/credits">${tr('Submissions','投稿')}</a></p>
  ${scopeText()}
+ <h2 id="field-citation">${tr('How to cite','引用方式')}</h2>
+ <p>Wen-Qi Li, <cite>Atlas of Ricci Solitons</cite>, <a href="${home}ricci-soliton-atlas/">${home}ricci-soliton-atlas/</a>.</p>
+ <p>${tr('For an individual entry, include its title, direct link and date of access. Cite the original papers for theorems and constructions.','引用具体条目时，请附条目名称、直达链接及访问日期。引用定理和构造时，请注明原始文献。')}</p>
  <h2 id="field-credits">${tr('Submissions and attribution','投稿与署名')}</h2>
  ${submissionNotice()}
  <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. “Entered by” credits the person who recorded the calculations. Atlas derivations are presented without any claim of priority.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。“录入者”指将计算结果整理入库的人。本站推导不主张首创。')}</p>
@@ -811,7 +882,9 @@ function route(keep=false){
    if(keep||!target||$('.handbook[data-row]')?.dataset.row!==target)fanopage(target);
    if(topic&&$('.handbook[data-row]')){if(topic==='limits')location.hash='notes/limits';else jumpTo(topic);return}
   }else catalogue();
- window.scrollTo(0,scroll);
+ const section=page==='atlas'&&slug==='atlas'&&['properties','tables'].includes(target)&&document.getElementById(target);
+ if(section){section.focus({preventScroll:true});section.scrollIntoView({block:'start'})}
+ else window.scrollTo(0,scroll);
  if((d||page==='notes')&&target){
      jumpTo(target,d);
   }
@@ -1092,6 +1165,11 @@ function renderLab(d){
  dest.oninput=update;update();
 }
 document.addEventListener('click',e=>{
+ const menu=e.target.closest('nav a[href^="#atlas/"]');
+ if(menu&&menu.hash===location.hash&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
+  const section=document.getElementById(menu.hash.split('/')[1]);
+  if(section){e.preventDefault();section.focus({preventScroll:true});section.scrollIntoView({block:'start'});return}
+ }
  const a=e.target.closest('.handbook a[href^="#"]');
   if(a&&a.hash===location.hash&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
    const [slug,target,topic]=a.hash.slice(1).split('/');
