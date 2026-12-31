@@ -43,6 +43,48 @@ for(const f of fs.readdirSync(__dirname)){
 }
 save('CITATION.cff',read('CITATION.cff'));
 save('changes.json',JSON.stringify(scope.ATLAS_SNAPSHOT)+'\n');
+const scholar=scope.AtlasScholar;
+catalogue.references=scholar.bibliography(entries);
+const refsIndex=catalogue.references.map(({id,label,url,uses})=>{
+ const slugs=new Set(uses.map(u=>u.slug));
+ const link=base+'#references/'+id;
+ json('references/'+id,{schema,release,id,label,url,link,uses:uses.map(u=>({...u,entry:base+'#'+u.slug}))});
+ return {id,label,url,link,entries:slugs.size,api:base+'data/references/'+id+'.json'};
+});
+json('references',{schema,release,references:refsIndex});
+const members=[];
+const dims=Array.from({length:64},(_,i)=>i+1);
+const ledger=JSON.parse(read('parameter-reviews.json'));
+const localized=(v,lang)=>lang?v[lang==='zh'?1:0]:{en:v[0],zh:v[1]};
+function parameters(r,lang){
+ const a=r.review;
+ if(!a)return;
+ const {stamp,...info}=a;
+ return {...info,note:localized(a.note,lang),cases:a.cases.map(c=>({...c,label:localized(c.label,lang)}))};
+}
+for(const {d,r,shelf} of entries){
+ const slug=d.slug,dimensions=dims.filter(n=>catalogue.view.fits(d,n));
+ const a=r.review;
+ if(a){
+  assert(a===scope.ATLAS_REVIEWS[slug]&&a.note.length===2&&a.basis.length,slug);
+  const ids=new Set();
+  for(const c of a.cases){
+   assert(/^[a-z0-9-]+$/.test(c.id)&&!ids.has(c.id)&&c.label.length===2,slug+'/'+c.id);
+   ids.add(c.id);
+   assert(!c.step||c.min&&c.step>0,slug);
+   assert(Object.keys(c.signs).length&&Object.keys(c.signs).every(k=>scholar.keys.includes(k)),slug);
+  }
+  for(const k of [...a.basis,...a.cases.flatMap(c=>c.basis||[])])assert(Object.hasOwn(r.fields,k),slug+'/'+k+' unknown parameter basis');
+  for(const text of [...a.note,...a.cases.flatMap(c=>c.label)]){
+   assert(text.trim()&&text.split('$').length%2===1,slug+' inline math');
+   text.split('$').forEach((s,i)=>{if(i%2)scope.katex.renderToString(s,{throwOnError:true})});
+  }
+ }
+ members.push({slug,name:localized(d.name),shelf,dimensions,ric:r.ric,signs:r.signs,
+  url:base+'#'+slug+(a?'/parameters':''),cases:parameters(r)?.cases.filter(c=>!c.conditional).map(({basis,...c})=>c)||[]});
+}
+assert.equal(Object.keys(ledger).length,entries.filter(e=>e.r.review).length,'Unknown parameter family');
+json('members',{schema,release,dimensionLimit:64,entries:members});
 require('./pages.cjs')({read,save,scope,catalogue,release});
 const norm={shrinking:0.5,steady:0,expanding:-0.5};
 const local=(pair,lang)=>!Array.isArray(pair)?pair:lang?pair[lang==='zh'?1:0]:{en:pair[0],zh:pair[1]};
@@ -118,20 +160,24 @@ for(const {d,r,refs,briefs,shelf,group,stability,avr,computed} of entries){
  const core={slug,name:local(d.name),type,shelf,dim,compact:d.compact??null,kahler:d.kahler??null,status};
  index.push({...core,group,ric:r.ric});
  const credit=credits(d);
- const allSources=refs.map((ref,i)=>({id:i+1,label:ref.label,url:ref.url}));
+ const allSources=refs.map((ref,i)=>({id:i+1,label:ref.label,url:ref.url,referenceId:scholar.source(ref.url).id}));
  for(const lang of [null,'en','zh']){
   const p=(lang?lang+'/':'')+slug;
   const properties=fieldSet(d,r,refs,briefs,lang);
   const names=Object.keys(properties);
   const header={schema,release,version:'1.0',terms:base+'#notes/terms',lang:lang||'en+zh',...core,name:local(d.name,lang),
    lambda:norm[type],spaceTex:d.spaceTex,gradient:d.gradient!==false,credit,url:base+'#'+slug};
-  const full={...header,group,fits:d.fits||null,symmetry:d.symmetry||null,
+  const review=parameters(r,lang);
+  if(review)json(p+'/parameters',{...header,url:header.url+'/parameters',field:'parameters',review,citation:scholar.citation(d,r,'parameters','Parameter ranges',release)});
+  const full={...header,group,review,fits:d.fits||null,symmetry:d.symmetry||null,
    summary:local(d.summary,lang),metric:local(d.metric,lang),formula:d.formula||null,avr,
    filters:{ric:r.ric,end:r.end,stability,signs:r.signs},properties,sources:allSources};
   if(computed)full.calculation={evidence:'numerical',values:computed,certified:false};
   json(p,full);
-  json(p+'/fields',{schema,release,slug,name:header.name,status,fields:Object.fromEntries(names.map(k=>[k,properties[k].label]))});
+  json(p+'/fields',{schema,release,slug,name:header.name,status,parameters:review?base+'data/'+p+'/parameters.json':undefined,fields:Object.fromEntries(names.map(k=>[k,properties[k].label]))});
   for(const key of names){
+   const citation=scholar.citation(d,r,key,terms[key][0],release);
+   assert.equal(citation.origin,properties[key].origin,slug+'/'+key);
    const more=extras[key]||[];
    const keys=[key,...more.filter(k=>Object.hasOwn(properties,k))];
    const sourceIds=new Set(keys.flatMap(k=>[...properties[k].citations,...(properties[k].evidence?.inputCitations||[])]));
@@ -143,7 +189,7 @@ for(const {d,r,refs,briefs,shelf,group,stability,avr,computed} of entries){
    }
    const inputs=properties[key].evidence;
    const model=inputs?.basis.some(t=>t.field==='metric')?{metric:full.metric,formula:full.formula,assumptions:full.summary}:undefined;
-   json(p+'/'+key,{...header,model,url:header.url+'/'+key,field:key,properties:subset,sources});
+   json(p+'/'+key,{...header,model,url:header.url+'/'+key,field:key,citation,parameters:review?base+'data/'+p+'/parameters.json':undefined,properties:subset,sources});
   }
  }
 }
@@ -179,6 +225,7 @@ for(const row of catalogue.nil8){
 }
 json('nil8/index',{schema,release,codes:nil8});
 json('manifest',{schema,release,base,version:'1.0',terms:base+'#notes/terms',corrections:base+'#notes/credits',author:'Wen-Qi Li',languages:['en','zh'],lambda:norm,
+ members:base+'data/members.json',references:base+'data/references.json',referenceCount:refsIndex.length,reviewedFamilies:Object.keys(ledger).length,citationId:'ars-{slug}-{field}',
  entries:index.length,propertyRecords:Object.values(stats).reduce((a,b)=>a+b,0),
  origins:stats,fano:fano.length,nil7:nil7.length,nil8:nil8.length,docs:base+'api.html',index:base+'data/index.json'});
 for(const item of ['fik','fik/sectional','fik/stability','fik/fields','zh/fik/sectional','en/fik/stability','index','fano/P2','nil7/37A']){

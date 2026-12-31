@@ -19,6 +19,14 @@
 
 Replace fik by an exact slug and sectional by a case-sensitive field. Use en or zh, or omit the language segment for both. Fetch fields.json first for unknown keys. Each table row is at data/fano/CODE.json or data/nil7/CODE.json. Filter the index locally before sending context to a model.
 
+## Parameter cases, bibliography and citations
+
+- [Member filter index](https://wqlie.github.io/ricci-soliton-atlas/data/members.json) lists family signs, real dimensions within 1–64 and verified cases. Intersect the requested signs in a single case with the family dimensions. Never splice separate cases. A missing or parameter-dependent sign is not a witness. The atlas_members tool performs the intersection.
+- [Round cylinder cases](https://wqlie.github.io/ricci-soliton-atlas/data/en/round-cylinder/parameters.json) include bounds, assumptions and sources. Read the note before using a threshold. A conditional case does not establish existence.
+- [Bibliography](https://wqlie.github.io/ricci-soliton-atlas/data/references.json) links to individual source records such as [arXiv 2509.05470](https://wqlie.github.io/ricci-soliton-atlas/data/references/arxiv-2509.05470.json). Follow the slug and role-specific field names. The atlas_references tool accepts a query or an exact reference id.
+- Each single-property response includes citation.id, url, origin, revision, bibtex and latex. Cite the original work for its statements. Attribute deductions to the Atlas. Do not turn a calculation input into a theorem of the source. Keep one release across requests.
+- 中文接口同样支持参数范围、文献反查和单条性质引用。多项条件须在同一成员同时成立。仅作条件推论的分支不作为存在性证据。
+
 ## Attribution and use
 
 Only attributed noncommercial citation of individual data is permitted under the [terms](https://wqlie.github.io/ricci-soliton-atlas/LICENSE.txt). Obtain written permission before commercial use. Do not clone or mirror this site or redistribute the catalogue.

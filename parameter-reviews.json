@@ -1,0 +1,2775 @@
+{
+ "round-cylinder": {
+  "note": [
+   "Put $q=n-k$. For $n\\ge4$ a single flat direction forces strict PIC. Two flat vectors give equality if $q\\ge2$. With one flat vector in the third slot and $a=0$ the PIC1 test vanishes. The curvature operator is nonnegative, so weak PIC2 holds. In dimension three use the Ricci and sectional conventions.",
+   "令 $q=n-k$。当 $n\\ge4$ 时，仅一个平坦方向则严格 PIC 成立，至少两个时前两向量取平坦方向可达等号。第三个向量取平坦方向且 $a=0$ 可使 PIC1 取等号。曲率算子非负蕴含弱 PIC2。三维按 Ricci 和截面曲率约定处理。"
+  ],
+  "basis": [
+   "pic",
+   "operator",
+   "ricci"
+  ],
+  "universal": {
+   "pic1": "weak"
+  },
+  "cases": [
+   {
+    "id": "dimension-three",
+    "label": [
+     "$S^2\\times\\mathbb R$",
+     "$S^2\\times\\mathbb R$"
+    ],
+    "signs": {
+     "pic": "na"
+    },
+    "dims": [
+     3
+    ]
+   },
+   {
+    "id": "line-four",
+    "label": [
+     "$S^3\\times\\mathbb R$",
+     "$S^3\\times\\mathbb R$"
+    ],
+    "signs": {
+     "pic": "strict"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "plane-four",
+    "label": [
+     "$S^2\\times\\mathbb R^2$",
+     "$S^2\\times\\mathbb R^2$"
+    ],
+    "signs": {
+     "pic": "weak"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "line",
+    "label": [
+     "$q=1$",
+     "$q=1$"
+    ],
+    "signs": {
+     "pic": "strict"
+    },
+    "min": 5
+   },
+   {
+    "id": "higher",
+    "label": [
+     "$2\\le q\\le n-2$",
+     "$2\\le q\\le n-2$"
+    ],
+    "signs": {
+     "pic": "weak"
+    },
+    "min": 5
+   }
+  ]
+ },
+ "wang-zhu-toric-fano": {
+  "note": [
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。"
+  ],
+  "basis": [
+   "sectional",
+   "pic",
+   "operator"
+  ],
+  "cases": [
+   {
+    "id": "non-einstein",
+    "label": [
+     "Non-Einstein members",
+     "非 Einstein 成员"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails"
+    },
+    "min": 8,
+    "step": 2
+   }
+  ],
+  "refs": [
+   {
+    "label": "Wang–Zhu · Kähler-Ricci solitons on toric manifolds · Thm. 1.1",
+    "url": "https://maths-people.anu.edu.au/~wang/publications/2-AdvMath2004.pdf"
+   },
+   {
+    "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+    "url": "https://arxiv.org/pdf/1903.02615#page=2"
+   }
+  ]
+ },
+ "admissible-projective-bundles": {
+  "note": [
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples. For $D(t)=(d+1-jt)^d$ on $[-1,1]$, $d=n/2-1$, pair $t$ and $-t$ at $c=-1$. The derivative of $d\\log((d+1+jt)/(d+1-jt))$ is below 2 for $j=1$ and above 2 for $j=d$. The moment decreases strictly in $c$. This proves both ranges occur. The boundary requires a separate existence check.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。 取 $d=n/2-1$，在 $[-1,1]$ 上用 $D(t)=(d+1-jt)^d$。在 $c=-1$ 处配对 $t,-t$。函数 $d\\log((d+1+jt)/(d+1-jt))$ 的导数在 $j=1$ 时小于 2，在 $j=d$ 时大于 2。矩积分关于 $c$ 严格递减，故两个区间均有例子。等号处的存在性须另核。"
+  ],
+  "basis": [
+   "sectional",
+   "pic",
+   "operator",
+   "odeRange",
+   "odeRicci"
+  ],
+  "cases": [
+   {
+    "id": "positive",
+    "label": [
+     "$0<|c|<1$",
+     "$0<|c|<1$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails",
+     "ric": "positive"
+    },
+    "min": 6,
+    "step": 2
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "$|c|>1$",
+     "$|c|>1$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails",
+     "ric": "mixed"
+    },
+    "min": 6,
+    "step": 2
+   },
+   {
+    "id": "critical",
+    "label": [
+     "$|c|=1$",
+     "$|c|=1$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails",
+     "ric": "nonnegative"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · (3.24), Prop. 3.25, Rem. 3.26, Thm. 3.30, Ex. 3.31–3.34",
+    "url": "https://arxiv.org/pdf/0802.0759#page=19"
+   },
+   {
+    "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+    "url": "https://arxiv.org/pdf/1903.02615#page=2"
+   }
+  ]
+ },
+ "chi-li-compactification": {
+  "note": [
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples. For $D(t)=(d+1-jt)^d$ on $[-1,1]$, $d=n/2-1$, pair $t$ and $-t$ at $c=-1$. The derivative of $d\\log((d+1+jt)/(d+1-jt))$ is below 2 for $j=1$ and above 2 for $j=d$. The moment decreases strictly in $c$. This proves both ranges occur. The boundary requires a separate existence check.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。 取 $d=n/2-1$，在 $[-1,1]$ 上用 $D(t)=(d+1-jt)^d$。在 $c=-1$ 处配对 $t,-t$。函数 $d\\log((d+1+jt)/(d+1-jt))$ 的导数在 $j=1$ 时小于 2，在 $j=d$ 时大于 2。矩积分关于 $c$ 严格递减，故两个区间均有例子。等号处的存在性须另核。"
+  ],
+  "basis": [
+   "sectional",
+   "pic",
+   "operator",
+   "odeRange",
+   "odeRicci"
+  ],
+  "cases": [
+   {
+    "id": "positive",
+    "label": [
+     "$0<|c|<1$",
+     "$0<|c|<1$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails",
+     "ric": "positive"
+    },
+    "min": 6,
+    "step": 2
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "$|c|>1$",
+     "$|c|>1$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails",
+     "ric": "mixed"
+    },
+    "min": 6,
+    "step": 2
+   },
+   {
+    "id": "critical",
+    "label": [
+     "$|c|=1$",
+     "$|c|=1$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails",
+     "ric": "nonnegative"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Chi Li · On rotationally symmetric Kähler-Ricci solitons · Thm. 2.2",
+    "url": "https://arxiv.org/abs/1004.4049"
+   },
+   {
+    "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+    "url": "https://arxiv.org/pdf/1903.02615#page=2"
+   }
+  ]
+ },
+ "homogeneous-toric-bundles": {
+  "note": [
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。"
+  ],
+  "basis": [
+   "sectional",
+   "pic",
+   "operator"
+  ],
+  "cases": [
+   {
+    "id": "non-einstein",
+    "label": [
+     "Non-Einstein members",
+     "非 Einstein 成员"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails"
+    },
+    "min": 6,
+    "step": 2
+   }
+  ],
+  "refs": [
+   {
+    "label": "Podestà–Spiro · Kähler-Ricci solitons on homogeneous toric bundles II · Thm. 1.1",
+    "url": "https://arxiv.org/pdf/math/0604071"
+   },
+   {
+    "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+    "url": "https://arxiv.org/pdf/1903.02615#page=2"
+   }
+  ]
+ },
+ "nakagawa-ksm": {
+  "note": [
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。"
+  ],
+  "basis": [
+   "sectional",
+   "pic",
+   "operator"
+  ],
+  "cases": [
+   {
+    "id": "non-einstein",
+    "label": [
+     "Non-Einstein members",
+     "非 Einstein 成员"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails"
+    },
+    "min": 6,
+    "step": 2
+   }
+  ],
+  "refs": [
+   {
+    "label": "Nakagawa · Kähler-Ricci solitons on certain toric bundles · Ex. 1.1, Def. 2.4, Thms. 2.12–13",
+    "url": "https://www.jstage.jst.go.jp/article/kyushujm/73/2/73_379/_pdf"
+   },
+   {
+    "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+    "url": "https://arxiv.org/pdf/1903.02615#page=2"
+   }
+  ]
+ },
+ "semisimple-toric-fibrations": {
+  "note": [
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。"
+  ],
+  "basis": [
+   "sectional",
+   "pic",
+   "operator"
+  ],
+  "cases": [
+   {
+    "id": "non-einstein",
+    "label": [
+     "Non-Einstein members",
+     "非 Einstein 成员"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails"
+    },
+    "min": 6,
+    "step": 2
+   }
+  ],
+  "refs": [
+   {
+    "label": "Apostolov–Jubert–Lahdili · Weighted K-stability and coercivity · Thm. 3, Lemma 5.11",
+    "url": "https://arxiv.org/pdf/2104.09709#page=6"
+   },
+   {
+    "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+    "url": "https://arxiv.org/pdf/1903.02615#page=2"
+   }
+  ]
+ },
+ "spherical-fano": {
+  "note": [
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。"
+  ],
+  "basis": [
+   "sectional",
+   "pic",
+   "operator"
+  ],
+  "cases": [
+   {
+    "id": "non-einstein",
+    "label": [
+     "Non-Einstein members",
+     "非 Einstein 成员"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails"
+    },
+    "min": 6,
+    "step": 2
+   }
+  ],
+  "refs": [
+   {
+    "label": "Delcroix · K-stability of Fano spherical varieties · Thm. A",
+    "url": "https://arxiv.org/pdf/1608.01852#page=3"
+   },
+   {
+    "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+    "url": "https://arxiv.org/pdf/1903.02615#page=2"
+   }
+  ]
+ },
+ "steady-compact-flat-ricci": {
+  "note": [
+   "Ricci flatness forces flatness through dimension three. In higher dimensions a flat torus and $K3\\times T^{n-4}$ realize the two cases. On a nonflat Ricci-flat metric trace zero forces both signs at a nonflat point. By Brendle, a compact Ricci-flat metric with weak PIC is locally symmetric, hence flat.",
+   "三维及以下 Ricci 平坦推出平坦。高维可分别取平坦环面与 $K3\\times T^{n-4}$。非平坦点处曲率算子迹为零，截面曲率和算子均有正有负。紧 Ricci 平坦度量若满足弱 PIC，则由 Brendle 定理局部对称，从而平坦。"
+  ],
+  "basis": [
+   "ricci",
+   "operator",
+   "sectional",
+   "pic"
+  ],
+  "refs": [
+   {
+    "label": "Brendle · Einstein manifolds with nonnegative isotropic curvature are locally symmetric · Theorem 1",
+    "url": "https://arxiv.org/pdf/0812.0335#page=2"
+   }
+  ],
+  "cases": [
+   {
+    "id": "line",
+    "label": [
+     "Flat circle",
+     "平坦圆周"
+    ],
+    "signs": {
+     "operator": "flat",
+     "pic": "na",
+     "pic1": "na",
+     "pic2": "na"
+    },
+    "dims": [
+     1
+    ]
+   },
+   {
+    "id": "two",
+    "label": [
+     "Flat",
+     "平坦"
+    ],
+    "signs": {
+     "operator": "flat",
+     "sectional": "flat",
+     "pic": "na",
+     "pic1": "na",
+     "pic2": "weak"
+    },
+    "dims": [
+     2
+    ]
+   },
+   {
+    "id": "three",
+    "label": [
+     "Flat",
+     "平坦"
+    ],
+    "signs": {
+     "operator": "flat",
+     "sectional": "flat",
+     "pic": "na",
+     "pic1": "weak",
+     "pic2": "weak"
+    },
+    "dims": [
+     3
+    ]
+   },
+   {
+    "id": "flat",
+    "label": [
+     "Flat",
+     "平坦"
+    ],
+    "signs": {
+     "operator": "flat",
+     "sectional": "flat",
+     "pic": "weak",
+     "pic1": "weak",
+     "pic2": "weak"
+    },
+    "min": 4
+   },
+   {
+    "id": "nonflat",
+    "label": [
+     "Nonflat",
+     "非平坦"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "pic": "fails",
+     "pic1": "fails",
+     "pic2": "fails"
+    },
+    "min": 4
+   }
+  ]
+ },
+ "s1-r3-expander": {
+  "note": [
+   "$u=-f''(0)>0$. The upper sectional and operator bounds start being attained at $u=1/3$. $R(0)=3u-2$ and $B$ is the sphere slope. Every $B>0$ occurs. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$.",
+   "$u=-f''(0)>0$。截面曲率与曲率算子上界从 $u=1/3$ 起能取到。$R(0)=3u-2$，球面斜率 $B$ 可取任意正值。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "sectional",
+   "operator",
+   "ricci",
+   "scalar",
+   "odeBounds",
+   "odeAttain"
+  ],
+  "cases": [
+   {
+    "id": "below-sectional",
+    "label": [
+     "$0<u<1/3$",
+     "$0<u<1/3$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "negative",
+     "operator": "negative",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "sectional-boundary",
+    "label": [
+     "$u=1/3$",
+     "$u=1/3$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "nonpositive",
+     "operator": "nonpositive",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "below-ricci",
+    "label": [
+     "$1/3<u<1/2$",
+     "$1/3<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "ricci-boundary",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "nonpositive"
+    }
+   },
+   {
+    "id": "below-scalar",
+    "label": [
+     "$1/2<u<2/3$",
+     "$1/2<u<2/3$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=2/3$",
+     "$u=2/3$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>2/3,\\ B>1/\\sqrt{3}$",
+     "$u>2/3,\\ B>1/\\sqrt{3}$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "positive-scalar",
+    "label": [
+     "$u>2/3,\\ B\\le 1/\\sqrt{3}$",
+     "$u>2/3,\\ B\\le 1/\\sqrt{3}$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   }
+  ],
+  "refs": [
+   {
+    "label": "Nienhaus & Wink · Theorem A, §1 (1), Remark 1.1, Proposition 4.7",
+    "url": "https://arxiv.org/pdf/2307.16683"
+   },
+   {
+    "label": "Rajan · Theorems 1.3, 5.1",
+    "url": "https://arxiv.org/pdf/2510.15192"
+   }
+  ]
+ },
+ "s2-r2-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=2u-2$, $A=2/B^2-6$. The circle collapses and $B$ is the sphere slope. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Attainability of $A\\ge0$ is left open here.",
+   "$u=-f''(0)>0$，$R(0)=2u-2$，$A=2/B^2-6$。圆周塌缩，$B$ 为球面斜率。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。$A\\ge0$ 能否实现此处未核定。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "ricci",
+   "odeParameters"
+  ],
+  "cases": [
+   {
+    "id": "negative-ricci",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "ricci-boundary",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    }
+   },
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$1/2<u<1$",
+     "$1/2<u<1$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=1$",
+     "$u=1$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>1,\\ A<0$",
+     "$u>1,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Nienhaus & Wink · Theorem A, §1 (1), Remark 1.1, Proposition 4.7",
+    "url": "https://arxiv.org/pdf/2307.16683"
+   },
+   {
+    "label": "Rajan · Theorems 1.3, 5.1",
+    "url": "https://arxiv.org/pdf/2510.15192"
+   }
+  ]
+ },
+ "positive-warped-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=(d_1+1)u-n/2$, $A=\\lim_{s\\to\\infty}s^2R$. The collapsing sphere has dimension $d_1$. Taking $d_1=1$ and a round surviving sphere realizes the initial data in every listed dimension. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Attainability of $A\\ge0$ is left open here.",
+   "$u=-f''(0)>0$，$R(0)=(d_1+1)u-n/2$，$A=\\lim_{s\\to\\infty}s^2R$。塌缩球面维数为 $d_1$。取 $d_1=1$，保留因子取圆球面，各维数都能实现所列初值。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。$A\\ge0$ 能否实现此处未核定。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "ricci",
+   "odeParameters"
+  ],
+  "cases": [
+   {
+    "id": "negative-ricci",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "ricci-boundary",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    }
+   },
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$1/2<u<n/(2(d_1+1))$",
+     "$1/2<u<n/(2(d_1+1))$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/(2(d_1+1))$",
+     "$u=n/(2(d_1+1))$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/(2(d_1+1)),\\ A<0$",
+     "$u>n/(2(d_1+1)),\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Nienhaus & Wink · Theorem A, §1 (1), Remark 1.1, Proposition 4.7",
+    "url": "https://arxiv.org/pdf/2307.16683"
+   },
+   {
+    "label": "Buzano, Dancer, Gallaugher & Wang · Theorem 2.14",
+    "url": "https://arxiv.org/pdf/1311.5097"
+   }
+  ]
+ },
+ "ricci-flat-link-expander": {
+  "note": [
+   "$u=-f''(0)>0$. The joint filters below use a single surviving circle, $d_1=n-2$, $R(0)=(n-1)u-n/2$, $A=\\lim_{s\\to\\infty}s^2R$. Theorem A(c) allows every positive sphere slope. For other Ricci-flat links the core extrema also involve their intrinsic curvature. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$.",
+   "$u=-f''(0)>0$。下列组合筛选取唯一保留因子为圆周，$d_1=n-2$，$R(0)=(n-1)u-n/2$，$A=\\lim_{s\\to\\infty}s^2R$。定理 A(c) 允许任意正球面斜率。一般 Ricci 平坦截链还要计入其内在曲率。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip",
+   "sectional",
+   "operator",
+   "ricci",
+   "odeBounds",
+   "odeAttain"
+  ],
+  "cases": [
+   {
+    "id": "below-sectional",
+    "label": [
+     "$0<u<(n-2)/(2(n-1))$",
+     "$0<u<(n-2)/(2(n-1))$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "negative",
+     "operator": "negative",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "sectional-boundary",
+    "label": [
+     "$u=(n-2)/(2(n-1))$",
+     "$u=(n-2)/(2(n-1))$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "nonpositive",
+     "operator": "nonpositive",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "below-ricci",
+    "label": [
+     "$(n-2)/(2(n-1))<u<1/2$",
+     "$(n-2)/(2(n-1))<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "ricci-boundary",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "nonpositive"
+    }
+   },
+   {
+    "id": "below-scalar",
+    "label": [
+     "$1/2<u<n/(2(n-1))$",
+     "$1/2<u<n/(2(n-1))$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/(2(n-1))$",
+     "$u=n/(2(n-1))$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/(2(n-1)),\\ A<0$",
+     "$u>n/(2(n-1)),\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "positive-scalar",
+    "label": [
+     "$u>n/(2(n-1)),\\ A\\ge 0$",
+     "$u>n/(2(n-1)),\\ A\\ge 0$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   }
+  ],
+  "refs": [
+   {
+    "label": "Nienhaus & Wink · Theorem A, §1 (1), Remark 1.1, Proposition 4.7",
+    "url": "https://arxiv.org/pdf/2307.16683"
+   }
+  ]
+ },
+ "negative-warped-expander": {
+  "note": [
+   "$u=-f''(0)>0$. Use a collapsing circle and a closed hyperbolic $(n-2)$-manifold with initial Einstein constant $-(n-3)/(2(n-2))>-1/2$. Then $\\kappa=u-1/4$, $R(0)=2u-n/2$, and the cone has negative scalar curvature. The equality case $T_j(0)=-1/2$ splits off and is excluded.",
+   "$u=-f''(0)>0$。取塌缩圆周及闭双曲 $(n-2)$ 维因子，初始 Einstein 常数取 $-(n-3)/(2(n-2))>-1/2$。则 $\\kappa=u-1/4$，$R(0)=2u-n/2$，锥的标量曲率为负。$T_j(0)=-1/2$ 的等号因子分裂出去，不在这组筛选中。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeParameters",
+   "odeTip",
+   "sectional",
+   "operator",
+   "ricci",
+   "odeBounds",
+   "odeAttain"
+  ],
+  "cases": [
+   {
+    "id": "below-sectional",
+    "label": [
+     "$0<u<1/4$",
+     "$0<u<1/4$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "negative",
+     "operator": "negative",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "sectional-boundary",
+    "label": [
+     "$u=1/4$",
+     "$u=1/4$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "nonpositive",
+     "operator": "nonpositive",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "below-ricci",
+    "label": [
+     "$1/4<u<1/2$",
+     "$1/4<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "ricci-boundary",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "nonpositive"
+    }
+   },
+   {
+    "id": "below-scalar",
+    "label": [
+     "$1/2<u<n/4$",
+     "$1/2<u<n/4$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/4$",
+     "$u=n/4$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/4$",
+     "$u>n/4$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed"
+    }
+   }
+  ],
+  "refs": [
+   {
+    "label": "Nienhaus & Wink · Theorem A, §1 (1), Remark 1.1, Proposition 4.7",
+    "url": "https://arxiv.org/pdf/2307.16683"
+   }
+  ]
+ },
+ "donovan-r4": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=n(u-1/2)$, $A=\\lim_{s\\to\\infty}s^2R$. Donovan uses $\\lambda=-1$, so $\\alpha=2u$ here. Lemma 4.6 permits anisotropic perturbations at $\\alpha=1$ and contains the rotational family. At $u=1/2$ omit the Gaussian. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$.",
+   "$u=-f''(0)>0$，$R(0)=n(u-1/2)$，$A=\\lim_{s\\to\\infty}s^2R$。Donovan 取 $\\lambda=-1$，故 $\\alpha=2u$。引理 4.6 在 $\\alpha=1$ 允许各向异性扰动，也包含旋转对称族。 $u=1/2$ 时排除高斯解。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip",
+   "odeEnd"
+  ],
+  "cases": [
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "nonflat-boundary",
+    "label": [
+     "Nonflat, $u=1/2$",
+     "非平坦，$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "nonpositive"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "Nonround, $u>1/2$, $A<0$",
+     "非圆轨道，$u>1/2$，$A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed"
+    }
+   },
+   {
+    "id": "positive-scalar",
+    "label": [
+     "$u>1/2$, $A\\ge0$ (includes round orbits)",
+     "$u>1/2$，$A\\ge0$（含圆轨道）"
+    ],
+    "signs": {
+     "scalar": "positive"
+    }
+   }
+  ],
+  "refs": [
+   {
+    "label": "Donovan · §4.2, Lemma 4.6, Remark 4.7",
+    "url": "https://arxiv.org/pdf/2503.15033"
+   }
+  ]
+ },
+ "donovan-line": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=2u-2$, $A=\\lim_{s\\to\\infty}s^2R$. At each bundle degree, Lemma 4.6 gives complete profiles near the small-$\\beta$ edge for every $\\alpha=2u>0$ after rescaling. Here $u$ is unrelated to the linear coefficient of the bolt expansion. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Realization of $A\\ge0$ is not asserted.",
+   "$u=-f''(0)>0$，$R(0)=2u-2$，$A=\\lim_{s\\to\\infty}s^2R$。每个丛次数下，引理 4.6 在小 $\\beta$ 区域给出完备解，换尺度后 $\\alpha=2u$ 可取任意正值。这里的 $u$ 与零截面展开中的一次项系数无关。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。此处未核定 $A\\ge0$ 的可实现性。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip"
+  ],
+  "cases": [
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$0<u<1$",
+     "$0<u<1$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=1$",
+     "$u=1$"
+    ],
+    "signs": {
+     "scalar": "nonpositive"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>1,\\ A<0$",
+     "$u>1,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Donovan · §4.2, Lemma 4.6, Remark 4.7",
+    "url": "https://arxiv.org/pdf/2503.15033"
+   }
+  ]
+ },
+ "wink-line-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=2u-n/2$, $A=\\lim_{s\\to\\infty}s^2R$. Use the conical branch under the ratio bounds. Over $\\mathbb{CP}^d$, $p=d+1$, $q=1$ satisfy $2p^2>(2d+2)q^2$, so Wink allows all $C=-2u<0$. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Realization of $A\\ge0$ is not asserted.",
+   "$u=-f''(0)>0$，$R(0)=2u-n/2$，$A=\\lim_{s\\to\\infty}s^2R$。取满足半径比界的锥端分支。在 $\\mathbb{CP}^d$ 上，$p=d+1$，$q=1$ 满足 $2p^2>(2d+2)q^2$，故 Wink 允许任意 $C=-2u<0$。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。此处未核定 $A\\ge0$ 的可实现性。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeParameters",
+   "odeRicciSigns"
+  ],
+  "cases": [
+   {
+    "id": "below-normal",
+    "label": [
+     "$0<u\\le 1/2$",
+     "$0<u\\le 1/2$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "above-normal",
+    "label": [
+     "$1/2<u<n/4$",
+     "$1/2<u<n/4$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/4$",
+     "$u=n/4$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/4,\\ A<0$",
+     "$u>n/4,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Wink · Theorem A, Proposition 2.7, Remark 2.8, §2.2.1",
+    "url": "https://arxiv.org/pdf/1710.11108"
+   },
+   {
+    "label": "Wink · Corollary 2.14, Remark 2.15, Theorem B",
+    "url": "https://arxiv.org/pdf/1706.09712"
+   }
+  ]
+ },
+ "wink-sphere-line": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=2u-n/2$, $A=\\lim_{s\\to\\infty}s^2R$. Use $q=0$ over $\\mathbb{CP}^1$ with a surviving round $S^{n-4}$. The untwisted subfamily has two positive Einstein factors and arbitrary $C=-2u<0$. For $q\\ne0$ the scalar test requires the stated conical hypotheses. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Realization of $A\\ge0$ is not asserted.",
+   "$u=-f''(0)>0$，$R(0)=2u-n/2$，$A=\\lim_{s\\to\\infty}s^2R$。取 $\\mathbb{CP}^1$ 上 $q=0$ 的线丛，另有圆球 $S^{n-4}$。此无扭曲子族有两个正 Einstein 因子，允许任意 $C=-2u<0$。$q\\ne0$ 时标量判据须满足所列锥端假设。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。此处未核定 $A\\ge0$ 的可实现性。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeParameters",
+   "odeRicciSigns"
+  ],
+  "cases": [
+   {
+    "id": "below-normal",
+    "label": [
+     "$0<u\\le 1/2$",
+     "$0<u\\le 1/2$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "above-normal",
+    "label": [
+     "$1/2<u<n/4$",
+     "$1/2<u<n/4$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/4$",
+     "$u=n/4$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/4,\\ A<0$",
+     "$u>n/4,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Wink · Theorem B, §2.2.2, (25)",
+    "url": "https://arxiv.org/pdf/1710.11108"
+   },
+   {
+    "label": "Nienhaus & Wink · Theorem A, §1 (1), Remark 1.1, Proposition 4.7",
+    "url": "https://arxiv.org/pdf/2307.16683"
+   }
+  ]
+ },
+ "chi-hp-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=4u-n/2$, $A=\\lim_{s\\to\\infty}s^2R$. The core is $\\mathbb{HP}^m$. In Chi (3.3)–(3.7), $(1-H)/W\\to3u=3s_4/(4s_3)$, so the threshold is crossed within the expanding family. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Realization of $A\\ge0$ is not asserted.",
+   "$u=-f''(0)>0$，$R(0)=4u-n/2$，$A=\\lim_{s\\to\\infty}s^2R$。中心为 $\\mathbb{HP}^m$。由 Chi 式 (3.3)–(3.7)，$(1-H)/W\\to3u=3s_4/(4s_3)$，膨胀子族内确可跨过阈值。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。此处未核定 $A\\ge0$ 的可实现性。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip"
+  ],
+  "cases": [
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$0<u<n/8$",
+     "$0<u<n/8$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/8$",
+     "$u=n/8$"
+    ],
+    "signs": {
+     "scalar": "nonpositive"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/8,\\ A<0$",
+     "$u>n/8,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Chi · Theorems 1.3–1.5, (2.5)–(2.10), §§3, 5",
+    "url": "https://arxiv.org/pdf/2411.00581"
+   },
+   {
+    "label": "Wink · Theorem A, Proposition 2.6",
+    "url": "https://arxiv.org/pdf/1706.09712"
+   }
+  ]
+ },
+ "chi-quaternion-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=n(u-1/2)$, $A=\\lim_{s\\to\\infty}s^2R$. Chi (3.9)–(3.10) gives $u=s_4/(2s_3)$ from $(1-H)/W\\to(n-1)u$. Squashing varies independently of this ratio. At $u=1/2$ omit the Gaussian. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$.",
+   "$u=-f''(0)>0$，$R(0)=n(u-1/2)$，$A=\\lim_{s\\to\\infty}s^2R$。由 Chi 式 (3.9)–(3.10) 及 $(1-H)/W\\to(n-1)u$ 得 $u=s_4/(2s_3)$。压缩参数可独立于此比值变化。 $u=1/2$ 时排除高斯解。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip",
+   "odeEnd"
+  ],
+  "cases": [
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "nonflat-boundary",
+    "label": [
+     "Nonflat, $u=1/2$",
+     "非平坦，$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "nonpositive"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "Nonround, $u>1/2$, $A<0$",
+     "非圆轨道，$u>1/2$，$A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed"
+    }
+   },
+   {
+    "id": "positive-scalar",
+    "label": [
+     "$u>1/2$, $A\\ge0$ (includes round orbits)",
+     "$u>1/2$，$A\\ge0$（含圆轨道）"
+    ],
+    "signs": {
+     "scalar": "positive"
+    }
+   }
+  ],
+  "refs": [
+   {
+    "label": "Chi · Theorems 1.3–1.5, (2.5)–(2.10), §§3, 5",
+    "url": "https://arxiv.org/pdf/2411.00581"
+   }
+  ]
+ },
+ "chi-spin9-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=n(u-1/2)$, $A=\\lim_{s\\to\\infty}s^2R$. The two Hopf blocks have dimensions $7,8$. In Chi §5 the free cubic difference of the radii can vary independently of $f''(0)$, including the round limit. At $u=1/2$ omit the Gaussian. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$.",
+   "$u=-f''(0)>0$，$R(0)=n(u-1/2)$，$A=\\lim_{s\\to\\infty}s^2R$。两块 Hopf 方向维数为 $7,8$。Chi 第 5 节中两半径的三阶导数差可独立于 $f''(0)$ 变化，包含圆轨道情形。 $u=1/2$ 时排除高斯解。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip",
+   "odeEnd"
+  ],
+  "cases": [
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "nonflat-boundary",
+    "label": [
+     "Nonflat, $u=1/2$",
+     "非平坦，$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "nonpositive"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "Nonround, $u>1/2$, $A<0$",
+     "非圆轨道，$u>1/2$，$A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed"
+    }
+   },
+   {
+    "id": "positive-scalar",
+    "label": [
+     "$u>1/2$, $A\\ge0$ (includes round orbits)",
+     "$u>1/2$，$A\\ge0$（含圆轨道）"
+    ],
+    "signs": {
+     "scalar": "positive"
+    }
+   }
+  ],
+  "refs": [
+   {
+    "label": "Chi · Theorems 1.3–1.5, (2.5)–(2.10), §§3, 5",
+    "url": "https://arxiv.org/pdf/2411.00581"
+   }
+  ]
+ },
+ "wink-cayley-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=8u-8$, $A=\\lim_{s\\to\\infty}s^2R$. The core is $S^8$. For $(d_1,d_2,A_2,A_3)=(7,8,224,56)$ Wink's Remark 2.5(a) gives $C_0=0$, allowing every $C=-8u<0$. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Realization of $A\\ge0$ is not asserted.",
+   "$u=-f''(0)>0$，$R(0)=8u-8$，$A=\\lim_{s\\to\\infty}s^2R$。中心为 $S^8$。取 $(d_1,d_2,A_2,A_3)=(7,8,224,56)$，Wink 注 2.5(a) 给出 $C_0=0$，允许任意 $C=-8u<0$。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。此处未核定 $A\\ge0$ 的可实现性。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip"
+  ],
+  "cases": [
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$0<u<1$",
+     "$0<u<1$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=1$",
+     "$u=1$"
+    ],
+    "signs": {
+     "scalar": "nonpositive"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>1,\\ A<0$",
+     "$u>1,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Wink · Theorem 2.1, Proposition 2.4, Remark 2.5",
+    "url": "https://arxiv.org/pdf/1710.11108"
+   },
+   {
+    "label": "Wink · Theorem A, Proposition 2.6",
+    "url": "https://arxiv.org/pdf/1706.09712"
+   }
+  ]
+ },
+ "gomes-marrocos-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $n=m+4$. The local hyperbolic surface contributes $-1$ at every point. Thus $R(0)=2u-n/2$ and $R\\to-1$. The moving factor alone has a different threshold.",
+   "$u=-f''(0)>0$，$n=m+4$。双曲曲面因子处处贡献 $-1$，故 $R(0)=2u-n/2$ 且 $R\\to-1$。单独考察变化因子时阈值不同。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "scalar",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "negative-ricci",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    }
+   },
+   {
+    "id": "ricci-boundary",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    }
+   },
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$1/2<u<n/4$",
+     "$1/2<u<n/4$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/4$",
+     "$u=n/4$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/4$",
+     "$u>n/4$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    }
+   }
+  ],
+  "refs": [
+   {
+    "label": "Gomes & Marrocos · Example 4, Proposition 1",
+    "url": "https://arxiv.org/pdf/2603.26903"
+   },
+   {
+    "label": "Buzano, Dancer, Gallaugher & Wang · Theorem 2.14",
+    "url": "https://arxiv.org/pdf/1311.5097"
+   },
+   {
+    "label": "Nienhaus & Wink · Theorem A, §1 (1), Remark 1.1, Proposition 4.7",
+    "url": "https://arxiv.org/pdf/2307.16683"
+   }
+  ]
+ },
+ "wink-twistor-expander": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=3u-n/2$, $A=\\lim_{s\\to\\infty}s^2R$. For $m\\ge3$, Wink's Remark 2.5(a) reduces to $3m^2-4m-4>0$, allowing every $C=-3u<0$. For $m=1,2$, existence is known but the full range of $u$ is not used here. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Realization of $A\\ge0$ is not asserted.",
+   "$u=-f''(0)>0$，$R(0)=3u-n/2$，$A=\\lim_{s\\to\\infty}s^2R$。$m\\ge3$ 时 Wink 注 2.5(a) 的条件化为 $3m^2-4m-4>0$，允许任意 $C=-3u<0$。$m=1,2$ 时已知有完备解，这里不假定 $u$ 能遍取所有正值。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。此处未核定 $A\\ge0$ 的可实现性。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeTip"
+  ],
+  "cases": [
+   {
+    "id": "negative-scalar",
+    "label": [
+     "$0<u<n/6$",
+     "$0<u<n/6$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    },
+    "min": 15
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/6$",
+     "$u=n/6$"
+    ],
+    "signs": {
+     "scalar": "nonpositive"
+    },
+    "min": 15
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/6,\\ A<0$",
+     "$u>n/6,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed"
+    },
+    "min": 15
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Wink · Theorem 2.1, Proposition 2.4, Remark 2.5",
+    "url": "https://arxiv.org/pdf/1710.11108"
+   },
+   {
+    "label": "Wink · Theorem A, Proposition 2.6",
+    "url": "https://arxiv.org/pdf/1706.09712"
+   }
+  ]
+ },
+ "chi-expander-line": {
+  "note": [
+   "$u=-f''(0)>0$, $R(0)=s_4/s_5-n/2$, $A=\\lim_{s\\to\\infty}s^2R$. Here $u=s_4/(2s_5)$ with $n=4m+4$. Degrees $k=1,2$ allow all positive ratios. For $k\\ge3$, also impose $s_4\\ge\\beta_{k,\\theta}$ and $s_4>0$. For $r=R(0)=0$ the nonflat solution is negative off the core. Increasing $u$ slightly keeps a negative value at a fixed radius and makes $r>0$. Realization of $A\\ge0$ is not asserted.",
+   "$u=-f''(0)>0$，$R(0)=s_4/s_5-n/2$，$A=\\lim_{s\\to\\infty}s^2R$。这里 $u=s_4/(2s_5)$，$n=4m+4$。$k=1,2$ 时允许任意正比值。$k\\ge3$ 时须另有 $s_4\\ge\\beta_{k,\\theta}$ 且 $s_4>0$。非平坦解在 $r=R(0)=0$ 时离开中心即为负。略增 $u$ 后，某个固定半径处仍为负，而 $r>0$。此处未核定 $A\\ge0$ 的可实现性。"
+  ],
+  "basis": [
+   "odeRange",
+   "odeSigns",
+   "odeParameters",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "below-normal",
+    "label": [
+     "$0<u\\le 1/2$",
+     "$0<u\\le 1/2$"
+    ],
+    "signs": {
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "above-normal",
+    "label": [
+     "$1/2<u<n/4$",
+     "$1/2<u<n/4$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-boundary",
+    "label": [
+     "$u=n/4$",
+     "$u=n/4$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "scalar-crossing",
+    "label": [
+     "$u>n/4,\\ A<0$",
+     "$u>n/4,\\ A<0$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "positive-test",
+    "label": [
+     "$A\\ge0$",
+     "$A\\ge0$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "conditional": true
+   }
+  ],
+  "refs": [
+   {
+    "label": "Chi · Theorems 1.1, 1.3, (3.5)–(3.7)",
+    "url": "https://arxiv.org/pdf/2412.16907v4"
+   }
+  ]
+ },
+ "toral-ads": {
+  "note": [
+   "At the core the extremal sectional curvatures and operator eigenvalues are $-1/4$ and $(n-4)/4$. The horizon radius does not affect their signs.",
+   "核心环面上，截面曲率与曲率算子的最小值均为 $-1/4$，最大值均为 $(n-4)/4$。符号与视界半径无关。"
+  ],
+  "basis": [
+   "odeOperator",
+   "odePlanes",
+   "odeRange"
+  ],
+  "cases": [
+   {
+    "id": "four",
+    "label": [
+     "$n=4$",
+     "$n=4$"
+    ],
+    "signs": {
+     "sectional": "nonpositive",
+     "operator": "nonpositive"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "higher",
+    "label": [
+     "$n\\ge5$",
+     "$n\\ge5$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed"
+    },
+    "min": 5
+   }
+  ],
+  "refs": [
+   {
+    "label": "M. T. Anderson · Dehn filling and Einstein metrics in higher dimensions · Section 2",
+    "url": "https://www.math.stonybrook.edu/~anderson/dehn.pdf#page=6"
+   }
+  ]
+ },
+ "taub-nut-ads": {
+  "note": [
+   "In the scale $\\mathrm{Ric}=-g/2$ put $h=\\max(2B_0,-B_0)$, $B_0=1/(4N^2)-1/6$. The maxima are $-1/6+h/2$ for sections and $-1/6+h$ for the operator. At either threshold the corresponding maximum vanishes only at the centre.",
+   "按 $\\mathrm{Ric}=-g/2$ 归一化，令 $B_0=1/(4N^2)-1/6$，$h=\\max(2B_0,-B_0)$。截面曲率和曲率算子的最大值分别为 $-1/6+h/2$、$-1/6+h$。在各自阈值处仅中心点达到零。"
+  ],
+  "basis": [
+   "odeOperator",
+   "odeTip",
+   "odePlanes",
+   "odeRange"
+  ],
+  "cases": [
+   {
+    "id": "low",
+    "label": [
+     "$0<N^2<3/4$",
+     "$0<N^2<3/4$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "sectional-zero",
+    "label": [
+     "$N^2=3/4$",
+     "$N^2=3/4$"
+    ],
+    "signs": {
+     "sectional": "nonpositive",
+     "operator": "mixed"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "intermediate",
+    "label": [
+     "$3/4<N^2<1$",
+     "$3/4<N^2<1$"
+    ],
+    "signs": {
+     "sectional": "negative",
+     "operator": "mixed"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "operator-zero",
+    "label": [
+     "$N^2=1$",
+     "$N^2=1$"
+    ],
+    "signs": {
+     "sectional": "negative",
+     "operator": "nonpositive"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "high",
+    "label": [
+     "$N^2>1$",
+     "$N^2>1$"
+    ],
+    "signs": {
+     "sectional": "negative",
+     "operator": "negative"
+    },
+    "dims": [
+     4
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "label": "G. Franchetti & R. Sánchez Galán · Harmonic forms on asymptotically AdS metrics · Sections 2.2.1–2.2.3",
+    "url": "https://arxiv.org/pdf/2204.01106#page=6"
+   }
+  ]
+ },
+ "complex-hyperbolic-subgroup": {
+  "note": [
+   "With $n=2m+k+2$ and $m,k\\ge1$, the maximum $b^2/4-2a^2$ has the sign of $k-2m-4$. At equality $n=4m+6$. The curvature operator remains indefinite even when every section is negative.",
+   "取 $n=2m+k+2$，$m,k\\ge1$。最大截面曲率 $b^2/4-2a^2$ 与 $k-2m-4$ 同号，等号对应 $n=4m+6$。即使所有截面曲率为负，曲率算子也有正负特征值。"
+  ],
+  "basis": [
+   "sectional",
+   "operator"
+  ],
+  "cases": [
+   {
+    "id": "below",
+    "label": [
+     "$1\\le k<2m+4$",
+     "$1\\le k<2m+4$"
+    ],
+    "signs": {
+     "sectional": "negative"
+    },
+    "min": 5
+   },
+   {
+    "id": "equal",
+    "label": [
+     "$k=2m+4$",
+     "$k=2m+4$"
+    ],
+    "signs": {
+     "sectional": "nonpositive"
+    },
+    "min": 10,
+    "step": 4
+   },
+   {
+    "id": "above",
+    "label": [
+     "$k>2m+4$",
+     "$k>2m+4$"
+    ],
+    "signs": {
+     "sectional": "mixed"
+    },
+    "min": 11
+   }
+  ],
+  "refs": [
+   {
+    "label": "Á. Cidre-Díaz & V. Sanmartín-López · Ricci solitons as submanifolds of complex hyperbolic spaces · Main Theorem (vi), (2.1)",
+    "url": "https://ems.press/content/serial-article-files/52356#page=3"
+   }
+  ]
+ },
+ "kottler-hyperbolic": {
+  "note": [
+   "For a closed hyperbolic link of dimension $d=n-2$, let $D=d(d-1)/2$ and $b=r_0^2/[2(d+1)]>(d-1)/(d+1)$. The mixed block is negative and $r_0^2A_0=(D-1)b-D$. The degenerate root is excluded.",
+   "闭双曲截面的维数为 $d=n-2$，设 $D=d(d-1)/2$，$b=r_0^2/[2(d+1)]>(d-1)/(d+1)$。混合块为负，径向圆周块满足 $r_0^2A_0=(D-1)b-D$。不含重根。"
+  ],
+  "basis": [
+   "odeOperator",
+   "odeBounds",
+   "odeSigns"
+  ],
+  "cases": [
+   {
+    "id": "surface",
+    "label": [
+     "$d=2,\\ b>1/3$",
+     "$d=2,\\ b>1/3$"
+    ],
+    "signs": {
+     "sectional": "negative",
+     "operator": "negative"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "below",
+    "label": [
+     "$d>2,\\ (d-1)/(d+1)<b<D/(D-1)$",
+     "$d>2,\\ (d-1)/(d+1)<b<D/(D-1)$"
+    ],
+    "signs": {
+     "sectional": "negative",
+     "operator": "negative"
+    },
+    "min": 5
+   },
+   {
+    "id": "equal",
+    "label": [
+     "$d>2,\\ b=D/(D-1)$",
+     "$d>2,\\ b=D/(D-1)$"
+    ],
+    "signs": {
+     "sectional": "nonpositive",
+     "operator": "nonpositive"
+    },
+    "min": 5
+   },
+   {
+    "id": "above",
+    "label": [
+     "$d>2,\\ b>D/(D-1)$",
+     "$d>2,\\ b>D/(D-1)$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed"
+    },
+    "min": 5
+   }
+  ],
+  "refs": [
+   {
+    "label": "P. T. Chruściel, E. Delay & P. Klinger · On non-degeneracy of Riemannian Schwarzschild–anti de Sitter metrics · Theorem A and §2",
+    "url": "https://arxiv.org/pdf/1710.07597#page=3"
+   }
+  ]
+ },
+ "a2-rank-one-extension": {
+  "note": [
+   "Atlas calculation. Let $U=X$ or $Y$ have weight $w$ with $wc=\\min(ac,bc)$. In a complex subalgebra take $i^2=-1$. For the plane spanned by $U_1+tZ_1,U_i-tZ_i$, Koszul’s formula gives $(1+t^2)^2K=2s^2t^2-(w+ct^2)^2$. Since $3(s^2-c^2)=(a-b)^2>0$, $2wc\\le c^2<s^2$. Choose $t^2=(s^2-wc)/c^2$ if $c\\ne0$, or large $t$ otherwise. This gives $K>0$. A plane through $T$ and a nonzero weight direction has $K<0$. Thus both signs occur for sections and the operator throughout. Ricci depends on $x=\\ell c^2$.",
+   "本站推导。选权重 $w$ 满足 $wc=\\min(ac,bc)$ 的水平块 $U=X$ 或 $Y$，在复子代数中取 $i^2=-1$。对 $U_1+tZ_1,U_i-tZ_i$ 张成的平面，Koszul 公式给出 $(1+t^2)^2K=2s^2t^2-(w+ct^2)^2$。由 $3(s^2-c^2)=(a-b)^2>0$ 得 $2wc\\le c^2<s^2$。当 $c\\ne0$ 时取 $t^2=(s^2-wc)/c^2$，否则取充分大的 $t$，即有 $K>0$。由 $T$ 和非零权方向张成的平面有 $K<0$。故全族的截面曲率和曲率算子均正负兼有。Ricci 符号取决于 $x=\\ell c^2$。"
+  ],
+  "basis": [
+   "sectional",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "low",
+    "label": [
+     "$0\\le x<1/12$",
+     "$0\\le x<1/12$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    },
+    "dims": [
+     7,
+     13,
+     25
+    ]
+   },
+   {
+    "id": "zero",
+    "label": [
+     "$x=1/12$",
+     "$x=1/12$"
+    ],
+    "signs": {
+     "ric": "nonpositive"
+    },
+    "dims": [
+     7,
+     13,
+     25
+    ]
+   },
+   {
+    "id": "high",
+    "label": [
+     "$1/12<x<1/3$",
+     "$1/12<x<1/3$"
+    ],
+    "signs": {
+     "ric": "negative"
+    },
+    "dims": [
+     7,
+     13,
+     25
+    ]
+   }
+  ],
+  "universal": {
+   "sectional": "mixed",
+   "operator": "mixed"
+  },
+  "refs": [
+   {
+    "label": "J. Lauret · Ricci soliton solvmanifolds · Proposition 4.3",
+    "url": "https://arxiv.org/pdf/1002.0384#page=8"
+   }
+  ]
+ },
+ "cyclic-chain-expander": {
+  "note": [
+   "For $r=|z|^c$ the first chart has $R=(p-q+1)/c-(d+1)$, while $r^2 R$ has a negative limit for $c>1$. The interval below occurs in every allowed dimension, for instance with $p/q=[3,d+2]^-$ and $c=2$. This is a sufficient test. It leaves other cones and the endpoints undecided.",
+   "在幂锥 $r=|z|^c$ 上，第一张图的原点满足 $R=(p-q+1)/c-(d+1)$。当 $c>1$ 时，$r^2R$ 的极限为负。下列区间在每个允许维数都有实例，例如 $p/q=[3,d+2]^-$，$c=2$。这是充分条件，端点及其余锥尚未由此判定。"
+  ],
+  "basis": [
+   "ricci",
+   "scalar",
+   "scalarEnd"
+  ],
+  "cases": [
+   {
+    "id": "power",
+    "label": [
+     "$1<c<(p-q+1)/(d+1)$",
+     "$1<c<(p-q+1)/(d+1)$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    },
+    "min": 6,
+    "step": 2
+   }
+  ],
+  "refs": [
+   {
+    "label": "R. Conlon, A. Deruelle & S. Sun · Classification results for expanding and shrinking gradient Kähler–Ricci solitons · Corollary B",
+    "url": "https://arxiv.org/pdf/1904.00147#page=3"
+   }
+  ]
+ },
+ "grassmann-expander": {
+  "note": [
+   "For $\\operatorname{Gr}(r,N)$ use $m=r(N-r+1)$. Write $u=-\\alpha$, $u_0=m/(2r)$ and $u_c=m/(2r-\\bar t)>u_0$ with $\\bar t=J/j$. The zero section has $R_0=2ur-m$. At $u=u_0$ only that section has $R=0$. At $u=u_c$ scalar curvature is strictly positive and tends to zero. For $u>1/2$ the zero section already has Ricci eigenvalues of both signs.",
+   "在 $\\operatorname{Gr}(r,N)$ 上取 $m=r(N-r+1)$。记 $u=-\\alpha$，$u_0=m/(2r)$，$u_c=m/(2r-\\bar t)>u_0$，其中 $\\bar t=J/j$。零截面上 $R_0=2ur-m$。当 $u=u_0$ 时仅零截面上 $R=0$。当 $u=u_c$ 时标量曲率处处为正，趋于无穷远时趋零。若 $u>1/2$，零截面上已有正负 Ricci 特征值。"
+  ],
+  "basis": [
+   "odeSystem",
+   "odeRicciSigns",
+   "range",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    },
+    "min": 12
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    },
+    "min": 12
+   },
+   {
+    "id": "negative",
+    "label": [
+     "$1/2<u<u_0$",
+     "$1/2<u<u_0$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    },
+    "min": 12
+   },
+   {
+    "id": "zero",
+    "label": [
+     "$u=u_0$",
+     "$u=u_0$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    },
+    "min": 12
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "$u_0<u<u_c$",
+     "$u_0<u<u_c$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    },
+    "min": 12
+   },
+   {
+    "id": "positive",
+    "label": [
+     "$u\\ge u_c$",
+     "$u\\ge u_c$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "min": 12
+   }
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   }
+  ]
+ },
+ "symplectic-flag-expander": {
+  "note": [
+   "For $\\operatorname{IG}(r,N)$ use $m=r(N-2r)+r(r+3)/2$ with $N-2r$ positive and even. Write $u=-\\alpha$, $u_0=m/(2r)$ and $u_c=m/(2r-\\bar t)>u_0$ with $\\bar t=J/j$. The zero section has $R_0=2ur-m$. At $u=u_0$ only that section has $R=0$. At $u=u_c$ scalar curvature is strictly positive and tends to zero. For $u>1/2$ the zero section already has Ricci eigenvalues of both signs.",
+   "在 $\\operatorname{IG}(r,N)$ 上取 $m=r(N-2r)+r(r+3)/2$，其中 $N-2r$ 为正偶数。记 $u=-\\alpha$，$u_0=m/(2r)$，$u_c=m/(2r-\\bar t)>u_0$，其中 $\\bar t=J/j$。零截面上 $R_0=2ur-m$。当 $u=u_0$ 时仅零截面上 $R=0$。当 $u=u_c$ 时标量曲率处处为正，趋于无穷远时趋零。若 $u>1/2$，零截面上已有正负 Ricci 特征值。"
+  ],
+  "basis": [
+   "odeSystem",
+   "odeRicciSigns",
+   "range",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    },
+    "min": 18
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    },
+    "min": 18
+   },
+   {
+    "id": "negative",
+    "label": [
+     "$1/2<u<u_0$",
+     "$1/2<u<u_0$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    },
+    "min": 18
+   },
+   {
+    "id": "zero",
+    "label": [
+     "$u=u_0$",
+     "$u=u_0$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    },
+    "min": 18
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "$u_0<u<u_c$",
+     "$u_0<u<u_c$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    },
+    "min": 18
+   },
+   {
+    "id": "positive",
+    "label": [
+     "$u\\ge u_c$",
+     "$u\\ge u_c$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "min": 18
+   }
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   }
+  ]
+ },
+ "orthogonal-flag-expander": {
+  "note": [
+   "For $\\operatorname{OG}(r,N)$ use $m=r(N-2r)+r(r+1)/2$ with $N-2r\\ge3$. Write $u=-\\alpha$, $u_0=m/(2r)$ and $u_c=m/(2r-\\bar t)>u_0$ with $\\bar t=J/j$. The zero section has $R_0=2ur-m$. At $u=u_0$ only that section has $R=0$. At $u=u_c$ scalar curvature is strictly positive and tends to zero. For $u>1/2$ the zero section already has Ricci eigenvalues of both signs.",
+   "在 $\\operatorname{OG}(r,N)$ 上取 $m=r(N-2r)+r(r+1)/2$，其中 $N-2r\\ge3$。记 $u=-\\alpha$，$u_0=m/(2r)$，$u_c=m/(2r-\\bar t)>u_0$，其中 $\\bar t=J/j$。零截面上 $R_0=2ur-m$。当 $u=u_0$ 时仅零截面上 $R=0$。当 $u=u_c$ 时标量曲率处处为正，趋于无穷远时趋零。若 $u>1/2$，零截面上已有正负 Ricci 特征值。"
+  ],
+  "basis": [
+   "odeSystem",
+   "odeRicciSigns",
+   "range",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    },
+    "min": 18
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    },
+    "min": 18
+   },
+   {
+    "id": "negative",
+    "label": [
+     "$1/2<u<u_0$",
+     "$1/2<u<u_0$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    },
+    "min": 18
+   },
+   {
+    "id": "zero",
+    "label": [
+     "$u=u_0$",
+     "$u=u_0$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    },
+    "min": 18
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "$u_0<u<u_c$",
+     "$u_0<u<u_c$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    },
+    "min": 18
+   },
+   {
+    "id": "positive",
+    "label": [
+     "$u\\ge u_c$",
+     "$u\\ge u_c$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "min": 18
+   }
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   }
+  ]
+ },
+ "g2-flag-expander": {
+  "note": [
+   "For either $G_2$ projection $(r,m)=(2,7)$. Compute the shifts for the chosen projection. Write $u=-\\alpha$, $u_0=m/(2r)$ and $u_c=m/(2r-\\bar t)>u_0$ with $\\bar t=J/j$. The zero section has $R_0=2ur-m$. At $u=u_0$ only that section has $R=0$. At $u=u_c$ scalar curvature is strictly positive and tends to zero. For $u>1/2$ the zero section already has Ricci eigenvalues of both signs.",
+   "$G_2$ 的两个投影均有 $(r,m)=(2,7)$，平移量按所选投影计算。记 $u=-\\alpha$，$u_0=m/(2r)$，$u_c=m/(2r-\\bar t)>u_0$，其中 $\\bar t=J/j$。零截面上 $R_0=2ur-m$。当 $u=u_0$ 时仅零截面上 $R=0$。当 $u=u_c$ 时标量曲率处处为正，趋于无穷远时趋零。若 $u>1/2$，零截面上已有正负 Ricci 特征值。"
+  ],
+  "basis": [
+   "odeSystem",
+   "odeRicciSigns",
+   "range",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    },
+    "dims": [
+     14
+    ]
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    },
+    "dims": [
+     14
+    ]
+   },
+   {
+    "id": "negative",
+    "label": [
+     "$1/2<u<u_0$",
+     "$1/2<u<u_0$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    },
+    "dims": [
+     14
+    ]
+   },
+   {
+    "id": "zero",
+    "label": [
+     "$u=u_0$",
+     "$u=u_0$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    },
+    "dims": [
+     14
+    ]
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "$u_0<u<u_c$",
+     "$u_0<u<u_c$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    },
+    "dims": [
+     14
+    ]
+   },
+   {
+    "id": "positive",
+    "label": [
+     "$u\\ge u_c$",
+     "$u\\ge u_c$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "dims": [
+     14
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   },
+   {
+    "label": "E. Fatighenti, M. Kapustka, G. Mongardi & M. Rampazzo · Generalized homogeneous roofs · Proposition 2.5 and Table 1",
+    "url": "https://cris.unibo.it/retrieve/58cf8c2d-3701-407c-a2ea-f283ea8017c3/Algebr-Represent-Theor22.pdf#page=6"
+   }
+  ]
+ },
+ "f4-flag-expander": {
+  "note": [
+   "For either $F_4$ projection $(r,m)=(3,23)$. Count each shift with its coroot multiplicity for that projection. Write $u=-\\alpha$, $u_0=m/(2r)$ and $u_c=m/(2r-\\bar t)>u_0$ with $\\bar t=J/j$. The zero section has $R_0=2ur-m$. At $u=u_0$ only that section has $R=0$. At $u=u_c$ scalar curvature is strictly positive and tends to zero. For $u>1/2$ the zero section already has Ricci eigenvalues of both signs.",
+   "$F_4$ 的两个投影均有 $(r,m)=(3,23)$，平移量按所选投影的余根重数计入。记 $u=-\\alpha$，$u_0=m/(2r)$，$u_c=m/(2r-\\bar t)>u_0$，其中 $\\bar t=J/j$。零截面上 $R_0=2ur-m$。当 $u=u_0$ 时仅零截面上 $R=0$。当 $u=u_c$ 时标量曲率处处为正，趋于无穷远时趋零。若 $u>1/2$，零截面上已有正负 Ricci 特征值。"
+  ],
+  "basis": [
+   "odeSystem",
+   "odeRicciSigns",
+   "range",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$0<u<1/2$",
+     "$0<u<1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "negative"
+    },
+    "dims": [
+     46
+    ]
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$u=1/2$",
+     "$u=1/2$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "nonpositive"
+    },
+    "dims": [
+     46
+    ]
+   },
+   {
+    "id": "negative",
+    "label": [
+     "$1/2<u<u_0$",
+     "$1/2<u<u_0$"
+    ],
+    "signs": {
+     "scalar": "negative",
+     "ric": "mixed"
+    },
+    "dims": [
+     46
+    ]
+   },
+   {
+    "id": "zero",
+    "label": [
+     "$u=u_0$",
+     "$u=u_0$"
+    ],
+    "signs": {
+     "scalar": "nonpositive",
+     "ric": "mixed"
+    },
+    "dims": [
+     46
+    ]
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "$u_0<u<u_c$",
+     "$u_0<u<u_c$"
+    ],
+    "signs": {
+     "scalar": "mixed",
+     "ric": "mixed"
+    },
+    "dims": [
+     46
+    ]
+   },
+   {
+    "id": "positive",
+    "label": [
+     "$u\\ge u_c$",
+     "$u\\ge u_c$"
+    ],
+    "signs": {
+     "scalar": "positive",
+     "ric": "mixed"
+    },
+    "dims": [
+     46
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   },
+   {
+    "label": "E. Fatighenti, M. Kapustka, G. Mongardi & M. Rampazzo · Generalized homogeneous roofs · Proposition 2.5 and Table 1",
+    "url": "https://cris.unibo.it/retrieve/58cf8c2d-3701-407c-a2ea-f283ea8017c3/Algebr-Represent-Theor22.pdf#page=6"
+   }
+  ]
+ },
+ "higher-rank-diagonal": {
+  "note": [
+   "Set $p=\\min_{i<j}\\langle w_i,w_j\\rangle$ and $q=\\min_i\\langle w_i,H\\rangle$. Both upper curvature bounds equal $\\max(0,-p)$, attained on a base or fibre plane. If $p\\ge0$, then $q>0$ since all rows are nonzero. Ricci is negative on the base and its largest fibre eigenvalue is $-q$.",
+   "令 $p=\\min_{i<j}\\langle w_i,w_j\\rangle$，$q=\\min_i\\langle w_i,H\\rangle$。截面曲率与算子的上界均为 $\\max(0,-p)$，在底或纤维平面上达到。若 $p\\ge0$，由各行非零得 $q>0$。Ricci 在底方向负定，纤维方向的最大特征值为 $-q$。"
+  ],
+  "basis": [
+   "operator",
+   "sectional",
+   "ricci"
+  ],
+  "cases": [
+   {
+    "id": "obtuse-free",
+    "label": [
+     "$p\\ge0$",
+     "$p\\ge0$"
+    ],
+    "signs": {
+     "ric": "negative",
+     "sectional": "nonpositive",
+     "operator": "nonpositive"
+    },
+    "min": 5
+   },
+   {
+    "id": "negative-ricci",
+    "label": [
+     "$p<0,\\ q>0$",
+     "$p<0,\\ q>0$"
+    ],
+    "signs": {
+     "ric": "negative",
+     "sectional": "mixed",
+     "operator": "mixed"
+    },
+    "min": 5
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$p<0,\\ q=0$",
+     "$p<0,\\ q=0$"
+    ],
+    "signs": {
+     "ric": "nonpositive",
+     "sectional": "mixed",
+     "operator": "mixed"
+    },
+    "min": 5
+   },
+   {
+    "id": "indefinite",
+    "label": [
+     "$p<0,\\ q<0$",
+     "$p<0,\\ q<0$"
+    ],
+    "signs": {
+     "ric": "mixed",
+     "sectional": "mixed",
+     "operator": "mixed"
+    },
+    "min": 5
+   }
+  ],
+  "refs": [
+   {
+    "label": "J. Lauret · Ricci soliton solvmanifolds · Proposition 4.3, Remark 4.5 and §6.1",
+    "url": "https://arxiv.org/pdf/1002.0384#page=8"
+   },
+   {
+    "label": "M. Jablonski, P. Petersen & M. B. Williams · Linear stability of algebraic Ricci solitons · §4.1 and Example 4.7",
+    "url": "https://arxiv.org/pdf/1309.6017#page=19"
+   }
+  ]
+ }
+}

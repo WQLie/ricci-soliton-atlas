@@ -58,6 +58,27 @@ Each catalogue page separates Ricci, sectional and scalar curvature from the ope
 
 A spatial tangent cone, a backward tangent flow and a forward initial cone involve different limits. The measured-limit field includes conditional identifications and entropy restrictions as well as explicit models. Some are deductions made for this atlas. A search by field indicates that a discussion exists. It makes no assertion about uniqueness.
 
+## Parameter ranges, references and citation · 参数、文献与引用
+
+[Four-dimensional shrinkers with strict PIC](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking?dim=4&pic=strict&list=1) include matching members. Select *Whole family only* to restrict curvature labels to the entire family. All requested signs must hold on one and the same member. The catalogue counts an example family once. A conditional sign computation without a verified existence range is shown in the entry and excluded from member matches. The recorded ranges can be sufficient without being exhaustive. A missing hit is not a nonexistence theorem.
+
+[四维严格 PIC 收缩子](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking?dim=4&pic=strict&list=1)默认包含已核实的符合条件的成员。选择“仅整族成立”可按整个例族的曲率标签筛选。多个符号必须在同一分支同时成立。每个例族只计一次。尚未核实存在性的判据以条件推论列出，不参与确定性检索。部分范围只给出了充分条件，未命中不代表不存在。
+
+[Browse the bibliography](https://wqlie.github.io/ricci-soliton-atlas/#references) by author, title, DOI or arXiv number. Each source links to the relevant properties. Distinct passages and versions retain their own locators. An input to a derivation may not contain its conclusion. Cite a property from the **Cite** control beside it. Save the revision and date of access. The stable ID uses the entry slug and field key, independent of language or position.
+
+[参考文献](https://wqlie.github.io/ricci-soliton-atlas/#references)可按作者、标题、DOI 或 arXiv 编号检索。各处引用保留版本和页码，并区分文献陈述、计算依据和相关资料。性质旁的“引用”可复制直链、BibTeX 和 LaTeX 引用命令。建议保留修订号和访问日期。中英文共用同一编号。
+
+```sh
+python atlas_client.py members --dim 4 --pic strict --shelf shrinking --lang zh
+python atlas_client.py get round-cylinder parameters --lang zh
+python atlas_client.py references arxiv-2509.05470
+python atlas_client.py get fik sectional
+```
+
+For maintainers, edit `parameter-reviews.json` with a bilingual note, supporting field keys and individual cases. Document the existence assumption and include each case’s actual real dimensions or a progression with min and step. Set `conditional` for implications without an existence check. Keep `universal` for proved family-wide corrections. New references and property citations are generated at build time. Run `node export.cjs` from a clean checkout, then `node check-reader.cjs` and `node check-scholar.cjs`. The independent A₂ curvature computation is in `check-a2-planes.py`.
+
+维护时在 `parameter-reviews.json` 记录双语判据、依据字段及每个分支可实现的实维数。存在性待核实的判据标为 `conditional`。只有全族成立的更正才可写入 `universal`。文献反查和性质引用随构建自动更新。修改参数假设或度量后请同步复核相应分支。
+
 ## Data and AI
 
 [Choose an example and property](https://wqlie.github.io/ricci-soliton-atlas/api.html) or [download the Python client and MCP server](https://wqlie.github.io/ricci-soliton-atlas/atlas-tools.zip). Public data can be retrieved without an account, credentials or JavaScript. The index and responses are generated from the same records and accepted editor revisions as the website.

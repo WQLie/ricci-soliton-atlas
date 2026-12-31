@@ -18,7 +18,7 @@ for(const file of fs.readdirSync(__dirname).filter(f=>/^atlas-batch-\d{6}\.json$
 }
 const snapshot=Object.fromEntries(Object.keys(revisions).sort().map(k=>[k,revisions[k]]));
 const css=['katex.css','calculator.css','atlas.css'].map(read).join('\n');
-const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','models.js','census-compact.js','census-open.js','census-real.js','registry.js','steady-add.js','expanding-add.js','steady-more.js','expanding-more.js','census-extra.js','census-wink.js','census-nuts.js','census-discovery.js','census-next.js','census-segre.js','census-filiform.js','census-zhang.js','census-kottler.js','flow-limits.js','curvature.js','polytope.js','briefs.js','toric-fibres.js','census-line-extensions.js','ode.js','ode-rotational.js','ode-surfaces.js','ode-kahler.js','ode-exact.js','ode-warped.js','warped-refinement.js','warped-bounds.js','ode-bundles.js','ode-hopf.js','ode-invariant.js','ode-chi.js','ode-extra.js','ode-nuts.js','ode-simple.js','ode-rank.js','ode-global.js','ode-quotient.js','warped-sharp.js','ricci-turns.js','ode-triaxial.js','warped-lab.js','census-resolutions.js','census-grassmann.js','census-iwasawa.js','census-two-step.js','census-closed-g2.js','nil-families.js','nil7.js','census-einstein.js','census-ou.js','census-older-bundles.js','census-older-expanding.js','census-older-einstein.js','nil8.js','editor.js','atlas.js']
+const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','models.js','census-compact.js','census-open.js','census-real.js','registry.js','steady-add.js','expanding-add.js','steady-more.js','expanding-more.js','census-extra.js','census-wink.js','census-nuts.js','census-discovery.js','census-next.js','census-segre.js','census-filiform.js','census-zhang.js','census-kottler.js','flow-limits.js','curvature.js','polytope.js','briefs.js','toric-fibres.js','census-line-extensions.js','ode.js','ode-rotational.js','ode-surfaces.js','ode-kahler.js','ode-exact.js','ode-warped.js','warped-refinement.js','warped-bounds.js','ode-bundles.js','ode-hopf.js','ode-invariant.js','ode-chi.js','ode-extra.js','ode-nuts.js','ode-simple.js','ode-rank.js','ode-global.js','ode-quotient.js','warped-sharp.js','ricci-turns.js','ode-triaxial.js','warped-lab.js','census-resolutions.js','census-grassmann.js','census-iwasawa.js','census-two-step.js','census-closed-g2.js','nil-families.js','nil7.js','census-einstein.js','census-ou.js','census-older-bundles.js','census-older-expanding.js','census-older-einstein.js','nil8.js','editor.js','scholar.js','atlas.js']
   .map(f=>'\n/* '+f+' */\n'+read(f).replace(/<\/script/gi,'<\\/script')).join('\n;\n');
 const fano=read('fano.js').replace(/<\/script/gi,'<\\/script');
 const license=read('KATEX-LICENSE.txt');
@@ -117,6 +117,7 @@ ${init}
 window.ATLAS_FANO_COUNT=${fanoCount};
 window.ATLAS_HISTORY=${safe(history)};
 window.ATLAS_SNAPSHOT=${safe(snapshot)};
+window.ATLAS_REVIEWS=${safe(JSON.parse(read('parameter-reviews.json')))};
 window.ATLAS_EVIDENCE=${safe(reviewed)};
 ${js}
 </script>

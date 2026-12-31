@@ -19,7 +19,7 @@ summary{color:#164689;cursor:pointer;width:fit-content}
 @media(max-width:620px){form{grid-template-columns:1fr}body{padding:0 15px 25px}pre{font-size:13px}.mast h1{font-size:1.7em}}
 </style></head>
 <body><header><div class="mast"><h1><a href="./">Atlas of Ricci Solitons</a></h1><div>by <a href="https://wqlie.github.io/">Wen-Qi Li</a></div></div>
-<nav><a href="./" data-zh="目录">Catalogue</a><a aria-current="page" id="here" href="api.html" data-zh="数据与 AI">Data &amp; AI</a><a href="./#notes/citation" data-zh="引用方式">How to cite</a><a id="switch" href="?lang=zh">中文</a></nav></header>
+<nav><a href="./" data-zh="目录">Catalogue</a><a aria-current="page" id="here" href="api.html" data-zh="数据与 AI">Data &amp; AI</a><a href="./#notes/citation" data-zh="引用方式">How to cite</a><a href="./#references" data-zh="参考文献">Bibliography</a><a id="switch" href="?lang=zh">中文</a></nav></header>
 <main>
 <h2 data-zh="查找数据">Find data</h2>
 <p data-zh="按例子和性质读取图谱。公开的 JSON 链接无需登录或密钥，可供程序和 AI 工具直接读取。">Read a single property or an entire example. Public JSON links require no account or API key.</p>
@@ -32,12 +32,21 @@ summary{color:#164689;cursor:pointer;width:fit-content}
 <div id="selected"><p><a id="url" href="data/en/fik/sectional.json"><code id="path">data/en/fik/sectional.json</code></a></p>
 <div class="links"><button id="link" data-zh="复制链接">Copy link</button><button id="copy" data-zh="复制 JSON">Copy JSON</button><a id="entry" href="./#fik/sectional" data-zh="查看图谱原文">View in atlas</a><span id="message" role="status"></span></div></div>
 <p><small data-zh="模型打不开链接时，可把所选 JSON 和问题一起粘贴到对话中。引用前请核对假设、归一化和文献。">If your model cannot open links, paste the selected JSON into the chat with your question. Check assumptions, normalization and references before citing.</small></p>
-<div class="links"><a href="data/index.json" data-zh="双语目录">Bilingual index</a><a href="data/fields.json" data-zh="性质索引">Property index</a><a href="data/manifest.json" data-zh="版本与统计">Release and counts</a><a href="llms.txt">llms.txt</a></div>
+<div class="links"><a href="data/index.json" data-zh="双语目录">Bilingual index</a><a href="data/fields.json" data-zh="性质索引">Property index</a><a href="data/members.json" data-zh="成员筛选">Member filters</a><a href="data/references.json" data-zh="文献索引">Reference index</a><a href="data/manifest.json" data-zh="版本与统计">Release and counts</a><a href="llms.txt">llms.txt</a></div>
 <h2 data-zh="接入 DeepSeek 和本地模型">DeepSeek and local models</h2>
 <p><a href="atlas-tools.zip" download data-zh="下载 Python 工具包">Download Python tools</a> · <a href="atlas_client.py">atlas_client.py</a> · <a href="atlas_mcp.py">atlas_mcp.py</a></p>
 <p data-zh="解压后在该目录运行。检索和取数只需 Python 3.9 或更新版本，无需安装依赖。">Unzip and run these commands in that folder. Search and retrieval use only the Python 3.9+ standard library.</p>
 <pre id="query">python atlas_client.py search "FIK"
 python atlas_client.py get fik sectional --lang en</pre>
+<details><summary data-zh="按参数筛选、反查文献与引用性质">Filter members, trace references and cite a property</summary>
+<pre data-zh="python atlas_client.py members --dim 4 --pic strict --shelf shrinking --lang zh&#10;python atlas_client.py get round-cylinder parameters --lang zh&#10;python atlas_client.py references Ozuch&#10;python atlas_client.py references arxiv-2509.05470">python atlas_client.py members --dim 4 --pic strict --shelf shrinking --lang en
+python atlas_client.py get round-cylinder parameters --lang en
+python atlas_client.py references Ozuch
+python atlas_client.py references arxiv-2509.05470</pre>
+<p data-zh="dim 指实维数（1–64）。默认在同一成员上同时核对所有条件。结果中的 scope 为 member 时，cases 列出匹配的参数范围。加 --scope family 只查整族。未匹配不能证明不存在。">Use real dimensions 1–64 with dim. All filters must hold on the same member. A member match lists its parameter ranges in cases. Add --scope family to restrict results to whole families. A missing match does not prove nonexistence.</p>
+<p data-zh="成员筛选支持 ric、sectional、operator、scalar、pic、pic1、pic2 和 precision。用 members --help 查看可选值。parameters 给出参数、依据和适用范围，conditional 为真的条件推论不参与肯定性检索。">Filter by ric, sectional, operator, scalar, pic, pic1, pic2 and precision. See members --help for values. Read parameters for the hypotheses and evidence. Conditional cases are excluded from member matches.</p>
+<p data-zh="用作者、标题或编号查找文献，再按完整 referenceId 读取 uses。roles 中 cited 为直接引用，input 为推导输入。单项性质的 citation 提供稳定编号、链接、版本、BibTeX 和 LaTeX。请分别注明原始文献与图谱推导。">Search by author, title or identifier. Pass an exact referenceId for all uses. In roles, cited marks a direct citation and input marks a source used in a calculation. Each property’s citation includes a stable ID, link, revision, BibTeX and LaTeX. Credit original work and atlas derivations separately.</p>
+</details>
 <p data-zh="本地问答请启动 Ollama，把 MODEL 换成本机已安装的模型名，例如本地部署的 DeepSeek。问题和选定数据发给本机服务。">Start Ollama and replace MODEL with an installed model name, such as a local DeepSeek model. The question and selected data go to the local service.</p>
 <pre id="ollama"></pre>
 <details><summary data-zh="使用 DeepSeek 云端 API">Use the hosted DeepSeek API</summary>
@@ -53,13 +62,15 @@ python atlas_client.py get fik sectional --lang en</pre>
     }
   }
 }</pre>
-<p data-zh="用 atlas_search 按名称查找，用 atlas_get 查看字段并按需读取。长结果可从 next_offset 继续读取。">Use atlas_search to find an example and atlas_get to list or read its fields. Follow next_offset for long records.</p></details>
+<p data-zh="用 atlas_search 按名称查找，atlas_members 按条件筛选，atlas_references 反查文献。用 atlas_get 查看字段、读取单项性质或参数范围（parameters）。长结果以 next_offset 作为下一次的 offset，按序拼接 json_fragment，直到 next_offset 为 null。">Use atlas_search for names, atlas_members for filters and atlas_references for the bibliography. Use atlas_get to list fields or read a property or parameters. For long results, pass next_offset as offset and join json_fragment in order until next_offset is null.</p></details>
 <h2 data-zh="接口与出处">Routes and evidence</h2>
 <p data-zh="用 HTTP GET 读取。省略语言目录可取双语数据。按性质检索只返回有该记录的条目，不能据此判断性质是否成立。缺项只表示未录入。">Use HTTP GET. Omit the language directory for bilingual data. A property index lists entries with data on that topic. Missing fields indicate missing data only.</p>
 <pre><a href="data/fik.json">data/fik.json</a>
 <a href="data/zh/fik/fields.json">data/zh/fik/fields.json</a>
 <a href="data/en/fik/stability.json">data/en/fik/stability.json</a>
-<a href="data/by-field/sectional.json">data/by-field/sectional.json</a></pre>
+<a href="data/by-field/sectional.json">data/by-field/sectional.json</a>
+<a href="data/round-cylinder/parameters.json">data/round-cylinder/parameters.json</a>
+<a href="data/references/arxiv-2509.05470.json">data/references/arxiv-2509.05470.json</a></pre>
 <p data-zh="lambda 是图谱归一化常数。citations 对应本条 sources 的 id。release 是生成数据的 GitHub 提交号。literature_input 表示文献输入，cited_statement 表示附有引文的陈述。atlas_derivation 和 atlas_extension 表示本站推导和同法推广。unclassified 表示来源尚未细分。">The atlas normalization is lambda. Match citations to sources by id. The release identifies the GitHub commit. literature_input identifies source inputs. cited_statement has a reference. atlas_derivation and atlas_extension mark calculations and extensions in the atlas. unclassified means attribution is unresolved.</p>
 <p data-zh="留意 candidate（待核验）和 unpublished（未发表）。numerical 表示数值估计。integer_certificate 只覆盖 scope 所列计算。本站推导不代表首创或已通过同行评议。">Check status for candidate and unpublished entries. numerical marks estimates. An integer_certificate covers only its stated scope. An atlas derivation makes no claim of priority or peer review.</p>
 <div class="links"><a href="data/fano/index.json" data-zh="环面 Fano 表">Toric Fano table</a><a href="data/fano/P2.json">P2</a><a href="data/nil7/index.json" data-zh="七维幂零孤立子">7D nilsolitons</a><a href="data/nil7/37A.json">37A</a></div>
@@ -106,13 +117,15 @@ async function choose(){
  $('match').textContent=row?row.name[lang]:match.length?t('Select one matching example.','请从匹配结果中选择一个例子。'):t('No matching example.','没有匹配的例子。');
  if(!row)return;
  try{
-  const {fields}=await load('data/'+lang+'/'+row.slug+'/fields.json');
+  const {fields,parameters}=await load('data/'+lang+'/'+row.slug+'/fields.json');
   if(id!==ticket)return;
   const wanted=slug?field.value:initial;
   slug=row.slug;
   field.replaceChildren(new Option(t('Available fields','字段列表'),'fields'),new Option(t('Full entry','完整条目'),''));
+  if(parameters)field.add(new Option(t('Parameter ranges','参数范围')+' · parameters','parameters'));
   for(const [k,name] of Object.entries(fields))field.add(new Option(name+' · '+k,k));
-  field.value=wanted===''||wanted==='all'?'':Object.hasOwn(fields,wanted)?wanted:'fields';
+  const available=Object.hasOwn(fields,wanted)||(wanted==='parameters'&&parameters);
+  field.value=wanted===''||wanted==='all'?'':available?wanted:'fields';
   field.disabled=false;
   refresh();
  }catch{if(id===ticket)fail()}

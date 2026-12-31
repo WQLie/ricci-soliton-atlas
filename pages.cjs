@@ -29,14 +29,15 @@ module.exports=({read,save,scope,catalogue,release})=>{
   else if(name.startsWith('entries/'))entriesBySlug[name.slice(8)]=id;
   else assets[name]=id;
  }
+ pack('bibliography',catalogue.references);
  const index=[],text=Object.create(null);
  const keys='id slug type group family name dim fits compact kahler gradient status spaceTex authors extensionBy submittedBy recordedBy'.split(' ');
  for(const {d,r,shelf} of entries){
   const meta=Object.fromEntries(keys.map(k=>[k,d[k]]));
   if(bySlug.has(d.slug))meta.branch=bySlug.get(d.slug);
-  const {ric,end,mode,signs}=r;
+  const {ric,end,mode,signs,review}=r;
   const quick=view.summary(d);
-  index.push([meta,shelf,view.calculator(d),quick,{ric,end,mode,signs},Object.keys(r.fields)]);
+  index.push([meta,shelf,view.calculator(d),quick,{ric,end,mode,signs,review:review?{cases:review.cases.filter(c=>!c.conditional).map(({basis,...c})=>c)}:undefined},Object.keys(r.fields)]);
   const en=view.search(d,false),zh=view.search(d,true);
   text[d.slug]=en===zh?en:[en,zh];
   pack('entries/'+d.slug,[d,r,scope.AtlasBriefs[d.slug]||{},view.base(d.slug)]);
@@ -65,7 +66,7 @@ module.exports=({read,save,scope,catalogue,release})=>{
  script('reader/notes.js',files('ode-global.js'));
  const seed={release,assets,entriesBySlug,tree,home:[view.home(false),view.home(true)],ode:{terms:scope.AtlasODE.terms,keys:scope.AtlasODE.keys},
              radial:[...scope.AtlasRadialSet]};
- const core=['window.ATLAS_SEED='+safe(seed),files('search.js','reader.js','curvature.js','atlas.js')].join('\n;\n');
+ const core=['window.ATLAS_SEED='+safe(seed),files('search.js','reader.js','curvature.js','scholar.js','atlas.js')].join('\n;\n');
  const html='<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n'+
   '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Wen-Qi Li">'+
   '<link rel="icon" href="data:,"><title>Atlas of Ricci Solitons</title>\n<style>'+read('atlas.css')+'</style></head>\n'+

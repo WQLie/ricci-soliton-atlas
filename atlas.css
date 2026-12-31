@@ -647,3 +647,25 @@ nav a,nav button{white-space:nowrap}
 .shelves button[data-op=shelf]:hover,#shelves-toggle:hover{color:#8b251e}
 @media(max-width:650px){#shelves-toggle{grid-column:1/-1;justify-self:end;margin-top:4px;font-size:14px}.directory .shelves{margin-top:12px}}
 @media print{.shelves [hidden]{display:block!important}#shelves-toggle,.shelves button[data-op=shelf]{display:none}}
+
+/* Property tools are text links. Leave the data rows and home grid intact. */
+.matched-case{display:block;margin-top:.25em;color:#415365;line-height:1.5;font-size:.9em}
+.papers{max-width:860px;margin:1.6em auto;overflow-wrap:anywhere}
+.papers h2{font-size:1.35em}
+.papers h3{margin:.85em 0 .25em;font-size:1.06em}
+.papers section,.parameter-note,.citation-box{border-top:1px solid #ddd}
+.papers section p{font-size:.95em;margin:.45em 0 1em}
+.papers input{width:min(32em,100%);padding:.28em .5em;font:inherit;border:1px solid #aaa;background:#fff}
+.papers ol{padding-left:1.9em}
+.papers li{margin:.6em 0}
+.papers small,.citation-box small{color:#515961}
+.parameter-note{margin:.85em 0;padding:.65em 0;font-size:.96em;overflow-wrap:anywhere}
+.parameter-note summary,.cite-button,.citation-box summary,.cite-actions button{color:#164689;cursor:pointer}
+.parameter-note p{margin:.5em 0;line-height:1.6}
+.reader .cite-button,.usage{display:inline-block;font-size:.86em;color:#465e7d;margin-left:.5em}
+.reader .cite-button:hover,.citation-box button:hover{text-decoration:underline}
+.citation-box{margin:.5em 0;padding:.55em 0;font-size:.94em;overflow-wrap:anywhere}
+.cite-actions{display:flex;flex-wrap:wrap;gap:.2em 1em;margin:.2em 0}
+.citation-box pre{font:14px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:.4em 0}
+.citation-box [role=status]{display:block;color:#365a38}
+@media print{.cite-button,.citation-box,.usage{display:none!important}}

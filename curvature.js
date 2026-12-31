@@ -145,7 +145,7 @@ function enhance(d,r){
   if(d.kahler&&!ein&&!hasFlat&&(d.compact||r.ric==='mixed')){
    if(broad&&f.sectional)f.sectional=['For the non-Einstein members only. '+f.sectional[0],'以下只论非 Einstein 成员。'+f.sectional[1],f.sectional[2]];
    set(null,broad?'other':'mixed',broad?'other':'mixed',null,broad?'other':'fails');
-   field('pic',t`Weak PIC implies nonnegative orthogonal bisectional curvature by testing $(X,JX,Y,JY)$. Li–Ni forces a product of compact Hermitian symmetric spaces and a flat factor on the cover. This excludes `+(d.compact?'the non-Einstein compact members.':'the listed mixed Ricci case.'),t`以 $(X,JX,Y,JY)$ 检验可知弱 PIC 推出正交双截曲率非负。由 Li–Ni，万有覆盖只能是紧 Hermitian 对称空间与平坦因子的直积，故排除`+(d.compact?'这里的紧非 Einstein 成员。':'这里 Ricci 正负兼有的情形。'),liNi);
+   field('pic',t`Weak PIC implies nonnegative orthogonal bisectional curvature by adding the tests for $(X,JX,Y,\pm JY)$. Li–Ni forces a product of compact Hermitian symmetric spaces and a flat factor on the cover. This excludes `+(d.compact?'the non-Einstein compact members.':'the listed mixed Ricci case.'),t`将 $(X,JX,Y,\pm JY)$ 两个标架的检验相加可知弱 PIC 推出正交双截曲率非负。由 Li–Ni，万有覆盖只能是紧 Hermitian 对称空间与平坦因子的直积，故排除`+(d.compact?'这里的紧非 Einstein 成员。':'这里 Ricci 正负兼有的情形。'),liNi);
    field('operator',(broad?'On a non-Einstein member, ':'')+'Sectional values of both signs force operator eigenvalues of both signs. Real anti-invariant two-forms are in the kernel.',(broad?'对非 Einstein 成员，':'')+'正负截面曲率分别给出正、负的 Rayleigh 商。实反不变二形式属于核。');
    field('bisectional',(broad?'For non-Einstein members, ':'')+'Some orthogonal pair of complex lines has negative bisectional curvature.',(broad?'对非 Einstein 成员，':'')+'存在双截曲率为负的正交复直线对。',liNi);
   }

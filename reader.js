@@ -166,6 +166,10 @@ window.AtlasPages=(()=>{
  async function prepare(slug,target,selection){
   if(!slug||slug==='atlas')return;
   const requests=[index()];
+  if(slug==='references'){
+   typeset();
+   await Promise.all([...requests,once('bibliography',async()=>{api.references=await json('bibliography')})]);return;
+  }
   if(slug==='nil7'||slug==='nil8')requests.push(tables());
   if(slug==='fano')requests.push(tools(),resource('fano.js'));
   if(slug==='notes')requests.push(resource('reader/notes.js'));
