@@ -1,0 +1,913 @@
+{
+  "r20261231151935263-f4-invariant-einstein": {
+    "schema": 1,
+    "slug": "f4-invariant-einstein",
+    "base": "new",
+    "change": {
+      "name": [
+        "Non-naturally reductive metrics on $F_4$",
+        "$F_4$ 上的非自然约化 Einstein 度量"
+      ],
+      "type": "shrinking",
+      "family": "einstein",
+      "dim": "52",
+      "fits": "52",
+      "spaceTex": "F_4",
+      "compact": true,
+      "kahler": false,
+      "gradient": true,
+      "symmetry": "$F_4{}_{\\mathrm L}\\times K_{\\mathrm R}$",
+      "authors": "Z. Chen & K. Liang · I. Chrysikos & Y. Sakane",
+      "year": "2014",
+      "keywords": "F4 compact simple Lie group exceptional left invariant 例外紧单李群 左不变 constant potential 常势 positive Einstein 正 Einstein",
+      "summary": [
+        "The compact simply connected group $F_4$ itself carries at least 6 distinct complete non-naturally reductive left-invariant Einstein metrics up to isometry and scale. Flag manifolds supply the Lie algebra splittings.",
+        "在紧单连通群 $F_4$ 本身上，按等距和整体缩放取商，至少有 6 个不同的完备非自然约化左不变 Einstein 度量。旗流形用来确定群李代数的分解。"
+      ],
+      "metric": [
+        "Weight the orthogonal blocks of the negative Killing form $B$ by $y_i$. For the flag constructions use $u_i$ on the listed right symmetry blocks and $x_i$ on the tangent modules in order of root height. With dimensions $d_i$ and squared bracket sums $[kij]$ in a $B$-orthonormal basis, set all Ricci eigenvalues equal.",
+        "以 $y_i$ 分块缩放负 Killing 型 $B$。旗流形构造中，$u_i$ 对应依次列出的右作用子代数各块，$x_i$ 对应按根高排列的切模。$d_i$ 为各块实维，$[kij]$ 为 $B$ 标准正交基下相应括号分量的平方和。令各块 Ricci 特征值相等。"
+      ],
+      "formula": "r_k=\\frac1{2y_k}+\\frac1{4d_k}\\sum_{i,j}[kij]\\left(\\frac{y_k}{y_i y_j}-\\frac{2y_j}{y_k y_i}\\right)",
+      "end": "compact",
+      "sources": [
+        {
+          "label": "Z. Chen & K. Liang · Non-naturally reductive Einstein metrics on the compact simple Lie group F₄ · Thm. 1.1, §§4–5, (5.1)–(5.4), p. 11 (arXiv:1311.5288v1, p. 11 · 2014 · DOI 10.1007/s10455-014-9413-5)",
+          "url": "https://arxiv.org/pdf/1311.5288v1#page=11"
+        },
+        {
+          "label": "I. Chrysikos & Y. Sakane · Non-naturally reductive Einstein metrics on exceptional Lie groups · Thm. 1.1(b), Table 2, Lem. 5.3, Prop. 5.5, pp. 12–18 (arXiv:1511.03993v1, p. 18 · 2017 · DOI 10.1016/j.geomphys.2017.01.030)",
+          "url": "https://arxiv.org/pdf/1511.03993v1#page=18"
+        }
+      ],
+      "ric": "positive",
+      "signs": {
+        "scalar": "positive",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+          "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "scalar": [
+          "In real dimension $N$, $R_g=\\tfrac N2$ everywhere.",
+          "实维为 $N$ 时，处处有 $R_g=\\tfrac N2$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionBranches": [
+          "Chen and Liang use commuting involutions. On $\\mathfrak{so}(8)$ and the three eight-dimensional triality modules the weights are $(2t(7-2t)/(7t+7),1,1,t)$ with $4t^3-14t^2+37t-35=0$ and $1.38<t<1.39$. Their naturally reductive $(3/5,1,1,1)$ is separate from this count. Chrysikos and Sakane add five metrics. The first tangent block has dimension 24 by Table 3 and the total dimension.",
+          "Chen 与 Liang 用可交换对合分出 $\\mathfrak{so}(8)$ 和三个由试性对称联系的八维模。权为 $(2t(7-2t)/(7t+7),1,1,t)$，其中 $4t^3-14t^2+37t-35=0$ 且 $1.38<t<1.39$。同文的自然约化解 $(3/5,1,1,1)$ 不计入此数。Chrysikos 与 Sakane 另得五解。依表 3 及总维数，首个切模实维为 24。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionModel": [
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak{su}(3)$, $d=(1,3,8,24,12,4)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$. (0.269673591845, 0.211269321841, 0.114478976968, 1.003926890726, 0.255949171529)  (0.546755984760, 0.282468293860, 1.171598604182, 1.022763119986, 0.492803512527)  (0.726606379159, 0.143286722243, 0.113408629168, 0.498412766201, 1.106067667698)  (1.361334562175, 1.449610276322, 0.155825961657, 0.954158609178, 1.384905391948)  (2.494834932327, 0.252217744752, 0.177490806718, 1.746150398545, 2.475326904949)",
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak{su}(3)$, $d=(1,3,8,24,12,4)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$。(0.269673591845, 0.211269321841, 0.114478976968, 1.003926890726, 0.255949171529)  (0.546755984760, 0.282468293860, 1.171598604182, 1.022763119986, 0.492803512527)  (0.726606379159, 0.143286722243, 0.113408629168, 0.498412766201, 1.106067667698)  (1.361334562175, 1.449610276322, 0.155825961657, 0.954158609178, 1.384905391948)  (2.494834932327, 0.252217744752, 0.177490806718, 1.746150398545, 2.475326904949)",
+          [
+            2
+          ]
+        ],
+        "extensionProof": [
+          "Atlas check. Around each decimal tuple $c$ take a box of radius $10^{-10}$ in the maximum norm. Let $F$ consist of the reduced numerators of successive differences $r_i-r_{i+1}$. For $A=DF(c)^{-1}$, rational interval bounds on the expanded polynomials give $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ and $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$. Thus $y\\mapsto y-AF(y)$ contracts each closed box into itself and yields a unique positive zero there.",
+          "本站复核。每组小数中心 $c$ 取最大范数半径 $10^{-10}$ 的闭方盒。以相邻差 $r_i-r_{i+1}$ 约分后的分子组成 $F$，令 $A=DF(c)^{-1}$。对展开多项式做有理区间估计，得到 $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ 及 $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$。故 $y\\mapsto y-AF(y)$ 在盒内为压缩自映射，每盒含唯一正根。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "The weights exclude the naturally reductive cases in the cited tests. At Einstein constant $1/4$ the squared volume ratios relative to $B$ are $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$. Their intervals are disjoint for all the listed non-naturally reductive solutions on this group. We count neither rescalings nor central quotients again.",
+          "各组权均排除所引判据中的自然约化情形。把 Einstein 常数统一为 $1/4$，相对 $B$ 的体积比平方为 $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$。本群所列全部非自然约化解对应的区间两两不交。整体缩放及中心商不重复计数。",
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935264-e6-invariant-einstein": {
+    "schema": 1,
+    "slug": "e6-invariant-einstein",
+    "base": "new",
+    "change": {
+      "name": [
+        "Non-naturally reductive metrics on $E_6$",
+        "$E_6$ 上的非自然约化 Einstein 度量"
+      ],
+      "type": "shrinking",
+      "family": "einstein",
+      "dim": "78",
+      "fits": "78",
+      "spaceTex": "E_6",
+      "compact": true,
+      "kahler": false,
+      "gradient": true,
+      "symmetry": "$E_6{}_{\\mathrm L}\\times K_{\\mathrm R}$",
+      "authors": "A. Arvanitoyeorgos, K. Mori & Y. Sakane · I. Chrysikos & Y. Sakane",
+      "year": "2012",
+      "keywords": "E6 compact simple Lie group exceptional left invariant 例外紧单李群 左不变 constant potential 常势 positive Einstein 正 Einstein",
+      "summary": [
+        "The compact simply connected group $E_6$ itself carries at least 13 distinct complete non-naturally reductive left-invariant Einstein metrics up to isometry and scale. Flag manifolds supply the Lie algebra splittings.",
+        "在紧单连通群 $E_6$ 本身上，按等距和整体缩放取商，至少有 13 个不同的完备非自然约化左不变 Einstein 度量。旗流形用来确定群李代数的分解。"
+      ],
+      "metric": [
+        "Weight the orthogonal blocks of the negative Killing form $B$ by $y_i$. For the flag constructions use $u_i$ on the listed right symmetry blocks and $x_i$ on the tangent modules in order of root height. With dimensions $d_i$ and squared bracket sums $[kij]$ in a $B$-orthonormal basis, set all Ricci eigenvalues equal.",
+        "以 $y_i$ 分块缩放负 Killing 型 $B$。旗流形构造中，$u_i$ 对应依次列出的右作用子代数各块，$x_i$ 对应按根高排列的切模。$d_i$ 为各块实维，$[kij]$ 为 $B$ 标准正交基下相应括号分量的平方和。令各块 Ricci 特征值相等。"
+      ],
+      "formula": "r_k=\\frac1{2y_k}+\\frac1{4d_k}\\sum_{i,j}[kij]\\left(\\frac{y_k}{y_i y_j}-\\frac{2y_j}{y_k y_i}\\right)",
+      "end": "compact",
+      "sources": [
+        {
+          "label": "A. Arvanitoyeorgos, K. Mori & Y. Sakane · Einstein metrics on compact Lie groups which are not naturally reductive · Lem. 7, Props. 9–10, (50)–(54), pp. 17–18 (arXiv:0904.0104v2, p. 18 · online 2011, Geom. Dedicata 160 (2012) · DOI 10.1007/s10711-011-9681-1)",
+          "url": "https://arxiv.org/pdf/0904.0104v2#page=18"
+        },
+        {
+          "label": "I. Chrysikos & Y. Sakane · Non-naturally reductive Einstein metrics on exceptional Lie groups · Thm. 1.1(c), Table 2, Lem. 6.3, Prop. 6.4, (6.1), pp. 27–33 (arXiv:1511.03993v1, p. 31 · 2017 · DOI 10.1016/j.geomphys.2017.01.030)",
+          "url": "https://arxiv.org/pdf/1511.03993v1#page=31"
+        }
+      ],
+      "ric": "positive",
+      "signs": {
+        "scalar": "positive",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+          "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "scalar": [
+          "In real dimension $N$, $R_g=\\tfrac N2$ everywhere.",
+          "实维为 $N$ 时，处处有 $R_g=\\tfrac N2$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionBranches": [
+          "The two-module construction gives four metrics and the three-module construction adds nine. In (6.1) both eight-dimensional ideals are $\\mathfrak{su}(3)$, as in Table 2. Exchanging them gives isometric metrics. Five representatives have $u_2=u_3$ and four have $u_2>u_3$.",
+          "两个切模的构造给出四解，三个切模的构造另得九解。依表 2 和 (6.1)，两个八维理想都是 $\\mathfrak{su}(3)$。交换两理想给出等距度量，只留 $u_2=u_3$ 的五组和 $u_2>u_3$ 的四组。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionFamily": [
+          "A. Arvanitoyeorgos, K. Mori & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(5)\\oplus\\mathfrak{su}(2)$, $d=(1,24,3,40,10)$, $x_1=1$, $(u_0,u_1,u_2,x_2)$. (1.889084143317, 0.379243094322, 0.140911563407, 1.629647386012)  (0.393636526926, 0.308385015643, 0.103143277218, 0.361628832152)  (0.547238449392, 0.370178243165, 1.606439018440, 0.483835574008)  (1.522020613931, 0.418587961378, 1.319669133610, 1.279278021553)",
+          "A. Arvanitoyeorgos, K. Mori & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(5)\\oplus\\mathfrak{su}(2)$, $d=(1,24,3,40,10)$, $x_1=1$, $(u_0,u_1,u_2,x_2)$。(1.889084143317, 0.379243094322, 0.140911563407, 1.629647386012)  (0.393636526926, 0.308385015643, 0.103143277218, 0.361628832152)  (0.547238449392, 0.370178243165, 1.606439018440, 0.483835574008)  (1.522020613931, 0.418587961378, 1.319669133610, 1.279278021553)",
+          [
+            1
+          ]
+        ],
+        "extensionModel": [
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak{su}(3)\\oplus\\mathfrak{su}(3)$, $d=(1,3,8,8,36,18,4)$, $x_1=1$, $(u_0,u_1,u_2,u_3,x_2,x_3)$. (0.194866197945, 0.159247073786, 0.176592784479, 0.176592784479, 1.001695738708, 0.186397133428)  (0.373936723811, 0.219196591884, 1.162664120822, 1.162664120822, 1.008751945857, 0.340824792547)  (0.842128925224, 0.108721899750, 0.178610962749, 0.178610962749, 0.580582970058, 1.140807663706)  (1.504626830112, 1.401769193438, 0.237839211334, 0.237839211334, 1.055044183513, 1.481209581822)  (2.365357217373, 0.169897893807, 0.261067744970, 0.261067744970, 1.691556217386, 2.358773975746)  (0.358546499148, 0.103727950358, 0.420746767757, 0.227485948548, 0.344055354515, 1.003286417136)  (0.277244470873, 0.195254960991, 1.428493383205, 0.234001909379, 1.004230688383, 0.258579412484)  (1.512700916336, 0.180531474244, 1.324101030629, 0.284874719170, 1.239305793933, 1.389916136534)  (0.473361186545, 1.588100839407, 0.554780189322, 0.256256600126, 0.445699610335, 1.008226995519)",
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak{su}(3)\\oplus\\mathfrak{su}(3)$, $d=(1,3,8,8,36,18,4)$, $x_1=1$, $(u_0,u_1,u_2,u_3,x_2,x_3)$。(0.194866197945, 0.159247073786, 0.176592784479, 0.176592784479, 1.001695738708, 0.186397133428)  (0.373936723811, 0.219196591884, 1.162664120822, 1.162664120822, 1.008751945857, 0.340824792547)  (0.842128925224, 0.108721899750, 0.178610962749, 0.178610962749, 0.580582970058, 1.140807663706)  (1.504626830112, 1.401769193438, 0.237839211334, 0.237839211334, 1.055044183513, 1.481209581822)  (2.365357217373, 0.169897893807, 0.261067744970, 0.261067744970, 1.691556217386, 2.358773975746)  (0.358546499148, 0.103727950358, 0.420746767757, 0.227485948548, 0.344055354515, 1.003286417136)  (0.277244470873, 0.195254960991, 1.428493383205, 0.234001909379, 1.004230688383, 0.258579412484)  (1.512700916336, 0.180531474244, 1.324101030629, 0.284874719170, 1.239305793933, 1.389916136534)  (0.473361186545, 1.588100839407, 0.554780189322, 0.256256600126, 0.445699610335, 1.008226995519)",
+          [
+            2
+          ]
+        ],
+        "extensionProof": [
+          "Atlas check. Around each decimal tuple $c$ take a box of radius $10^{-10}$ in the maximum norm. Let $F$ consist of the reduced numerators of successive differences $r_i-r_{i+1}$. For $A=DF(c)^{-1}$, rational interval bounds on the expanded polynomials give $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ and $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$. Thus $y\\mapsto y-AF(y)$ contracts each closed box into itself and yields a unique positive zero there.",
+          "本站复核。每组小数中心 $c$ 取最大范数半径 $10^{-10}$ 的闭方盒。以相邻差 $r_i-r_{i+1}$ 约分后的分子组成 $F$，令 $A=DF(c)^{-1}$。对展开多项式做有理区间估计，得到 $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ 及 $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$。故 $y\\mapsto y-AF(y)$ 在盒内为压缩自映射，每盒含唯一正根。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "The weights exclude the naturally reductive cases in the cited tests. At Einstein constant $1/4$ the squared volume ratios relative to $B$ are $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$. Their intervals are disjoint for all the listed non-naturally reductive solutions on this group. We count neither rescalings nor central quotients again.",
+          "各组权均排除所引判据中的自然约化情形。把 Einstein 常数统一为 $1/4$，相对 $B$ 的体积比平方为 $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$。本群所列全部非自然约化解对应的区间两两不交。整体缩放及中心商不重复计数。",
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935265-e7-invariant-einstein": {
+    "schema": 1,
+    "slug": "e7-invariant-einstein",
+    "base": "new",
+    "change": {
+      "name": [
+        "Non-naturally reductive metrics on $E_7$",
+        "$E_7$ 上的非自然约化 Einstein 度量"
+      ],
+      "type": "shrinking",
+      "family": "einstein",
+      "dim": "133",
+      "fits": "133",
+      "spaceTex": "E_7",
+      "compact": true,
+      "kahler": false,
+      "gradient": true,
+      "symmetry": "$E_7{}_{\\mathrm L}\\times K_{\\mathrm R}$",
+      "authors": "A. Arvanitoyeorgos, K. Mori & Y. Sakane · I. Chrysikos & Y. Sakane",
+      "year": "2012",
+      "keywords": "E7 compact simple Lie group exceptional left invariant 例外紧单李群 左不变 constant potential 常势 positive Einstein 正 Einstein",
+      "summary": [
+        "The compact simply connected group $E_7$ itself carries at least 18 distinct complete non-naturally reductive left-invariant Einstein metrics up to isometry and scale. Flag manifolds supply the Lie algebra splittings.",
+        "在紧单连通群 $E_7$ 本身上，按等距和整体缩放取商，至少有 18 个不同的完备非自然约化左不变 Einstein 度量。旗流形用来确定群李代数的分解。"
+      ],
+      "metric": [
+        "Weight the orthogonal blocks of the negative Killing form $B$ by $y_i$. For the flag constructions use $u_i$ on the listed right symmetry blocks and $x_i$ on the tangent modules in order of root height. With dimensions $d_i$ and squared bracket sums $[kij]$ in a $B$-orthonormal basis, set all Ricci eigenvalues equal.",
+        "以 $y_i$ 分块缩放负 Killing 型 $B$。旗流形构造中，$u_i$ 对应依次列出的右作用子代数各块，$x_i$ 对应按根高排列的切模。$d_i$ 为各块实维，$[kij]$ 为 $B$ 标准正交基下相应括号分量的平方和。令各块 Ricci 特征值相等。"
+      ],
+      "formula": "r_k=\\frac1{2y_k}+\\frac1{4d_k}\\sum_{i,j}[kij]\\left(\\frac{y_k}{y_i y_j}-\\frac{2y_j}{y_k y_i}\\right)",
+      "end": "compact",
+      "sources": [
+        {
+          "label": "A. Arvanitoyeorgos, K. Mori & Y. Sakane · Einstein metrics on compact Lie groups which are not naturally reductive · Lemmas 7 & 11, Props. 9–10 & 13–14, pp. 18, 21–22 (arXiv:0904.0104v2, p. 18 · online 2011, Geom. Dedicata 160 (2012) · DOI 10.1007/s10711-011-9681-1)",
+          "url": "https://arxiv.org/pdf/0904.0104v2#page=18"
+        },
+        {
+          "label": "I. Chrysikos & Y. Sakane · Non-naturally reductive Einstein metrics on exceptional Lie groups · Thm. 1.1(d), Table 2, Lem. 5.3, Prop. 5.5, pp. 12–16, 21, 26 (arXiv:1511.03993v1, p. 21 · 2017 · DOI 10.1016/j.geomphys.2017.01.030)",
+          "url": "https://arxiv.org/pdf/1511.03993v1#page=21"
+        }
+      ],
+      "ric": "positive",
+      "signs": {
+        "scalar": "positive",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+          "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "scalar": [
+          "In real dimension $N$, $R_g=\\tfrac N2$ everywhere.",
+          "实维为 $N$ 时，处处有 $R_g=\\tfrac N2$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionBranches": [
+          "The first two branches give four and two metrics. The later two add five and seven. For $E_7(3)$ the single-variable root list in v1 differs from the full tuples on p. 26. We use the tuples and Lemma 5.3.",
+          "前两支各得四、二解，后两支另得五、七解。$E_7(3)$ 在 v1 第 26 页的单变量根表和完整参数组有出入。此处按完整参数组及引理 5.3 核验。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionFamily": [
+          "A. Arvanitoyeorgos, K. Mori & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{so}(10)\\oplus\\mathfrak{su}(2)$, $d=(1,45,3,64,20)$, $x_1=1$, $(u_0,u_1,u_2,x_2)$. (0.633450870862, 0.328931145779, 0.070520463708, 0.509298307988)  (0.819744582633, 0.377972180027, 1.542753589538, 0.649661141065)  (1.566868900344, 0.432464501744, 1.311496412966, 1.253378865141)  (1.889901238980, 0.414278376532, 0.093113114232, 1.551632387922)  $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(7)$, $d=(1,48,70,14)$, $x_1=1$, $(u_0,u_1,x_2)$. (0.348835191372, 0.275827103354, 0.319421677624)  (1.869930816399, 0.334611897367, 1.620883052559)",
+          "A. Arvanitoyeorgos, K. Mori & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{so}(10)\\oplus\\mathfrak{su}(2)$, $d=(1,45,3,64,20)$, $x_1=1$, $(u_0,u_1,u_2,x_2)$。(0.633450870862, 0.328931145779, 0.070520463708, 0.509298307988)  (0.819744582633, 0.377972180027, 1.542753589538, 0.649661141065)  (1.566868900344, 0.432464501744, 1.311496412966, 1.253378865141)  (1.889901238980, 0.414278376532, 0.093113114232, 1.551632387922)  $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(7)$, $d=(1,48,70,14)$, $x_1=1$, $(u_0,u_1,x_2)$。(0.348835191372, 0.275827103354, 0.319421677624)  (1.869930816399, 0.334611897367, 1.620883052559)",
+          [
+            1
+          ]
+        ],
+        "extensionModel": [
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak{su}(6)$, $d=(1,3,35,60,30,4)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$. (0.962241015051, 0.073621730879, 0.248804876783, 0.669947617386, 1.180057345911)  (0.125904074014, 0.108439413857, 0.245413052372, 1.000521353116, 0.121693007763)  (0.223293321211, 0.153610111798, 1.135628983308, 1.002302387808, 0.207548605360)  (1.571191232143, 1.366621491217, 0.315773804548, 1.113252306928, 1.530365186887)  (2.186981343718, 0.103098082683, 0.338515996957, 1.591145894905, 2.169273791408)  $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(5)\\oplus\\mathfrak{su}(3)$, $d=(1,24,8,60,30,10)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$. (0.305876797636, 0.231620428991, 0.117192946918, 1.003530688197, 0.278279711706)  (0.434654529664, 0.277337270354, 1.418265317257, 1.008618508197, 0.379459908550)  (0.334451499434, 0.236950762010, 0.369785130033, 0.312419756817, 1.000863592874)  (0.286799362872, 0.366057644596, 0.149587864514, 0.287634684156, 1.002618478617)  (0.775417037720, 0.197157415824, 0.114372696857, 0.526663580079, 1.082642993500)  (1.582039582302, 0.306226915928, 1.322112501387, 1.230315139012, 1.355264805482)  (2.384639485642, 0.302531027246, 0.170153623476, 1.624917311252, 2.224611626913)",
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak{su}(6)$, $d=(1,3,35,60,30,4)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$。(0.962241015051, 0.073621730879, 0.248804876783, 0.669947617386, 1.180057345911)  (0.125904074014, 0.108439413857, 0.245413052372, 1.000521353116, 0.121693007763)  (0.223293321211, 0.153610111798, 1.135628983308, 1.002302387808, 0.207548605360)  (1.571191232143, 1.366621491217, 0.315773804548, 1.113252306928, 1.530365186887)  (2.186981343718, 0.103098082683, 0.338515996957, 1.591145894905, 2.169273791408)  $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(5)\\oplus\\mathfrak{su}(3)$, $d=(1,24,8,60,30,10)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$。(0.305876797636, 0.231620428991, 0.117192946918, 1.003530688197, 0.278279711706)  (0.434654529664, 0.277337270354, 1.418265317257, 1.008618508197, 0.379459908550)  (0.334451499434, 0.236950762010, 0.369785130033, 0.312419756817, 1.000863592874)  (0.286799362872, 0.366057644596, 0.149587864514, 0.287634684156, 1.002618478617)  (0.775417037720, 0.197157415824, 0.114372696857, 0.526663580079, 1.082642993500)  (1.582039582302, 0.306226915928, 1.322112501387, 1.230315139012, 1.355264805482)  (2.384639485642, 0.302531027246, 0.170153623476, 1.624917311252, 2.224611626913)",
+          [
+            2
+          ]
+        ],
+        "extensionProof": [
+          "Atlas check. Around each decimal tuple $c$ take a box of radius $10^{-10}$ in the maximum norm. Let $F$ consist of the reduced numerators of successive differences $r_i-r_{i+1}$. For $A=DF(c)^{-1}$, rational interval bounds on the expanded polynomials give $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ and $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$. Thus $y\\mapsto y-AF(y)$ contracts each closed box into itself and yields a unique positive zero there.",
+          "本站复核。每组小数中心 $c$ 取最大范数半径 $10^{-10}$ 的闭方盒。以相邻差 $r_i-r_{i+1}$ 约分后的分子组成 $F$，令 $A=DF(c)^{-1}$。对展开多项式做有理区间估计，得到 $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ 及 $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$。故 $y\\mapsto y-AF(y)$ 在盒内为压缩自映射，每盒含唯一正根。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "The weights exclude the naturally reductive cases in the cited tests. At Einstein constant $1/4$ the squared volume ratios relative to $B$ are $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$. Their intervals are disjoint for all the listed non-naturally reductive solutions on this group. We count neither rescalings nor central quotients again.",
+          "各组权均排除所引判据中的自然约化情形。把 Einstein 常数统一为 $1/4$，相对 $B$ 的体积比平方为 $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$。本群所列全部非自然约化解对应的区间两两不交。整体缩放及中心商不重复计数。",
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935266-e8-invariant-einstein": {
+    "schema": 1,
+    "slug": "e8-invariant-einstein",
+    "base": "new",
+    "change": {
+      "name": [
+        "Non-naturally reductive metrics on $E_8$",
+        "$E_8$ 上的非自然约化 Einstein 度量"
+      ],
+      "type": "shrinking",
+      "family": "einstein",
+      "dim": "248",
+      "fits": "248",
+      "spaceTex": "E_8",
+      "compact": true,
+      "kahler": false,
+      "gradient": true,
+      "symmetry": "$E_8{}_{\\mathrm L}\\times K_{\\mathrm R}$",
+      "authors": "A. Arvanitoyeorgos, K. Mori & Y. Sakane · I. Chrysikos & Y. Sakane",
+      "year": "2012",
+      "keywords": "E8 compact simple Lie group exceptional left invariant 例外紧单李群 左不变 constant potential 常势 positive Einstein 正 Einstein",
+      "summary": [
+        "The compact simply connected group $E_8$ itself carries at least 10 distinct complete non-naturally reductive left-invariant Einstein metrics up to isometry and scale. Flag manifolds supply the Lie algebra splittings.",
+        "在紧单连通群 $E_8$ 本身上，按等距和整体缩放取商，至少有 10 个不同的完备非自然约化左不变 Einstein 度量。旗流形用来确定群李代数的分解。"
+      ],
+      "metric": [
+        "Weight the orthogonal blocks of the negative Killing form $B$ by $y_i$. For the flag constructions use $u_i$ on the listed right symmetry blocks and $x_i$ on the tangent modules in order of root height. With dimensions $d_i$ and squared bracket sums $[kij]$ in a $B$-orthonormal basis, set all Ricci eigenvalues equal.",
+        "以 $y_i$ 分块缩放负 Killing 型 $B$。旗流形构造中，$u_i$ 对应依次列出的右作用子代数各块，$x_i$ 对应按根高排列的切模。$d_i$ 为各块实维，$[kij]$ 为 $B$ 标准正交基下相应括号分量的平方和。令各块 Ricci 特征值相等。"
+      ],
+      "formula": "r_k=\\frac1{2y_k}+\\frac1{4d_k}\\sum_{i,j}[kij]\\left(\\frac{y_k}{y_i y_j}-\\frac{2y_j}{y_k y_i}\\right)",
+      "end": "compact",
+      "sources": [
+        {
+          "label": "A. Arvanitoyeorgos, K. Mori & Y. Sakane · Einstein metrics on compact Lie groups which are not naturally reductive · Lem. 11, Props. 13–14, pp. 21–22 (arXiv:0904.0104v2, p. 22 · online 2011, Geom. Dedicata 160 (2012) · DOI 10.1007/s10711-011-9681-1)",
+          "url": "https://arxiv.org/pdf/0904.0104v2#page=22"
+        },
+        {
+          "label": "I. Chrysikos & Y. Sakane · Non-naturally reductive Einstein metrics on exceptional Lie groups · Thm. 1.1(e), Table 2, Lem. 4.4 & 5.3, Props. 4.6 & 5.5, pp. 8–16, 23 (arXiv:1511.03993v1, p. 23 · 2017 · DOI 10.1016/j.geomphys.2017.01.030)",
+          "url": "https://arxiv.org/pdf/1511.03993v1#page=23"
+        }
+      ],
+      "ric": "positive",
+      "signs": {
+        "scalar": "positive",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+          "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "scalar": [
+          "In real dimension $N$, $R_g=\\tfrac N2$ everywhere.",
+          "实维为 $N$ 时，处处有 $R_g=\\tfrac N2$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionBranches": [
+          "The first branch gives two metrics. The other branches add five and three. For $E_8(2)$ the first tuple on p. 23 of v1 prints $x_3\\simeq0.2205104$, which fails the Ricci equations. The atlas check gives $x_3\\simeq1.2205104$ with the other coordinates unchanged to the stated precision.",
+          "首支得二解，另两支再得五解及三解。$E_8(2)$ 在 v1 第 23 页首组所印 $x_3\\simeq0.2205104$ 不满足 Ricci 方程。本站复算得相应解为 $x_3\\simeq1.2205104$，其余坐标与所印精度相符。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionFamily": [
+          "A. Arvanitoyeorgos, K. Mori & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{so}(14)$, $d=(1,91,128,28)$, $x_1=1$, $(u_0,u_1,x_2)$. (0.475823849463, 0.282007220675, 0.393140143343)  (1.882458949835, 0.345484628930, 1.590709524012)",
+          "A. Arvanitoyeorgos, K. Mori & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{so}(14)$, $d=(1,91,128,28)$, $x_1=1$, $(u_0,u_1,x_2)$。(0.475823849463, 0.282007220675, 0.393140143343)  (1.882458949835, 0.345484628930, 1.590709524012)",
+          [
+            1
+          ]
+        ],
+        "extensionModel": [
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak e_6$, $d=(1,3,78,108,54,4)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$. (1.072548450522, 0.045012693280, 0.310145098417, 0.755043892678, 1.220510433136)  (0.073985051682, 0.067061174003, 0.308361609338, 1.000117727214, 0.072293790210)  (0.120749345181, 0.096083893919, 1.097590800294, 1.000442140493, 0.114927889198)  (1.588678849049, 1.343409096351, 0.373675547054, 1.139412890692, 1.543764916208)  (2.009453766145, 0.057685207944, 0.394434710094, 1.475700015119, 1.972915089862)  $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(8)$, $d=(1,63,112,56,16)$, $x_3=1$, $(u_0,u_1,x_1,x_2)$. (1.076792478348, 0.128423501196, 0.461313823646, 0.736598488324)  (0.778446996262, 0.174095664414, 0.911724736685, 0.525325632821)  (1.102231550817, 0.851793906969, 4.013083962921, 4.022215458178)",
+          "I. Chrysikos & Y. Sakane · $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak e_6$, $d=(1,3,78,108,54,4)$, $x_1=1$, $(u_0,u_1,u_2,x_2,x_3)$。(1.072548450522, 0.045012693280, 0.310145098417, 0.755043892678, 1.220510433136)  (0.073985051682, 0.067061174003, 0.308361609338, 1.000117727214, 0.072293790210)  (0.120749345181, 0.096083893919, 1.097590800294, 1.000442140493, 0.114927889198)  (1.588678849049, 1.343409096351, 0.373675547054, 1.139412890692, 1.543764916208)  (2.009453766145, 0.057685207944, 0.394434710094, 1.475700015119, 1.972915089862)  $\\mathfrak k=\\mathfrak u(1)\\oplus\\mathfrak{su}(8)$, $d=(1,63,112,56,16)$, $x_3=1$, $(u_0,u_1,x_1,x_2)$。(1.076792478348, 0.128423501196, 0.461313823646, 0.736598488324)  (0.778446996262, 0.174095664414, 0.911724736685, 0.525325632821)  (1.102231550817, 0.851793906969, 4.013083962921, 4.022215458178)",
+          [
+            2
+          ]
+        ],
+        "extensionProof": [
+          "Atlas check. Around each decimal tuple $c$ take a box of radius $10^{-10}$ in the maximum norm. Let $F$ consist of the reduced numerators of successive differences $r_i-r_{i+1}$. For $A=DF(c)^{-1}$, rational interval bounds on the expanded polynomials give $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ and $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$. Thus $y\\mapsto y-AF(y)$ contracts each closed box into itself and yields a unique positive zero there.",
+          "本站复核。每组小数中心 $c$ 取最大范数半径 $10^{-10}$ 的闭方盒。以相邻差 $r_i-r_{i+1}$ 约分后的分子组成 $F$，令 $A=DF(c)^{-1}$。对展开多项式做有理区间估计，得到 $\\lVert AF(c)\\rVert_\\infty<5\\cdot10^{-13}$ 及 $\\sup\\lVert I-A\\,DF\\rVert_\\infty<6\\cdot10^{-7}$。故 $y\\mapsto y-AF(y)$ 在盒内为压缩自映射，每盒含唯一正根。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "The weights exclude the naturally reductive cases in the cited tests. At Einstein constant $1/4$ the squared volume ratios relative to $B$ are $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$. Their intervals are disjoint for all the listed non-naturally reductive solutions on this group. We count neither rescalings nor central quotients again.",
+          "各组权均排除所引判据中的自然约化情形。把 Einstein 常数统一为 $1/4$，相对 $B$ 的体积比平方为 $(4r_0)^{\\dim G}\\prod_i y_i^{d_i}$。本群所列全部非自然约化解对应的区间两两不交。整体缩放及中心商不重复计数。",
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935267-contact-04-solvsoliton": {
+    "schema": 1,
+    "slug": "contact-04-solvsoliton",
+    "base": "new",
+    "change": {
+      "name": [
+        "Contact $(0,4)$ hypersurfaces",
+        "接触型 $(0,4)$ 超曲面"
+      ],
+      "type": "expanding",
+      "family": "homogeneous",
+      "dim": "2n+1",
+      "fits": "5+odd",
+      "spaceTex": "S_N\\simeq\\mathbb R^{2n+1},\\quad n\\ge2",
+      "compact": false,
+      "kahler": null,
+      "gradient": false,
+      "symmetry": "Left translations / 左平移",
+      "authors": "J. T. Cho, T. Hashinaga, A. Kubo, Y. Taketomi & H. Tamaru",
+      "year": "2018",
+      "keywords": "Boeckx contact kappa mu Berndt Tamaru rank reduction Grassmannian solvsoliton nongradient 非梯度 可解群",
+      "summary": [
+        "Cho and collaborators prove that the simply connected complete contact $(0,4)$ spaces in dimensions at least five are nongradient expanders. They identify Boeckx’s Lie group model with a homogeneous hypersurface of the noncompact real two-plane Grassmannian. The three-dimensional case is the existing Sol example.",
+        "Cho 等人证明，五维及以上单连通完备的接触型 $(0,4)$ 空间是非梯度膨胀孤立子。他们把 Boeckx 的李群模型实现为非紧型实二平面 Grassmann 流形中的齐性超曲面。三维情形已收作 Sol。"
+      ],
+      "metric": [
+        "Use the Iwasawa model of $SO_0(2,n+1)/(SO(2)\\times SO(n+1))$ at the scale of §5.2. Remove the unit normal $N=-(A_1+A_2)/\\sqrt2$ from the abelian factor and retain the entire nilradical. Write $h$ for the induced left-invariant metric.",
+        "取 $SO_0(2,n+1)/(SO(2)\\times SO(n+1))$ 的 Iwasawa 模型，沿用第 5.2 节尺度。从交换部分去掉单位法向 $N=-(A_1+A_2)/\\sqrt2$，保留整个幂零根基，记诱导的左不变度量为 $h$。"
+      ],
+      "formula": "g=8(n+1)h,\\qquad\\operatorname{Ric}_g^\\sharp=-\\tfrac12 I+\\tfrac12 P_{\\ker\\operatorname{Ric}}",
+      "end": "other",
+      "sources": [
+        {
+          "label": "J. T. Cho, T. Hashinaga, A. Kubo, Y. Taketomi & H. Tamaru · Realizations of some contact metric manifolds as Ricci soliton real hypersurfaces · Thm. 1.3, Cor. 1.4, Props. 3.5, 3.7, 5.2, Lem. 5.3, Prop. 5.6, Thm. 5.7 (pp. 2–3, 7–8, 16–19) (arXiv:1702.07256v1, p. 18 · 2018 · DOI 10.1016/j.geomphys.2017.08.013)",
+          "url": "https://arxiv.org/pdf/1702.07256v1#page=18"
+        }
+      ],
+      "ric": "nonpositive",
+      "signs": {
+        "scalar": "negative",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "On the simply connected group normalize the complete left-invariant metric by $\\operatorname{Ric}^{\\sharp}=-I/2+D$ for a symmetric derivation $D$. The automorphism flow generated by $-D$ gives the soliton field.",
+          "在单连通群上把完备左不变度量规范化为 $\\operatorname{Ric}^{\\sharp}=-I/2+D$，其中 $D$ 是对称导子。由 $-D$ 生成的自同构流给出孤立子向量场。",
+          [
+            1
+          ]
+        ],
+        "extensionCheck": [
+          "Atlas calculation from Lemma 5.3. On the nilradical, $\\operatorname{ad}_T$ has eigenvalues $-2,2,2,0$ on $\\xi+\\xi^\\perp,\\xi-\\xi^\\perp,Y_i,Z_i$. The nilpotent Ricci eigenvalues there are $-4(n-1),4(n-1),-8,0$. Subtract $2(n-1)\\operatorname{ad}_T$ and use $\\operatorname{Ric}_h^\\sharp T=-4(n+1)T$.",
+          "本站按引理 5.3 复算。在幂零根基上，$\\operatorname{ad}_T$ 沿 $\\xi+\\xi^\\perp,\\xi-\\xi^\\perp,Y_i,Z_i$ 的特征值依次为 $-2,2,2,0$，幂零度量的 Ricci 特征值为 $-4(n-1),4(n-1),-8,0$。减去 $2(n-1)\\operatorname{ad}_T$，再用 $\\operatorname{Ric}_h^\\sharp T=-4(n+1)T$ 即得。",
+          [
+            1
+          ]
+        ],
+        "range": [
+          "For $g$ the eigenvalue $-1/2$ has multiplicity $n$ and zero has multiplicity $n+1$. The orthogonal projection onto the kernel is a derivation.",
+          "对 $g$，特征值 $-1/2$ 的重数为 $n$，零的重数为 $n+1$。到核的正交投影是导子。",
+          [
+            1
+          ]
+        ],
+        "scalar": [
+          "$R_g=-n/2$.",
+          "$R_g=-n/2$。",
+          [
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935268-quaternionic-level-solvsoliton": {
+    "schema": 1,
+    "slug": "quaternionic-level-solvsoliton",
+    "base": "new",
+    "change": {
+      "name": [
+        "Solvsoliton levels in the quaternionic Grassmannian",
+        "四元数 Kähler Grassmann 流形内的等值面孤立子"
+      ],
+      "type": "expanding",
+      "family": "homogeneous",
+      "dim": "4n-1",
+      "fits": "7+3mod4",
+      "spaceTex": "B\\ltimes\\mathrm{Heis}_{2n+1}\\simeq\\mathbb R^{4n-1}",
+      "compact": false,
+      "kahler": null,
+      "gradient": false,
+      "symmetry": "Left translations / 左平移",
+      "authors": "V. Cortés, A. Gil-García & M. Röser",
+      "year": "2025",
+      "keywords": "quaternionic Kähler one-loop Iwasawa hypersurface c-map 四元数 等值面 solvsoliton nongradient 非梯度 可解群",
+      "summary": [
+        "In the symmetric space $SU(n,2)/S(U(n)\\times U(2))$, take $n>1$ and the undeformed metric $c=0$. Each level $\\rho>0$ is a complete nongradient expanding solvsoliton. Cortés, Gil-García and Röser give the explicit derivation for this case of the Iwasawa construction.",
+        "在对称空间 $SU(n,2)/S(U(n)\\times U(2))$ 中取 $n>1$ 和未形变的度量 $c=0$。每个 $\\rho>0$ 的等值面都是完备非梯度膨胀可解孤立子。Cortés、Gil-García 与 Röser 针对这一 Iwasawa 构造的特例给出显式导子。"
+      ],
+      "metric": [
+        "The Iwasawa group $B$ of $SU(1,n-1)$ acts on the Heisenberg group as in §4. The semidirect product acts simply transitively on the level. Give it the induced metric $h$. On $\\mathfrak b\\oplus\\mathbb C^n\\oplus\\mathbb R Z$ the derivation $\\delta$ acts by $0,1,2$ respectively.",
+        "取 $SU(1,n-1)$ 的 Iwasawa 群 $B$，按第 4 节作用在 Heisenberg 群上。半直积在等值面上单传递地作用，赋予诱导度量 $h$。在 $\\mathfrak b\\oplus\\mathbb C^n\\oplus\\mathbb R Z$ 上导子 $\\delta$ 分别以 $0,1,2$ 作用。"
+      ],
+      "formula": "\\operatorname{Ric}_h^\\sharp=-2(n+2)I+2(n+1)\\delta,\\qquad g=4(n+2)h",
+      "end": "other",
+      "sources": [
+        {
+          "label": "V. Cortés, A. Gil-García & M. Röser · Quaternionic Kähler manifolds fibered by solvsolitons · Thm. 1.1, §4, Prop. 4.6, Lem. 4.8, Thms. 4.9, 4.11, 4.13 and Remarks 4.12, 4.15, pp. 21–22 (arXiv:2501.12225v1, preprint)",
+          "url": "https://arxiv.org/pdf/2501.12225v1#page=21"
+        },
+        {
+          "label": "M. Domínguez-Vázquez, V. Sanmartín-López & H. Tamaru · Codimension one Ricci soliton subgroups of solvable Iwasawa groups · Thm. A(i), Remark 5.4 and direct proof, pp. 3, 18–19 (arXiv:2102.02236v1, p. 18 · 2021 · DOI 10.1016/j.matpur.2021.05.008)",
+          "url": "https://arxiv.org/pdf/2102.02236v1#page=18"
+        },
+        {
+          "label": "J. Lauret · Ricci soliton solvmanifolds · Thms. 4.8 & 5.1 (arXiv:1002.0384v1, p. 13 · 2011 · DOI 10.1515/crelle.2011.001)",
+          "url": "https://arxiv.org/pdf/1002.0384v1#page=13"
+        },
+        {
+          "label": "J. T. Cho, T. Hashinaga, A. Kubo, Y. Taketomi & H. Tamaru · Realizations of some contact metric manifolds as Ricci soliton real hypersurfaces · Thm. 1.3, Cor. 1.4, Props. 3.5, 3.7, 5.2, Lem. 5.3, Prop. 5.6, Thm. 5.7 (pp. 2–3, 7–8, 16–19) (arXiv:1702.07256v1, p. 18 · 2018 · DOI 10.1016/j.geomphys.2017.08.013)",
+          "url": "https://arxiv.org/pdf/1702.07256v1#page=18"
+        }
+      ],
+      "status": "preprint",
+      "ric": "mixed",
+      "signs": {
+        "scalar": "negative",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "On the simply connected group normalize the complete left-invariant metric by $\\operatorname{Ric}^{\\sharp}=-I/2+D$ for a symmetric derivation $D$. The automorphism flow generated by $-D$ gives the soliton field.",
+          "在单连通群上把完备左不变度量规范化为 $\\operatorname{Ric}^{\\sharp}=-I/2+D$，其中 $D$ 是对称导子。由 $-D$ 生成的自同构流给出孤立子向量场。",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "range": [
+          "The Ricci eigenvalues for $h$ are $-2(n+2),-2,2n$ with multiplicities $2n-2,2n,1$. Mixed Ricci curvature distinguishes these metrics from the contact $(0,4)$ hypersurfaces even in the same dimension.",
+          "$h$ 的 Ricci 特征值为 $-2(n+2),-2,2n$，重数为 $2n-2,2n,1$。Ricci 曲率有正有负，故与同维接触型 $(0,4)$ 超曲面也不等距。",
+          [
+            1,
+            4
+          ]
+        ],
+        "extensionCheck": [
+          "For fixed $n$, Lauret’s uniqueness theorem identifies the levels up to isometry and scale. The deformed levels $c>0$ fail the solvsoliton equation for $n>1$. For $n=1$ one recovers the three-dimensional Heisenberg nilsoliton.",
+          "固定 $n$，由 Lauret 唯一性定理，各等值面在等距和缩放下只计一次。$n>1$ 时形变族 $c>0$ 不满足可解孤立子方程。$n=1$ 时回到三维 Heisenberg 幂零孤立子。",
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935269-lauret-solv-extension": {
+    "schema": 1,
+    "slug": "lauret-solv-extension",
+    "base": "original",
+    "change": {
+      "keywords": "algebraic Lie group solvsoliton extension Cho Hashinaga Kubo Taketomi Tamaru Domínguez-Vázquez Sanmartín-López Iwasawa rank reduction 降秩 余维一",
+      "sources": [
+        {
+          "label": "Lauret · Ricci soliton solvmanifolds · Proposition 4.3 and Theorem 4.8",
+          "url": "https://arxiv.org/pdf/1002.0384"
+        },
+        {
+          "label": "J. T. Cho, T. Hashinaga, A. Kubo, Y. Taketomi & H. Tamaru · Realizations of some contact metric manifolds as Ricci soliton real hypersurfaces · Thm. 1.3, Cor. 1.4, Props. 3.5, 3.7, 5.2, Lem. 5.3, Prop. 5.6, Thm. 5.7 (pp. 2–3, 7–8, 16–19) (arXiv:1702.07256v1, p. 18 · 2018 · DOI 10.1016/j.geomphys.2017.08.013)",
+          "url": "https://arxiv.org/pdf/1702.07256v1#page=18"
+        },
+        {
+          "label": "M. Domínguez-Vázquez, V. Sanmartín-López & H. Tamaru · Codimension one Ricci soliton subgroups of solvable Iwasawa groups · Thm. A(i), Remark 5.4 and direct proof, pp. 3, 18–19 (arXiv:2102.02236v1, p. 18 · 2021 · DOI 10.1016/j.matpur.2021.05.008)",
+          "url": "https://arxiv.org/pdf/2102.02236v1#page=18"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "Cho, Hashinaga, Kubo, Taketomi and Tamaru give the rank reduction in Proposition 3.7. For the Iwasawa group $AN$ of an irreducible noncompact symmetric space $M$ of rank at least two, take $\\mathfrak s=(\\mathfrak a\\ominus\\mathbb R\\xi)\\oplus\\mathfrak n$ for a unit $\\xi\\in\\mathfrak a$. The subgroup is diffeomorphic to $\\mathbb R^{\\dim M-1}$ with the complete induced metric.",
+          "Cho、Hashinaga、Kubo、Taketomi 与 Tamaru 在命题 3.7 给出降秩构造。令 $AN$ 为秩至少二的非紧型不可约对称空间 $M$ 的 Iwasawa 群。对单位向量 $\\xi\\in\\mathfrak a$ 取 $\\mathfrak s=(\\mathfrak a\\ominus\\mathbb R\\xi)\\oplus\\mathfrak n$。子群微分同胚于 $\\mathbb R^{\\dim M-1}$，诱导度量完备。",
+          [
+            2,
+            3
+          ]
+        ],
+        "extensionProof": [
+          "In the normalization $\\operatorname{Ric}_M=-g_M/2$, Domínguez-Vázquez, Sanmartín-López and Tamaru obtain $D=(\\operatorname{tr}\\operatorname{ad}_\\xi)\\operatorname{ad}_\\xi$ on $\\mathfrak s$. Nonzero trace gives a nongradient expander. Trace zero gives an Einstein metric. Opposite normals give the same subgroup. This includes the contact and quaternionic level examples, with no additional count.",
+          "在 $\\operatorname{Ric}_M=-g_M/2$ 下，Domínguez-Vázquez、Sanmartín-López 与 Tamaru 算得 $\\mathfrak s$ 上 $D=(\\operatorname{tr}\\operatorname{ad}_\\xi)\\operatorname{ad}_\\xi$。迹非零给出非梯度膨胀孤立子，迹为零则为 Einstein 度量。相反法向给出同一子群。接触型与四元数等值面例均属此构造，不另计。",
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935270-cheng-mok-yau-domains": {
+    "schema": 1,
+    "slug": "cheng-mok-yau-domains",
+    "base": "new",
+    "change": {
+      "name": [
+        "Complete metrics on bounded domains of holomorphy",
+        "有界全纯域上的完备 Kähler–Einstein 度量"
+      ],
+      "type": "expanding",
+      "family": "einstein",
+      "dim": "2n",
+      "fits": "4+even",
+      "spaceTex": "U\\Subset Z,\\quad\\dim_{\\mathbb C} Z=n\\ge2",
+      "compact": false,
+      "kahler": true,
+      "gradient": true,
+      "symmetry": "$\\operatorname{Aut}(U)$",
+      "authors": "S. Y. Cheng & S.-T. Yau",
+      "year": "1980",
+      "keywords": "Cheng Yau Mok Yau pseudoconvex Stein Monge Ampère Fefferman 拟凸域 程 丘 莫 constant potential 常势 negative Einstein 负 Einstein",
+      "summary": [
+        "For a relatively compact domain $U$ in a Stein manifold $Z$, a complete Kähler–Einstein metric with Ricci constant $-1$ exists precisely when $U$ is a domain of holomorphy. It is unique and invariant under every biholomorphism of $U$. We list the higher-dimensional cases, allowing nonsmooth boundaries.",
+        "在 Stein 流形 $Z$ 的相对紧域 $U$ 上，存在 Ricci 常数为 $-1$ 的完备 Kähler–Einstein 度量，当且仅当 $U$ 为全纯域。度量唯一，且在 $U$ 的所有双全纯自同构下不变。这里列复维至少二的情形，允许非光滑边界。"
+      ],
+      "metric": [
+        "In the smooth strictly pseudoconvex case in $\\mathbb C^n$, start with a strictly plurisubharmonic defining function $r<0$ near the boundary. Correct the logarithmic potential $-\\log(-r)$ by solving a complex Monge–Ampère equation. The canonical bundle admits a positively curved metric, for example the weight $e^{-\\lVert z\\rVert^2}$ in the standard frame.",
+        "在 $\\mathbb C^n$ 的光滑严格拟凸情形，从边界附近的严格多重次调和定义函数 $r<0$ 出发，解复 Monge–Ampère 方程修正对数势 $-\\log(-r)$。典范丛可取正曲率度量，例如在标准标架下取权 $e^{-\\lVert z\\rVert^2}$。"
+      ],
+      "formula": "\\operatorname{Ric}(\\omega)=-\\omega,\\qquad g=2g_\\omega",
+      "end": "other",
+      "sources": [
+        {
+          "label": "S. Y. Cheng & S.-T. Yau · On the existence of a complete Kähler metric on non-compact complex manifolds and the regularity of Fefferman’s equation · Comm. Pure Appl. Math. 33 (1980), 507–544 · DOI 10.1002/cpa.3160330404",
+          "url": "https://doi.org/10.1002/cpa.3160330404"
+        },
+        {
+          "label": "N. Mok & S.-T. Yau · Completeness of the Kähler-Einstein metric on bounded domains and the characterization of domains of holomorphy by curvature conditions · Proc. Sympos. Pure Math. 39, I (1983), 41–59 · DOI 10.1090/pspum/039.1/720056",
+          "url": "https://doi.org/10.1090/pspum/039.1/720056"
+        },
+        {
+          "label": "N. Mok · Uniformization Theorems and Related Results in Higher-Dimensional Complex Geometry · ICM 2026, vol. 2, §2.2, Thm. 2.14 and preceding paragraph · DOI 10.1137/25m1805722",
+          "url": "https://epubs.siam.org/doi/10.1137/25M1805722"
+        },
+        {
+          "label": "C. van Coevering · Kähler-Einstein metrics on strictly pseudoconvex domains · Thms. 1.1, 3.1 and proof, pp. 2, 6 ff. (arXiv:1101.0186v2, p. 6 · 2012 · DOI 10.1007/s10455-012-9313-5)",
+          "url": "https://arxiv.org/pdf/1101.0186v2#page=6"
+        }
+      ],
+      "ric": "negative",
+      "signs": {
+        "scalar": "negative",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+          "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "scalar": [
+          "In real dimension $N$, $R_g=-\\tfrac N2$ everywhere.",
+          "实维为 $N$ 时，处处有 $R_g=-\\tfrac N2$。",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "extensionFamily": [
+          "Cheng and Yau cover in particular smooth bounded strictly pseudoconvex domains. Mok and Yau give the general bounded domain of holomorphy result in $\\mathbb C^n$. In Theorem 2.14 Mok states the Stein ambient version as a modification of their argument. Overlaps, including the ball, give only one normalized metric on a given domain.",
+          "Cheng 与 Yau 的结果特别涵盖光滑有界严格拟凸域。Mok 与 Yau 处理 $\\mathbb C^n$ 中的一般有界全纯域。Mok 在定理 2.14 中说明，对原论证略作修改即可取 Stein 环境。各情形重叠处，包括球域，同一域上的规范化度量只计一次。",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "extensionCheck": [
+          "The precise statement and attribution were checked in Mok’s §2.2, and the smooth construction in van Coevering’s proof. The 1980 and 1983 citations were checked bibliographically. No general boundary regularity assertion is made.",
+          "定理表述和归属据 Mok 本人第 2.2 节，光滑情形的构造核对了 van Coevering 的证明。1980、1983 两篇原刊核至书目信息。一般全纯域不附加边界正则性结论。",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      },
+      "extensionBy": "N. Mok & S.-T. Yau · N. Mok"
+    }
+  },
+  "r20261231151935271-tian-yau-calabi-end": {
+    "schema": 1,
+    "slug": "tian-yau-calabi-end",
+    "base": "new",
+    "change": {
+      "name": [
+        "Tian–Yau metrics with a Calabi end",
+        "Calabi 型端的 Tian–Yau 度量"
+      ],
+      "type": "steady",
+      "family": "ricciflat",
+      "dim": "2n",
+      "fits": "4+even",
+      "spaceTex": "X=M\\setminus D,\\quad D\\in\\lvert-K_M\\rvert,\\quad n\\ge2",
+      "compact": false,
+      "kahler": true,
+      "gradient": true,
+      "symmetry": "",
+      "authors": "G. Tian & S.-T. Yau",
+      "year": "1990",
+      "keywords": "Tian Yau Tian-Yau ALH* Calabi model weak Fano ample normal bundle anticanonical complement cubic 田刚 丘成桐 反典范 补空间 constant potential 常势 Ricci flat Ricci 平坦",
+      "summary": [
+        "Let $M$ be a smooth projective Fano manifold of complex dimension $n$ and $D$ a smooth anticanonical divisor. Tian and Yau construct a complete Ricci-flat Kähler metric on the complement. Examples include $\\mathbb{CP}^n$ minus a smooth hypersurface of degree $n+1$, in particular the projective plane minus a smooth cubic.",
+        "设 $M$ 为复维 $n$ 的光滑射影 Fano 流形，$D$ 为光滑反典范除子。Tian 与 Yau 在其补空间上构造完备 Ricci 平坦 Kähler 度量。例如从 $\\mathbb{CP}^n$ 去掉光滑的 $n+1$ 次超曲面，特别是从射影平面去掉光滑三次曲线。"
+      ],
+      "metric": [
+        "Adjunction gives a trivial canonical bundle on $D$. Use a Ricci-flat metric there and a Hermitian norm on the positive normal line. Near $D$ the leading potential is a positive multiple of $t^{1+1/n}$ for a defining section $S$. Solve the complex Monge–Ampère equation using a holomorphic volume form $\\Omega$ with a simple pole along $D$.",
+        "由伴随公式，$D$ 的典范丛平凡。在 $D$ 上取 Ricci 平坦度量，并在正法线丛上取 Hermitian 范数。以定义截面 $S$ 写出端上主势函数，为 $t^{1+1/n}$ 的正倍数。用沿 $D$ 有一阶极点的全纯体积形式 $\\Omega$ 解复 Monge–Ampère 方程。"
+      ],
+      "formula": "t=-\\log\\lVert S\\rVert_h^2,\\qquad\\omega^n=C\\,i^{n^2}\\Omega\\wedge\\overline\\Omega,\\quad C>0",
+      "end": "other",
+      "sources": [
+        {
+          "label": "G. Tian & S.-T. Yau · Complete Kähler manifolds with zero Ricci curvature. I · JAMS 3 (1990), 579–609, Thm. 4.2 and Ex. 1, p. 597, Def. 5.1, Thm. 5.1 and Cor. 5.1, pp. 604–607 · DOI 10.1090/s0894-0347-1990-1040196-6",
+          "url": "https://doi.org/10.1090/s0894-0347-1990-1040196-6"
+        },
+        {
+          "label": "H.-J. Hein, S. Sun, J. Viaclovsky & R. Zhang · Asymptotically Calabi metrics and weak Fano manifolds · §2, Lemmas 2.7–2.8, Thms. 2.9 & 2.11, pp. 9–11 (arXiv:2111.09287v2, p. 11 · 2025 · DOI 10.2140/gt.2025.29.2547)",
+          "url": "https://arxiv.org/pdf/2111.09287v2#page=11"
+        },
+        {
+          "label": "Y. Chen · Calabi-Yau metrics of Calabi type with polynomial rate of convergence · Defs. 1.1–1.2, Thms. 1.3 & 1.5, Remark 1.4, pp. 1–2 (arXiv:2404.18070v2, preprint)",
+          "url": "https://arxiv.org/pdf/2404.18070v2#page=2"
+        }
+      ],
+      "ric": "flat",
+      "signs": {
+        "scalar": "flat",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+          "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "scalar": [
+          "In real dimension $N$, $R_g=0$ everywhere.",
+          "实维为 $N$ 时，处处有 $R_g=0$。",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "extensionModel": [
+          "Theorem 5.1 and Corollary 5.1 also cover smooth neat almost ample anticanonical $D$. Some $\\lvert mD\\rvert$ gives a birational morphism biholomorphic near $D$, and no curve disjoint from $D$ has class in the real span of curves in $D$.",
+          "定理 5.1 及推论 5.1 也适用于光滑、neat、几乎丰沛的反典范除子 $D$。某个 $\\lvert mD\\rvert$ 给出在 $D$ 附近双全纯的双有理态射，且与 $D$ 不交的曲线类不在 $D$ 内曲线类的实线性张成中。",
+          [
+            1
+          ]
+        ],
+        "extensionFamily": [
+          "Hein, Sun, Viaclovsky and Zhang allow a smooth projective $M$ with smooth anticanonical $D$ of ample normal bundle. For each end scale $\\tau>0$ take a class $k$ in the image of compactly supported cohomology in $H^2(X,\\mathbb R)$ with $\\int_Y k^p>0$ on each compact analytic subset of pure dimension $p>0$. Theorem 2.11 gives uniqueness under its specified asymptotic estimates.",
+          "Hein、Sun、Viaclovsky 与 Zhang 允许光滑射影 $M$ 中光滑反典范除子的法丛丰沛。对任意端尺度 $\\tau>0$，取紧支上同调在 $H^2(X,\\mathbb R)$ 中像内的类 $k$，要求对每个纯维 $p>0$ 的紧解析子集 $Y$ 有 $\\int_Y k^p>0$。定理 2.11 在其渐近估计下给出唯一性。",
+          [
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "Yifan Chen’s preprint treats compact Kähler $M$ with the same divisor and ample normal bundle for $n\\ge3$. The positivity test remains, but the class need not come from compact support. Theorem 1.3 gives weak Calabi asymptotics of order $O(z^{-1})$ in the model variable of Definition 1.1. Uniqueness in the class assumes polynomial decay of the difference in distance. Overlapping classes are not counted separately.",
+          "Yifan Chen 的预印本在复维 $n\\ge3$ 的紧 Kähler 流形上保留光滑反典范除子及法丛丰沛条件。仍须满足上述正性检验，去掉紧支来源条件。定理 1.3 按定义 1.1 的模型变量 $z$ 给出 $O(z^{-1})$ 的弱 Calabi 渐近。同类唯一性要求两度量之差按距离幂次衰减。重叠的类不另计。",
+          [
+            3
+          ]
+        ]
+      },
+      "extensionBy": "H.-J. Hein, S. Sun, J. Viaclovsky & R. Zhang · Yifan Chen (preprint)"
+    }
+  },
+  "r20261231151935272-hhn-anticanonical-cylinder": {
+    "schema": 1,
+    "slug": "hhn-anticanonical-cylinder",
+    "base": "r20261231065908571-hhn-anticanonical-cylinder",
+    "change": {
+      "keywords": "ACyl HHN anticanonical constant potential 常势 Ricci flat Ricci 平坦 Tian Yau fibration linear volume growth 田刚 丘成桐 线性体积增长 纤维化",
+      "sources": [
+        {
+          "label": "Mark Haskins, Hans-Joachim Hein, Johannes Nordström · Asymptotically cylindrical Calabi-Yau manifolds · Thm. D and Remark 1.7 (arXiv:1212.6929v4, p. 5 · DOI 10.4310/jdg/1442364651)",
+          "url": "https://arxiv.org/pdf/1212.6929v4#page=5"
+        },
+        {
+          "label": "G. Tian & S.-T. Yau · Complete Kähler manifolds with zero Ricci curvature. I · JAMS 3 (1990), Thm. 5.2 and Cor. 5.1, pp. 606–607 · DOI 10.1090/s0894-0347-1990-1040196-6",
+          "url": "https://doi.org/10.1090/s0894-0347-1990-1040196-6"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "Tian and Yau’s earlier fibred construction starts with a smooth projective manifold mapping to a smooth projective curve with connected fibres. Remove a finite nonempty union of smooth reduced fibres whose sum is anticanonical. Theorem 5.2 and Corollary 5.1 yield a complete Ricci-flat Kähler metric of linear volume growth.",
+          "Tian 与 Yau 的早期纤维化构造从光滑射影流形到光滑射影曲线的连通纤维映射出发。去掉非空有限组光滑约化纤维，要求它们的和为反典范除子。定理 5.2 及推论 5.1 给出线性体积增长的完备 Ricci 平坦 Kähler 度量。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "In the common case of a smooth anticanonical fibre, the normal line is trivial. Exponential convergence to a cylinder and the statement for each restricted Kähler class use the hypotheses and proof of Haskins, Hein and Nordström, as explained in Remark 1.8.",
+          "在两者重叠的光滑反典范单纤维情形，法线丛平凡。逐个限制 Kähler 类的存在性和向柱端的指数收敛依赖 Haskins、Hein 与 Nordström 的假设和证明，见注 1.8。",
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935273-conlon-hein-divisor-ac": {
+    "schema": 1,
+    "slug": "conlon-hein-divisor-ac",
+    "base": "r20261231065908570-conlon-hein-divisor-ac",
+    "change": {
+      "keywords": "Tian Yau Calabi cone divisor constant potential 常势 Ricci flat Ricci 平坦 Tian Yau II Conlon Hein irregular tangent cone blowup quadric van Coevering 不规则渐近锥 二次曲面 爆破",
+      "sources": [
+        {
+          "label": "Ronan J. Conlon, Hans-Joachim Hein · Asymptotically conical Calabi-Yau metrics on quasi-projective varieties · Thm. A, (1.1)–(1.2) and scaling law (arXiv:1301.5312v3, p. 2 · DOI 10.1007/s00039-015-0319-6)",
+          "url": "https://arxiv.org/pdf/1301.5312v3#page=2"
+        },
+        {
+          "label": "G. Tian & S.-T. Yau · Complete Kähler manifolds with zero Ricci curvature II · Invent. Math. 106 (1991), 27–60, Cor. 1.1 as restated by Conlon–Hein, p. 1 · DOI 10.1007/bf01243902",
+          "url": "https://doi.org/10.1007/bf01243902"
+        }
+      ],
+      "fields": {
+        "extensionCheck": [
+          "The original Tian–Yau II result for neat, almost ample divisors with positive Kähler–Einstein metric is recorded here through its restatement in Conlon–Hein §1.1. It gives Euclidean volume growth for $\\alpha>1$. Their Theorem A above refines this result. The simple-pole case $\\alpha=1$ with positive normal bundle belongs to the Calabi end family.",
+          "Tian–Yau II 关于 neat、几乎丰沛、承载正 Kähler–Einstein 度量的除子的原结论据 Conlon–Hein 第 1.1 节复述核对。$\\alpha>1$ 时有欧氏阶体积增长。上文所述定理 A 是后两位作者的加强。$\\alpha=1$ 且法丛为正的单极点情形归入 Calabi 型端族。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionFamily": [
+          "Separate irregular branch, real dimension six. Take $X=\\operatorname{Bl}_p\\mathbb{CP}^3$ and the strict transform $D$ of a smooth quadric through $p$. Here $-K_X=2D$. As noted by van Coevering, $D$ is a two-point blow-up of $\\mathbb{CP}^2$ with no Kähler–Einstein metric. Conlon and Hein use the irregular toric cone on the punctured normal bundle instead.",
+          "另有实六维不规则锥分支。取 $X=\\operatorname{Bl}_p\\mathbb{CP}^3$，令 $D$ 为过 $p$ 的光滑二次曲面的严格变换。此时 $-K_X=2D$。如 van Coevering 指出的例子，$D$ 为 $\\mathbb{CP}^2$ 在两点的爆破，且无 Kähler–Einstein 度量。Conlon 与 Hein 使用去掉零截面的法丛上的不规则环面锥。",
+          [
+            1
+          ]
+        ],
+        "extensionModel": [
+          "Theorem C (p. 3 and §4) gives a complete asymptotically conical Calabi–Yau metric on $X\\setminus D$ for each $k\\in H^2(X\\setminus D,\\mathbb R)\\simeq\\mathbb R$ and cone scale $c>0$. The decay exponent is $0.0128$, improved to $0.0192$ at $k=0$. Uniqueness is relative to the specified identification at infinity. Simultaneously multiplying $k,c$ by $t>0$ multiplies the metric by $t$.",
+          "定理 C（第 3 页及第 4 节） 对每个 $k\\in H^2(X\\setminus D,\\mathbb R)\\simeq\\mathbb R$ 和锥尺度 $c>0$，在 $X\\setminus D$ 给出完备渐近锥形 Calabi–Yau 度量。衰减指数为 $0.0128$，当 $k=0$ 时提高为 $0.0192$。唯一性相对于指定的无穷远识别。$k,c$ 同乘 $t>0$ 时度量也乘 $t$。",
+          [
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "r20261231151935274-kobayashi-log-ample-ke": {
+    "schema": 1,
+    "slug": "kobayashi-log-ample-ke",
+    "base": "r20261231072201329-kobayashi-log-ample-ke",
+    "change": {
+      "keywords": "quasi-projective Carlson Griffiths Yau log ample snc Poincaré 准射影 除子 Kähler–Einstein KE constant potential 常势 negative Einstein 负 Einstein Tian Yau 1987 quasi-projective Tian–Yau logarithmic ample 田刚 丘成桐 对数丰沛",
+      "sources": [
+        {
+          "label": "Ryoichi Kobayashi · Kähler-Einstein metric on an open algebraic manifold · Osaka J. Math. 21 (1984), 399–418, Theorem 1, pp. 399–400 and properties (i)–(iii)",
+          "url": "https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-02102-12.pdf#page=2"
+        },
+        {
+          "label": "Damin Wu · Kähler–Einstein metrics of negative Ricci curvature on general quasi-projective manifolds · Comm. Anal. Geom. 16 (2008), (1.4), Theorem 1.2(1), pp. 397–398 and §6 · DOI 10.4310/CAG.2008.v16.n2.a4",
+          "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/109/1096-DWuCAG08_published.pdf#page=4"
+        },
+        {
+          "label": "G. Tian & S.-T. Yau · Existence of Kähler-Einstein metrics on complete Kähler manifolds and their applications to algebraic geometry · Mathematical Aspects of String Theory (1987), 574–628 · DOI 10.1142/9789812798411_0028",
+          "url": "https://doi.org/10.1142/9789812798411_0028"
+        }
+      ],
+      "fields": {
+        "extensionCheck": [
+          "The complete log-ample case also occurs in the Tian–Yau theory. With $K_X+D$ ample, the choice of coefficients $\\alpha_i=-1$ satisfies Wu’s (1.4), and positivity restricts to each component of $D$. Theorem 1.2(1) then proves completeness. We retain Kobayashi’s earlier credit and count this metric once. Wu’s historical discussion (pp. 395–396) distinguishes almost completeness in the broader setup. The 1987 reference was checked bibliographically.",
+          "对数丰沛情形也见于 Tian–Yau 理论。若 $K_X+D$ 丰沛，则在 Wu 的 (1.4) 中取 $\\alpha_i=-1$，正性也限制到 $D$ 的各分支上。定理 1.2(1) 给出完备性。保留 Kobayashi 的早期贡献，同一度量只计一次。Wu 的历史说明（第 395–396 页）区分了更一般假设下的几乎完备性。1987 年文献核至书目。",
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  }
+}
