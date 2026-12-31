@@ -56,6 +56,14 @@ A spatial tangent cone, a backward tangent flow and a forward initial cone invol
 
 The editor creates one JSON file per revision under `_data/atlas/`. Jekyll combines these files into `changes.json` on each deployment. No manual HTML or JavaScript edits are needed for catalogue entries. A change must name the revision it edits. If two people edit an entry from the same revision, only the first in chronological order is applied. Reload the published record and reapply any conflicting edits. Check the [Pages workflow](https://github.com/WQLie/ricci-soliton-atlas/actions) if the change is missing.
 
+### Recent updates
+
+The homepage lists the five most recently added or substantially revised examples, once each. Dates use Beijing time (UTC+8). For editor submissions the timestamp comes from the revision filename. A skipped or conflicting revision cannot appear. New entries appear automatically.
+
+When editing an existing entry, leave **Recent updates** on **Automatic** for routine work. The comparison checks mathematical fields, formulas, numerical results, selected terms and substantial changes in text length. Bibliography and attribution changes alone do not move an entry up the list. For a short but important correction choose **Show as a substantive update** (top-level `"highlight": true` in the revision JSON). Choose **Exclude this edit** (`"highlight": false`) for a large copy edit. This preserves the previous listing and date.
+
+For examples maintained in the JavaScript sources, run `node build.cjs` with the previous `index.html` in place. The build compares the current catalogue with the saved content fingerprints, timestamps new and changed entries and keeps earlier dates on unchanged entries. Commit the rebuilt page with the sources.
+
 ## Scientific conventions
 
 We use $\mathrm{Ric}+\frac12\mathcal{L}_Xg=\lambda g$. For $X=\nabla f$ this is $\mathrm{Ric}+\nabla^2 f=\lambda g$ with $\lambda=1/2,0,-1/2$ for shrinking, steady and expanding solitons. Each steady model specifies its scale. The main catalogue uses real dimensions, the toric tables use complex dimensions.

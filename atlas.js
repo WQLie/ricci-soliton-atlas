@@ -556,6 +556,16 @@ function selectedComparisons(){
  return `<section class="home-section" aria-labelledby="selected"><h2 id="selected">${tr('Selected comparisons','比较示例')}</h2>
  <ul class="comparison-links">${examples.map(([path,en,cn,a,b])=>`<li><a href="#compare/${path}">${tr(en,cn)}</a><span>${tr(a,b)}</span></li>`).join('')}</ul></section>`;
 }
+function recentUpdates(){
+ const entries=editor.recent();
+ if(!entries.length)return '';
+ return `<section class="home-section recent-updates" aria-labelledby="recent"><h2 id="recent">${tr('Recent updates','最近更新')}</h2>
+ <ul>${entries.map(({slug,time,added})=>{
+  const d=get(slug),day=new Date(time+8*3600000).toISOString().slice(0,10);
+  const status=d.status==='candidate'||d.status==='unpublished'?` <small>· ${d.status==='candidate'?tr('unverified','待核验'):tr('unpublished','未发表')}</small>`:'';
+  return `<li><time datetime="${day}" title="${tr('Beijing time','北京时间')} (UTC+8)">${day}</time><span>${added?tr('Added','新增'):tr('Updated','更新')}</span><div><a href="#${slug}">${displayTitle(d)}</a>${status}</div></li>`;
+ }).join('')}</ul></section>`;
+}
 function directory(){
  return `<div class="directory">
  <div class="totals">
@@ -572,7 +582,7 @@ function directory(){
   return n?`<li><a href="${classLink(type,key)}">${t(name)}</a><span>${n}</span></li>`:'';
  }).join('')}</ul>${pending?`<p class="pending"><a href="${classLink(type,'pending')}">${tr('Awaiting verification','待核验例子')} (${pending})</a></p>`:''}</section>`
  }).join('')}</div>
- ${propertyIndex()}${tablesIndex()}${selectedComparisons()}</div>`;
+ ${propertyIndex()}${tablesIndex()}${selectedComparisons()}${recentUpdates()}</div>`;
 }
 function catalogue(){
  const head=f.type==='all'?'':`<div class="listtitle"><a href="#atlas">${catalog()}</a> / ${f.group?`<a href="#atlas/${f.type}">${kindName(f.type)}</a> / ${t(shelfGroups(f.type)[f.group])}`:kindName(f.type)}</div>`;

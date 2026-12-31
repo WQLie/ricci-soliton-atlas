@@ -445,6 +445,20 @@ nav a,nav button{white-space:nowrap}
 .table-links dd,.comparison-links span{font-size:16px;color:#494949}
 .comparison-links li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 30px;align-items:baseline}
 .comparison-links li+li{margin-top:8px}
+.recent-updates ul{list-style:none;padding:0;margin:0}
+.recent-updates li{display:grid;grid-template-columns:5.3em 4em minmax(0,1fr);gap:0 12px;align-items:baseline}
+.recent-updates li:lang(zh){grid-template-columns:5.3em 2.4em minmax(0,1fr)}
+.recent-updates li+li{margin-top:7px}
+.recent-updates li>span,.recent-updates time,.recent-updates small{color:#555;font-size:.92em}
+.recent-updates time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.recent-updates li>div{overflow-wrap:anywhere}
+.recent-updates small{white-space:nowrap}
+.recent-updates .katex{font-size:1em}
+@media(max-width:600px){
+ .recent-updates li,.recent-updates li:lang(zh){grid-template-columns:auto 1fr}
+ .recent-updates li>div{grid-column:1/-1}
+ .recent-updates li+li{margin-top:12px}
+}
 @media(max-width:960px){
  .property-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

@@ -1,3 +1,25 @@
+// Used by both the static build and the online revision log. Compare the mathematical
+// data, not the HTML, bibliography, attribution, formatting or revision number.
+window.atlasContent=function(b){
+ const clean=s=>String(s??'').replace(/\\(?:[,;:! ]|(?:q?quad|left|right|displaystyle)\b)|\s+/g,'').replaceAll('−','-');
+ const fields=b.fields||{},keys=Object.keys(fields).sort();
+ const signs=Object.entries(b.signs||{}).filter(([,v])=>v!=='unlisted').sort();
+ const facts=['type','dim','fits','spaceTex','compact','kahler','gradient','symmetry','formula','avr','ric','end','mode'].map(k=>clean(b[k]));
+ facts.push(b.status==='candidate',signs,keys);
+ let size=0;
+ for(const pair of [b.summary,b.metric,...keys.map(k=>fields[k])]){
+  // The third part of a statement contains only citation numbers.
+  for(const line of (pair||[]).slice(0,2)){
+   const s=String(line).replace(/\[\d+(?:\s*[,–-]\s*\d+)*\]/g,'');
+   const tokens=s.match(/\$[^$]*\$|[-−+]?\d+(?:\.\d+)?|[=<>≤≥≠∞]|\b(?:nonpositive|nonnegative|positive|negative|zero|flat|compact|noncompact|stable|unstable|rigid|unknown|not|unique)\b|非正|非负|正定|负定|为正|为负|为零|不存在|不稳定|未知|唯一/gi)||[];
+   facts.push(tokens.map(x=>/^[a-z]+$/i.test(x)?x.toLowerCase():clean(x)));
+   size+=clean(s).length;
+  }
+ }
+ return {facts:JSON.stringify(facts),size};
+};
+window.atlasChanged=(a,b)=>a.facts!==b.facts||Math.abs(a.size-b.size)>=24;
+
 // GitHub holds the authoritative record. Only published data can change the public site.
 window.makeEditor=function({creditsHTML,citeConstruction,handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension}){
 const $=id=>document.getElementById(id), languages=['en','zh'], seq={}, reserved=['atlas','notes','admin','compare','fano','compute','undefined','constructor'];
@@ -51,6 +73,23 @@ function validate(slug,b,preview=false){
  formula(b.formula,tr('Formula','公式'));formula(b.spaceTex,tr('Manifold','流形'));formula(dimension(b),tr('Dimension','维数'));formula(b.avr,'AVR');
  return b;
 }
+const updates=new Map();
+function note(slug,at,added){
+ const time=Date.parse(at);
+ if(Number.isFinite(time)&&(!updates.has(slug)||time>updates.get(slug).time))updates.set(slug,{slug,time,added});
+}
+for(const [slug,row] of Object.entries(window.ATLAS_HISTORY||{})){
+ if(row.at)note(slug,row.at,row.added);
+}
+function recent(){
+ return [...updates.values()].filter(x=>get(x.slug)).sort((a,b)=>b.time-a.time||a.slug.localeCompare(b.slug)).slice(0,5);
+}
+function revisionDate(key){
+ const m=/^r(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)(\d{3})-/.exec(key);
+ if(!m)return;
+ const iso=`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}.${m[7]}Z`;
+ if(Number.isFinite(Date.parse(iso))&&new Date(iso).toISOString()===iso)return iso;
+}
 // Each revision contains a delta against the immediately preceding version.
 // A stale revision is skipped rather than silently overwriting a concurrent edit.
 function apply(log){
@@ -58,9 +97,9 @@ function apply(log){
  let n=0;
  for(const key of Object.keys(log).sort()){
   try{
-   const {schema,slug,base,change}=log[key],d=get(slug);
+   const {schema,slug,base,change,highlight}=log[key],d=get(slug);
    if(schema!==1||forbidden(slug)||base!==(seq[slug]||(d?'original':'new')))throw Error('Conflicting revision');
-   const b=extract(d),previous=b.fields;
+   const b=extract(d),previous=b.fields,before=d&&window.atlasContent(b);
    b.briefs={...b.briefs};
    for(const [k,v] of Object.entries(change)){
     if(!Object.hasOwn(b,k))throw Error('Unrecognized attribute');
@@ -86,6 +125,9 @@ function apply(log){
    if(!d&&slug==='cigar-product')Curvature.cigar(updated);
    if(d)Object.assign(record.get(id),updated);else{record.set(id,updated);window.ATLAS_FACTS.push(updated)}
    seq[slug]=key;n++;
+   if(!d||highlight===true||(highlight!==false&&window.atlasChanged(before,window.atlasContent(b)))){
+    note(slug,revisionDate(key),!d);
+   }
   }catch(e){console.warn('Skipped atlas revision',key,e)}
  }
  return n;
@@ -185,6 +227,9 @@ function open(target){
  ${simple('extensionBy',tr('Extension by · optional','同法推广者 · 选填'),'')}
  ${simple('recordedBy',tr('Calculations entered by · optional','计算结果录入者 · 选填'),'')}
  ${AtlasODE.keys.map(property).join('')}</details>`:''}</details>`).join('')}
+ ${d?select('highlight',tr('Recent updates','最近更新'),'',[
+  ['',tr('Automatic','自动判断')],['yes',tr('Show as a substantive update','标为实质更新')],['no',tr('Exclude this edit','本次不列入')]
+ ]):''}
  <div class="submit"><div class="actions">
  <button type="button" id="publish-link" class="primary">${tr('Review on GitHub','前往 GitHub 确认')}</button>
  <button type="submit">${tr('Preview','预览')}</button>
@@ -314,7 +359,9 @@ function open(target){
     if(Object.keys(delta).length)change[k]=delta;
    }else change[k]=x;
   }
-  return {next,payload:{schema:1,slug,base,change}};
+  const payload={schema:1,slug,base,change};
+  if(d&&read('highlight'))payload.highlight=read('highlight')==='yes';
+  return {next,payload};
  }
  function preview(b){
   const layout=handbook(b);
@@ -358,5 +405,5 @@ function open(target){
  $('publish-link').onclick=()=>act('publish');
  $('extra').onclick=()=>act('json');
 }
-return {open,apply};
+return {open,apply,recent};
 };
