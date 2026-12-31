@@ -44,3 +44,12 @@ for(const r of records){
 }
 data.sort((a,b)=>group.indexOf(a.group)-group.indexOf(b.group));
 })();
+
+// Share the constant-potential boundary with the build-time text directory.
+window.atlasShelf=(()=>{
+ const negative=new Set('negative-einstein real-hyperbolic-expander damek-ricci-expander thompson-einstein-branch bohm-negative toral-ads taub-nut-ads taub-bolt-ads kottler-positive kottler-hyperbolic kottler-extremal'.split(' '));
+ return d=>{
+  const trivial=d.type==='shrinking'?d.group==='einstein':d.type==='steady'?d.family==='ricciflat'||d.slug==='steady-compact-flat-ricci':d.family==='einstein'||negative.has(d.slug);
+  return trivial?'einstein':d.type;
+ };
+})();

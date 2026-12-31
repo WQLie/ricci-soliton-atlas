@@ -471,9 +471,7 @@ const familyOf=d=>d.type==='shrinking'?d.group:d.family||({ST01:'rotational',ST0
 const groupsOf=type=>type==='shrinking'?Object.fromEntries(Object.entries(sections).filter(([k])=>!['steady','expanding'].includes(k))):type==='steady'?{...families,ricciflat:['Ricci-flat · constant potential','Ricci 平坦 · 常势函数'],asymmetric:['Flying wings and lower symmetry','飞翼与低对称构造']}:{...families,einstein:['Negative Einstein · constant potential','负 Einstein · 常势函数']};
 // Navigation categories are disjoint. The soliton equation and editor still use its three signs.
 const shelves=[...types,'einstein'];
-const constantNegative=new Set('negative-einstein real-hyperbolic-expander damek-ricci-expander thompson-einstein-branch bohm-negative toral-ads taub-nut-ads taub-bolt-ads kottler-positive kottler-hyperbolic kottler-extremal'.split(' '));
-const trivial=d=>d.type==='shrinking'?d.group==='einstein':d.type==='steady'?d.family==='ricciflat'||d.slug==='steady-compact-flat-ricci':d.family==='einstein'||constantNegative.has(d.slug);
-const shelf=d=>trivial(d)?'einstein':d.type;
+const shelf=window.atlasShelf, trivial=d=>shelf(d)==='einstein';
 const shelfGroup=d=>trivial(d)?({shrinking:'positive',steady:'zero',expanding:'negative'})[d.type]:familyOf(d);
 const shelfGroups=type=>type==='einstein'?{positive:['Positive Einstein','正 Einstein'],zero:['Ricci-flat','Ricci 平坦'],negative:['Negative Einstein','负 Einstein']}:Object.fromEntries(Object.entries(groupsOf(type)).filter(([k])=>k!=='einstein'&&k!=='ricciflat'));
 const familyName=d=>t(shelfGroups(shelf(d))[shelfGroup(d)]);
@@ -573,7 +571,7 @@ function directory(){
  return `<div class="directory">
  <div class="totals">
  <a href="#atlas?list=1"><strong>${countText(data.length)}</strong> ${tr('catalogue entries','主目录条目')}</a>
- <a href="#fano"><strong>${countText(window.FANO.length)}</strong> ${tr('toric Fano manifolds','环面 Fano 流形')}</a>
+ <a href="#fano"><strong>${countText(window.FANO?.length??window.ATLAS_FANO_COUNT)}</strong> ${tr('toric Fano manifolds','环面 Fano 流形')}</a>
  <a href="#nil7"><strong>${countText(NilSeven.rows.length)}</strong> ${tr('7D nilsolitons','七维幂零孤立子')}</a>
  </div>
  <div class="shelves">${shelves.slice(1).map(type=>{
@@ -903,6 +901,10 @@ function route(keep=false){
    const same=$('.reader[data-slug]')?.dataset.slug===slug;
    if(!same||keep)detail(d);
   }else if(page==='nil8')NilEight.render({target,tr,math,esc,exportFile});else if(page==='nil7')NilSeven.render({target,tr,math,esc,exportFile});else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
+   if(!window.FANO){
+    $('#main').innerHTML='<p class="note" role="status">'+tr('Loading the toric Fano table…','正在载入环面 Fano 表…')+' <a href="#atlas">'+catalog()+'</a></p>';
+    return;
+   }
    if(keep||!target||$('.handbook[data-row]')?.dataset.row!==target)fanopage(target);
    if(topic&&$('.handbook[data-row]')){if(topic==='limits')location.hash='notes/limits';else jumpTo(topic);return}
   }else catalogue();
@@ -978,7 +980,9 @@ function indexNotes(){
  <p><a href="#compare/fik,bccd/deformation">FIK / BCCD</a> · <a href="#compare/complex-projective,sphere-product/deformation">${tr('Projective spaces and products','射影空间与乘积')}</a> · <a href="https://arxiv.org/pdf/2509.05470#page=7">Naff–Ozuch</a> · <a href="https://arxiv.org/pdf/2108.02326">Sun–Zhu</a> · <a href="https://doi.org/10.1007/s12220-025-01999-1">Yudowitz</a></p>`;
 }
 
-const FANO=window.FANO;
+window.addEventListener('atlas-fano-ready',()=>{
+ if(location.hash.split(/[/?]/)[0]==='#fano')route();
+},{once:true});
 for(const entry of data){
  if(entry.slug.startsWith('fik-p2-')){entry.values=bundleValues(3,Number(entry.slug.at(-1)),true);entry.avr=entry.values.AVR.toFixed(8)}
  if(entry.group==='einstein'&&/^\d+$/.test(entry.dim)&&!entry.values)entry.values={rMax:+entry.dim/2,meanR:+entry.dim/2};
@@ -1007,6 +1011,7 @@ function toricPanel(v,fx,slug){
  return `<dl class="research entries">${[['ricci',ric],['sectional',sec],['operator',op],['range',range],['pic',pic]].map(([k,x])=>`<div><dt>${t(terms[k])}</dt><dd>${x}</dd></div>`).join('')}</dl>${detail}`;
 }
 function fanopage(target){
+ const FANO=window.FANO;
  if(target==='ke'){tabKE='1';tabSearch=tabD=tabRic='';tabPage=0;target='';}
  else if(!target&&tabKE==='1'&&!document.getElementById('tor-ke')){tabKE='';tabPage=0;}
  const row=target?FANO.find(x=>fkey(x)===target):null;

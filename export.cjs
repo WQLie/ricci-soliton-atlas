@@ -14,7 +14,9 @@ let catalogue;
 const scope={URL,URLSearchParams,TextEncoder,console,document:{compatMode:'CSS1Compat',addEventListener(){}},
  addEventListener(){},collectAtlas(value){catalogue=value}};
 scope.window=scope;
-const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const script=html.match(/<script id="atlas-core">([\s\S]*?)<\/script>/)[1];
+// The toric table follows the application in the streamed reader.
+vm.runInNewContext(read('fano.js'),scope,{filename:'fano.js',timeout:30000});
 vm.runInNewContext(script,scope,{filename:'atlas-inline.js',timeout:90000});
 const {entries,terms}=catalogue;
 const paths=new Set(),directories=new Set();
