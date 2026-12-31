@@ -85,13 +85,19 @@ Run `node export.cjs --check` to validate all records and regenerate the offline
 3. Open any property’s **Short result** to enter a bilingual summary. The detailed statement and source numbers belong to the same property. If you edit the statement, review the summary. An unchanged old summary is cleared to prevent a mismatch. Preview the result. Drafts are stored locally in the browser. Use **Review on GitHub** when ready. For long entries paste the prepared JSON if the GitHub editor is blank.
 4. Verify the file and select **Commit changes** on GitHub. The site uses the existing repository permissions. It never asks for a token. GitHub Pages republishes after the change reaches main. Refresh the atlas after deployment.
 
-The editor creates one JSON file per revision under `_data/atlas/`. The Pages build combines these files into `changes.json` on each deployment. No manual HTML or JavaScript edits are needed for catalogue entries. A change must name the revision it edits. If two people edit an entry from the same revision, only the first in chronological order is applied. Reload the published record and reapply any conflicting edits. Check the [Pages workflow](https://github.com/WQLie/ricci-soliton-atlas/actions) if the change is missing.
+The editor creates one JSON file per revision under `_data/atlas/`. The Pages build combines these files and any monthly batches into `changes.json` on each deployment. No manual HTML or JavaScript edits are needed for catalogue entries. A change must name the revision it edits. If two people edit an entry from the same revision, the build stops to prevent silent data loss. Rebase the conflicting edit on its predecessor before publishing. Check the [Pages workflow](https://github.com/WQLie/ricci-soliton-atlas/actions) if the change is missing.
 
 ### Recent updates
 
 The homepage lists the five most recently added or substantially revised examples, once each. Dates use Beijing time (UTC+8). For editor submissions the timestamp comes from the revision filename. A skipped or conflicting revision cannot appear. New entries appear automatically.
 
 When editing an existing entry, leave **Recent updates** on **Automatic** for routine work. The comparison checks mathematical fields, formulas, numerical results, selected terms and substantial changes in text length. Bibliography and attribution changes alone do not move an entry up the list. For a short but important correction choose **Show as a substantive update** (top-level `"highlight": true` in the revision JSON). Choose **Exclude this edit** (`"highlight": false`) for a large copy edit. This preserves the previous listing and date.
+
+### Batch publishing · 合并发布
+
+Group the day's verified records and any `subfamilies.json` edits in a single main-branch commit. With Git, stage the ordinary `_data/atlas/` revisions and the mapping together. For uploads through the GitHub website, append new entries to a root-level `atlas-batch-YYYYMM.json` (UTC) and select it and the mapping in one upload. Each monthly file is an object keyed by the original revision filename without `.json` (`r` + 17 timestamp digits + `-` + slug), and each value is the unchanged schema-1 revision. Keep prior keys, never put the same revision in both locations, and recheck the current branch before uploading. Run `node export.cjs` in a clean checkout and check the resulting `changes.json` and `reader/catalogue.json` before committing. No changes means no deployment.
+
+将当日已核验的修订和分类变更一次提交到 main。用 Git 时可直接合并提交 `_data/atlas/` 与 `subfamilies.json`。用 GitHub 网页时可把修订追加到根目录的 `atlas-batch-YYYYMM.json`（按 UTC 月份），与分类文件一起上传。月文件以修订文件名去掉 `.json` 为键，以原格式修订对象为值。保留原键，勿在两处重复写入。提交前同步最新分支并在干净副本运行 `node export.cjs`，核对合并后的修订、分类和目录。无变动时无需部署。
 
 For examples maintained in the JavaScript sources, run `node build.cjs` with the previous `index.html` in place. The build compares the current catalogue with the saved content fingerprints, timestamps new and changed entries and keeps earlier dates on unchanged entries. Commit the rebuilt page with the sources.
 

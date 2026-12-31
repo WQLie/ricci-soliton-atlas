@@ -637,3 +637,13 @@ nav a,nav button{white-space:nowrap}
 .shelves h2 a::after{content:' ›';font-weight:400;font-size:.94em;color:#164689}
 @media(max-width:690px){.family-row{display:block;padding:12px 0}.family-row p{margin-top:4px}.browse-title h2{font-size:1.25em}.family-row h3{font-size:17px}.family-row p{gap:2px 14px}.browse-index{margin-top:20px}}
 
+[data-atlas-tex]{font-family:Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+[data-atlas-tex=block]{display:block;text-align:center;margin:.65em 0}
+#shelves-toggle{margin-inline-start:auto;font-size:.94em;white-space:nowrap}
+.shelves h2 small{margin-inline-start:auto}
+.shelves button[data-op=shelf]{align-self:center;display:grid;place-items:center;color:#164689;min-height:30px;min-width:30px;margin:-3px -4px -3px 0}
+.shelves button[data-op=shelf]::before{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
+.shelves button[aria-expanded=false]::before{transform:rotate(-45deg)}
+.shelves button[data-op=shelf]:hover,#shelves-toggle:hover{color:#8b251e}
+@media(max-width:650px){#shelves-toggle{grid-column:1/-1;justify-self:end;margin-top:4px;font-size:14px}.directory .shelves{margin-top:12px}}
+@media print{.shelves [hidden]{display:block!important}#shelves-toggle,.shelves button[data-op=shelf]{display:none}}

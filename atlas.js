@@ -14,7 +14,9 @@ const title='Atlas of Ricci Solitons';
 const canonicalSlug=s=>s==='chtx-plane-line'?'chtx-plane-point':s;
 const selection=s=>[...new Set(s.split(',').map(canonicalSlug).filter(get))].slice(0,3);
 const get=slug=>web?web.lookups.get(slug):data.find(d=>d.slug===slug);
-const math=(s,b=false)=>katex.renderToString(s,{displayMode:b,throwOnError:true,output:typeof window.collectAtlas==="function"?"mathml":"htmlAndMathml"});
+const math=(s,b=false)=>web&&!web.mathReady
+ ?'<span data-atlas-tex="'+(b?'block':'inline')+'">'+esc(s)+'</span>'
+ :katex.renderToString(s,{displayMode:b,throwOnError:true,output:typeof window.collectAtlas==="function"?"mathml":"htmlAndMathml"});
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let chosen=web?(pref('compare')||'').split(',').filter(id=>/^[a-z0-9-]+$/.test(id)).slice(0,3):selection(pref('compare')||'');
 const empty=()=>({...Object.fromEntries(signKeys.map(k=>[k,''])),group:'',branch:'',gradient:'',topic:'',list:false,page:1,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
@@ -609,6 +611,23 @@ function recentUpdates(){
   return `<li><time datetime="${day}" title="${tr('Beijing time','北京时间')} (UTC+8)">${day}</time><span>${added?tr('Added','新增'):tr('Updated','更新')}</span><div><a href="#${slug}">${displayTitle(d)}</a>${status}</div></li>`;
  }).join('')}</ul></section>`;
 }
+// Keep the title as a link. Each adjacent button controls only its own list.
+let folded=new Set((pref('folded')||'').split(',').filter(k=>shelves.slice(1).includes(k)));
+function updateShelves(){
+ const all=document.getElementById('shelves-toggle');
+ if(!all)return;
+ const shut=shelves.slice(1).every(k=>folded.has(k));
+ all.textContent=shut?tr('Expand all','全部展开'):tr('Collapse all','全部收起');
+ for(const type of shelves.slice(1)){
+  const panel=document.getElementById('shelf-'+type),button=document.getElementById('toggle-'+type);
+  if(!panel||!button)continue;
+  panel.hidden=folded.has(type);
+  const label=(panel.hidden?tr('Expand ','展开'):tr('Collapse ','收起'))+kindName(type);
+  button.setAttribute('aria-expanded',String(!panel.hidden));
+  button.setAttribute('aria-label',label);
+  button.title=label;
+ }
+}
 function directory(){
  if(web)return web.home[+zh];
  return `<div class="directory">
@@ -616,15 +635,18 @@ function directory(){
  <a href="#atlas?list=1"><strong>${countText(data.length)}</strong> ${tr('catalogue entries','主目录条目')}</a>
  <a href="#fano"><strong>${countText(window.FANO?.length??window.ATLAS_FANO_COUNT)}</strong> ${tr('toric Fano manifolds','环面 Fano 流形')}</a>
  <a href="#nil7"><strong>${countText(NilSeven.rows.length)}</strong> ${tr('7D nilsolitons','七维幂零孤立子')}</a>
+ <button type="button" id="shelves-toggle" data-op="shelves" aria-controls="shelf-shrinking shelf-steady shelf-expanding shelf-einstein">${tr('Collapse all','全部收起')}</button>
  </div>
  <div class="shelves">${shelves.slice(1).map(type=>{
  const set=data.filter(d=>shelf(d)===type);
  const pending=set.filter(d=>shelfGroup(d)==='pending').length;
- return `<section><h2><a href="${classLink(type)}">${kindName(type)}</a><small>${set.length}</small></h2>
+ return `<section><h2><a href="${classLink(type)}">${kindName(type)}</a><small>${set.length}</small>
+ <button type="button" id="toggle-${type}" data-op="shelf" data-value="${type}" aria-expanded="true" aria-controls="shelf-${type}" aria-label="${tr('Collapse ','收起')+kindName(type)}"></button></h2>
+ <div id="shelf-${type}">
  <ul>${Object.entries(shelfGroups(type)).filter(([key])=>key!=='pending').map(([key,name])=>{
   const n=set.filter(d=>shelfGroup(d)===key).length;
   return n?`<li><a href="${classLink(type,key)}">${t(name)}</a><span>${n}</span></li>`:'';
- }).join('')}</ul>${pending?`<p class="pending"><a href="${classLink(type,'pending')}">${tr('Awaiting verification','待核验例子')} (${pending})</a></p>`:''}</section>`
+ }).join('')}</ul>${pending?`<p class="pending"><a href="${classLink(type,'pending')}">${tr('Awaiting verification','待核验例子')} (${pending})</a></p>`:''}</div></section>`
  }).join('')}</div>
  ${propertyIndex()}${tablesIndex()}${selectedComparisons()}${recentUpdates()}</div>`;
 }
@@ -702,7 +724,7 @@ function catalogue(replace=false){
  const find=$('#find');
  if(web)find.onfocus=()=>{
   // Start the index and formula assets while typing. Wait for a query before retrieving full text.
-  Promise.all([web.index(),web.math()]).catch(()=>{});
+  web.index().catch(()=>{}); web.typeset();
  };
  let composing=false;
  const search=()=>{
@@ -770,13 +792,14 @@ function results(replace=false){
  $('#fc').textContent=filterCount()?' ('+filterCount()+')':'';
  $('#showall').hidden=!!list;
  $('#status').hidden=!list;
- if(!list){resultList=[];$('#results').innerHTML=directory();return}
+ if(!list){resultList=[];$('#results').innerHTML=directory();updateShelves();return}
  const browse=browseFamilies();
  if(browse){resultList=[];$('#status').hidden=true;$('#results').innerHTML=browse;return}
  const needsTable=web&&/^(?:[\d(]|Gong\s*[\d(]|nil8\s*\d|Kad[ıi]o[gğ]lu\s*\d)/i.test(f.q.trim())&&typeof NilEight==='undefined';
- if(web&&(!web.indexReady||!web.mathReady||needsTable)){
+ if(web)web.typeset();
+ if(web&&(!web.indexReady||needsTable)){
   $('#status').textContent=tr('Loading catalogue…','正在载入目录…');
-  const loading=[web.index(),web.math()];
+  const loading=[web.index()];
   if(needsTable)loading.push(web.tables());
   Promise.all(loading).then(()=>{
    if(stamp!==revision)return;
@@ -796,6 +819,7 @@ function results(replace=false){
   if(stamp!==revision)return;
   $('#status').innerHTML=tr('Quick matches only. ','仅显示快速匹配。')+button('retry-search',tr('Retry full text','重试全文检索'));
   console.warn(e);
+  if(web)web.recover();
  });
  const rows=data.filter(d=>(f.type==='all'||shelf(d)===f.type)&&(!f.group||shelfGroup(d)===f.group)&&(!f.branch||d.branch===f.branch)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
    (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic)||!!flagsFor(facts(d),f.topic,false))&&
@@ -1112,6 +1136,7 @@ function toggle(slug){
 let revision=0;
 function loadError(error,where='#main'){
  console.warn('Atlas reader',error);
+ if(web)web.recover();
  $(where).innerHTML='<p class="reader-message" role="alert">'+tr('Unable to load this section. ','这部分内容未能载入。')+
   '<a href="" onclick="location.reload();return false">'+tr('Reload','重新加载')+'</a> · <a href="lite.html">'+tr('Lightweight catalogue','轻量目录')+'</a> · <a href="#atlas">'+catalog()+'</a></p>';
 }
@@ -1151,7 +1176,7 @@ async function route(keep=false){
  document.documentElement.lang=zh?'zh-Hans':'en';
  document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='notes'?methods()+' · ':page==='nil8'?tr('Eight-dimensional nilsolitons · ','八维幂零孤立子 · '):page==='nil7'?(NilSeven.rows.find(r=>r.code===target)?.code||tr('Seven-dimensional nilsolitons','七维幂零孤立子'))+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
  nav(page);
- if(page==='admin')editor.open(target);else if(page==='entry'){
+ if(page==='admin')(editor??=makeEditor()).open(target);else if(page==='entry'){
    const same=$('.reader[data-slug]')?.dataset.slug===slug;
    if(!same||keep||longArticle(d))detail(d,target);
   }else if(page==='nil8')NilEight.render({target,tr,math,esc,exportFile});else if(page==='nil7')NilSeven.render({target,tr,math,esc,exportFile});else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
@@ -1465,6 +1490,14 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-op]'); if(!b)return;
  const op=b.dataset.op;
  switch(op){
+ case 'shelf':
+ case 'shelves':{
+  const key=b.dataset.value;
+  if(op==='shelves')folded=new Set(shelves.slice(1).every(k=>folded.has(k))?[]:shelves.slice(1));
+  else if(folded.has(key))folded.delete(key);else folded.add(key);
+  pref('folded',[...folded].join(','));
+  updateShelves();break;
+ }
  case 'unfold':{
   const list=[...document.querySelectorAll('.handbook details')],open=list.some(n=>!n.open);
   for(const n of list)n.open=open;
@@ -1487,11 +1520,15 @@ document.addEventListener('click',e=>{
  }
 });
 const downloadData=()=>({title,version:'1.0',terms:'https://wqlie.github.io/ricci-soliton-atlas/#notes/terms',author:'Wen-Qi Li',languages:['en','zh-Hans'],normalization:{shrinking:0.5,steady:0,expanding:-0.5},fieldFormat:['en','zh-Hans','one-based source indices'],entries:data.map(d=>({...d,research:{...facts(d),evidenceSources:sources(d),briefs:mergedBriefs(d,facts(d)),stabilityResults:tags(d),avrTex:d.avr||volumeRatio[d.id]||null,computed:values(d.id,3)}}))});
-const editor=window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
+let editor;
+const makeEditor=()=>window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
+ if(!web)editor=makeEditor();
  // The Pages build uses exactly the same source supplements, editor and grouping
  // rules as the reader. No network requests or HTML scraping are needed.
  if(typeof window.collectAtlas==='function'){
-  editor.apply(window.ATLAS_SNAPSHOT);attachEvidence();
+  const applied=editor.apply(window.ATLAS_SNAPSHOT);
+  if(applied!==Object.keys(window.ATLAS_SNAPSHOT).length)throw Error('Resolve conflicting revisions before publishing');
+  attachEvidence();
   const bilingual=(language,produce)=>{
    const old=zh;zh=language;
    try{return produce()}finally{zh=old}

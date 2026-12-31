@@ -3,7 +3,20 @@
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n').trim();
 const changes=path.join(__dirname,'_data','atlas');
-const snapshot=Object.fromEntries((fs.existsSync(changes)?fs.readdirSync(changes):[]).filter(f=>f.endsWith('.json')).sort().map(f=>[f.slice(0,-5),JSON.parse(read(path.join('_data','atlas',f)))]));
+const revisions=Object.fromEntries((fs.existsSync(changes)?fs.readdirSync(changes):[]).filter(f=>f.endsWith('.json')).sort().map(f=>[f.slice(0,-5),JSON.parse(read(path.join('_data','atlas',f)))]));
+// A browser can upload a monthly revision file alongside subfamilies.json at
+// the repository root in one commit. Per-entry files remain fully supported.
+for(const file of fs.readdirSync(__dirname).filter(f=>/^atlas-batch-\d{6}\.json$/.test(f)).sort()){
+ const batch=JSON.parse(read(file));
+ if(!batch||typeof batch!=='object'||Array.isArray(batch))throw Error('Expected revision map in '+file);
+ for(const [id,revision] of Object.entries(batch)){
+  if(!/^r\d{17}-[a-z0-9-]+$/.test(id)||!id.endsWith('-'+revision.slug)||revision.schema!==1||
+     !revision.change||typeof revision.change!=='object'||Array.isArray(revision.change)||Object.hasOwn(revisions,id))
+   throw Error('Invalid or duplicate batch revision '+id+' in '+file);
+  revisions[id]=revision;
+ }
+}
+const snapshot=Object.fromEntries(Object.keys(revisions).sort().map(k=>[k,revisions[k]]));
 const css=['katex.css','calculator.css','atlas.css'].map(read).join('\n');
 const js=['katex.min.js','shrink.js','solitons.js','toric.js','calculator.js','figures.js','properties.js','invariants.js','models.js','census-compact.js','census-open.js','census-real.js','registry.js','steady-add.js','expanding-add.js','steady-more.js','expanding-more.js','census-extra.js','census-wink.js','census-nuts.js','census-discovery.js','census-next.js','census-segre.js','census-filiform.js','census-zhang.js','census-kottler.js','flow-limits.js','curvature.js','polytope.js','briefs.js','toric-fibres.js','census-line-extensions.js','ode.js','ode-rotational.js','ode-surfaces.js','ode-kahler.js','ode-exact.js','ode-warped.js','warped-refinement.js','warped-bounds.js','ode-bundles.js','ode-hopf.js','ode-invariant.js','ode-chi.js','ode-extra.js','ode-nuts.js','ode-simple.js','ode-rank.js','ode-global.js','ode-quotient.js','warped-sharp.js','ricci-turns.js','ode-triaxial.js','warped-lab.js','census-resolutions.js','census-grassmann.js','census-iwasawa.js','census-two-step.js','census-closed-g2.js','nil-families.js','nil7.js','census-einstein.js','census-ou.js','census-older-bundles.js','census-older-expanding.js','census-older-einstein.js','nil8.js','editor.js','atlas.js']
   .map(f=>'\n/* '+f+' */\n'+read(f).replace(/<\/script/gi,'<\\/script')).join('\n;\n');
