@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "slug": "kobayashi-log-ample-ke",
+  "base": "new",
+  "change": {
+    "name": [
+      "Kähler–Einstein complements with ample log canonical bundle",
+      "对数典范丛充足的除子补空间"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2n",
+    "fits": "4+even",
+    "spaceTex": "X^n\\setminus D,\\quad n\\ge 2",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Ryoichi Kobayashi",
+    "year": "1984",
+    "keywords": "quasi-projective Carlson Griffiths Yau log ample snc Poincaré 准射影 除子 Kähler–Einstein KE constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Let $X$ be a smooth complex projective manifold and $D$ a nonempty reduced divisor with simple normal crossings. If $K_X+D$ is ample, the complement carries a complete negative Kähler–Einstein metric, unique up to positive scaling. We record complex dimensions $n\\ge2$.",
+      "设 $X$ 为光滑复射影流形，$D$ 为非空的简正规交叉约化除子。若 $K_X+D$ 充足，则其补空间有完备负 Kähler–Einstein 度量，相差正常数倍时视为唯一。此处收录复维 $n\\ge2$ 的情形。"
+    ],
+    "metric": [
+      "Kobayashi deforms a Carlson–Griffiths metric using a complex Monge–Ampère equation. A Poincaré metric in each punctured normal coordinate controls the geometry at infinity. On p. 400 he also credits S.-T. Yau with a broader existence result.",
+      "Kobayashi 以 Carlson–Griffiths 度量为起点，解复 Monge–Ampère 方程进行形变。每个穿孔法向坐标中的 Poincaré 度量控制无穷远几何。他在第 400 页也提及 S.-T. Yau 更一般的存在性结果。"
+    ],
+    "formula": "K_X+D\\ \\mathrm{ample},\\qquad \\operatorname{Ric}(k)=-k,\\quad g=2k",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Ryoichi Kobayashi · Kähler-Einstein metric on an open algebraic manifold · Osaka J. Math. 21 (1984), 399–418, Theorem 1, pp. 399–400 and properties (i)–(iii)",
+        "url": "https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-02102-12.pdf#page=2"
+      },
+      {
+        "label": "Damin Wu · Kähler–Einstein metrics of negative Ricci curvature on general quasi-projective manifolds · Comm. Anal. Geom. 16 (2008), (1.4), Theorem 1.2(1), pp. 397–398 and §6 · DOI 10.4310/CAG.2008.v16.n2.a4",
+        "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/109/1096-DWuCAG08_published.pdf#page=4"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "The metric $k$ with $\\operatorname{Ric}(k)=-k$ gives $g=2k$ with $\\operatorname{Ric}_g=-g/2$ and constant potential.",
+        "把满足 $\\operatorname{Ric}(k)=-k$ 的度量放大为 $g=2k$，则 $\\operatorname{Ric}_g=-g/2$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "At atlas scale in real dimension $2n$, the scalar curvature is $R_g=-n$.",
+        "实维 $2n$ 时，图谱尺度下的标量曲率为 $R_g=-n$。",
+        [
+          1
+        ]
+      ],
+      "volume": [
+        "The complete metric has finite volume. Its curvature tensor and all its covariant derivatives are bounded.",
+        "该完备度量总体积有限，曲率张量及其各阶协变导数有界。",
+        [
+          1
+        ]
+      ],
+      "infinity": [
+        "For a local equation $z_1\\cdots z_l=0$ the model has a cusp term $\\lvert dz_j\\rvert^2/(\\lvert z_j\\rvert^2\\log^2\\lvert z_j\\rvert^2)$ for each $j\\le l$. Wu also proves uniform equivalence to the Poincaré background under (1.4) with $(K_X+D)\\vert_{D_i}$ positive for every component.",
+        "若局部方程为 $z_1\\cdots z_l=0$，模型对每个 $j\\le l$ 都含尖点项 $\\lvert dz_j\\rvert^2/(\\lvert z_j\\rvert^2\\log^2\\lvert z_j\\rvert^2)$。Wu 在式 (1.4) 及 $(K_X+D)\\vert_{D_i}$ 对每个分支均为正的条件下也证明了与 Poincaré 背景度量的一致等价性。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

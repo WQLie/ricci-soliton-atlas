@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "slug": "chen-sha-ke-cusps",
+  "base": "new",
+  "change": {
+    "name": [
+      "Kähler–Einstein cusps over Ricci-flat divisors",
+      "Ricci 平坦除子上的 Kähler–Einstein 尖点"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2n",
+    "fits": "4+even",
+    "spaceTex": "X^n\\setminus D,\\quad D=\\bigsqcup_{j=1}^{m}D_j,\\quad m\\ge 1,\\ n\\ge 2",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Longteng Chen & Zehao Sha",
+    "year": "2026",
+    "keywords": "Berman Guenancia Kobayashi cusp divisor Calabi–Yau canonical tubular neighborhood 完备性 尖点 全纯管状邻域 Kähler–Einstein KE constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Let $X$ be compact complex and $D$ smooth and reduced. Each connected $D_j$ is Kähler with $c_1(D_j)=0$ in real cohomology and has a neighborhood biholomorphic to a neighborhood of the zero section in its normal bundle by a map fixing $D_j$. Theorem D characterizes existence of a complete negative Kähler–Einstein metric on the complement by the ampleness condition below.",
+      "设 $X$ 为紧复流形，$D$ 为光滑约化除子。每个连通分支 $D_j$ 都是 Kähler 流形，在实上同调中满足 $c_1(D_j)=0$，且有邻域与其法丛零截面的邻域双全纯等价，映射在 $D_j$ 上为恒等。定理 D 给出补空间上完备负 Kähler–Einstein 度量存在的充要条件。"
+    ],
+    "metric": [
+      "Require $K_X+(1-\\varepsilon)D$ ample for some rational $\\varepsilon>0$. Chen and Sha prove completeness of the Berman–Guenancia metric and determine the cusp asymptotics. At fixed Einstein constant the complete metric is unique. In complex dimension two, they credit the existence implication to R. Kobayashi.",
+      "要求存在正有理数 $\\varepsilon$ 使 $K_X+(1-\\varepsilon)D$ 充足。Chen 与 Sha 证明 Berman–Guenancia 度量完备并给出尖点渐近行为。固定 Einstein 常数后完备度量唯一。在复维二，作者将充分性归于 R. Kobayashi。"
+    ],
+    "formula": "\\exists\\,\\varepsilon\\in\\mathbb Q_{>0}:\\ K_X+(1-\\varepsilon)D\\ \\mathrm{ample},\\qquad \\operatorname{Ric}(k)=-k",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Longteng Chen & Zehao Sha · Complete Kähler–Einstein cusps over Ricci-flat manifolds · Theorems B–D, pp. 3–4, (1.10) and §6.1, pp. 48–49 · arXiv:2612.48099v1 · preprint / 预印本",
+        "url": "https://arxiv.org/pdf/2612.48099v1#page=4"
+      },
+      {
+        "label": "Robert J. Berman & Henri Guenancia · Kähler–Einstein Metrics on Stable Varieties and log Canonical Pairs · Theorem C, arXiv:1304.2087v2, p. 4 · DOI 10.1007/s00039-014-0301-8",
+        "url": "https://arxiv.org/pdf/1304.2087v2#page=4"
+      },
+      {
+        "url": "https://doi.org/10.2748/tmj/1178228722",
+        "label": "Ryoichi Kobayashi · Einstein-Kaehler metrics on open algebraic surfaces of general type · Theorem 1, Tôhoku Math. J. 37 (1985), 43–77 · DOI 10.2748/tmj/1178228722"
+      }
+    ],
+    "status": "preprint",
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "The metric $k$ with $\\operatorname{Ric}(k)=-k$ gives $g=2k$ with $\\operatorname{Ric}_g=-g/2$ and constant potential.",
+        "把满足 $\\operatorname{Ric}(k)=-k$ 的度量放大为 $g=2k$，则 $\\operatorname{Ric}_g=-g/2$，势函数为常数。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "At atlas scale in real dimension $2n$, the scalar curvature is $R_g=-n$.",
+        "实维 $2n$ 时，图谱尺度下的标量曲率为 $R_g=-n$。",
+        [
+          1
+        ]
+      ],
+      "volume": [
+        "For the Kähler form $\\omega$ of $k$, $\\int_{X\\setminus D}\\omega^n=(2\\pi)^n(K_X+D)^n$. The Riemannian volume for $g$ is $2^n/n!$ times this integral.",
+        "记 $k$ 的 Kähler 形式为 $\\omega$，则 $\\int_{X\\setminus D}\\omega^n=(2\\pi)^n(K_X+D)^n$。度量 $g$ 的黎曼体积为该积分的 $2^n/n!$ 倍。",
+        [
+          1
+        ]
+      ],
+      "infinity": [
+        "Each end is modeled on the punctured normal bundle over a compact Ricci-flat base. Curvature stays bounded on this end exactly when its base metric is flat.",
+        "各端以紧致 Ricci 平坦底上的去零截面法丛为模型。该端曲率有界当且仅当相应的底度量平坦。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}
