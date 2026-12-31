@@ -49,6 +49,26 @@ Each catalogue page separates Ricci, sectional and scalar curvature from the ope
 
 A spatial tangent cone, a backward tangent flow and a forward initial cone involve different limits. The measured-limit field includes conditional identifications and entropy restrictions as well as explicit models. Some are deductions made for this atlas. A search by field indicates that a discussion exists. It makes no assertion about uniqueness.
 
+## Data and AI
+
+[Choose an example and property](https://wqlie.github.io/ricci-soliton-atlas/api.html) or [download the Python client and MCP server](https://wqlie.github.io/ricci-soliton-atlas/atlas-tools.zip). Public data can be retrieved without an account, credentials or JavaScript. The index and responses are generated from the same records and accepted editor revisions as the website.
+
+- [Catalogue index](https://wqlie.github.io/ricci-soliton-atlas/data/index.json) lists slugs, bilingual names and selected filters. Filter it locally before sending results to a model.
+- [Available FIK fields](https://wqlie.github.io/ricci-soliton-atlas/data/en/fik/fields.json) lists the case-sensitive field keys for this example. Change `en` to `zh` or omit the language segment for both.
+- [Sectional curvature](https://wqlie.github.io/ricci-soliton-atlas/data/en/fik/sectional.json) includes the cited inputs and selected supporting calculations. [Full bilingual entry](https://wqlie.github.io/ricci-soliton-atlas/data/fik.json) includes the other properties.
+- [Property coverage](https://wqlie.github.io/ricci-soliton-atlas/data/by-field/sectional.json) lists entries with a statement on this topic. Check the actual statement for hypotheses and signs.
+- [Manifest](https://wqlie.github.io/ricci-soliton-atlas/data/manifest.json) gives the release commit and separate counts for the main catalogue, toric Fano data and both nilsoliton tables.
+
+```sh
+python atlas_client.py search FIK
+python atlas_client.py get fik sectional --lang zh
+python atlas_client.py ask fik sectional "What are the sharp bounds?" --model MODEL
+```
+
+The first two commands require Python 3.9+ with no third-party packages. The third expects a running Ollama instance and an installed model name in place of MODEL. To query the hosted DeepSeek API explicitly, set DEEPSEEK_API_KEY in your environment, use a supported model ID and add `--provider deepseek`. That sends your question and the selected data to the provider and can incur charges. For MCP, keep both Python files together and register `uv run /absolute/path/atlas_mcp.py` as a local stdio server.
+
+Run `node export.cjs --check` to validate all records and regenerate the offline page. In a fresh checkout `node export.cjs` generates the website and the JSON routes in `_site`. The Pages workflow packages the two Python tools and publishes on pushes to main. Generated JSON files do not need to be committed.
+
 ## Entry editor
 
 1. Open the [bilingual editor](https://wqlie.github.io/ricci-soliton-atlas/#admin). Select an existing entry or start a new one. The footer of each entry also has an edit link. The toric numerical tables are generated separately.
@@ -56,7 +76,7 @@ A spatial tangent cone, a backward tangent flow and a forward initial cone invol
 3. Open any property’s **Short result** to enter a bilingual summary. The detailed statement and source numbers belong to the same property. If you edit the statement, review the summary. An unchanged old summary is cleared to prevent a mismatch. Preview the result. Drafts are stored locally in the browser. Use **Review on GitHub** when ready. For long entries paste the prepared JSON if the GitHub editor is blank.
 4. Verify the file and select **Commit changes** on GitHub. The site uses the existing repository permissions. It never asks for a token. GitHub Pages republishes after the change reaches main. Refresh the atlas after deployment.
 
-The editor creates one JSON file per revision under `_data/atlas/`. Jekyll combines these files into `changes.json` on each deployment. No manual HTML or JavaScript edits are needed for catalogue entries. A change must name the revision it edits. If two people edit an entry from the same revision, only the first in chronological order is applied. Reload the published record and reapply any conflicting edits. Check the [Pages workflow](https://github.com/WQLie/ricci-soliton-atlas/actions) if the change is missing.
+The editor creates one JSON file per revision under `_data/atlas/`. The Pages build combines these files into `changes.json` on each deployment. No manual HTML or JavaScript edits are needed for catalogue entries. A change must name the revision it edits. If two people edit an entry from the same revision, only the first in chronological order is applied. Reload the published record and reapply any conflicting edits. Check the [Pages workflow](https://github.com/WQLie/ricci-soliton-atlas/actions) if the change is missing.
 
 ### Recent updates
 

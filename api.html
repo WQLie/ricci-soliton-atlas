@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data &amp; AI · Atlas of Ricci Solitons</title>
+<link rel="stylesheet" href="atlas.css"><link rel="icon" href="data:,">
+<style>
+body{max-width:875px}
+nav,.links{display:flex;align-items:baseline;gap:4px 20px;flex-wrap:wrap;font-size:.96em}
+h2{font-size:1.24em;padding-bottom:.28em;border-bottom:1px solid #aaa;margin:1.4em 0 .45em}
+p,details{margin:.65em 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:.8em 0}
+label{display:grid;gap:4px;min-width:0}
+select,input{width:100%;min-width:0;background:white;color:inherit;border:1px solid #aaa;padding:.25em .4em;border-radius:0}
+code,pre{font:.84em/1.65 Consolas,monospace;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;margin:.65em 0;padding:.55em .9em;background:#f6f7f8;border-left:2px solid #aab7c8}
+small{font-size:.87em;color:#444}
+summary{color:#164689;cursor:pointer;width:fit-content}
+@media(max-width:620px){form{grid-template-columns:1fr}body{padding:0 15px 25px}pre{font-size:13px}.mast h1{font-size:1.7em}}
+</style></head>
+<body><header><div class="mast"><h1><a href="./">Atlas of Ricci Solitons</a></h1><div>by <a href="https://wqlie.github.io/">Wen-Qi Li</a></div></div>
+<nav><a href="./" data-zh="目录">Catalogue</a><a aria-current="page" id="here" href="api.html" data-zh="数据与 AI">Data &amp; AI</a><a href="./#notes/citation" data-zh="引用方式">How to cite</a><a id="switch" href="?lang=zh">中文</a></nav></header>
+<main>
+<h2 data-zh="查找数据">Find data</h2>
+<p data-zh="按例子和性质读取图谱。公开的 JSON 链接无需登录或密钥，可供程序和 AI 工具直接读取。">Read a single property or an entire example. Public JSON links require no account or API key.</p>
+<form id="finder">
+<label><span data-zh="例子 · 名称或链接名">Example · name or slug</span>
+<input id="q" list="catalogue" value="fik" autocomplete="off" spellcheck="false"><datalist id="catalogue"></datalist></label>
+<label><span data-zh="性质">Property</span><select id="field"><option value="sectional" data-zh="截面曲率">Sectional curvature</option></select></label>
+</form>
+<p id="match" role="status"></p>
+<div id="selected"><p><a id="url" href="data/en/fik/sectional.json"><code id="path">data/en/fik/sectional.json</code></a></p>
+<div class="links"><button id="link" data-zh="复制链接">Copy link</button><button id="copy" data-zh="复制 JSON">Copy JSON</button><a id="entry" href="./#fik/sectional" data-zh="查看图谱原文">View in atlas</a><span id="message" role="status"></span></div></div>
+<p><small data-zh="模型打不开链接时，可把所选 JSON 和问题一起粘贴到对话中。引用前请核对假设、归一化和文献。">If your model cannot open links, paste the selected JSON into the chat with your question. Check assumptions, normalization and references before citing.</small></p>
+<div class="links"><a href="data/index.json" data-zh="双语目录">Bilingual index</a><a href="data/fields.json" data-zh="性质索引">Property index</a><a href="data/manifest.json" data-zh="版本与统计">Release and counts</a><a href="llms.txt">llms.txt</a></div>
+<h2 data-zh="接入 DeepSeek 和本地模型">DeepSeek and local models</h2>
+<p><a href="atlas-tools.zip" download data-zh="下载 Python 工具包">Download Python tools</a> · <a href="atlas_client.py">atlas_client.py</a> · <a href="atlas_mcp.py">atlas_mcp.py</a></p>
+<p data-zh="解压后在该目录运行。检索和取数只需 Python 3.9 或更新版本，无需安装依赖。">Unzip and run these commands in that folder. Search and retrieval use only the Python 3.9+ standard library.</p>
+<pre id="query">python atlas_client.py search "FIK"
+python atlas_client.py get fik sectional --lang en</pre>
+<p data-zh="本地问答请启动 Ollama，把 MODEL 换成本机已安装的模型名，例如本地部署的 DeepSeek。问题和选定数据发给本机服务。">Start Ollama and replace MODEL with an installed model name, such as a local DeepSeek model. The question and selected data go to the local service.</p>
+<pre id="ollama"></pre>
+<details><summary data-zh="使用 DeepSeek 云端 API">Use the hosted DeepSeek API</summary>
+<p data-zh="配置本机环境变量 DEEPSEEK_API_KEY，MODEL 换为可用的模型名。下方命令会把问题和选定记录发给 DeepSeek，服务商可能收费。请勿在网页或仓库中填写密钥。">Set DEEPSEEK_API_KEY in your environment and replace MODEL with an available model ID. This command sends the question and selected record to DeepSeek. Charges may apply. Keep keys out of webpages and repositories.</p>
+<pre id="deepseek"></pre><a href="https://api-docs.deepseek.com/" data-zh="DeepSeek 官方文档">DeepSeek documentation</a></details>
+<details><summary data-zh="连接支持 MCP 的客户端">Connect an MCP client</summary>
+<p data-zh="安装 uv，两个 Python 文件放在同一目录。把路径换成脚本绝对路径，添加到支持本地 stdio 的客户端配置中。Windows 路径可用正斜杠。首次运行时 uv 会下载 MCP 依赖。">Install uv and keep both files together. In a local stdio client, replace the path with the absolute path to the script. Windows paths can use forward slashes. The first run installs the MCP dependency.</p>
+<pre>{
+  "mcpServers": {
+    "ricci-atlas": {
+      "command": "uv",
+      "args": ["run", "/absolute/path/atlas_mcp.py"]
+    }
+  }
+}</pre>
+<p data-zh="用 atlas_search 按名称查找，用 atlas_get 查看字段并按需读取。长结果可从 next_offset 继续读取。">Use atlas_search to find an example and atlas_get to list or read its fields. Follow next_offset for long records.</p></details>
+<h2 data-zh="接口与出处">Routes and evidence</h2>
+<p data-zh="用 HTTP GET 读取。省略语言目录可取双语数据。按性质检索只返回有该记录的条目，不能据此判断性质是否成立。缺项只表示未录入。">Use HTTP GET. Omit the language directory for bilingual data. A property index lists entries with data on that topic. Missing fields indicate missing data only.</p>
+<pre><a href="data/fik.json">data/fik.json</a>
+<a href="data/zh/fik/fields.json">data/zh/fik/fields.json</a>
+<a href="data/en/fik/stability.json">data/en/fik/stability.json</a>
+<a href="data/by-field/sectional.json">data/by-field/sectional.json</a></pre>
+<p data-zh="lambda 是图谱归一化常数。citations 对应本条 sources 的 id。release 是生成数据的 GitHub 提交号。literature_input 表示文献输入，cited_statement 表示附有引文的陈述。atlas_derivation 和 atlas_extension 表示本站推导和同法推广。unclassified 表示来源尚未细分。">The atlas normalization is lambda. Match citations to sources by id. The release identifies the GitHub commit. literature_input identifies source inputs. cited_statement has a reference. atlas_derivation and atlas_extension mark calculations and extensions in the atlas. unclassified means attribution is unresolved.</p>
+<p data-zh="留意 candidate（待核验）和 unpublished（未发表）。numerical 表示数值估计。integer_certificate 只覆盖 scope 所列计算。本站推导不代表首创或已通过同行评议。">Check status for candidate and unpublished entries. numerical marks estimates. An integer_certificate covers only its stated scope. An atlas derivation makes no claim of priority or peer review.</p>
+<div class="links"><a href="data/fano/index.json" data-zh="环面 Fano 表">Toric Fano table</a><a href="data/fano/P2.json">P2</a><a href="data/nil7/index.json" data-zh="七维幂零孤立子">7D nilsolitons</a><a href="data/nil7/37A.json">37A</a></div>
+<p class="links"><a href="data/nil8/index.json" data-zh="八维幂零孤立子">8D nilsolitons</a><a href="data/nil8/1.1.json">1.1</a></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const param=new URLSearchParams(location.search),zh=param.get('lang')==='zh',lang=zh?'zh':'en',t=(en,cn)=>zh?cn:en;
+document.documentElement.lang=zh?'zh-Hans':'en';
+document.title=t('Data & AI','数据与 AI')+' · Atlas of Ricci Solitons';
+if(zh){
+ for(const el of document.querySelectorAll('[data-zh]'))el.textContent=el.dataset.zh;
+ $('switch').textContent='English';
+ $('here').href='?lang=zh';
+}
+const load=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status);return r.json()};
+let rows=[],slug='',ticket=0;
+const search=$('q'),field=$('field');
+const initial=param.get('field')||'sectional';
+search.value=param.get('slug')||'fik';
+function refresh(){
+ const key=field.value,link='data/'+lang+'/'+slug+(key?'/'+key:'')+'.json';
+ $('url').href=link;
+ $('path').textContent=$('url').href;
+ $('entry').href='./#'+slug+(!key||key==='fields'?'':'/'+key);
+ $('message').textContent='';
+ $('switch').href='?lang='+t('zh','en')+'&slug='+slug+'&field='+(key||'all');
+ $('query').textContent='python atlas_client.py search "'+slug+'"\npython atlas_client.py get '+slug+(key?' '+key:'')+' --lang '+lang;
+ const ask='python atlas_client.py ask '+slug+' '+(key||'fields')+' "'+(key&&key!=='fields'?t('What is known and under what assumptions?','有哪些结论和适用条件？'):t('Which properties are available?','有哪些可查性质？'))+'" --lang '+lang+' --model MODEL';
+ $('ollama').textContent=ask;
+ $('deepseek').textContent=ask+' --provider deepseek';
+ $('selected').hidden=false;
+}
+function fail(){ $('match').textContent=t('Could not load this record. See the index below.','暂时无法加载，请通过下方目录查看。') }
+async function choose(){
+ const id=++ticket,query=search.value.trim().toLowerCase();
+ const match=rows.filter(d=>[d.slug,d.name.en,d.name.zh].some(s=>s.toLowerCase().includes(query)));
+ const row=match.find(d=>d.slug===query||d.name[lang].toLowerCase()===query)||(match.length===1&&match[0]);
+ $('selected').hidden=true;
+ field.disabled=true;
+ $('match').textContent=row?row.name[lang]:match.length?t('Select one matching example.','请从匹配结果中选择一个例子。'):t('No matching example.','没有匹配的例子。');
+ if(!row)return;
+ try{
+  const {fields}=await load('data/'+lang+'/'+row.slug+'/fields.json');
+  if(id!==ticket)return;
+  const wanted=slug?field.value:initial;
+  slug=row.slug;
+  field.replaceChildren(new Option(t('Available fields','字段列表'),'fields'),new Option(t('Full entry','完整条目'),''));
+  for(const [k,name] of Object.entries(fields))field.add(new Option(name+' · '+k,k));
+  field.value=wanted===''||wanted==='all'?'':Object.hasOwn(fields,wanted)?wanted:'fields';
+  field.disabled=false;
+  refresh();
+ }catch{if(id===ticket)fail()}
+}
+$('finder').onsubmit=e=>e.preventDefault();
+field.onchange=refresh;
+search.oninput=choose;
+search.onfocus=()=>search.select();
+load('data/index.json').then(data=>{
+ rows=data.entries;
+ for(const d of rows)$('catalogue').append(new Option(d.name[lang],d.slug));
+ choose();
+}).catch(fail);
+for(const k of ['copy','link'])$(k).onclick=async()=>{
+ const url=$('url').href;
+ try{
+  const value=k==='link'?url:JSON.stringify(await load(url));
+  if($('url').href!==url||$('selected').hidden)return;
+  await navigator.clipboard.writeText(value);
+  $('message').textContent=t('Copied','已复制');
+ }catch{$('message').textContent=t('Open the link and copy manually.','请打开链接手动复制。')}
+};
+</script>
+</body></html>

@@ -40,6 +40,7 @@ function nav(page){
  <a href="#notes/credits">${tr('Submissions and attribution','投稿与署名')}</a>
  <a href="#notes/citation">${tr('How to cite','引用方式')}</a>
  <button data-op="json">${tr('Download catalogue','下载目录')} (JSON)</button>
+ <a href="api.html${zh?'?lang=zh':''}">${tr('Data &amp; AI','数据与 AI')}</a>
  <a href="${repo}" target="_blank" rel="noopener">GitHub</a>
  ${page==='entry'?`<a href="#admin/${get(location.hash.split('/')[0].slice(1)).slug}">${tr('Edit this entry','编辑此条')}</a>`:''}
  <a class="editor-link" href="#admin">${tr('Entry editor','录入后台')}</a>`;
@@ -1221,6 +1222,17 @@ document.addEventListener('click',e=>{
  }
 });
 const editor=window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
+ // The Pages build uses exactly the same source supplements, editor and grouping
+ // rules as the reader. No network requests or HTML scraping are needed.
+ if(typeof window.collectAtlas==='function'){
+  editor.apply(window.ATLAS_SNAPSHOT);
+  window.collectAtlas({terms,nil8:NilEight.rows.map(NilEight.pack),entries:data.map(d=>({
+   d,r:facts(d),refs:sources(d),briefs:mergedBriefs(d,facts(d)),shelf:shelf(d),
+   group:shelfGroup(d),stability:tags(d),avr:d.avr||volumeRatio[d.id]||null,
+   computed:values(d.id,3)
+  }))});
+  return;
+ }
  history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>route());
 function start(){

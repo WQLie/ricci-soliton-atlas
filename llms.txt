@@ -1,0 +1,24 @@
+# Atlas of Ricci Solitons
+
+> Bilingual catalogue of Ricci solitons and Einstein metrics maintained by Wen-Qi Li. Public UTF-8 JSON via GET. No JavaScript, credentials or paid API required for retrieval.
+
+## Retrieval
+
+- [Release, counts and conventions](https://wqlie.github.io/ricci-soliton-atlas/data/manifest.json)
+- [Searchable names, slugs, geometry and status](https://wqlie.github.io/ricci-soliton-atlas/data/index.json)
+- [Property names and counts](https://wqlie.github.io/ricci-soliton-atlas/data/fields.json)
+- [Entries with a sectional curvature record](https://wqlie.github.io/ricci-soliton-atlas/data/by-field/sectional.json)
+- [Available fields for FIK](https://wqlie.github.io/ricci-soliton-atlas/data/en/fik/fields.json)
+- [FIK sectional curvature and supporting calculations](https://wqlie.github.io/ricci-soliton-atlas/data/en/fik/sectional.json)
+- [FIK in Chinese](https://wqlie.github.io/ricci-soliton-atlas/data/zh/fik/sectional.json)
+- [Complete bilingual FIK entry](https://wqlie.github.io/ricci-soliton-atlas/data/fik.json)
+- [Separate toric Fano table](https://wqlie.github.io/ricci-soliton-atlas/data/fano/index.json)
+- [Separate 7D nilsoliton table](https://wqlie.github.io/ricci-soliton-atlas/data/nil7/index.json)
+- [Separate 8D nilsoliton table](https://wqlie.github.io/ricci-soliton-atlas/data/nil8/index.json)
+- [Python, MCP and DeepSeek setup](https://wqlie.github.io/ricci-soliton-atlas/api.html)
+
+Replace fik by an exact slug and sectional by a case-sensitive field. Use en or zh, or omit the language segment for both. Fetch fields.json first for unknown keys. Each table row is at data/fano/CODE.json or data/nil7/CODE.json. Filter the index locally before sending context to a model.
+
+## Interpretation
+
+The soliton constant lambda is 1/2, 0 or -1/2. Read all conditions, signs and normalizations. Cite the record URL and release and resolve each citation by its source id. A cited statement can include deductions. Separate literature inputs, atlas derivations, extensions and unclassified statements. Preserve candidate and unpublished status. A computation certificate covers only its declared scope. Floating point estimates are not proofs. Fixed-point extrema need not be global. Missing records do not imply nonexistence. Families can overlap.

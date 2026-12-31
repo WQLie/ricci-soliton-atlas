@@ -89,5 +89,5 @@ function render({target,tr,math,esc,exportFile}){
  if(slider)slider.oninput=update;
  update();
 }
-return {rows,render};
+return {rows,render,pack};
 })();
