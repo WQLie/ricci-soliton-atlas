@@ -27,7 +27,7 @@ function nav(page){
  const items=[['atlas',catalog()],['atlas/properties',tr('By property','按性质查找')],
   ['compare',compare()+`<span id="count">${chosen.length?' ('+chosen.length+')':''}</span>`],
   ['atlas/tables',tr('Tables &amp; calculations','专题表与计算')],['notes',tr('About','关于本站')]];
- const active=page==='entry'?'atlas':['fano','nil7'].includes(page)?'atlas/tables':
+ const active=page==='entry'?'atlas':['fano','nil7','nil8'].includes(page)?'atlas/tables':
   page==='atlas'&&['#atlas/properties','#atlas/tables'].includes(location.hash)?location.hash.slice(1):page;
  $('#nav').innerHTML=`<div class="mast"><h1><a href="#atlas">${title}</a></h1>
  <div>by <a href="${home}">Wen-Qi Li</a></div></div>
@@ -93,6 +93,7 @@ function fits(d,n){
   return false;
  }
  if(d.slug==='free-two-step')return n>=6&&Number.isInteger((Math.sqrt(8*n+1)-1)/2);
+ if(d.slug==='pasquier-closed-blowup')return n===14||n===18||n===46||fits({slug:'pasquier-bn'},n)||fits({slug:'pasquier-cn'},n);
  if(d.slug==='pasquier-bn'){for(let m=3;m*(m+3)<=n;m++)if(m*(m+3)===n)return true;return false}
  if(d.slug==='pasquier-cn'){for(let k=2;k*(k+3)<=n;k++){const m=(n/k+3*k-3)/4;if(Number.isInteger(m)&&m>=k)return true}return false}
  if(!d.fits)return d.dim==='4'||d.dim==='2'? d.dim==n : d.dim.includes('2m')? n>=4&&n%2===0:n>=+d.dim.slice(-1);
@@ -173,7 +174,7 @@ function handbook(d){
 const baseBriefs=d=>d&&Object.hasOwn(window.AtlasBriefs,d.slug)?window.AtlasBriefs[d.slug]:{};
 const mergedBriefs=(d,r)=>({...baseBriefs(d),...r.briefs});
 const endLabels={flat:['Euclidean','欧氏空间'],cone:['Asymptotically conical','渐近锥'],cylinder:['Cylindrical without rescaling','不缩放的圆柱极限'],other:['Other asymptotics','其他渐近行为'],compact:['Compact','紧致']};
-const ricLabels={negative:['Negative definite','负定'],nonpositive:['Nonpositive with kernel','非正且有核'],positive:['Positive definite','正定'],nonnegative:['Nonnegative with kernel','非负且有核'],semipositive:['Nonnegative','非负'],mixed:['Both signs at a point','同一点有正负特征值'],flat:['Identically zero','恒为零'],other:['Parameter dependent','依赖参数'],unlisted:['Global sign not recorded','未收录全局符号']};
+const ricLabels={negative:['Negative definite','负定'],nonpositive:['Nonpositive with kernel','非正且有核'],positive:['Positive definite','正定'],nonnegative:['Nonnegative with kernel','非负且有核'],semipositive:['Nonnegative','非负'],changing:['Changes sign between points','随点变号'],mixed:['Both signs at a point','同一点有正负特征值'],flat:['Identically zero','恒为零'],other:['Parameter dependent','依赖参数'],unlisted:['Global sign not recorded','未收录全局符号']};
 const stabilityLabels={unlisted:['No overall label','未标注整体结论'],strict:['Strict linear stability','严格线性稳定'],linear:['Linear stability','线性稳定'],unstable:['Linear instability','线性不稳定'],dynamic:['Dynamical convergence','动力学收敛'],partial:['Individual modes','部分模态']};
 function tags(d){
  // A single metric can satisfy several conclusions for different perturbations.
@@ -541,6 +542,7 @@ function tablesIndex(){
  const tables=[
   ['#fano','Toric Kähler–Ricci solitons','环面 Kähler–Ricci 孤立子','Complex dimensions 2–6, density, entropy and curvature','复维数 2 至 6，密度、熵与曲率'],
   ['#nil7','Seven-dimensional nilsolitons','七维幂零孤立子','Lie brackets, Ricci spectra and curvature operators','Lie 括号、Ricci 谱与曲率算子'],
+  ['#nil8','Eight-dimensional nilsolitons','八维幂零孤立子','Lie brackets, Ricci spectra and coordinate curvatures','Lie 括号、Ricci 谱与坐标截面曲率'],
   ['#atlas?topic=odeSystem','Curvature from ODEs','由常微分方程计算曲率',odeCount+' entries with ODEs, including extrema and bounds',odeCount+' 个条目列有方程，部分给出极值与曲率界'],
   ['#atlas?calc=1','Interactive calculators','交互计算','Vary parameters and compute geometric quantities in '+calcCount+' entries',calcCount+' 个条目支持调整参数、计算几何量']
  ];
@@ -666,6 +668,17 @@ function results(replace=false){
    const more=hits.length&&hits.length<=9?hits.map(r=>`<a href="${NilSeven.slug(r)}">${NilSeven.tag(r)}</a>`).join(' · '):'';
    const entry=`<p class="nil-link"><a href="#nil7">${tr('Seven-dimensional nilsolitons','七维幂零孤立子')}</a>${more?' &ensp; '+more:''}</p>`;
    if(hits.length&&!rows.length){$('#results').innerHTML=entry;$('#status').innerHTML=tr('Supplementary table','附表')+' &nbsp; '+button('reset',tr('Reset','重置'))}
+   else $('#results').insertAdjacentHTML('afterbegin',entry);
+  }
+ }
+ if((f.type==='expanding'||f.type==='all')&&(!f.group||f.group==='homogeneous')&&!f.compact&&!f.kahler&&!f.gradient&&!f.topic&&!f.mode&&!f.ric&&!f.end&&!f.calc&&(!f.dim||+f.dim===8)&&!signKeys.some(k=>f[k])){
+  const q=f.q.trim(),key=q.replace(/^(?:nil8|Kadıoğlu|Kadioglu)\s*/i,'');
+  const hits=NilEight.rows.filter(r=>r.key===key);
+  const table=/^(?:nil8|Kadıoğlu|Kadioglu|8d nilsolitons?|eight-dimensional nilsolitons?|八维幂零孤立子?)$/i.test(q);
+  if(table||hits.length||(!q&&f.type==='expanding'&&f.group==='homogeneous')){
+   const more=hits.length&&hits.length<=9?hits.map(r=>`<a href="#nil8/${r.key}">${r.key}</a>`).join(' · '):'';
+   const entry=`<p class="nil-link"><a href="#nil8">${tr('Eight-dimensional nilsolitons','八维幂零孤立子')}</a>${more?' &ensp; '+more:''}</p>`;
+   if((hits.length||table)&&!rows.length){$('#results').innerHTML=entry;$('#status').innerHTML=tr('Supplementary table','附表')+' &nbsp; '+button('reset',tr('Reset','重置'))}
    else $('#results').insertAdjacentHTML('afterbegin',entry);
   }
  }
@@ -877,18 +890,18 @@ function route(keep=false){
   compareTopic=topic||'all';
   if(target){chosen=selection(target);pref('compare',chosen.join(','));}
  }
- const page=['compare','notes','fano','nil7','admin'].includes(slug)?slug:d?'entry':'atlas';
+ const page=['compare','notes','fano','nil7','nil8','admin'].includes(slug)?slug:d?'entry':'atlas';
  if(lastPage==='atlas'&&!keep){lastScroll=window.scrollY;returnedFrom=directoryURL}
  if(page==='atlas'&&!keep){fromAddress();if(returnedFrom!==encodeSearch())lastScroll=0;}
  const scroll=keep?window.scrollY:page==='atlas'?lastScroll:0;
  lastPage=page;
  document.documentElement.lang=zh?'zh-Hans':'en';
- document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='notes'?methods()+' · ':page==='nil7'?(NilSeven.rows.find(r=>r.code===target)?.code||tr('Seven-dimensional nilsolitons','七维幂零孤立子'))+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
+ document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='notes'?methods()+' · ':page==='nil8'?tr('Eight-dimensional nilsolitons · ','八维幂零孤立子 · '):page==='nil7'?(NilSeven.rows.find(r=>r.code===target)?.code||tr('Seven-dimensional nilsolitons','七维幂零孤立子'))+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
  nav(page);
  if(page==='admin')editor.open(target);else if(page==='entry'){
    const same=$('.reader[data-slug]')?.dataset.slug===slug;
    if(!same||keep)detail(d);
-  }else if(page==='nil7')NilSeven.render({target,tr,math,esc,exportFile});else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
+  }else if(page==='nil8')NilEight.render({target,tr,math,esc,exportFile});else if(page==='nil7')NilSeven.render({target,tr,math,esc,exportFile});else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
    if(keep||!target||$('.handbook[data-row]')?.dataset.row!==target)fanopage(target);
    if(topic&&$('.handbook[data-row]')){if(topic==='limits')location.hash='notes/limits';else jumpTo(topic);return}
   }else catalogue();
@@ -1215,7 +1228,7 @@ function start(){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
  const task=fetch(new URL('changes.json',location.href),{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const target=location.hash.slice(1).split('/')[0];
- const first=target!=='admin'&&(!target||['atlas','compare','fano','nil7','notes'].includes(target)||get(target));
+ const first=target!=='admin'&&(!target||['atlas','compare','fano','nil7','nil8','notes'].includes(target)||get(target));
  if(first)route();
  task.then(log=>{
   clearTimeout(timer);
