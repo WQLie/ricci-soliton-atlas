@@ -39,7 +39,7 @@ function nav(page){
  <a href="#notes/scope">${tr('Coverage','收录范围')}</a>
  <a href="#notes/normalization">${methods()}</a>
  <a href="#notes/credits">${tr('Submissions and attribution','投稿与署名')}</a>
- <a href="#notes/citation">${tr('How to cite','引用方式')}</a>
+ <a href="#notes/citation">${tr('Citation &amp; terms','引用与使用条款')} · 1.0</a>
  <button data-op="json">${tr('Download catalogue','下载目录')} (JSON)</button>
  <a href="api.html${zh?'?lang=zh':''}">${tr('Data &amp; AI','数据与 AI')}</a>
  <a href="${repo}" target="_blank" rel="noopener">GitHub</a>
@@ -219,7 +219,35 @@ function sources(d){
    const key=url=>url.replace('/pdf/','/abs/').split('#')[0];
    if(!s.some(x=>key(x.url)===key(ref.url)))s.push(ref);
  }
- return s;
+ return s.concat(r.additional||[]);
+}
+function attachEvidence(){
+ const ledger=window.ATLAS_EVIDENCE;
+ if(!ledger)return;
+ for(const d of data){
+  const row=ledger[d.slug];if(!row)continue;
+  const r=facts(d);
+  r.evidence={};r.additional=row.additional;
+  for(const [k,{fix,...a}] of Object.entries(row.output)){
+   if(!r.fields[k])continue;
+   r.evidence[k]=a;
+   if(fix){
+    r.fields[k]=[...fix,r.fields[k][2]];
+    (r.briefs??={})[k]=null;
+    if(d.slug==='ac-steady-nut'&&k==='range')r.signs.scalar='nonnegative';
+   }
+  }
+ }
+}
+const evidenceNames={reference:['Source','原文'],derived:['Derivation','推导'],definition:['Definition','定义'],calculation:['Calculation','计算'],review:['Needs verification','待核实']};
+function evidenceNote(d,k){
+ const r=facts(d),a=r.evidence?.[k];if(!a)return '';
+ const refs=sources(d);
+ const literature=a.refs.map(i=>`<a href="${esc(refs[i-1].url)}" title="${esc(refs[i-1].label)}" target="_blank" rel="noopener">[${i}]</a>`);
+ const inputs=a.basis.map(key=>`<a href="#${d.slug}/${key}">${esc(t(terms[key]))}</a>`);
+ if(!inputs.length&&a.kind!=='reference')inputs.push(`<a href="#${d.slug}/metric">${tr('Metric and assumptions','度量与假设')}</a>`);
+ const label=t(evidenceNames[a.kind]);
+ return `<details class="basis${a.kind==='review'?' pending-check':''}"><summary>${label}</summary><div>${esc(t(a.note))} ${inputs.concat(literature).join(' · ')}</div></details>`;
 }
 function refLink(d,i,r=facts(d)){
   const src=r.sources[i-1];
@@ -331,7 +359,7 @@ function fieldRows(d,r,keys,preview){
   if(!val)return '';
   const title=propertyLabel(d,r,k);
   const name=preview?title:`<a href="#${d.slug}/${k}" title="${tr('Link to this property','此性质的链接')}">${title}</a>`;
-  return `<div id="field-${k}"><dt>${name}</dt><dd>${val}</dd></div>`;
+  return `<div id="field-${k}"><dt>${name}</dt><dd>${val}${preview?'':evidenceNote(d,k)}</dd></div>`;
  }).join('');
  return rows?`<dl class="research entries">${rows}</dl>`:'';
 }
@@ -980,7 +1008,7 @@ function comparison(){
   [tr('Original construction','原始构造'),d=>esc(d.manuscript&&d.authors===d.manuscript.name?t(d.manuscript.discoverer):(d.authors||'—'))],
   [tr('Extension by','推广者'),d=>esc(d.extensionBy||'—')]
  ]:[];
- const fields=[...head,...attribution,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):((AtlasODE.keys.includes(key)&&key!=='odeSource')?tr('Atlas derivation · ','本站推导 · '):'')+t(terms[key]),d=>statement(d,key,true)])];
+ const fields=[...head,...attribution,...flags,...keys.map(key=>[key==='volume'?tr('Volume','体积'):((AtlasODE.keys.includes(key)&&key!=='odeSource')?tr('Atlas derivation · ','本站推导 · '):'')+t(terms[key]),d=>statement(d,key,true)+evidenceNote(d,key)])];
  const preset=(ids,label)=>`<a href="#compare/${ids}">${label}</a>`;
  $('#main').innerHTML=`<div class="comparison">${back()}<h1>${compare()}</h1>
  <div class="comparebar">${rows.length<3?`<label><select id="add" aria-label="${tr('Add a soliton','添加孤立子')}"><option value="">＋ ${tr('Add a soliton','添加孤立子')}</option>${data.filter(d=>!chosen.includes(d.slug)).map(d=>`<option value="${d.slug}">${esc(shortTitle(d))}</option>`).join('')}</select></label>`:''}
@@ -1010,12 +1038,16 @@ function updateCompareAddress(){
 }
 function notes(){
  $('#main').innerHTML=`<div class="reader prose">${back()}<h1>${tr('About the atlas','关于本站')}</h1>
- <p>${tr('The atlas organises Ricci solitons by construction and geometry. The catalogue counts entries, including families that may overlap. The two supplementary tables have their own numbering.','本站按构造方法与几何性质整理 Ricci 孤立子。主目录按条目计数，不同构造族可能重叠。两张专题表分别编号。')}</p>
- <p class="note"><a href="#notes/scope">${tr('Coverage','收录范围')}</a> · <a href="#notes/normalization">${tr('Normalization','归一化')}</a> · <a href="#notes/curvature">${tr('Curvature','曲率')}</a> · <a href="#notes/limits">${tr('Limits at infinity','无穷远极限')}</a> · <a href="#notes/index">${tr('Index and nullity','指标与零度')}</a> · <a href="#notes/citation">${tr('How to cite','引用方式')}</a> · <a href="#notes/credits">${tr('Submissions','投稿')}</a></p>
+ <p>Atlas of Ricci Solitons · ${tr('Version 1.0 · maintained by Wen-Qi Li','1.0 版 · Wen-Qi Li 维护')}</p>
+ <p class="note"><a href="#notes/scope">${tr('Coverage','收录范围')}</a> · <a href="#notes/normalization">${tr('Normalization','归一化')}</a> · <a href="#notes/curvature">${tr('Curvature','曲率')}</a> · <a href="#notes/limits">${tr('Limits at infinity','无穷远极限')}</a> · <a href="#notes/index">${tr('Index and nullity','指标与零度')}</a> · <a href="#notes/citation">${tr('How to cite','引用方式')}</a> · <a href="#notes/terms">${tr('Terms of use','使用条款')}</a> · <a href="#notes/credits">${tr('Submissions','投稿')}</a></p>
  ${scopeText()}
  <h2 id="field-citation">${tr('How to cite','引用方式')}</h2>
- <p>Wen-Qi Li, <cite>Atlas of Ricci Solitons</cite>, <a href="${home}ricci-soliton-atlas/">${home}ricci-soliton-atlas/</a>.</p>
- <p>${tr('For an individual entry, include its title, direct link and date of access. Cite the original papers for theorems and constructions.','引用具体条目时，请附条目名称、直达链接及访问日期。引用定理和构造时，请注明原始文献。')}</p>
+ <p>Wen-Qi Li, <cite>Atlas of Ricci Solitons</cite>, ${tr('version 1.0','1.0 版')}, <a href="${home}ricci-soliton-atlas/">${home}ricci-soliton-atlas/</a>.</p>
+ <p>${tr('Give the entry, property, direct link and access date. Cite the original sources for constructions and theorems. Identify atlas derivations separately.','请注明条目、性质、直达链接及访问日期。构造与定理请引用原始文献，本站推导请单独说明。')} <a href="${repo}/blob/main/CITATION.cff">CITATION.cff</a></p>
+ ${web&&/^[a-f0-9]{40}$/.test(window.ATLAS_SEED.release)?`<p>${tr('Current revision','当前修订')} <a href="${repo}/tree/${window.ATLAS_SEED.release}">${window.ATLAS_SEED.release.slice(0,10)}</a></p>`:''}
+ <h2 id="field-terms">${tr('Terms of use','使用条款')}</h2>
+ <p>${tr('You may cite individual data with attribution for noncommercial research and teaching. Commercial use requires prior written permission. Copying the site framework, mirroring the site or redistributing the catalogue without permission is prohibited. Third-party rights and rights under applicable law and platform terms are unaffected.','允许在非商业研究和教学中注明出处引用单项数据。商业用途须事先取得书面许可。未经许可，禁止照搬网站框架、克隆或镜像网站、搬运或再分发图谱。第三方权利以及法律和平台条款赋予的权利不受影响。')} <a href="${repo}/blob/main/LICENSE.txt">${tr('Full terms','完整条款')}</a></p>
+ <p>${tr('For corrections include the link, the statement in question and a source or calculation. For commercial use describe your project.','勘误请附直达链接、需更正的结论及文献或计算依据。商业使用请说明项目和用途。')} <a href="mailto:51255500054@stu.ecnu.edu.cn">51255500054@stu.ecnu.edu.cn</a></p>
  <h2 id="field-credits">${tr('Submissions and attribution','投稿与署名')}</h2>
  ${submissionNotice()}
  <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. “Entered by” credits the person who recorded the calculations. Atlas derivations are presented without any claim of priority.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。“录入者”指将计算结果整理入库的人。本站推导不主张首创。')}</p>
@@ -1179,9 +1211,13 @@ document.addEventListener('toggle',e=>{
  if(e.target.matches('.handbook details'))refreshUnfold();
 },true);
 function scopeText(){
- return `<h2 id="field-scope">${tr('Scope of the shrinker catalogue','收缩子目录范围')}</h2>
- <p>${tr('Literature review through 30 December 2026. The main list covers smooth, connected, complete gradient shrinkers without boundary, up to scaling, pullback and an additive shift in the potential. Singular cones, orbifolds and incomplete metrics are excluded. Proposed examples are listed separately.','文献检索截至 2026 年 12 月 30 日。主目录收录光滑、连通、完备、无边界的梯度收缩子，忽略缩放、微分同胚拉回及势函数的加法常数。奇异锥、轨形及不完备度量未并入。候选例子单列。')}</p>
- <p>${tr('Families overlap. For example a single metric may occur as a projective bundle, a toric metric and an entry in the threefold list. The dimension filter uses the range of each construction. Extra restrictions on its parameters appear in the entry. The list is not an isometry classification.','不同构造可能重叠。例如同一度量可同时出现在射影丛、环面构造和三维 Fano 名单中。维数筛选按构造的维数范围，参数的额外限制见条目。条目数不代表等距类数。')}</p>
+ return `<h2 id="field-scope">${tr('Coverage','收录范围')}</h2>
+ <p>${tr('The catalogue covers shrinking, steady and expanding Ricci solitons, including gradient and general vector field presentations. Einstein metrics with constant potential are grouped by the sign of the Einstein constant. A nonconstant potential stays with its soliton type.','图谱收录收缩型、稳态及膨胀型 Ricci 孤立子，涵盖梯度和一般向量场表示。常势函数的 Einstein 度量按 Einstein 常数的正、零、负单列。势函数非常数的例子保留在对应孤立子类型中。')}</p>
+ <p>${tr('An entry can describe one metric or a family. Different constructions may overlap. Counts refer to entries, not isometry classes. See each entry for its hypotheses, parameters and normalization. Coverage is ongoing.','一个条目可以是一种度量，也可以是一个例族。不同构造可能重叠，条目数不代表等距类数。适用条件、参数范围和归一化见各条目，收录仍在继续。')}</p>
+ <p>${tr('The supplementary tables are counted separately.','以下专题表单独计数。')} <a href="#fano">${tr('Toric Fano manifolds','环面 Fano 流形')}</a> · <a href="#nil7">${tr('7D nilsolitons','七维幂零孤立子')}</a> · <a href="#nil8">${tr('8D nilsolitons','八维幂零孤立子')}</a></p>
+ <p>${tr('Open the note beside a property to see the supporting formula, calculation or source when available. A reference may supply only the inputs. Results marked “Needs verification” have an unresolved step. Preprints, unpublished contributions and proposed examples retain their status.','展开性质旁的说明可查看已有的公式依据、计算或原始出处。文献有时仅提供推导所需的输入。“待核实”表示仍有环节无法确认。预印本、未发表构造及候选例子均保留相应标记。')}</p>
+ <h3>${tr('Scope of the shrinker catalogue','收缩子目录范围')}</h3>
+ <p>${tr('This section considers smooth, connected, complete gradient shrinkers without boundary, up to scaling, pullback and an additive shift of the potential. Singular cones, orbifolds and incomplete metrics are excluded as entries here. Proposed examples are separate. Dimension filters are subject to each construction’s parameter restrictions.','本节讨论光滑、连通、完备、无边界的梯度收缩子，模去缩放、微分同胚拉回及势函数的加法常数。奇异锥、轨形及不完备度量不作为本节条目。候选例子单列，维数筛选仍须结合各构造的参数限制。')}</p>
  <ul class="scope">
  <li>${tr('In dimensions one through three the universal covers are Euclidean spaces, round spheres, and in dimension three the round cylinder.','一至三维的万有覆盖只有欧氏空间、圆球面以及三维的圆柱。')} <a href="https://arxiv.org/pdf/2105.10744">Cheng–Zhou</a></li>
  <li>${tr('In complex dimension two, compact examples are the del Pezzo metrics. The four noncompact models are the Gaussian, the Kähler cylinder, FIK and BCCD.','复二维紧致情形是 del Pezzo 曲面上的度量。非紧情形为高斯、Kähler 圆柱、FIK 与 BCCD。')} <a href="https://arxiv.org/pdf/2301.09784">Li–Wang</a> · <a href="https://arxiv.org/abs/2612.32896">Deng–Wang (${tr('cohomogeneity one','余齐性一')})</a></li>
@@ -1450,12 +1486,12 @@ document.addEventListener('click',e=>{
  }
  }
 });
-const downloadData=()=>({title,author:'Wen-Qi Li',languages:['en','zh-Hans'],normalization:{shrinking:0.5,steady:0,expanding:-0.5},fieldFormat:['en','zh-Hans','one-based source indices'],entries:data.map(d=>({...d,research:{...facts(d),briefs:mergedBriefs(d,facts(d)),stabilityResults:tags(d),avrTex:d.avr||volumeRatio[d.id]||null,computed:values(d.id,3)}}))});
+const downloadData=()=>({title,version:'1.0',terms:'https://wqlie.github.io/ricci-soliton-atlas/#notes/terms',author:'Wen-Qi Li',languages:['en','zh-Hans'],normalization:{shrinking:0.5,steady:0,expanding:-0.5},fieldFormat:['en','zh-Hans','one-based source indices'],entries:data.map(d=>({...d,research:{...facts(d),evidenceSources:sources(d),briefs:mergedBriefs(d,facts(d)),stabilityResults:tags(d),avrTex:d.avr||volumeRatio[d.id]||null,computed:values(d.id,3)}}))});
 const editor=window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs,previewSections,signKeys,signNames,scales,data,record,terms,groupsOf,kindName,types,familyOf,ricLabels,endLabels,stabilityLabels,get,tr,t,esc,math,textMath,repo,exportFile,shortTitle,dimension});
  // The Pages build uses exactly the same source supplements, editor and grouping
  // rules as the reader. No network requests or HTML scraping are needed.
  if(typeof window.collectAtlas==='function'){
-  editor.apply(window.ATLAS_SNAPSHOT);
+  editor.apply(window.ATLAS_SNAPSHOT);attachEvidence();
   const bilingual=(language,produce)=>{
    const old=zh;zh=language;
    try{return produce()}finally{zh=old}
@@ -1476,7 +1512,7 @@ const editor=window.makeEditor({creditsHTML,citeConstruction,handbook,baseBriefs
 window.addEventListener('hashchange',()=>route());
 function start(){
  if(web){route();return}
- if(location.protocol==='file:'){editor.apply(window.ATLAS_SNAPSHOT);chosen=selection(pref('compare')||'');route();return}
+ if(location.protocol==='file:'){editor.apply(window.ATLAS_SNAPSHOT);attachEvidence();chosen=selection(pref('compare')||'');route();return}
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
  const task=fetch(new URL('changes.json',location.href),{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const target=location.hash.slice(1).split('/')[0];

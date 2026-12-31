@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite this atlas and the original articles. Include the entry, property, permanent revision or version, URL and access date."
+type: dataset
+title: "Atlas of Ricci Solitons"
+authors:
+  - family-names: "Li"
+    given-names: "Wen-Qi"
+version: "1.0"
+date-released: 2026-12-31
+url: "https://wqlie.github.io/ricci-soliton-atlas/"
+repository-code: "https://github.com/WQLie/ricci-soliton-atlas"
+license-url: "https://wqlie.github.io/ricci-soliton-atlas/LICENSE.txt"
+keywords:
+  - Ricci solitons
+  - Einstein metrics
+  - geometric analysis
+  - Ricci flow

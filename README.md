@@ -2,6 +2,15 @@
 
 *by [Wen-Qi Li](https://wqlie.github.io/)*
 
+**Version 1.0** · [Citation](CITATION.cff) · [Terms of use / 使用条款](LICENSE.txt) · [Corrections / 勘误](https://wqlie.github.io/ricci-soliton-atlas/#notes/terms)
+
+Cite individual data for noncommercial research with the entry, property, revision and access date. Please also cite the original papers. Contact the maintainer for commercial use. No copying the framework, cloning or mirroring the site, or republishing the catalogue without permission. See the terms for third-party material and platform rights.
+
+非商业研究可注明出处引用具体数据。请同时列出条目、性质、版本和访问日期，并引用原始文献。商业用途须事先联系并获书面许可。禁止未经许可照搬框架、克隆、镜像或搬运图谱。第三方材料及平台权利见使用条款。
+
+The 1.0 evidence register covers 1,492 previously unclassified properties. An expandable note distinguishes derivation, calculation, definition, direct reference and unresolved verification. Inputs to a calculation do not establish its conclusion. In `evidence.json` each record is bound to its claim, model, supporting statements and references. When these change, `evidence.cjs` withholds the previous attribution. Review the revised claim against the source and regenerate its stamp using `fingerprint` before restoring it. The compact reader loads these notes with each entry.
+
+
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
 The directory has four sections. The 31 December 2026 update lists 84 [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), 66 [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady), 121 [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) and 114 [Einstein](https://wqlie.github.io/ricci-soliton-atlas/#atlas/einstein) entries. The Einstein section is reserved for constant potentials. It has 39 positive, 41 Ricci-flat and 34 negative entries. Gaussian potentials and nonconstant affine potentials remain with their respective soliton types. Each entry appears once in the directory. Families may overlap, and the 385 entries include one separately marked candidate.

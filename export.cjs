@@ -39,8 +39,9 @@ function json(name,payload){
 // Never keep deleted entries in successive builds, or follow a link to an older directory.
 if(!check&&fs.existsSync(site))throw Error('Use a clean checkout or move the old _site directory before building.');
 for(const f of fs.readdirSync(__dirname)){
- if(/^[a-zA-Z0-9_-]+\.(js|cjs|py|html|css|json|txt|md)$/.test(f)&&!['index.html','changes.json'].includes(f))save(f,read(f));
+ if(/^[a-zA-Z0-9_-]+\.(js|cjs|py|html|css|json|txt|md)$/.test(f)&&!['index.html','changes.json','evidence.json'].includes(f))save(f,read(f));
 }
+save('CITATION.cff',read('CITATION.cff'));
 save('changes.json',JSON.stringify(scope.ATLAS_SNAPSHOT)+'\n');
 require('./pages.cjs')({read,save,scope,catalogue,release});
 const norm={shrinking:0.5,steady:0,expanding:-0.5};
@@ -69,6 +70,26 @@ function fieldSet(d,r,refs,briefs,lang){
   const citations=[...new Set(a.slice(2).flat())];
   for(const n of citations)assert(Number.isInteger(n)&&n>0&&refs[n-1]?.url,d.slug+'/'+k+' reference '+n);
   out[k]={label:local(terms[k],lang),statement:local(a,lang),origin:origin(d,k,citations),citations};
+  const audit=r.evidence?.[k];
+  if(audit){
+   const item=out[k];
+   item.origin={reference:'cited_statement',derived:'atlas_derivation',calculation:'atlas_calculation',definition:'definition',review:'needs_verification'}[audit.kind];
+   if(audit.kind==='reference')item.citations=[...audit.refs];
+   const via=new Set(),seen=new Set();
+   function inputs(key){
+    if(seen.has(key))return;seen.add(key);
+    const link=r.evidence[key];
+    for(const n of link?.refs||[])via.add(n);
+    for(const n of r.fields[key].slice(2).flat())via.add(n);
+    for(const b of link?.basis||[])inputs(b);
+    if(scope.AtlasODE.keys.includes(key)&&key!=='odeSource'&&r.fields.odeSource)inputs('odeSource');
+   }
+   inputs(k);
+   for(const n of item.citations)via.delete(n);
+   for(const n of via)assert(refs[n-1]?.url,d.slug+'/'+k+' missing input reference');
+   const keys=audit.basis.length?audit.basis:(audit.kind==='reference'?[]:['metric']);
+   item.evidence={kind:audit.kind,note:local(audit.note,lang),basis:keys.map(field=>({field,url:base+'#'+d.slug+'/'+field})),inputCitations:[...via]};
+  }
   // This describes the finite computation only, not an entire unpublished construction.
   if(d.slug==='ou-toric-shrinker'&&k==='extensionCensus'&&a[0].includes('Integer arithmetic verifies the signs')){
    out[k].computation={evidence:'integer_certificate',scope:'fixed_point_census_only',
@@ -102,7 +123,7 @@ for(const {d,r,refs,briefs,shelf,group,stability,avr,computed} of entries){
   const p=(lang?lang+'/':'')+slug;
   const properties=fieldSet(d,r,refs,briefs,lang);
   const names=Object.keys(properties);
-  const header={schema,release,lang:lang||'en+zh',...core,name:local(d.name,lang),
+  const header={schema,release,version:'1.0',terms:base+'#notes/terms',lang:lang||'en+zh',...core,name:local(d.name,lang),
    lambda:norm[type],spaceTex:d.spaceTex,gradient:d.gradient!==false,credit,url:base+'#'+slug};
   const full={...header,group,fits:d.fits||null,symmetry:d.symmetry||null,
    summary:local(d.summary,lang),metric:local(d.metric,lang),formula:d.formula||null,avr,
@@ -113,14 +134,16 @@ for(const {d,r,refs,briefs,shelf,group,stability,avr,computed} of entries){
   for(const key of names){
    const more=extras[key]||[];
    const keys=[key,...more.filter(k=>Object.hasOwn(properties,k))];
-   const sourceIds=new Set(keys.flatMap(k=>properties[k].citations));
+   const sourceIds=new Set(keys.flatMap(k=>[...properties[k].citations,...(properties[k].evidence?.inputCitations||[])]));
    const subset=Object.fromEntries(keys.map(k=>[k,properties[k]]));
    const sources=allSources.filter(s=>sourceIds.has(s.id));
    if(key.startsWith('ode')&&key!=='odeSource'&&properties.odeSource){
     subset.odeSource=properties.odeSource;
     for(const id of properties.odeSource.citations)if(!sourceIds.has(id))sources.push(allSources[id-1]);
    }
-   json(p+'/'+key,{...header,url:header.url+'/'+key,field:key,properties:subset,sources});
+   const inputs=properties[key].evidence;
+   const model=inputs?.basis.some(t=>t.field==='metric')?{metric:full.metric,formula:full.formula,assumptions:full.summary}:undefined;
+   json(p+'/'+key,{...header,model,url:header.url+'/'+key,field:key,properties:subset,sources});
   }
  }
 }
@@ -155,7 +178,7 @@ for(const row of catalogue.nil8){
  json('nil8/'+row.key,{schema,release,url:base+'#nil8/'+row.key,lambda:-0.5,...row});
 }
 json('nil8/index',{schema,release,codes:nil8});
-json('manifest',{schema,release,base,author:'Wen-Qi Li',languages:['en','zh'],lambda:norm,
+json('manifest',{schema,release,base,version:'1.0',terms:base+'#notes/terms',corrections:base+'#notes/credits',author:'Wen-Qi Li',languages:['en','zh'],lambda:norm,
  entries:index.length,propertyRecords:Object.values(stats).reduce((a,b)=>a+b,0),
  origins:stats,fano:fano.length,nil7:nil7.length,nil8:nil8.length,docs:base+'api.html',index:base+'data/index.json'});
 for(const item of ['fik','fik/sectional','fik/stability','fik/fields','zh/fik/sectional','en/fik/stability','index','fano/P2','nil7/37A']){

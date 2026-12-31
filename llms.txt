@@ -19,6 +19,11 @@
 
 Replace fik by an exact slug and sectional by a case-sensitive field. Use en or zh, or omit the language segment for both. Fetch fields.json first for unknown keys. Each table row is at data/fano/CODE.json or data/nil7/CODE.json. Filter the index locally before sending context to a model.
 
+## Attribution and use
+
+Only attributed noncommercial citation of individual data is permitted under the [terms](https://wqlie.github.io/ricci-soliton-atlas/LICENSE.txt). Obtain written permission before commercial use. Do not clone or mirror this site or redistribute the catalogue.
+Read evidence.note and follow evidence.basis where present. Resolve evidence.inputCitations against sources as inputs, not direct assertions by the cited authors. Keep needs_verification explicit. Distinguish atlas_calculation from a literature statement and definition from a theorem. Use version 1.0, release, the direct property link and access date.
+
 ## Interpretation
 
 The soliton constant lambda is 1/2, 0 or -1/2. Read all conditions, signs and normalizations. Cite the record URL and release and resolve each citation by its source id. A cited statement can include deductions. Separate literature inputs, atlas derivations, extensions and unclassified statements. Preserve candidate and unpublished status. A computation certificate covers only its declared scope. Floating point estimates are not proofs. Fixed-point extrema need not be global. Missing records do not imply nonexistence. Families can overlap.

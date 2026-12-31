@@ -1,4 +1,9 @@
 *{box-sizing:border-box}
+.basis{margin-top:.25em;font-size:.9em;color:#49535c;line-height:1.45;overflow-wrap:anywhere}
+.basis>summary{cursor:pointer;color:#3e6082;width:fit-content}
+.basis[open]>div{margin:.25em 0 .65em;padding-left:.7em;border-left:1px solid #ccd2d9}
+.basis.pending-check>summary{color:#834316;font-weight:600}
+@media print{.basis>div{display:block!important}}
 body{max-width:1020px;margin:0 auto;padding:0 28px 36px;font:18px/1.5 'Times New Roman',Times,'Songti SC',SimSun,serif;color:#171717;background:#fff}
 h1,h2,p,ol,figure,dl,dd{margin:0}
 h1,h2,h3{line-height:1.2}

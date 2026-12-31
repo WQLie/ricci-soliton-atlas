@@ -1,0 +1,23 @@
+Atlas of Ricci Solitons
+Terms of use · Version 1.0
+Copyright © 2026 Wen-Qi Li. All rights reserved except as stated below.
+https://wqlie.github.io/ricci-soliton-atlas/
+
+You may consult the atlas, query individual records through its data and AI interfaces, and cite individual data points and short excerpts from the maintainer’s original material in noncommercial research, teaching and scholarship. Credit Wen-Qi Li, Atlas of Ricci Solitons, the version or commit, the entry and property, the direct URL and the date accessed. Cite the original authors and sources for constructions and theorems. Preserve qualifications and verification status.
+
+Please contact Wen-Qi Li at 51255500054@stu.ecnu.edu.cn and obtain prior written permission for commercial use, including integration into a paid product or service. Other uses beyond the limited permission above also require prior written permission.
+
+No permission is granted to copy or redeploy the site framework, code, templates or distinctive layout, create a clone or mirror, republish or redistribute the catalogue or a substantial part of it, or reconstruct a competing copy by systematic extraction. These restrictions also apply to automated copying and to noncommercial mirrors. Public access to the repository, downloads and API does not grant an open content or open source license.
+
+These terms cover only rights held by the maintainer. Third-party contributions, papers, external datasets and software remain subject to their own terms. See KATEX-LICENSE.txt for KaTeX. Nothing here limits rights provided by applicable law or by the hosting platform, including GitHub's permitted viewing and forking. No exclusive rights are claimed in mathematical facts or ideas. Please check the original sources and report errors with the relevant URL.
+
+使用条款 · 1.0 版
+版权所有 © 2026 Wen-Qi Li。除以下明确许可外，保留其他权利。
+
+允许在非商业研究、教学和学术交流中查阅本站、通过数据与 AI 接口查询具体记录，并引用单项数据及维护者原创内容的少量片段。请标明 Wen-Qi Li、《Atlas of Ricci Solitons》、版本或提交号、条目与性质、直达链接及访问日期。涉及构造或定理时，请同时引用原作者和原始文献，保留适用条件及核验状态。
+
+商业用途（包括集成到收费产品或服务中）请事先联系 Wen-Qi Li（51255500054@stu.ecnu.edu.cn）并取得书面许可。超出上述有限许可范围的其他使用同样须事先取得书面许可。
+
+未经许可，禁止复制或直接部署本站框架、代码、模板或具有独创性的版式，禁止克隆、镜像、搬运本站，禁止转载或再分发全部或实质性部分的图谱，也不得通过系统性提取重建副本。此限制同样适用于自动化搬运及非商业镜像。仓库、下载和接口的公开访问不构成开源或开放内容授权。
+
+以上条款仅适用于维护者有权授权的部分。第三方投稿、论文、外部数据和软件仍遵循各自条款。KaTeX 许可见 KATEX-LICENSE.txt。本条款不限制适用法律或托管平台已授予的权利，包括 GitHub 允许的查看和派生仓库操作。本站不对数学事实或思想主张专有权。请核对原始文献，发现问题请附相关链接来信。

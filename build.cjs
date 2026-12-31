@@ -81,6 +81,7 @@ const title=`<h1>Atlas of Ricci Solitons</h1><p class="by">by Wen-Qi Li</p>`;
 const links=prefix=>lists.map(([k,v])=>`<a href="${prefix}${k}">${pair(...names[k])} (${v.length})</a>`).join('');
 // Make the first few KB displayable even during a stalled transfer. The main
 // script runs before the large toric table, including on an offline copy.
+const reviewed=require('./evidence.cjs').resolve({init,js,snapshot,read});
 const html=`${head}
 <title>Atlas of Ricci Solitons</title>
 </head>
@@ -103,6 +104,7 @@ ${init}
 window.ATLAS_FANO_COUNT=${fanoCount};
 window.ATLAS_HISTORY=${safe(history)};
 window.ATLAS_SNAPSHOT=${safe(snapshot)};
+window.ATLAS_EVIDENCE=${safe(reviewed)};
 ${js}
 </script>
 <script>
