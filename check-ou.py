@@ -163,7 +163,154 @@ def uniform():
     assert F(112,169)**6/7 < F(1,80)
     print('All m >= 6: both polynomial certificates and truncation bound passed.')
 
+def higher_circle():
+    # Taylor coefficients on CP^l x D. A,B denote free projected amplitudes.
+    l,r,t=S.symbols('l r t',positive=True)
+    A,B,x,p=S.symbols('A B x p')
+    d=2*r+1
+    alpha=1/(l-1)
+    kappa=alpha*l/4-S.Rational(1,2)
+    b=S.Symbol('b',positive=True)
+    moment=lambda j:sum(comb(j,i)*(-b)**(j-i)*(l+1)**i*S.rf(b,i)/S.rf(l+1,i) for i in range(j+1))
+    mu=2*(l+1-2*b)/(l+3)
+    assert S.cancel(moment(1))==0 and S.cancel(moment(3)-mu*moment(2))==0
+    s=l/(4*d)+B*x
+    w=-l*r/(4*(r+1))
+    u=s-w/d
+    v=s+2*r*w/d
+    phi=-l/4+A*x
+    f=(A+d*B)*x
+    M=2*B-alpha*A
+    J1=l*(2*v-alpha*phi-2*kappa)-2*M*x
+    assert S.cancel(J1.diff(x)-(l-2)*M)==0
+    assert S.cancel(J1.subs(l,2)-(3-r)/(r+1))==0
+    # Scalar curvature forcing in the metric equation is constant times H.
+    assert S.cancel(-alpha*(-2*A*x+2*phi)/2-S.Rational(1,2)-kappa)==0
+    def E(y):return 1+p*y+p**2*y**2/2
+    def lap(y):return -2*p*x*y.diff(x)*(1-p*kappa)
+    L=lap(f)+2*p*E(alpha*phi)*f
+    U=-lap(u)+(1+1/r)*E(alpha*phi-2*u)-E(alpha*phi+2*v-4*u)/r-E(alpha*phi)
+    V=-lap(v)+E(alpha*phi+2*v-4*u)-E(alpha*phi)+p*(l+p*J1)/2
+    W=(2*r*U+V)/d
+    for eq in [U,V,L]:
+        assert S.cancel(eq.subs(p,0))==0 and S.cancel(eq.diff(p).subs(p,0))==0
+    def project(eq):
+        q=S.Poly(S.cancel(eq.diff(p,2).subs(p,0)/2),x)
+        assert q.degree()<=2
+        return S.cancel(q.nth(1)+mu*q.nth(2))
+    R=S.Matrix([f.diff(x)*(-1+2*alpha*mu*A),
+        B+(2*(l-1)*B-A)/d+2*mu*B*(B-alpha*A)])
+    assert S.cancel(project(L)-R[0])==S.cancel(project(W)-R[1])==0
+    # Substitute t=l-1 and use an independent nonzero projection coefficient.
+    m=S.Symbol('mu',nonzero=True)
+    R=R.subs(mu,m).subs(l,t+1)
+    a=t/(2*m)
+    for sign in (-1,1):
+        sol={A:a,B:a*(-1+sign*S.sqrt(1+d/t))/d}
+        assert R.subs(sol).applyfunc(S.simplify)==S.zeros(2,1)
+        assert S.simplify(R.jacobian([A,B]).det().subs(sol)-2*(t+d)/d)==0
+    # Check the weighted shape block and Gysin reduction for two independent twists.
+    g,h,d1,d2,v1,v2,v0,q,j=S.symbols('g h d1 d2 v1 v2 v0 q j')
+    z=S.Matrix([v1,v2,v0])
+    L=S.Matrix([[g,0,-g],[0,h,-h],[-d1*g,-d2*h,d1*g+d2*h]])
+    T=S.diag(d1,d2,1)
+    assert T*L==L.T*T and L*S.ones(3,1)==S.zeros(3,1)
+    assert S.expand((z.T*T*L*z)[0]-d1*g*(v1-v0)**2-d2*h*(v2-v0)**2)==0
+    assert S.Matrix([[1,0,0],[j,1,0],[q*j,0,1],[0,q*j,j]]).T*S.Matrix([2*q*j*j,-q*j,-j,1])==S.zeros(3,1)
+    print('Projective blocks, first variations, projected equations, roots and twists passed.')
+
+def moments_new(m):
+    k=m-1
+    @lru_cache(None)
+    def L(a,p):
+        return sum(comb(p,i)*m**(p-i)*k**i*comb(k,j)*m**(k-j)*(-k)**j*F(2,a+i+j+1)
+                   for i in range(p+1) for j in range(k+1) if (a+i+j)%2==0)
+    @lru_cache(None)
+    def M(a,b):
+        return sum(comb(b,h)*(-1)**(b-h)*F(fac(h+i)*fac(m-2),fac(h+i+m-1))*L(a,h+i+m-1)
+                  for h in range(b+1) for i in (0,1))
+    return M
+
+def finite_new():
+    # Coefficients c,b in units of 10^-12, tested on balls of radius 10^-10.
+    pairs=[(-2378510371,445262582404),(-487215730,438043792031),
+           (-78532720,433872819254),(-10338264,431017286633)]
+    Q=10**12
+    for m,(p,q) in enumerate(pairs,4):
+        M=moments_new(m)
+        degree=fac(2*m)*M(0,0)/fac(m-2)/fac(m-1)
+        assert degree.denominator==1
+        if m==4:assert degree==11045248
+        assert abs(p)+q<Q//2 and abs(p)+12*q<6*Q
+        def ev(i,j):
+            s=F()
+            for k in range(49):
+                s+=sum(comb(k,h)*(-p)**h*(-q)**(k-h)*M(i+h,j+k-h)
+                       for h in range(k+1))/(fac(k)*Q**k)
+            return s/M(0,0)
+        u,v,w,x,y=[ev(i,j) for i,j in [(1,0),(0,1),(2,0),(1,1),(0,2)]]
+        err=F(2*6**49*12**2,fac(49))
+        assert (abs(u)+err)**2+(abs(v)+err)**2<F(1,Q)**2
+        a,d=w-err-F(1,16),y-err-F(1,16)
+        assert a>0 and a*d>(abs(x)+err)**2
+        assert (1-F(13,10**10))*F(1,16*10**10)>F(1,Q)
+        assert q+abs(p)+200<Q//2 and p+(m-1)*q-100*m>Q
+        if m==4:
+            assert 8*Q+p-q-200>Q*75523//10000
+            assert (Q-p-3*q+400)*10000<-3334*Q
+        print('Unequal blocks',m,'degree',degree,'certified radius 1e-10')
+
+def uniform_new():
+    # Tests with the full conditional Beta law and the omitted two tails.
+    y=S.Symbol('y')
+    L=16+y
+    def T(a,p,c):
+        return sum((-c)**k*(1 if not a else (k+1)*(k+2))*L**(k+a)
+                   *prod(L+i for i in range(k+a,15)) for k in range(p+1))
+    for c,p,q,sign in [(S.Rational(3,8),7,8,1),(S.Rational(9,20),12,11,-1)]:
+        coef=S.Poly(sign*(T(2,p,c)-T(0,q,c)),y).all_coeffs()
+        assert len(coef)==16 and min(coef)>0
+    # Hessian bound using kappa<=2/L.
+    for f in [S.Rational(3,10)*S.Rational(5,24)*L-S.Rational(1,4),
+              S.Rational(3,10)*(3*L/2-S.Rational(5,12)*4)-L/4]:
+        assert min(S.Poly(f,y).all_coeffs())>0
+    assert 400*(115*8-99)*comb(16,8)<16**8
+    assert F(3,8)-F(1,50)>F(1,3) and F(9,20)+F(2,50)<F(1,2)
+    assert 3*(F(3,8)-F(1,50))-F(1,50)>1
+    assert 2*sum(v*fac(i)*3**(i+1) for i,v in enumerate([3,4,1]))==198
+    print('Unequal blocks m >= 8: Taylor signs, conditional Hessian and tail bounds passed.')
+
+def vertices16():
+    m,k=4,3
+    t=S.eye(8)[0,:]
+    x=list(S.eye(8)[i,:] for i in range(1,5))
+    z=list(S.eye(8)[i,:] for i in range(5,8))
+    s=x[0]+x[1]
+    N=S.Matrix.vstack(t,-t,*x,k*t-sum(x,S.zeros(1,8)),*z,-k*t-sum(z,S.zeros(1,8)),s)
+    V=set()
+    for end,i,j,a in product((-1,1),(1,2),range(4),(None,0,3,4)):
+        U=[0]*5
+        Z=[0]*4
+        U[i]=5+k*end if a is None else 1
+        if a is not None:U[a]=4+k*end
+        Z[j]=4-k*end
+        y=S.Matrix([end]+[v-1 for v in U[1:]+Z[1:]])
+        V.add(tuple(y))
+        slack=N*y+S.ones(N.rows,1)
+        active=[i for i,h in enumerate(slack) if h==0]
+        assert min(slack)>=0 and len(active)==8
+        A=N[active,:]
+        assert abs(A.det())==1
+        if end==-1 and i==1 and j==0 and a is None:
+            assert sorted(zip(t*A.inv(),s*A.inv()))==[(0,-1)]*3+[(0,0)]*4+[(1,3)]
+    assert len(V)==64
+    print('All 64 vertices and marked edge weights in real dimension 16 passed.')
+
 if __name__=='__main__':
+    higher_circle()
+    finite_new()
+    uniform_new()
+    vertices16()
     circle()
     uniform()
     for m in (4,5):

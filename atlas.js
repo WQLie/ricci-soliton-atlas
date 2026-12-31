@@ -122,6 +122,16 @@ const values=(id,k)=>window.ShrinkerValues.values(id,k)||data.find(o=>o.id===id)
 const textMath=s=>s.split('$').map((v,i)=>i%2?math(v):esc(v)).join('');
 // A common order for the catalogue, the editor, deep links and comparisons.
 const terms={
+ extensionLow:["Lower dimension","降维构造"],
+ extensionVertices:["Geometry","几何验证"],
+ extensionFinite:["Finite cases","有限维核验"],
+ extensionUniform:["Uniform estimate","统一估计"],
+ extensionBranches:["Branch count","分支计数"],
+ extensionGauge:["Gauge equations","规范方程"],
+ extensionLinear:["Linearization","线性化"],
+ extensionJets:["Variations","一阶变分"],
+ extensionFactors:["Further bundles","其他圆丛"],
+ extensionCensus:["Lower dimensions","低维检验"],
  extensionFamily:['Parameters and result','参数与结论'],extensionModel:['Construction','构造'],extensionProof:['Proof','证明'],extensionCheck:['Verification','核查'],extensionTopology:['Topology','拓扑'],
  ...extraTerms,...AtlasODE.terms,
  infinity:['Asymptotic model','无穷远几何'], volume:['Volume growth','体积增长'],
@@ -144,7 +154,7 @@ function handbook(d){
   ['stability',tr('Stability','稳定性'),['stability','linear','dynamical','index','fullIndex']],
   ['deformations',tr('Deformations and Rigidity','变形与刚性'),['nullity','fullNullity','infinitesimal','integrability','obstruction','rigidity','uniqueness']],
   ['applications',tr('Applications','应用'),['use']],
-  ['extensions',tr('Related constructions','同法推广'),['extensionFamily','extensionModel','extensionProof','extensionCheck','extensionTopology']],
+  ['extensions',tr('Extensions of this construction','同法推广'),["extensionLow","extensionVertices","extensionFinite","extensionUniform","extensionFamily","extensionModel","extensionBranches","extensionGauge","extensionLinear","extensionProof","extensionJets","extensionCheck","extensionFactors","extensionTopology","extensionCensus"]],
   ['sources',tr('References','参考文献'),[]]
  ].map(([id,title,keys])=>({id,title,keys,anchor:keys.includes(id)?'section-'+id:id}));
 }
@@ -673,7 +683,7 @@ function comparison(){
   spectrum:[tr('Spectrum','谱'),keysOf('spectrum')],
   stability:[tr('Stability','稳定性'),keysOf('stability')],
   deformation:[tr('Index, deformations and rigidity','指标、变形与刚性'),['index','fullIndex',...keysOf('deformations')]],
-  extensions:[tr('Related constructions','同法推广'),keysOf('extensions')],
+  extensions:[tr('Extensions of this construction','同法推广'),keysOf('extensions')],
   applications:[tr('Applications','应用'),['use']]
  };
  if(!rows.some(d=>keysOf('extensions').some(k=>facts(d).fields[k])))delete topics.extensions;
