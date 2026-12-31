@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "slug": "gordon-kerr-solvmanifolds",
+  "base": "new",
+  "change": {
+    "name": [
+      "Deformed Einstein solvmanifolds",
+      "形变得到的 Einstein 可解流形"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "10,\\ 13,\\ 15",
+    "fits": "10,13,15",
+    "spaceTex": "\\mathbb R\\ltimes N^9,\\qquad S_1,\\quad (S_1)_{\\Lambda\\prime}",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "Left translations / 左平移",
+    "authors": "Carolyn S. Gordon & Megan M. Kerr",
+    "year": "1999 / 2013",
+    "keywords": "Gordon Kerr uniform subspace SO(3,5) constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Gordon and Kerr use a three-dimensional subspace of $\\mathfrak{so}(6)$ to define a two-step nilradical and its one-dimensional Einstein extension. Isometry classes in this ten-dimensional construction are parametrized by $\\mathbb{RP}^2$ modulo a further finite equivalence. Near $[1:0:0]$ sectional curvature is strictly negative.",
+      "Gordon 和 Kerr 从 $\\mathfrak{so}(6)$ 的三维子空间构造二步幂零根基及其一维 Einstein 扩张。这个十维构造的等距类由 $\\mathbb{RP}^2$ 再模一个有限等价关系参数化。在 $[1:0:0]$ 附近截面曲率严格为负。"
+    ],
+    "metric": [
+      "Use the triples of skew matrices in §3. Independently, Theorem 4.3 preserves the Einstein constant when selected root vectors of a symmetric solvable model are multiplied by $i$ under the bracket conditions of Notation 4.2. Kerr applies a parabolic restriction to such associated groups.",
+      "十维族使用第 3 节的三组斜对称矩阵。另一定理 4.3 在记号 4.2 的括号条件下将对称可解模型的指定根向量乘 $i$，保留 Einstein 常数。Kerr 对这种伴随构造再作抛物限制。"
+    ],
+    "formula": "W=\\operatorname{span}\\{rA_j+sB_j+tC_j\\}_{j=1}^3,\\qquad r^2+s^2+t^2=1",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Carolyn S. Gordon, Megan M. Kerr · New homogeneous Einstein metrics of negative Ricci curvature · §3, Props. 3.1–3.2 (pp. 8–9) and Thm. 4.3 (arXiv:math/9908089v1, p. 8 · DOI 10.1023/a:1006767203771)",
+        "url": "https://arxiv.org/pdf/math/9908089v1#page=8"
+      },
+      {
+        "label": "Megan M. Kerr · New examples of non-symmetric Einstein solvmanifolds of negative Ricci curvature · Prop. 3.1 and example on pp. 7–8 (arXiv:1306.5203v2, p. 7 · DOI 10.1007/s10455-014-9423-3)",
+        "url": "https://arxiv.org/pdf/1306.5203v2#page=7"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "extensionModel": [
+        "In Kerr’s $SO(3,5)$ example the 15-dimensional associated group $S_1$ has a positively curved plane. Taking $\\Lambda^\\prime=\\{\\omega_3-\\omega_2\\}$ removes one split direction and one real root direction. The 13-dimensional attached group is Einstein and that plane now has negative curvature.",
+        "Kerr 的 $SO(3,5)$ 例子中，十五维伴随群 $S_1$ 存在正曲率平面。取 $\\Lambda^\\prime=\\{\\omega_3-\\omega_2\\}$ 去掉一个分裂方向和一个实根方向。所得十三维附属群仍为 Einstein，该平面的曲率转为负。",
+        [
+          2
+        ]
+      ]
+    },
+    "extensionBy": "Megan M. Kerr"
+  }
+}

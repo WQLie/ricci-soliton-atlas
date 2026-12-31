@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "conlon-hein-divisor-ac",
+  "base": "new",
+  "change": {
+    "name": [
+      "Conical complements of positive Kähler–Einstein divisors",
+      "正 Kähler–Einstein 除子的渐近锥形补空间"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2n",
+    "fits": "4+even",
+    "spaceTex": "X^n\\setminus D",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Ronan J. Conlon & Hans-Joachim Hein · Tian–Yau",
+    "year": "2013",
+    "keywords": "Tian Yau Calabi cone divisor constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "In the Tian–Yau setting let $X$ be a compact Kähler orbifold without complex codimension-one singularities. The suborbifold divisor $D$ contains the singular set and admits a positive Kähler–Einstein metric. Assume $-pK_X=q[D]$ for integers $q>p>0$.",
+      "在 Tian–Yau 构造中，设紧 Kähler 轨形 $X$ 无复余维一奇点。子轨形除子 $D$ 包含奇异集且承载正 Kähler–Einstein 度量。要求 $-pK_X=q[D]$，整数 $q>p>0$。"
+    ],
+    "metric": [
+      "Pull back the Calabi cone to the punctured normal bundle. Each Kähler class on the smooth complement and each cone scale $c>0$ determine a unique complete Ricci-flat Kähler metric with positive decay rate in the identification of (1.1). Scaling both inputs by $t>0$ scales the metric by $t$.",
+      "把 Calabi 锥拉回到去掉零截面的法丛。光滑补空间的每个 Kähler 类及每个锥尺度 $c>0$，在式 (1.1) 指定的识别和正衰减率条件下决定唯一完备 Ricci 平坦 Kähler 度量。两项输入同时乘 $t>0$，度量也乘 $t$。"
+    ],
+    "formula": "\\alpha=q/p,\\quad \\lambda=\\min\\{2-\\varepsilon,n/(\\alpha-1)\\},\\quad \\lvert\\nabla^j(g-cg_0)\\rvert=O(r^{-\\lambda-j})",
+    "end": "cone",
+    "sources": [
+      {
+        "label": "Ronan J. Conlon, Hans-Joachim Hein · Asymptotically conical Calabi-Yau metrics on quasi-projective varieties · Thm. A, (1.1)–(1.2) and scaling law (arXiv:1301.5312v3, p. 2 · DOI 10.1007/s00039-015-0319-6)",
+        "url": "https://arxiv.org/pdf/1301.5312v3#page=2"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

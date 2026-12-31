@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "chen-solid-torus-ricci-flat",
+  "base": "new",
+  "change": {
+    "name": [
+      "Ricci-flat solid torus bundles",
+      "实心环面丛上的 Ricci 平坦度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2d+3",
+    "fits": "5+odd",
+    "spaceTex": "P_q\\times_{T^2}(B^2\\times S^1)\\to V^d",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Dezhong Chen",
+    "year": "2011",
+    "keywords": "torus bundles constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Chen obtains a two-parameter family of complete Ricci-flat metrics with sub-Euclidean volume growth and quadratic curvature decay. These are parameters of the construction before any further identifications.",
+      "Chen 构造了完备 Ricci 平坦度量的双参数族，体积增长慢于欧氏，曲率二次衰减。参数按原构造给出，未据此区分模尺度等距类。"
+    ],
+    "metric": [
+      "Let $V$ be a Fano Kähler–Einstein manifold of complex dimension $d$ and $a$ primitive integral. The two circle factors of the principal bundle act by rotations on the open disk and the circle. Only the disk angle collapses at its centre.",
+      "设 $V$ 为复 $d$ 维 Fano Kähler–Einstein 流形，$a$ 是本原整类。主丛的两个圆分别旋转开圆盘和圆周。盘心处只有圆盘的角方向收缩。"
+    ],
+    "formula": "c_1(V)=pa,\\quad p>0,\\quad c(P_q)=(q_1a,q_2a),\\quad q_2\\ne0",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Dezhong Chen · Examples of Einstein manifolds in odd dimensions · Thm. 1.8 and following paragraph (arXiv:1103.0817v1, p. 3 · DOI 10.1007/s10455-011-9260-6)",
+        "url": "https://arxiv.org/pdf/1103.0817v1#page=3"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

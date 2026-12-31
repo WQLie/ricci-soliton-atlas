@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "slug": "anderson-bamler-dehn",
+  "base": "new",
+  "change": {
+    "name": [
+      "Long Einstein Dehn fillings",
+      "长斜率 Dehn 填充上的 Einstein 度量"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "n\\ge4",
+    "fits": "4+",
+    "spaceTex": "M_\\sigma=M_{\\rm hyp}^{\\rm trunc}\\cup_{\\sigma}\\coprod_j(D^2\\times T^{n-2})",
+    "compact": true,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Michael T. Anderson · Richard H. Bamler",
+    "year": "2003 / 2009",
+    "keywords": "toral AdS gluing hyperbolic cusp constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Fill all toral cusps of a complete finite-volume hyperbolic manifold of volume below $V$. For every sufficiently long system of primitive meridians one obtains a closed Einstein manifold. The atlas records the higher-dimensional cases of Bamler’s proof of the construction initiated by Anderson.",
+      "将体积小于 $V$ 的完备有限体积双曲流形的所有环面尖端填满。指定足够长的本原子午线组后得到闭 Einstein 流形。此处取 Anderson 开创、Bamler 给出证明的高维全填充情形。"
+    ],
+    "metric": [
+      "Measure lengths on the cusp sections fixed in Bamler’s introduction. Glue in toral black-hole models, then correct the global error. As the minimum length tends to infinity the pointed metrics converge back to the hyperbolic manifold away from the cusps. Slopes are surgery data, with no claim of a bijection to isometry classes.",
+      "在 Bamler 导言指定的尖端截面上量取长度。接入环面黑洞模型后校正整体误差。最短长度趋于无穷时，在远离尖端处取基点，度量有点收敛回原双曲流形。斜率是手术数据，未断言与等距类一一对应。"
+    ],
+    "formula": "\\ell_{\\min}=\\min_j\\ell(\\sigma_j)>L(n,V),\\qquad \\operatorname{Ric}_h=-(n-1)h",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "Michael T. Anderson · Dehn filling and Einstein metrics in higher dimensions · Thm. 1.1 and topological construction, pp. 1–2 (arXiv:math/0303260v5, p. 1 · DOI 10.4310/jdg/1146169911)",
+        "url": "https://arxiv.org/pdf/math/0303260v5#page=1"
+      },
+      {
+        "label": "Richard H. Bamler · Construction of Einstein metrics by generalized Dehn filling · Thm. 1.1, proof for full fillings (arXiv:0911.4730v2, p. 1 · DOI 10.4171/jems/321)",
+        "url": "https://arxiv.org/pdf/0911.4730v2#page=1"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

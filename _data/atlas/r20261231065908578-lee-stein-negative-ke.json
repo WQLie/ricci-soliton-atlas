@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "lee-stein-negative-ke",
+  "base": "new",
+  "change": {
+    "name": [
+      "Complete negative Kähler–Einstein metrics on Stein submanifolds",
+      "Stein 子流形上的完备负 Kähler–Einstein 度量"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2d",
+    "fits": "4+even",
+    "spaceTex": "M^d\\hookrightarrow B^N\\quad\\text{or}\\quad M^d\\hookrightarrow\\Delta^N",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Man-Chun Lee",
+    "year": "2019",
+    "keywords": "Stein polydisk holomorphic sectional constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "A Stein manifold with a complete Kähler metric whose holomorphic sectional curvature is bounded above by a strictly negative constant admits a unique complete negative Kähler–Einstein metric at fixed normalization.",
+      "若 Stein 流形上已有完备 Kähler 度量，其全纯截面曲率有严格负的常数上界，则在固定规范下存在唯一完备负 Kähler–Einstein 度量。"
+    ],
+    "metric": [
+      "Proper holomorphic embeddings into a ball or polydisk give examples. Properness gives completeness of the pullback and the Gauss equation gives the curvature bound. Lee’s result supplies the Einstein metric. Here take complex dimension at least two and omit the standard symmetric models.",
+      "到球或多圆盘的适当全纯嵌入给出实例。适当性保证拉回度量完备，Gauss 方程给出曲率上界，再由 Lee 的结果得到 Einstein 度量。这里取复维至少二，略去标准对称模型。"
+    ],
+    "formula": "H_h\\le-\\kappa<0,\\qquad\\operatorname{Ric}_{g}=-\\tfrac12g",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Man-Chun Lee · Complete Kähler-Einstein metric on Stein manifolds with negative curvature · Cor. 1.1 and Examples 1.2–1.3 (arXiv:1910.02565v1, p. 2 · DOI 10.1093/imrn/rnaa142)",
+        "url": "https://arxiv.org/pdf/1910.02565v1#page=2"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

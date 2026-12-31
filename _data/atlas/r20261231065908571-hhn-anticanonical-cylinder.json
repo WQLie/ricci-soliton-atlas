@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "hhn-anticanonical-cylinder",
+  "base": "new",
+  "change": {
+    "name": [
+      "Cylindrical Calabi–Yau divisor complements",
+      "反典范除子补空间上的柱端 Calabi–Yau 度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2n",
+    "fits": "4+even",
+    "spaceTex": "M=\\bar M^n\\setminus D,\\qquad D\\in\\lvert-K_{\\bar M}\\rvert",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Mark Haskins, Hans-Joachim Hein & Johannes Nordström",
+    "year": "2012",
+    "keywords": "ACyl HHN anticanonical constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Let $\\bar M$ be a compact Kähler orbifold of complex dimension $n\\ge2$. The effective anticanonical divisor has smooth complement and the orbifold normal bundle shown below. The cover $\\widetilde D$ is compact and connected with a holomorphic automorphism $\\iota$ of order $m$.",
+      "设 $\\bar M$ 为复维 $n\\ge2$ 的紧 Kähler 轨形。有效反典范除子的补空间光滑，轨形法丛如下。覆盖 $\\widetilde D$ 是紧连通复流形，$\\iota$ 为其 $m$ 阶全纯自同构。"
+    ],
+    "metric": [
+      "Fix a meromorphic volume form with simple pole along $D$ as in Theorem D. The restriction of every orbifold Kähler class admits a complete cylindrical Calabi–Yau metric asymptotic to the cylinder with section $(S^1\\times\\widetilde D)/\\langle\\iota\\rangle$.",
+      "按定理 D 选取沿 $D$ 有一阶极点的亚纯体积形式。每个轨形 Kähler 类的限制都含完备渐近柱形 Calabi–Yau 度量，截面为 $(S^1\\times\\widetilde D)/\\langle\\iota\\rangle$。"
+    ],
+    "formula": "N_D\\simeq(\\mathbb C\\times\\widetilde D)/\\langle(w,x)\\mapsto(e^{2\\pi i/m}w,\\iota x)\\rangle",
+    "end": "cylinder",
+    "sources": [
+      {
+        "label": "Mark Haskins, Hans-Joachim Hein, Johannes Nordström · Asymptotically cylindrical Calabi-Yau manifolds · Thm. D and Remark 1.7 (arXiv:1212.6929v4, p. 5 · DOI 10.4310/jdg/1442364651)",
+        "url": "https://arxiv.org/pdf/1212.6929v4#page=5"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

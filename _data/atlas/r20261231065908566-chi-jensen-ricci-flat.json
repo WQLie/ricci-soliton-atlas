@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slug": "chi-jensen-ricci-flat",
+  "base": "new",
+  "change": {
+    "name": [
+      "Ricci-flat line bundles with Jensen link",
+      "以 Jensen 度量为链环的 Ricci 平坦线丛"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "4m+4",
+    "fits": "8+4",
+    "spaceTex": "\\mathcal O(k)\\to\\mathbb{CP}^{2m+1}",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Hanci Chi",
+    "year": "2024",
+    "keywords": "Jensen line bundle chi-steady-line constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "For $m\\ge1$ and $3\\le k\\le2m+1$, Chi proves that at least one complete asymptotically conical Ricci-flat metric exists on each such line bundle.",
+      "对 $m\\ge1$ 和 $3\\le k\\le2m+1$，Chi 证明每个这样的线丛上至少存在一个完备渐近锥形 Ricci 平坦度量。"
+    ],
+    "metric": [
+      "The cohomogeneity-one solution closes on the zero section. At infinity the link is the cyclic quotient of the Jensen sphere. The wider range of the steady soliton theorem does not apply here.",
+      "余维一解在零截面处光滑闭合，无穷远链环为带 Jensen 度量的球面的循环商。该结论不采用稳态孤立子定理的较宽参数范围。"
+    ],
+    "formula": "C_\\infty=C(S^{4m+3}/\\mathbb Z_k,g_{\\rm Jensen}),\\qquad 3\\le k\\le 2m+1",
+    "end": "cone",
+    "sources": [
+      {
+        "label": "Hanci Chi · Infinitely many non-collapsed steady Ricci solitons on complex line bundles · Thm. 1.5, first assertion (arXiv:2412.16907v4, p. 4 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2412.16907v4#page=4"
+      }
+    ],
+    "status": "preprint",
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

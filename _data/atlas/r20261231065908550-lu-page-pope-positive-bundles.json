@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slug": "lu-page-pope-positive-bundles",
+  "base": "new",
+  "change": {
+    "name": [
+      "Einstein sphere bundles and warped products",
+      "球丛与翘曲积上的正 Einstein 度量"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "2d+m+2",
+    "fits": "5+",
+    "spaceTex": "S^{m+2}\\to E\\to V^{d},\\quad E_{S^2}\\times S^m",
+    "compact": true,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "H. Lü, Don N. Page & C. N. Pope",
+    "year": "2004",
+    "keywords": "LPP circle fibration wink-lpp constant potential 常势 positive Einstein 正 Einstein",
+    "summary": [
+      "Over a positive Kähler–Einstein base of complex dimension $d$ and Fano index $p$, a circle connection and a round $S^m$ give compact Einstein metrics. The sphere bundle construction allows $m\\ge1$. The warped product requires $m>1$.",
+      "底为复 $d$ 维、Fano 指数 $p$ 的正 Kähler–Einstein 流形。利用圆联络和圆球 $S^m$ 构造紧 Einstein 度量。球丛允许 $m\\ge1$，翘曲积要求 $m>1$。"
+    ],
+    "metric": [
+      "Choose integral $0<k<p$ for the circle period. Collapsing $S^m$ at zero and the circle at $r_2$ gives the sphere bundle. Closing the circle at two positive roots gives the warped product. At $m=1$ this is the $q_2=0$ sphere case in Chen’s notation. The $d=m=1$ example goes back to Hashimoto, Sakaguchi and Yasui.",
+      "圆周期取整数 $0<k<p$。在零点收缩 $S^m$、在 $r_2$ 收缩圆得到球丛。改在两个正根处收缩圆得到翘曲积。$m=1$ 的球丛对应 Chen 记号中 $q_2=0$，其中 $d=m=1$ 的例子归于 Hashimoto、Sakaguchi、Yasui。"
+    ],
+    "formula": "0<k<p,\\qquad \\frac{k}{p}=\\frac{r_2-r_1}{1-r_1r_2}\\quad(0<r_1<r_2<1,\\ m>1)",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "H. Lü, Don N. Page, C. N. Pope · New Inhomogeneous Einstein Metrics on Sphere Bundles Over Einstein-Kahler Manifolds · §§3–4, pp. 5–9, (17)–(18), (23)–(29) (arXiv:hep-th/0403079v2, p. 6 · DOI 10.1016/j.physletb.2004.04.068)",
+        "url": "https://arxiv.org/pdf/hep-th/0403079v2#page=6"
+      },
+      {
+        "label": "Dezhong Chen · Examples of Einstein manifolds in odd dimensions · Remark 1.10 (arXiv:1103.0817v1, p. 3 · DOI 10.1007/s10455-011-9260-6)",
+        "url": "https://arxiv.org/pdf/1103.0817v1#page=3"
+      },
+      {
+        "label": "Yoshitake Hashimoto, Makoto Sakaguchi, Yukinori Yasui · New Infinite Series of Einstein Metrics on Sphere Bundles from AdS Black Holes · Introduction and Thm. 3 (arXiv:hep-th/0402199v2, p. 2 · DOI 10.1007/s00220-004-1225-1)",
+        "url": "https://arxiv.org/pdf/hep-th/0402199v2#page=2"
+      }
+    ],
+    "ric": "positive",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=\\tfrac n2$。",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  }
+}

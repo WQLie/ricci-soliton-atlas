@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slug": "cavalleri-torus-spin7",
+  "base": "new",
+  "change": {
+    "name": [
+      "Two-torus bundles of holonomy $\\operatorname{Spin}(7)$",
+      "完整群为 $\\operatorname{Spin}(7)$ 的二环面丛"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "8",
+    "fits": "8",
+    "spaceTex": "T^2\\to M^8\\to B^6",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "T²",
+    "authors": "Nicolò Cavalleri",
+    "year": "2024",
+    "keywords": "Spin7 AT2C Calabi Yau collapse constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Let $B$ be a complete AC Calabi–Yau threefold with smooth Sasaki–Einstein link and negative rate. Both real Chern classes must be independent and annihilate the Kähler class under cup product.",
+      "底 $B$ 是完备渐近锥形 Calabi–Yau 三维复流形，链环为光滑 Sasaki–Einstein 流形，渐近率为负。两个实 Chern 类线性无关，分别与 Kähler 类的杯积为零。"
+    ],
+    "metric": [
+      "For small positive $\\varepsilon$ an analytic family of invariant torsion-free structures gives complete metrics of full holonomy $\\operatorname{Spin}(7)$. At infinity a flat two-torus fibres over a cone. The metrics collapse with bounded curvature to $B$ as $\\varepsilon\\to0$.",
+      "对充分小的正 $\\varepsilon$，解析变化的不变无挠结构给出完整群恰为 $\\operatorname{Spin}(7)$ 的完备度量。无穷远为锥上的平坦二环面纤维化。$\\varepsilon\\to0$ 时度量在曲率有界下塌缩到底 $B$。"
+    ],
+    "formula": "\\dim_{\\mathbb R}\\langle c_1,c_2\\rangle=2,\\qquad c_i\\smile[\\omega_B]=0\\ (i=1,2)",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Nicolò Cavalleri · Complete non-compact Spin(7)-manifolds from T²-bundles over AC Calabi Yau manifolds · Thm. 1.1 and (1.1), pp. 2–3 (arXiv:2407.19486v2, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2407.19486v2#page=2"
+      }
+    ],
+    "status": "preprint",
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

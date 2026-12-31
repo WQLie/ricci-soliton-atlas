@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "slug": "fhn-circle-over-cy",
+  "base": "new",
+  "change": {
+    "name": [
+      "ALC $G_2$ metrics on circle bundles",
+      "圆丛上的 ALC 型 $G_2$ 度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "S^1\\to M^7\\to B^6",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "U(1)",
+    "authors": "L. Foscolo, M. Haskins & J. Nordström",
+    "year": "2017",
+    "keywords": "G2 ALC adiabatic constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Let $B$ be a complete AC Calabi–Yau threefold with smooth Sasaki–Einstein link and negative rate. The circle class is nonzero and its cup product with the Kähler class vanishes.",
+      "底 $B$ 是完备渐近锥形 Calabi–Yau 三维复流形，链环为光滑 Sasaki–Einstein 流形，渐近率为负。圆丛类非零且与 Kähler 类的杯积为零。"
+    ],
+    "metric": [
+      "For small positive $\\varepsilon$ the circle reduction of the torsion-free equations produces complete metrics of restricted holonomy $G_2$ with an asymptotically fixed circle length. This construction includes collapsed members of $\\mathbb D_7$, counted there as a named family.",
+      "对充分小的正 $\\varepsilon$，通过无挠方程的圆约化得到限制完整群为 $G_2$ 的完备度量，圆长度在远处趋于常数。其中包含 $\\mathbb D_7$ 的塌缩成员，具体族只在对应条目列举。"
+    ],
+    "formula": "0\\ne c_1(M),\\qquad c_1(M)\\smile[\\omega_B]=0,\\qquad 0<\\varepsilon<\\varepsilon_0",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Lorenzo Foscolo, Mark Haskins, Johannes Nordström · Complete non-compact G2-manifolds from asymptotically conical Calabi-Yau 3-folds · Thm. 1.1 (arXiv:1709.04904v4, p. 4 · DOI 10.1215/00127094-2020-0092)",
+        "url": "https://arxiv.org/pdf/1709.04904v4#page=4"
+      },
+      {
+        "label": "Lorenzo Foscolo, Mark Haskins, Johannes Nordström · Infinitely many new families of complete cohomogeneity one G₂-manifolds: G₂ analogues of the Taub-NUT and Eguchi-Hanson spaces · Discussion after Thm. B (ii) (arXiv:1805.02612v3, p. 5 · DOI 10.4171/jems/1051)",
+        "url": "https://arxiv.org/pdf/1805.02612v3#page=5"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

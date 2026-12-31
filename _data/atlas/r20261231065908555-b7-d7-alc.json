@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slug": "b7-d7-alc",
+  "base": "new",
+  "change": {
+    "name": [
+      "The $\\mathbb B_7$ and $\\mathbb D_7$ families",
+      "$\\mathbb B_7$ 与 $\\mathbb D_7$ 两族"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "S^3\\times\\mathbb R^4",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "SU(2) × SU(2) × U(1)",
+    "authors": "Brandhuber, Gomis, Gubser & Gukov · O. A. Bogoyavlenskaya · L. Foscolo, M. Haskins & J. Nordström",
+    "year": "2001 / 2013 / 2018",
+    "keywords": "B7 D7 G2 ALC constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "There are two cohomogeneity-one families of complete ALC $G_2$ metrics, each with one parameter up to scale. The additional circle acts by Hopf rotation on just one factor.",
+      "两族完备余维一 ALC 型 $G_2$ 度量，各自模尺度有一个参数。附加圆只在一个因子上作 Hopf 旋转。"
+    ],
+    "metric": [
+      "For $\\mathbb B_7$ the circle acts on $\\mathbb R^4$. Brandhuber, Gomis, Gubser and Gukov found an explicit metric and Bogoyavlenskaya first proved existence of the family. For $\\mathbb D_7$ it acts on $S^3$. Foscolo, Haskins and Nordström prove both branches, including the full second family.",
+      "$\\mathbb B_7$ 的圆作用在 $\\mathbb R^4$。Brandhuber、Gomis、Gubser、Gukov 给出显式特例，Bogoyavlenskaya 首次证明该族存在。$\\mathbb D_7$ 的圆作用在 $S^3$。Foscolo、Haskins、Nordström 证明两支，包括完整的第二族。"
+    ],
+    "formula": "\\operatorname{Hol}(g)=G_2,\\qquad \\operatorname{Vol}B_R\\asymp R^6",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Lorenzo Foscolo, Mark Haskins, Johannes Nordström · Infinitely many new families of complete cohomogeneity one G₂-manifolds: G₂ analogues of the Taub-NUT and Eguchi-Hanson spaces · Thm. B (i)–(ii), discussion and references 13, 17 (arXiv:1805.02612v3, p. 5 · DOI 10.4171/jems/1051)",
+        "url": "https://arxiv.org/pdf/1805.02612v3#page=5"
+      },
+      {
+        "url": "https://doi.org/10.1134/S0037446613030075",
+        "label": "O. A. Bogoyavlenskaya · Siberian Math. J. 54 (2013), 431–440 · first family · DOI 10.1134/S0037446613030075"
+      },
+      {
+        "label": "A. Brandhuber, J. Gomis, S. S. Gubser & S. Gukov · Gauge theory at large N and new G₂ holonomy metrics (2001) · explicit example · arXiv:hep-th/0106034v2, p. 1",
+        "url": "https://arxiv.org/pdf/hep-th/0106034v2#page=1"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  }
+}

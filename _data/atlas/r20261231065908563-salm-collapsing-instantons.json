@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slug": "salm-collapsing-instantons",
+  "base": "new",
+  "change": {
+    "name": [
+      "Gravitational instantons by circle collapse",
+      "圆纤维塌缩构造的引力瞬子"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "M_{\\mathbb R^3/L,n}\\longrightarrow(\\mathbb R^3/L)/\\{\\pm1\\}",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Willem Adriaan Salm",
+    "year": "2024",
+    "keywords": "Kummer ALG ALH gravitational instanton constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Choose $n$ distinct points in the quotient away from the fixed points. For a rank-one lattice $L$ the bound is $n\\le4$, for rank two it is $n\\le8$. For small positive $\\varepsilon$ the smooth complete hyperkähler metrics collapse with bounded curvature away from the marked and fixed points.",
+      "在对径商中避开不动点选取 $n$ 个互异点。格 $L$ 秩一时 $n\\le4$，秩二时 $n\\le8$。对小正 $\\varepsilon$，光滑完备超 Kähler 度量在远离标记点及不动点处以有界曲率塌缩。"
+    ],
+    "metric": [
+      "The rescaled cores approach Atiyah–Hitchin at fixed points and Taub–NUT at marked points. The ends are respectively ALG* and ALH* below the two bounds, ALG and ALH at equality. Shared end types alone do not distinguish isometry classes.",
+      "重标度后，不动点处的核心趋于 Atiyah–Hitchin，标记点处趋于 Taub–NUT。低于两上界时末端分别为 ALG* 和 ALH*，取等号时为 ALG 和 ALH。仅凭相同的末端类型不能区分等距类。"
+    ],
+    "formula": "0<\\varepsilon<\\varepsilon_0,\\qquad n\\le4\\,\\operatorname{rank} L,\\quad \\operatorname{rank} L\\in\\{1,2\\}",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Willem Adriaan Salm · Construction of gravitational instantons with non-maximal volume growth via codimension-1 collapse · Thm. 1.1 and end types on p. 3 (arXiv:2406.16318v2, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2406.16318v2#page=2"
+      }
+    ],
+    "status": "preprint",
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

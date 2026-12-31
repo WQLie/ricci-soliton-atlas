@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "apostolov-cifarelli-flat-nut",
+  "base": "new",
+  "change": {
+    "name": [
+      "Ricci-flat Taub–NUT families on $\\mathbb C^n$",
+      "$\\mathbb C^n$ 上 Taub–NUT 型的 Ricci 平坦子族"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2n",
+    "fits": "6+even",
+    "spaceTex": "\\mathbb C^n,\\quad n\\ge3",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Vestislav Apostolov & Charles Cifarelli",
+    "year": "2023",
+    "keywords": "Taub NUT ac-steady-nut gh-alf constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Each partition below defines an $(\\ell-2)$-dimensional Ricci-flat subfamily of the $(\\ell-1)$-dimensional family of pairwise nonisometric irreducible complete steady Kähler solitons. The four-dimensional specialization is classical Taub–NUT.",
+      "下列每种分拆给出一个 $\\ell-1$ 维的两两不等距、不可约完备稳态 Kähler 孤立子族，其中有 $\\ell-2$ 维的 Ricci 平坦子族。四维特化归入经典 Taub–NUT。"
+    ],
+    "metric": [
+      "A Hamiltonian two-form of order $\\ell$ separates the equations. Keep only the constant-potential locus. The volume of radius-$R$ balls grows as $R^{2n-1}$. The nonisometry statement is for the parameters of the theorem.",
+      "由阶数 $\\ell$ 的 Hamilton 二形式分离方程，只取常势部分。半径 $R$ 的球体积为 $R^{2n-1}$ 阶。不等距性按原定理的参数表述。"
+    ],
+    "formula": "n=\\ell+\\sum_{j=1}^{\\ell-1}d_j,\\qquad\\ell\\ge2,\\quad d_j\\in\\mathbb Z_{\\ge0}",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Vestislav Apostolov, Charles Cifarelli · Hamiltonian 2-forms and new explicit Calabi–Yau metrics and gradient steady Kähler--Ricci solitons on $\\mathbb{C}^n$ · Thm. 1.4, §5 and Lemma 5.8 (arXiv:2305.15626v3, p. 3 · DOI 10.4310/jdg/1749492078)",
+        "url": "https://arxiv.org/pdf/2305.15626v3#page=3"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

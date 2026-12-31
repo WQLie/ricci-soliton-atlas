@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "slug": "bryant-salamon-g2",
+  "base": "new",
+  "change": {
+    "name": [
+      "Bryant–Salamon $G_2$ metrics",
+      "Bryant–Salamon 的 $G_2$ 度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "\\mathbb S(S^3),\\quad\\Lambda^2_- S^4,\\quad\\Lambda^2_- \\mathbb{CP}^2",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Robert L. Bryant & Simon M. Salamon",
+    "year": "1989",
+    "keywords": "exceptional holonomy spinor G2 constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "The spinor bundle of the three-sphere and the anti-self-dual two-form bundles of the four-sphere and the projective plane carry complete, asymptotically conical metrics of holonomy $G_2$.",
+      "三球的旋量丛、四球及复射影平面的反自对偶二形式丛上有完备渐近锥形度量，完整群为 $G_2$。"
+    ],
+    "metric": [
+      "Combine the horizontal metric of the bundle connection and the fibre metric with radial weights. The torsion-free equations give a smooth core at the zero section. The nearly Kähler links are listed in bundle order. The eight-dimensional spin bundle over $S^4$ has a separate entry.",
+      "用径向权函数组合丛联络的水平度量和纤维度量，无挠方程给出光滑零截面。下式依次列出近 Kähler 链环。$S^4$ 上八维旋量丛另列。"
+    ],
+    "formula": "d\\varphi=d{*}\\varphi=0,\\qquad Y=S^3\\times S^3,\\ \\mathbb{CP}^3,\\ SU(3)/T^2",
+    "end": "cone",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1215/S0012-7094-89-05839-0",
+        "label": "R. L. Bryant & S. M. Salamon · On the construction of some complete metrics with exceptional holonomy · Duke Math. J. 58 (1989), 829–850 · DOI 10.1215/S0012-7094-89-05839-0"
+      },
+      {
+        "label": "Spiro Karigiannis, Jason D. Lotay · Bryant-Salamon G₂ manifolds and coassociative fibrations · Table 1.1 and §3, explicit metrics (arXiv:2002.06444v3, p. 3 · DOI 10.1016/j.geomphys.2020.104074)",
+        "url": "https://arxiv.org/pdf/2002.06444v3#page=3"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "extensionCheck": [
+        "Original attribution and pagination from the journal. The bundle descriptions and metric formulas were checked in Karigiannis–Lotay.",
+        "首创归属与页码据期刊，丛的描述及度量公式核自 Karigiannis–Lotay 的全文。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

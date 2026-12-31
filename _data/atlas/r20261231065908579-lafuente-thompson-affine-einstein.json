@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slug": "lafuente-thompson-affine-einstein",
+  "base": "new",
+  "change": {
+    "name": [
+      "Einstein extensions of affine expanders",
+      "仿射膨胀孤立子的 Einstein 扩张"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "m+3",
+    "fits": "5+",
+    "spaceTex": "\\mathbb R\\times(\\widetilde B\\times_\\rho\\mathbb R^m)",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Ramiro A. Lafuente & Adam Thompson",
+    "year": "2025",
+    "keywords": "Higgs twisted bundle affine expander constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Theorem G extends affine expanders by one dimension. For concrete complete inputs take a closed oriented surface $B$ of genus at least two with a Hitchin representation into $SL_m(\\mathbb R)$, $m\\ge2$, as in Theorem B. Corollary E also gives four-dimensional inputs of genus at least three, hence Einstein five-manifolds.",
+      "定理 G 将仿射膨胀孤立子扩张一维。具体的完备输入取定理 B 中亏格至少二的闭定向曲面 $B$ 和到 $SL_m(\\mathbb R)$ 的 Hitchin 表示，$m\\ge2$。推论 E 还给出底亏格至少三的四维输入，扩张后得到五维 Einstein 流形。"
+    ],
+    "metric": [
+      "The symmetric derivation in §7 gives the pullback family $\\phi_u^*g$. On bounded $u$-intervals these are uniformly equivalent to the complete initial metric since the eigenvalues are constant, giving completeness on the product. The dimension of the input parameter space is not an isometry count for the extensions.",
+      "第 7 节的对称导子给出拉回族 $\\phi_u^*g$。特征值恒定，所以在有界 $u$ 区间上这些度量与完备初始度量一致等价，因而积上的度量完备。输入参数空间的维数不直接给出扩张后的等距类数目。"
+    ],
+    "formula": "g_E=du^2+\\phi_u^*g,\\qquad \\operatorname{Ric}_{g_E}=-\\tfrac12g_E",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Ramiro A. Lafuente, Adam Thompson · Expanding Ricci solitons and Higgs bundles · Thm. B (p. 3), Cor. E, Thm. G, §7 (pp. 29–30) · to appear in Ann. Sci. Éc. Norm. Supér. (arXiv:2506.11362v4, p. 4 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2506.11362v4#page=4"
+      }
+    ],
+    "status": "preprint",
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

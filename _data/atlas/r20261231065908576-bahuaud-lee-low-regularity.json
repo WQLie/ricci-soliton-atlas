@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "bahuaud-lee-low-regularity",
+  "base": "new",
+  "change": {
+    "name": [
+      "Einstein balls with $C^{1,1}$ compactification",
+      "具有 $C^{1,1}$ 紧化的 Einstein 球"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "n+1",
+    "fits": "4+",
+    "spaceTex": "B^{n+1},\\quad n\\ge3",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Eric Bahuaud & John M. Lee",
+    "year": "2017",
+    "keywords": "Poincare Einstein compactification QHCD constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "In every real dimension at least four, a complete smooth Einstein interior admits a conformal compactification of class $C^{1,1}$ but none of class $C^2$. The obstruction concerns the boundary.",
+      "在每个不小于四的实维数上，都存在内部光滑完备的 Einstein 球，容许 $C^{1,1}$ 共形紧化，却没有 $C^2$ 共形紧化。正则性障碍发生在边界。"
+    ],
+    "metric": [
+      "Perturb the boundary class of the hyperbolic ball and solve the gauged equation with low boundary regularity. At the hyperbolic normalization the sectional curvatures converge quadratically to $-1$, where $r$ is distance from a fixed compact set.",
+      "扰动双曲球的共形边界，在较低的边界正则性下求解规范化方程。在双曲规范下，截面曲率以二次速率趋于 $-1$，其中 $r$ 为到固定紧集的距离。"
+    ],
+    "formula": "\\operatorname{Ric}_h=-nh,\\qquad\\sec_h=-1+O(e^{-2r})",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Eric Bahuaud, John M Lee · Low regularity Poincaré-Einstein metrics · Thm. 1 and definition of QHCD (arXiv:1701.01481v2, p. 2 · DOI 10.1090/proc/13903)",
+        "url": "https://arxiv.org/pdf/1701.01481v2#page=2"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

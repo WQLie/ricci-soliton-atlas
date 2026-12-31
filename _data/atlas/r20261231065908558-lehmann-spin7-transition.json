@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "lehmann-spin7-transition",
+  "base": "new",
+  "change": {
+    "name": [
+      "Lehmann’s two $\\operatorname{Spin}(7)$ transitions",
+      "Lehmann 的两类 $\\operatorname{Spin}(7)$ 临界转变"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "8",
+    "fits": "8",
+    "spaceTex": "\\operatorname{ad}(SU(3)\\to S^5),\\quad Q\\to\\mathbb{CP}^2",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "SU(3) × U(1)",
+    "authors": "Fabian Lehmann",
+    "year": "2020",
+    "keywords": "ALC AC Aloff Wallach Spin7 constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "The real rank-three adjoint bundle of $SU(3)\\to S^5$ and the complex rank-two universal quotient bundle of $\\mathbb{CP}^2$ carry complete metrics with holonomy $\\operatorname{Spin}(7)$.",
+      "主丛 $SU(3)\\to S^5$ 的实秩三伴随丛和 $\\mathbb{CP}^2$ 的复秩二泛商丛上都有完整群为 $\\operatorname{Spin}(7)$ 的完备度量。"
+    ],
+    "metric": [
+      "Integrate the invariant equations out of the zero section. In the respective parameters up to scale, strict inequality at the upper end gives ALC geometry and equality gives an AC end. Values above the threshold give incomplete solutions.",
+      "从零截面向外积分不变方程。对两个模尺度参数，在上界处取严格不等号给 ALC 端，等号给 AC 端。超过阈值的局部解不完备。"
+    ],
+    "formula": "S^5:\\ 0<\\mu\\le\\mu_{\\rm ac},\\qquad\\mathbb{CP}^2:\\ -\\infty<\\tau\\le\\tau_{\\rm ac}",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Fabian Lehmann · Geometric transitions with Spin(7) holonomy via a dynamical system · Thms. A and B, pp. 3–4 (arXiv:2012.11758v1, p. 3 · DOI 10.1007/s00220-022-04400-2)",
+        "url": "https://arxiv.org/pdf/2012.11758v1#page=3"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

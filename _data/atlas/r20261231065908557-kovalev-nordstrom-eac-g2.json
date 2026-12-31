@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "kovalev-nordstrom-eac-g2",
+  "base": "new",
+  "change": {
+    "name": [
+      "Kovalev–Nordström cylindrical $G_2$ manifold",
+      "Kovalev–Nordström 柱端 $G_2$ 流形"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "7",
+    "fits": "7",
+    "spaceTex": "M_+\\longrightarrow(\\mathbb R\\times T^6)/\\Gamma",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Alexei Kovalev & Johannes Nordström",
+    "year": "2009",
+    "keywords": "G2 EAC resolution constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "The resolution $M_+$ of §4.2 has one exponentially asymptotically cylindrical end and a complete metric with full holonomy $G_2$. Its cross-section $X$ carries a limiting metric of holonomy $SU(3)$.",
+      "第 4.2 节指定的消解 $M_+$ 有一个指数渐近柱形端和完整群恰为 $G_2$ 的完备度量。截面 $X$ 上的极限度量完整群为 $SU(3)$。"
+    ],
+    "metric": [
+      "Resolve the singular loci of the flat quotient for the specified involutions and perturb the resulting structure to remove torsion. This records the noncompact piece before gluing.",
+      "按原文指定的对合消解平坦商的奇异集，再扰动所得结构以消除挠率。这里收录粘合之前的非紧流形。"
+    ],
+    "formula": "g\\sim dt^2+g_X,\\qquad \\operatorname{Hol}(g_X)=SU(3)",
+    "end": "cylinder",
+    "sources": [
+      {
+        "label": "Alexei Kovalev, Johannes Nordström · Asymptotically cylindrical 7-manifolds of holonomy G₂ with applications to compact irreducible G₂-manifolds · §4.2 and Thm. 4.1 (arXiv:0907.0497v4, p. 13 · DOI 10.1007/s10455-010-9210-8)",
+        "url": "https://arxiv.org/pdf/0907.0497v4#page=13"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

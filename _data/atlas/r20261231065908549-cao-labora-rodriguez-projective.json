@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slug": "cao-labora-rodriguez-projective",
+  "base": "new",
+  "change": {
+    "name": [
+      "Inhomogeneous Einstein metrics on complex projective spaces",
+      "复射影空间上的非齐性 Einstein 度量"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "2d",
+    "fits": "6,8,10,12,14",
+    "spaceTex": "\\mathbb{CP}^{d}",
+    "compact": true,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "SO(d+1)",
+    "authors": "Gonzalo Cao-Labora & Alberto Rodríguez-Vázquez",
+    "year": "2026",
+    "keywords": "inhomogeneous cohomogeneity one 非齐性 constant potential 常势 positive Einstein 正 Einstein",
+    "summary": [
+      "For each $3\\le d\\le7$ there is a smooth inhomogeneous Einstein metric. It is non-Hermitian for the standard complex structure. Inhomogeneity distinguishes it from any scaling of Fubini–Study.",
+      "每个 $3\\le d\\le7$ 都有光滑非齐性 Einstein 度量，对标准复结构非 Hermitian。非齐性将它与任意缩放的 Fubini–Study 度量区分开。"
+    ],
+    "metric": [
+      "The cohomogeneity-one equations are solved between the real locus and the complex quadric. The authors use computer-assisted estimates. The theorem and its hypotheses were checked here without rerunning the numerical verification.",
+      "在实轨道与复二次超曲面之间求解余维一方程。作者使用计算机辅助估计。此处核对定理及假设，未独立重跑计算验证。"
+    ],
+    "formula": "\\mathbb{RP}^d\\longleftarrow SO(d+1)/H\\longrightarrow Q^{d-1},\\qquad d=3,\\ldots,7",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "Gonzalo Cao-Labora, Alberto Rodríguez-Vázquez · Inhomogeneous Einstein metrics on complex projective spaces · Main theorem, §3.2, Prop. 6.11 (p. 35) (arXiv:2608.16880v1, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2608.16880v1#page=2"
+      }
+    ],
+    "status": "preprint",
+    "ric": "positive",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

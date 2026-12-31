@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "nghiem-horospherical-rank-two",
+  "base": "new",
+  "change": {
+    "name": [
+      "Horospherical limits on rank-two symmetric spaces",
+      "秩二对称空间上的 horospherical 切锥"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2\\dim_{\\mathbb C}(G/H)",
+    "fits": "10,12,16,20,24,28,32,36,40,44,48,52,56,60,64",
+    "spaceTex": "G/H,\\qquad\\operatorname{rank}(G/H)=2",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "K",
+    "authors": "Tran-Trung Nghiem",
+    "year": "2024",
+    "keywords": "horospherical tangent cone Calabi Yau constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Record the irreducible complex symmetric spaces in Table 2 covered by Theorem A, excluding restricted root system $G_2$. They admit complete $K$-invariant, $\\partial\\bar\\partial$-exact Calabi–Yau metrics of Euclidean volume growth.",
+      "收录表 2 中定理 A 适用的不可约复对称空间，排除受限根系 $G_2$。其上有完备、$K$ 不变、$\\partial\\bar\\partial$ 恰当且具有欧氏体积增长的 Calabi–Yau 度量。"
+    ],
+    "metric": [
+      "The tangent cone at infinity is singular and $G$-horospherical. For example $SL_3(\\mathbb C)/SO_3(\\mathbb C)$ has real dimension ten. This choice of asymptotics distinguishes the solutions in the cases also treated by Biquard and Delcroix. Products of rank-one factors are omitted here.",
+      "无穷远切锥奇异且为 $G$ 的 horospherical 锥。例如 $SL_3(\\mathbb C)/SO_3(\\mathbb C)$ 实维为十。在 Biquard 和 Delcroix 也处理过的情形中，这种渐近行为区分了两种解。此处略去秩一因子的乘积。"
+    ],
+    "formula": "\\Sigma_{\\rm res}=A_2,\\ B_2\\ \\text{or}\\ BC_2,\\qquad \\omega=i\\partial\\bar\\partial u",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Tran-Trung Nghiem · Calabi-Yau metrics on rank two symmetric spaces with horospherical tangent cone at infinity · Thm. A, discussion and Table 2, p. 8 (arXiv:2401.05122v2, p. 6 · DOI 10.4310/jdg/1779981710)",
+        "url": "https://arxiv.org/pdf/2401.05122v2#page=6"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

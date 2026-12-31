@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "slug": "fhn-g2",
+  "base": "original",
+  "change": {
+    "keywords": "Ricci flat 静止流 Ricci 平坦 constant potential ALC C7 FHN subcritical 局部锥 渐近局部锥",
+    "summary": [
+      "For coprime integers $1\\le p\\le q$, Theorem C gives a complete torsion-free $G_2$ metric at the critical parameter. The singular orbit is $S^2\\times S^3$. The end data here describe the critical solution. Theorem D also gives a full subcritical ALC branch, detailed in the extensions.",
+      "对互素整数 $1\\le p\\le q$，定理 C 在临界参数得到完备无挠 $G_2$ 度量。奇异轨道为 $S^2\\times S^3$。 本页的末端数据对应临界解。定理 D 还给出了临界值以下的整个 ALC 分支，详见同法推广。"
+    ],
+    "sources": [
+      {
+        "label": "L. Foscolo, M. Haskins & J. Nordström · Infinitely many new families of complete cohomogeneity one G₂-manifolds · Theorems C and D, §2",
+        "url": "https://arxiv.org/abs/1805.02612"
+      },
+      {
+        "label": "X. Dai, X. Wang & G. Wei · On the stability of Riemannian manifolds with parallel spinors · local identity in Lemma 2.4",
+        "url": "https://arxiv.org/pdf/math/0311253#page=7"
+      },
+      {
+        "label": "Y. Deng, G. Wang & Y. Zhang · Ancient Ricci flows with nonnegative Ricci curvature · Theorem 1.4",
+        "url": "https://arxiv.org/pdf/2603.28014#page=4"
+      },
+      {
+        "label": "Ambrosio, Honda & Tewodrose · Short-time behavior of the heat kernel and Weyl’s law · Theorem 3.3",
+        "url": "https://arxiv.org/pdf/1701.03906#page=10"
+      },
+      {
+        "label": "Bamler · Compactness theory of the space of super Ricci flows · sections 3, 5–6",
+        "url": "https://arxiv.org/pdf/2008.09298"
+      },
+      {
+        "label": "Lorenzo Foscolo, Mark Haskins, Johannes Nordström · Infinitely many new families of complete cohomogeneity one G₂-manifolds: G₂ analogues of the Taub-NUT and Eguchi-Hanson spaces · Thms. C and D (i)–(ii) (arXiv:1805.02612v3, p. 6 · DOI 10.4171/jems/1051)",
+        "url": "https://arxiv.org/pdf/1805.02612v3#page=6"
+      }
+    ],
+    "fields": {
+      "extensionFamily": [
+        "For the same coprime pair and singular orbit, $0<\\alpha<\\alpha_{\\rm ac}$ gives complete asymptotically locally conical metrics. At equality the end is conical. For $\\alpha>\\alpha_{\\rm ac}$ the local solution has no complete invariant extension. The pair $(1,1)$ gives the $\\mathbb C_7$ family.",
+        "固定同一互素数对与奇异轨道，$0<\\alpha<\\alpha_{\\rm ac}$ 给出完备渐近局部锥形度量。等号处为渐近锥形。$\\alpha>\\alpha_{\\rm ac}$ 时局部解没有完备不变延拓。$(1,1)$ 对应 $\\mathbb C_7$ 族。",
+        [
+          6
+        ]
+      ],
+      "extensionModel": [
+        "The ALC end is asymptotic to a circle bundle over a $\\mathbb Z_2$ quotient of the conifold. Its volume growth has order $R^6$, versus $R^7$ at the critical parameter. The exponent is invariant under homothety.",
+        "ALC 端趋近 conifold 的 $\\mathbb Z_2$ 商上的圆丛。其体积增长为 $R^6$ 阶，临界解为 $R^7$ 阶。增长指数在常数缩放下不变。",
+        [
+          6
+        ]
+      ]
+    },
+    "name": [
+      "Foscolo–Haskins–Nordström · AC and ALC G₂ metrics",
+      "Foscolo–Haskins–Nordström · AC 与 ALC 型 G₂ 度量"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "slug": "hsy-chen-sphere-bundles",
+  "base": "new",
+  "change": {
+    "name": [
+      "Einstein three-sphere bundles from two circle classes",
+      "两个圆丛类给出的 Einstein 三球丛"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "2d+3",
+    "fits": "5+odd",
+    "spaceTex": "S^3\\longrightarrow P_q\\times_{T^2}S^3\\longrightarrow V^d",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Y. Hashimoto, M. Sakaguchi & Y. Yasui",
+    "year": "2004 / 2011",
+    "keywords": "HSY Fano sphere bundles S3 constant potential 常势 positive Einstein 正 Einstein",
+    "summary": [
+      "Hashimoto, Sakaguchi and Yasui found inhomogeneous metrics on both oriented $S^3$ bundles over $S^2$. Chen treated a Fano Kähler–Einstein base $V$ of complex dimension $d$. His Remark 1.11 identifies the overlap over $\\mathbb{CP}^1$.",
+      "Hashimoto、Sakaguchi、Yasui 在 $S^2$ 上两种有向三球丛上构造了非齐性度量。Dezhong Chen 将底推广到复 $d$ 维 Fano Kähler–Einstein 流形，其注 1.11 指出了 $\\mathbb{CP}^1$ 情形的重合。"
+    ],
+    "metric": [
+      "Take a primitive integral class $a$. The two circles rotate separate coordinates of the unit sphere in $\\mathbb C^2$. Smooth collapse of a different circle at each endpoint closes the metric. No count of isometry classes is inferred from the integer pairs.",
+      "取本原整类 $a$，两圆分别旋转 $\\mathbb C^2$ 的单位球面上的两个坐标。两端分别光滑收缩不同的圆，得到闭流形。整数对不直接给出等距类数目。"
+    ],
+    "formula": "c_1(V)=pa,\\quad p>0,\\quad c(P_q)=(q_1a,q_2a),\\qquad \\lvert q_1\\rvert>\\lvert q_2\\rvert>0",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "Yoshitake Hashimoto, Makoto Sakaguchi, Yukinori Yasui · New Infinite Series of Einstein Metrics on Sphere Bundles from AdS Black Holes · Thm. 1, (2.45)–(2.46) (arXiv:hep-th/0402199v2, p. 8 · DOI 10.1007/s00220-004-1225-1)",
+        "url": "https://arxiv.org/pdf/hep-th/0402199v2#page=8"
+      },
+      {
+        "label": "Dezhong Chen · Examples of Einstein manifolds in odd dimensions · Thm. 1.9, Remarks 1.10–1.11 (arXiv:1103.0817v1, p. 3 · DOI 10.1007/s10455-011-9260-6)",
+        "url": "https://arxiv.org/pdf/1103.0817v1#page=3"
+      }
+    ],
+    "ric": "positive",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=\\tfrac n2$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "extensionLow": [
+        "For the five-dimensional inhomogeneous solutions take unequal $\\nu_i^2>1$ with integral $k_1,k_2$ in (2.45)–(2.46). The bundle is trivial for even $k_1+k_2$ and twisted for odd sum.",
+        "五维非齐性分支取互异的 $\\nu_i^2>1$，并要求式 (2.45)–(2.46) 的 $k_1,k_2$ 为整数。其和为偶数时丛平凡，奇数时非平凡。",
+        [
+          1
+        ]
+      ]
+    },
+    "extensionBy": "Dezhong Chen"
+  }
+}

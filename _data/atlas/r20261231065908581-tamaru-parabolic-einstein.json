@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "tamaru-parabolic-einstein",
+  "base": "new",
+  "change": {
+    "name": [
+      "Tamaru’s parabolic Einstein solvmanifolds",
+      "Tamaru 的抛物 Einstein 可解流形"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2k+3",
+    "fits": "7+odd",
+    "spaceTex": "S_\\Phi=A_\\Phi N_\\Phi\\subset SL_{k+2}(\\mathbb R)",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "Left translations / 左平移",
+    "authors": "Hiroshi Tamaru",
+    "year": "2007",
+    "keywords": "parabolic nilradical Langlands parabolic-nilradical constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "For a real semisimple parabolic use the split and nilpotent factors of its Langlands decomposition. Theorem 5.3 gives the Einstein metric on their simply connected solvable group. Here the dimension filter uses the explicit split type A series of block sizes $(1,1,k)$, $k\\ge2$.",
+      "对实半单 Lie 代数的抛物子代数，取 Langlands 分解的分裂部分及幂零部分。定理 5.3 给出对应单连通可解群上的 Einstein 度量。此处按具体的分裂 A 型块大小 $(1,1,k)$ 系列筛选维数，$k\\ge2$。"
+    ],
+    "metric": [
+      "Use the positive Cartan form $B_\\sigma$ on the nilradical and twice that form on the split component. In the displayed example the strictly upper blocks have dimensions $1,k,k$, while trace-free block scalars have dimension two. This is a specialization of the Einstein extension criterion with the split factor retained.",
+      "幂零根基取正定 Cartan 形式 $B_\\sigma$，分裂部分取其两倍。此例中严格上三角块维数为 $1,k,k$，无迹分块标量维数为二。这是保留分裂部分的 Einstein 扩张判据的具体实现。"
+    ],
+    "formula": "h=2B_\\sigma|_{\\mathfrak a_\\Phi}\\oplus B_\\sigma|_{\\mathfrak n_\\Phi},\\qquad\\operatorname{Ric}_h=-\\tfrac14 h",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Hiroshi Tamaru · Parabolic subgroups of semisimple Lie groups and Einstein solvmanifolds · Def. 4.1 on p. 8, Thm. 5.3 · block dimensions computed from the definition (arXiv:0711.1022v1, p. 13 · DOI 10.1007/s00208-010-0589-0)",
+        "url": "https://arxiv.org/pdf/0711.1022v1#page=13"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

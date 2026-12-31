@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "achmed-zade-bykov-roots",
+  "base": "new",
+  "change": {
+    "name": [
+      "Direct sums of canonical roots over flags",
+      "旗流形上典范丛等次根的直和"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2(d+q)",
+    "fits": "10+even",
+    "spaceTex": "(K_F^{1/q})^{\\oplus q}\\to F(n_1,\\ldots,n_s)",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Ismail Achmed-Zade & Dmitri Bykov",
+    "year": "2019",
+    "keywords": "flag manifolds Calabi Yau constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Let $F$ be a complex flag manifold of $SU(\\sum n_i)$ with $d=\\sum_{i<j}n_i n_j$. If $q$ divides every adjacent sum, a complete Ricci-flat Kähler metric exists in each Kähler class. Here take $q>1$ and $F\\ne\\mathbb{CP}^1$.",
+      "设 $F$ 为 $SU(\\sum n_i)$ 的复旗流形，$d=\\sum_{i<j}n_i n_j$。若 $q$ 整除每个相邻块大小之和，则总空间每个 Kähler 类都有完备 Ricci 平坦 Kähler 度量。这里取 $q>1$ 且 $F\\ne\\mathbb{CP}^1$。"
+    ],
+    "metric": [
+      "Collapse the projective factor in the canonical bundle ansatz over $F\\times\\mathbb{CP}^{q-1}$ and pass from the cyclic quotient to the smooth vector bundle. For $q=1$ see the canonical bundle construction. The case $F=\\mathbb{CP}^1,q=2$ is the resolved conifold.",
+      "从 $F\\times\\mathbb{CP}^{q-1}$ 上典范丛的度量出发，收缩射影因子并由循环商转到光滑向量丛。$q=1$ 归入典范丛构造。$F=\\mathbb{CP}^1,q=2$ 归入普通二重点的小消解。"
+    ],
+    "formula": "q\\mid(n_i+n_{i+1})\\quad(1\\le i<s),\\qquad \\det E=K_F",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Ismail Achmed-Zade, Dmitri Bykov · Ricci-flat metrics on vector bundles over flag manifolds · Proposition and (1.4)–(1.6), pp. 4–5 (arXiv:1905.00412v1, p. 5 · DOI 10.1007/s00220-020-03759-4)",
+        "url": "https://arxiv.org/pdf/1905.00412v1#page=5"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

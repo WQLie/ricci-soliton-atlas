@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "foscolo-alc-spin7",
+  "base": "new",
+  "change": {
+    "name": [
+      "ALC $\\operatorname{Spin}(7)$ metrics with unbounded $b_2$",
+      "第二 Betti 数无界的 ALC 型 $\\operatorname{Spin}(7)$ 度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "8",
+    "fits": "8",
+    "spaceTex": "E^8_k\\to\\mathop{\\#}_{i=1}^k(S^2\\times S^3)",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Lorenzo Foscolo",
+    "year": "2019",
+    "keywords": "Spin7 ALC orbifold constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "For each $k\\ge1$ a smooth rank-three real vector bundle over the indicated connected sum carries a family of complete ALC metrics of holonomy $\\operatorname{Spin}(7)$.",
+      "对每个 $k\\ge1$，所示连通和上的一个光滑实秩三向量丛承载一族完备 ALC 型 $\\operatorname{Spin}(7)$ 度量。"
+    ],
+    "metric": [
+      "Apply the circle construction over AC $G_2$ orbifolds coming from positive self-dual Einstein four-orbifolds. The total spaces are smooth and retract to their zero sections, so distinct $k$ give different topologies.",
+      "从正自对偶 Einstein 四维轨形得到 AC 型 $G_2$ 轨形，再应用圆丛构造。总空间光滑，形变收缩至零截面，因此不同 $k$ 给出不同拓扑。"
+    ],
+    "formula": "b_2(E_k)=k,\\qquad k=1,2,\\ldots",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Lorenzo Foscolo · Complete non-compact Spin(7) manifolds from self-dual Einstein 4-orbifolds · Thm. B and construction in the introduction (arXiv:1901.04074v2, p. 2 · DOI 10.2140/gt.2021.25.339)",
+        "url": "https://arxiv.org/pdf/1901.04074v2#page=2"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

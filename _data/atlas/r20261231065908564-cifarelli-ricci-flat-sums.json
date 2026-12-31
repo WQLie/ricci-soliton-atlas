@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "slug": "cifarelli-ricci-flat-sums",
+  "base": "new",
+  "change": {
+    "name": [
+      "Direct sums with two rates of volume growth",
+      "直和丛上两种体积增长的 Ricci 平坦度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2n",
+    "fits": "6+even",
+    "spaceTex": "E=\\bigoplus_j L^{m_j}\\longrightarrow B,\\qquad n=\\dim_{\\mathbb C}B+\\operatorname{rk}E",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Charles Cifarelli",
+    "year": "2024",
+    "keywords": "AC ALF direct sums conifold constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Let $B$ be a Fano Kähler–Einstein manifold with index $i_B$ and $L^{i_B}=K_B$. Hamiltonian two-forms give complete Ricci-flat Kähler metrics when the positive exponents sum to $i_B$ in the patterns below. The asymptotically conical and slower-growth solutions are distinct even up to scale.",
+      "设 $B$ 是指数为 $i_B$ 的 Fano Kähler–Einstein 流形，$L^{i_B}=K_B$。下列次数排列中，正整数次数之和为 $i_B$ 时，Hamilton 二形式给出完备 Ricci 平坦 Kähler 度量。渐近锥形解与较慢增长的解模尺度仍不同。"
+    ],
+    "metric": [
+      "Write $(a^u,b^v)$ for $u$ copies of $a$ and $v$ copies of $b$, with positive multiplicities. Theorem A(ia) uses $(a^u,b^v)$ with $a>b>0$ for AC metrics. The rank-two case was obtained by Martelli and Sparks. Theorem B(a) uses $(a^u,b)$ with any positive $a,b$, or $(a^u,b^v,c)$ with $a>b>0$ and $c>0$.",
+      "用 $(a^u,b^v)$ 表示 $a,b$ 分别重复正整数次 $u,v$。定理 A(ia) 取 $a>b>0$ 的 $(a^u,b^v)$，得 AC 度量。秩二情形已有 Martelli 与 Sparks 的构造。定理 B(a) 取正数 $a,b$ 的 $(a^u,b)$，或取 $a>b>0$ 且 $c>0$ 的 $(a^u,b^v,c)$。"
+    ],
+    "formula": "\\det E=K_B,\\qquad \\operatorname{Vol}B_R\\asymp\\begin{cases}R^{2n}&\\mathrm{A(ia)},\\\\R^{2n-1}&\\mathrm{B(a)}.\\end{cases}",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Charles Cifarelli · Explicit complete Ricci-flat metrics and Kähler-Ricci solitons on direct sum bundles · Thms. A and B, pp. 2–4 and Example 1.5 (arXiv:2410.23645v2, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+      },
+      {
+        "label": "D. Martelli & J. Sparks · Resolutions of non-regular Ricci-flat Kähler cones · Thm. 1.1, p = 1 · arXiv:0707.1674v2, p. 7",
+        "url": "https://arxiv.org/pdf/0707.1674v2#page=7"
+      }
+    ],
+    "status": "preprint",
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "extensionModel": [
+        "The resolved conifold has the $R^5$ solution of Example 1.5. For the classical $R^6$ solution on the same bundle see Candelas–de la Ossa.",
+        "小消解上，例 1.5 给出 $R^5$ 增长的解。同一丛的经典 $R^6$ 解见 Candelas–de la Ossa。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

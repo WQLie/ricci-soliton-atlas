@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "slug": "lauret-einstein-extensions",
+  "base": "new",
+  "change": {
+    "name": [
+      "Einstein locus of nilsoliton extensions",
+      "幂零孤立子扩张的 Einstein 子族"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "\\dim N+\\dim\\mathfrak a",
+    "fits": "4+",
+    "spaceTex": "S=A\\ltimes N,\\qquad \\mathfrak a\\subset\\operatorname{Der}(\\mathfrak n)",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "Left translations / 左平移",
+    "authors": "Jorge Lauret",
+    "year": "2010",
+    "keywords": "solvmanifold nilsoliton lauret-solv-extension constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Start with a simply connected nonabelian nilsoliton with $\\operatorname{Ric}^\\sharp=cI+D_1$, $c<0$. Choose an abelian subalgebra of symmetric derivations containing $D_1$. Exactly these choices give complete Einstein extensions. The rank-one choice for the three-dimensional Heisenberg group recovers complex hyperbolic space.",
+      "取单连通非交换幂零孤立子，满足 $\\operatorname{Ric}^\\sharp=cI+D_1$ 且 $c<0$。选取包含 $D_1$ 的交换对称导子子代数。这正是产生完备 Einstein 扩张的条件。三维 Heisenberg 群的秩一选择重获复双曲空间。"
+    ],
+    "metric": [
+      "Keep the nilpotent metric, make the two summands orthogonal and use the trace metric on $\\mathfrak a$. For a fixed normalized seed, subalgebras give isometric extensions exactly when conjugate by an orthogonal automorphism. Named symmetric and parabolic cases count only once.",
+      "保留幂零部分的内积，将两个直和项取正交，并在 $\\mathfrak a$ 上用迹内积。固定已规范化的初始度量时，两扩张等距当且仅当子代数经正交自同构共轭。已命名的对称空间和抛物构造只计一次。"
+    ],
+    "formula": "\\langle A,B\\rangle=-c^{-1}\\operatorname{tr}(AB),\\qquad D_1\\in\\mathfrak a\\ \\Longleftrightarrow\\ \\operatorname{Ric}^{\\sharp}_S=cI",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Jorge Lauret · Ricci soliton solvmanifolds · Prop. 4.3 and Prop. 5.3 (arXiv:1002.0384v1, p. 8 · DOI 10.1515/crelle.2011.001)",
+        "url": "https://arxiv.org/pdf/1002.0384v1#page=8"
+      },
+      {
+        "label": "C. Will · The space of solsolitons in low dimensions · Props. 2.2–2.3, citing Lauret (arXiv:1010.4344v1, p. 4 · DOI 10.1007/s10455-011-9258-0)",
+        "url": "https://arxiv.org/pdf/1010.4344v1#page=4"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

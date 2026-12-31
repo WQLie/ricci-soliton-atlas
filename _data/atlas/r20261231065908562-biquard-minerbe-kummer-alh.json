@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "biquard-minerbe-kummer-alh",
+  "base": "new",
+  "change": {
+    "name": [
+      "Kummer resolution with a half-cylinder end",
+      "半柱端的 Kummer 消解"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "\\widehat X\\longrightarrow(\\mathbb R\\times T^3)/\\{\\pm1\\}",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Olivier Biquard & Vincent Minerbe",
+    "year": "2010",
+    "keywords": "ALH instanton Kummer hyperkahler constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Resolve the eight singular points by exceptional curves $E_j$. For fixed positive $a_1,\\ldots,a_8$ and all sufficiently small $\\varepsilon>0$ the resolution carries a complete Ricci-flat Kähler metric.",
+      "以例外曲线 $E_j$ 消解八个奇点。固定八个正数 $a_1,\\ldots,a_8$，所有充分小的 $\\varepsilon>0$ 都在消解上给出完备 Ricci 平坦 Kähler 度量。"
+    ],
+    "metric": [
+      "Insert scaled Eguchi–Hanson pieces and solve the complex Monge–Ampère equation. The end is ALH with limit $\\mathbb R_+\\times T^3$ and decay faster than every inverse power.",
+      "嵌入缩放的 Eguchi–Hanson 模型再解复 Monge–Ampère 方程。ALH 端以快于任意负幂的速度趋于 $\\mathbb R_+\\times T^3$。"
+    ],
+    "formula": "[\\omega]=[\\omega_0]-\\varepsilon\\sum_{j=1}^8a_j\\,\\operatorname{PD}[E_j]",
+    "end": "cylinder",
+    "sources": [
+      {
+        "label": "Olivier Biquard, Vincent Minerbe · A Kummer construction for gravitational instantons · Thm. 1.4 (arXiv:1005.5133v3, p. 9 · DOI 10.1007/s00220-011-1366-y)",
+        "url": "https://arxiv.org/pdf/1005.5133v3#page=9"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

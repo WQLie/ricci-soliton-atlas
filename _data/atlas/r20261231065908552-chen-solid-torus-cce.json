@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "chen-solid-torus-cce",
+  "base": "new",
+  "change": {
+    "name": [
+      "Conformally compact Einstein solid torus bundles",
+      "实心环面丛上的共形紧 Einstein 度量"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2d+3",
+    "fits": "5+odd",
+    "spaceTex": "P_q\\times_{T^2}(B^2\\times S^1)\\to V^d",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Dezhong Chen",
+    "year": "2011",
+    "keywords": "Poincare Einstein conformal infinity Q curvature constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "The negative Einstein equations yield a two-parameter family of complete conformally compact metrics. The conformal infinity on $P_q$ admits a representative with vanishing $Q$-curvature. The parameter count is before quotienting by equivalences.",
+      "负 Einstein 方程给出双参数完备共形紧度量。共形无穷远 $P_q$ 上存在 $Q$ 曲率恒零的代表。参数数目按构造给出，未按等价关系取商。"
+    ],
+    "metric": [
+      "Let $V$ be a Fano Kähler–Einstein manifold of complex dimension $d$ and $a$ primitive integral. The two circle factors of the principal bundle act by rotations on the open disk and the circle. Only the disk angle collapses at its centre.",
+      "设 $V$ 为复 $d$ 维 Fano Kähler–Einstein 流形，$a$ 是本原整类。主丛的两个圆分别旋转开圆盘和圆周。盘心处只有圆盘的角方向收缩。"
+    ],
+    "formula": "c_1(V)=pa,\\quad p>0,\\quad c(P_q)=(q_1a,q_2a),\\quad q_2\\ne0",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Dezhong Chen · Examples of Einstein manifolds in odd dimensions · Thms. 1.1, 1.5 (arXiv:1103.0817v1, p. 2 · DOI 10.1007/s10455-011-9260-6)",
+        "url": "https://arxiv.org/pdf/1103.0817v1#page=2"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slug": "matsumoto-berger-filling",
+  "base": "new",
+  "change": {
+    "name": [
+      "$SU(n)$-invariant fillings of Berger spheres",
+      "Berger 球面的 $SU(n)$ 不变填充"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2n",
+    "fits": "6+even",
+    "spaceTex": "B^{2n},\\quad\\partial B^{2n}=S^{2n-1}",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "SU(n)",
+    "authors": "Yoshihiko Matsumoto",
+    "year": "2018",
+    "keywords": "PE Poincare Einstein Berger Hopf constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Every $SU(n)$-invariant boundary conformal class for $n\\ge3$ has an invariant Poincaré–Einstein filling on the ball. The four-dimensional specialization belongs to Pedersen. The round member $c=1$ recovers real hyperbolic space.",
+      "$n\\ge3$ 时，球面上每个 $SU(n)$ 不变共形类都有球内不变 Poincaré–Einstein 填充。四维特化归于 Pedersen，圆球边界 $c=1$ 重获实双曲空间。"
+    ],
+    "metric": [
+      "Vary the ratio of the Hopf and horizontal coefficients. A radial polynomial gives a smooth centre and a complete conformally compact end. Here $\\theta$ is the standard Hopf form, with $g_{\\rm FS}$ normalized so the sum at $c=1$ is round.",
+      "改变 Hopf 方向与水平方向的系数比。径向多项式给出光滑中心和完备共形紧末端。$\\theta$ 为标准 Hopf 联络形式，$g_{\\rm FS}$ 规范到 $c=1$ 时合为圆度量。"
+    ],
+    "formula": "[h_c]=[c\\,\\theta^2+g_{\\rm FS}],\\qquad c>0,\\quad c\\ne1",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Yoshihiko Matsumoto · A construction of Poincaré-Einstein metrics of cohomogeneity one on the ball · Thm. 1.1, (1.1) and §3, pp. 7–8 (arXiv:1805.04505v2, p. 1 · DOI 10.1090/proc/14525)",
+        "url": "https://arxiv.org/pdf/1805.04505v2#page=1"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

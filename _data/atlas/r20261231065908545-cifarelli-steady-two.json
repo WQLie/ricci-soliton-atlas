@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "slug": "cifarelli-steady-two",
+  "base": "original",
+  "change": {
+    "keywords": "Theorem A unequal multiplicities 不等次数 任意重数",
+    "summary": [
+      "On a Kähler–Einstein Fano base $B$ with $L^{i_B}=K_B$, the total space carries a one-parameter family of steady metrics. The exponents and multiplicities are positive integers. The displayed rank and volume law refer to Theorem B. The extensions section gives the different growth law in Theorem A.",
+      "设 $B$ 是 Kähler–Einstein Fano 底空间，$L^{i_B}=K_B$。全空间上存在单参数稳态族，指数与重数均取正整数。 主条的秩与体积增长对应定理 B。同法推广列出定理 A 中增长不同的另一支。"
+    ],
+    "sources": [
+      {
+        "label": "C. Cifarelli · Explicit complete Ricci-flat metrics and Kähler–Ricci solitons on direct sum bundles · Theorem B and Example 1.5",
+        "url": "https://arxiv.org/pdf/2410.23645#page=4"
+      },
+      {
+        "label": "L. Lavoyer & A. Thompson · Linear stability of steady and expanding Kähler–Ricci solitons · Theorem A, preprint",
+        "url": "https://arxiv.org/abs/2609.21472"
+      },
+      {
+        "label": "Charles Cifarelli · Explicit complete Ricci-flat metrics and Kähler-Ricci solitons on direct sum bundles · Thms. A and B, pp. 2–4 and Example 1.5 (arXiv:2410.23645v2, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+      }
+    ],
+    "fields": {
+      "extensionFamily": [
+        "Theorem A(i)(ib) allows $E=(L^a)^{\\oplus u}\\oplus(L^b)^{\\oplus v}$ with $a>b>0$, positive multiplicities and $ua+vb=i_B$. In complex dimension $n=\\dim_{\\mathbb C}B+u+v$ this gives a one-parameter family of complete steady gradient Kähler solitons of volume growth $R^n$.",
+        "定理 A(i)(ib) 允许 $E=(L^a)^{\\oplus u}\\oplus(L^b)^{\\oplus v}$，其中 $a>b>0$，重数为正，$ua+vb=i_B$。设复维 $n=\\dim_{\\mathbb C}B+u+v$，所得一参数完备稳态梯度 Kähler 孤立子体积增长为 $R^n$。",
+        [
+          3
+        ]
+      ],
+      "extensionCheck": [
+        "On $\\mathbb{CP}^5$ take $(a,b,u,v)=(2,1,2,2)$. Splitting off one $L$ also gives the input for Theorem B(ii). In real dimension 18 the two exponents $9$ and $34/3$ distinguish the metrics even up to homothety.",
+        "在 $\\mathbb{CP}^5$ 上取 $(a,b,u,v)=(2,1,2,2)$。分出一个 $L$ 后也满足定理 B(ii)。所得两支实维均为 18，体积增长指数分别为 $9$ 和 $34/3$，故即使允许常数缩放也不等距。",
+        [
+          3
+        ]
+      ]
+    },
+    "status": "preprint"
+  }
+}

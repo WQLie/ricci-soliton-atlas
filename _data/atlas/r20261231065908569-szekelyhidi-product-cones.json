@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slug": "szekelyhidi-product-cones",
+  "base": "new",
+  "change": {
+    "name": [
+      "Calabi–Yau metrics with singular product limits",
+      "具有奇异乘积切锥的 Calabi–Yau 度量"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "2n",
+    "fits": "6+even",
+    "spaceTex": "\\mathbb C^n\\simeq\\{z+f(x)=0\\}\\subset\\mathbb C^{n+1}",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Gábor Székelyhidi · Yang Li · Ronan J. Conlon & Frédéric Rochon",
+    "year": "2017",
+    "keywords": "nonflat Cn product tangent cone A singularities constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "For $n\\ge3$ let $f$ be weighted homogeneous of degree $d>1$ with positive weights. Assume $V_0=\\{f=0\\}$ has an isolated normal singularity at zero and a Calabi–Yau cone metric compatible with the dilations. Székelyhidi obtains a complete metric with the product tangent cone below.",
+      "对 $n\\ge3$，取正权、次数 $d>1$ 的加权齐次多项式 $f$。要求 $V_0=\\{f=0\\}$ 在原点有孤立正规奇点，且有与伸缩相容的 Calabi–Yau 锥度量。Székelyhidi 得到具有下列乘积切锥的完备度量。"
+    ],
+    "metric": [
+      "Patch the cone model to smoothings along its singular line and correct the approximate metric. For $n=3$ one may take $f=x_1^2+x_2^2+x_3^k$ for every $k\\ge2$. The case $k=2$ was also constructed independently by Li and by Conlon–Rochon, who treat further homogeneous cases.",
+      "沿锥的奇异直线拼入平滑模型再校正近似度量。$n=3$ 时可取 $f=x_1^2+x_2^2+x_3^k$，其中 $k\\ge2$。$k=2$ 的情形另有 Li 及 Conlon–Rochon 各自的独立构造，后两位还处理了其他齐次多项式。"
+    ],
+    "formula": "C_\\infty=\\mathbb C\\times V_0,\\qquad V_0=\\mathbb C^2/\\mathbb Z_k\\quad(n=3,\\ A_{k-1})",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Gábor Székelyhidi · Degenerations of ℂⁿ and Calabi-Yau metrics · Thm. 1 and following examples (arXiv:1706.00357v2, p. 2 · DOI 10.1215/00127094-2019-0021)",
+        "url": "https://arxiv.org/pdf/1706.00357v2#page=2"
+      },
+      {
+        "label": "Y. Li · A new complete Calabi–Yau metric on ℂ³ · Thm. 1.1 · arXiv:1705.07026v1, p. 1",
+        "url": "https://arxiv.org/pdf/1705.07026v1#page=1"
+      },
+      {
+        "label": "R. J. Conlon & F. Rochon · New examples of complete Calabi–Yau metrics on ℂⁿ for n ≥ 3 · Thm. 1.1 · arXiv:1705.08788v2, p. 2",
+        "url": "https://arxiv.org/pdf/1705.08788v2#page=2"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  }
+}

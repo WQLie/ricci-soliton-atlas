@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slug": "cifarelli-unequal-expander",
+  "base": "new",
+  "change": {
+    "name": [
+      "Cifarelli · unequal line summands",
+      "Cifarelli 的不等次数直和膨胀子"
+    ],
+    "type": "expanding",
+    "family": "kahler",
+    "dim": "2(d+2)",
+    "fits": "6+even",
+    "spaceTex": "\\operatorname{Tot}(L^a\\oplus L^b)\\to B^d",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Charles Cifarelli",
+    "year": "2024",
+    "keywords": "Kähler Ricci direct sum expander Cifarelli",
+    "summary": [
+      "Let $B$ be Kähler–Einstein Fano of complex dimension $d$ and index $i_B$, with $L^{i_B}=K_B$. For integers $a>b>0$ with $a+b>i_B$, Theorem A(iii) gives a one-parameter family of complete gradient Kähler expanders.",
+      "设 $B$ 是复维 $d$、指数 $i_B$ 的 Kähler–Einstein Fano 流形，$L^{i_B}=K_B$。若整数 $a>b>0$ 且 $a+b>i_B$，定理 A(iii) 给出一参数完备梯度 Kähler 膨胀子。"
+    ],
+    "metric": [
+      "Each summand occurs once in the Hamiltonian two-form construction. An example is $\\mathcal O(-2)\\oplus\\mathcal O(-1)$ over $\\mathbb{CP}^1$. The strict reverse inequality is the shrinker case.",
+      "Hamilton 二形式构造中两项的重数均为一。例如 $\\mathbb{CP}^1$ 上的 $\\mathcal O(-2)\\oplus\\mathcal O(-1)$。将严格不等号反向给出收缩分支。"
+    ],
+    "formula": "K_{\\operatorname{Tot}E}\\cong\\pi^*L^{i_B-a-b},\\qquad \\operatorname{Ric}_g+\\nabla^2 f=-g/2",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Charles Cifarelli · Explicit complete Ricci-flat metrics and Kähler-Ricci solitons on direct sum bundles · Thms. A and B, pp. 2–4 and Example 1.5 (arXiv:2410.23645v2, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+      }
+    ],
+    "status": "preprint",
+    "fields": {
+      "infinity": [
+        "The estimates following Theorem A give quadratic curvature decay and Euclidean volume growth. No higher derivative decay is assumed here.",
+        "按定理 A 后的说明，已得曲率二次衰减和欧氏体积增长。这里不假定更高阶导数衰减。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slug": "candelas-de-la-ossa-resolution",
+  "base": "new",
+  "change": {
+    "name": [
+      "The resolved conifold",
+      "普通二重点的小消解"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "6",
+    "fits": "6",
+    "spaceTex": "\\mathcal O_{\\mathbb P^1}(-1)^{\\oplus2}\\longrightarrow \\{\\textstyle\\sum_{i=1}^4 z_i^2=0\\}",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Philip Candelas & Xenia C. de la Ossa",
+    "year": "1990",
+    "keywords": "resolved conifold steady-conifold small resolution constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "The small resolution replaces the node with a projective line. It supports complete Ricci-flat Kähler metrics asymptotic to the conifold at rate $-2$. Stenzel’s smoothing has a three-sphere core instead.",
+      "小消解用射影直线替代奇点。其上有以速率 $-2$ 渐近于二次锥的完备 Ricci 平坦 Kähler 度量。Stenzel 的平滑化核心为三球。"
+    ],
+    "metric": [
+      "For fixed cone scale the free parameter measures the exceptional curve. Overall dilation rescales its area. Conlon and Hein identify their family with the original explicit metrics by uniqueness. Cifarelli’s slower volume growth gives a different solution on this bundle.",
+      "固定锥的尺度后，自由参数度量例外曲线的面积，整体缩放会改变该面积。Conlon 和 Hein 通过唯一性将所得族与原始显式度量对应起来。Cifarelli 在同一丛上给出了体积增长较慢的另一解。"
+    ],
+    "formula": "\\int_{\\mathbb P^1}\\omega>0,\\qquad\\operatorname{Vol}B_R\\asymp R^6",
+    "end": "cone",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/0550-3213(90)90577-Z",
+        "label": "P. Candelas & X. C. de la Ossa · Comments on conifolds · Nuclear Phys. B 342 (1990), 246–268 · DOI 10.1016/0550-3213(90)90577-Z"
+      },
+      {
+        "label": "Ronan J. Conlon, Hans-Joachim Hein · Asymptotically conical Calabi-Yau manifolds, I · Thm. 4.3, Examples 4.4, 4.10, pp. 14–16 (arXiv:1205.6347v2, p. 14 · DOI 10.1215/00127094-2382452)",
+        "url": "https://arxiv.org/pdf/1205.6347v2#page=14"
+      },
+      {
+        "label": "Charles Cifarelli · Explicit complete Ricci-flat metrics and Kähler-Ricci solitons on direct sum bundles · Thms. A and B, pp. 2–4 and Example 1.5 (arXiv:2410.23645v2, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "extensionCheck": [
+        "Original attribution from the journal. Existence and identification were checked in Conlon–Hein, including their reference 13.",
+        "原始署名据期刊。存在性及与原度量的一致性核自 Conlon–Hein 的全文及其文献 13 的引述。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

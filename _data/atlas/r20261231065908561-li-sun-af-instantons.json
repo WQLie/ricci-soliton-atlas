@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "slug": "li-sun-af-instantons",
+  "base": "new",
+  "change": {
+    "name": [
+      "Rotating $\\mathrm{AF}_\\beta$ gravitational instantons",
+      "旋转型 $\\mathrm{AF}_\\beta$ 引力瞬子"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "X_n=(S^2\\times\\mathbb R^2)\\#a\\mathbb{CP}^2\\#b\\overline{\\mathbb{CP}}^2",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "T²",
+    "authors": "Mingyang Li & Song Sun",
+    "year": "2025",
+    "keywords": "Euclidean Kerr Chen Teo AF gravitational instanton constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "For every $n\\ge1$ and $0<\\beta<1$, Li and Sun construct a complete Ricci-flat metric with cubic volume growth. At $n=1,2$ they recover Euclidean Kerr and Chen–Teo respectively. The new $n\\ge3$ examples are not locally Hermitian.",
+      "对所有 $n\\ge1$ 和 $0<\\beta<1$，Li 与 Sun 构造了体积三次增长的完备 Ricci 平坦度量。$n=1,2$ 分别重获欧氏 Kerr 和 Chen–Teo。新增的 $n\\ge3$ 例子不具局部 Hermitian 结构。"
+    ],
+    "metric": [
+      "The toric harmonic map construction prescribes the end by a rotation through $2\\pi\\beta$ on $\\mathbb R^3$ combined with unit translation on the remaining line. The second Betti number distinguishes different $n$. No injectivity in $\\beta$ is assumed.",
+      "环面作用下的调和映射构造指定末端模型，由 $\\mathbb R^3$ 上旋转 $2\\pi\\beta$ 与余下一维上单位平移的复合生成商。第二 Betti 数区分不同 $n$。未假定 $\\beta$ 到等距类的映射为单射。"
+    ],
+    "formula": "a=\\lfloor(n-1)/2\\rfloor,\\qquad b=\\lfloor n/2\\rfloor,\\qquad b_2(X_n)=n",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Mingyang Li, Song Sun · Gravitational instantons and harmonic maps · (1.2), Thm. 1.1 and Remark (1) (arXiv:2507.15284v1, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/2507.15284v1#page=2"
+      },
+      {
+        "label": "Yu Chen, Edward Teo · A new AF gravitational instanton · Original Chen–Teo instanton and historical references (arXiv:1107.0763v1, p. 1 · DOI 10.1016/j.physletb.2011.07.076)",
+        "url": "https://arxiv.org/pdf/1107.0763v1#page=1"
+      },
+      {
+        "url": "https://doi.org/10.1103/PhysRevD.15.2752",
+        "label": "G. W. Gibbons & S. W. Hawking · Action integrals and partition functions in quantum gravity · Euclidean Kerr · DOI 10.1103/PhysRevD.15.2752"
+      }
+    ],
+    "status": "preprint",
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=0$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  }
+}

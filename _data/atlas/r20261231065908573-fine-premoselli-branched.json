@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "slug": "fine-premoselli-branched",
+  "base": "new",
+  "change": {
+    "name": [
+      "Negatively curved branched covers in dimension four",
+      "四维循环分歧覆叠上的负曲率度量"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "X_k\\xrightarrow{\\ell:1} M_k^4",
+    "compact": true,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Joel Fine & Bruno Premoselli",
+    "year": "2018",
+    "keywords": "branched cyclic covers Gromov Thurston constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Fix $\\ell\\ge2$. For the closed hyperbolic sequence of Proposition 1.1, the cyclic covers branched along $\\Sigma_k$ admit negatively curved Einstein metrics for all sufficiently large $k$ depending on $\\ell$. These metrics are not locally homogeneous.",
+      "固定 $\\ell\\ge2$。对命题 1.1 中的闭双曲流形序列，沿 $\\Sigma_k$ 作循环分歧覆叠。当 $k$ 相对于 $\\ell$ 足够大时，覆叠上有截面曲率处处负且非局部齐性的 Einstein 度量。"
+    ],
+    "metric": [
+      "The branch surfaces are totally geodesic and nullhomologous. With $i_k$ the ambient injectivity radius, require $i_k\\to\\infty$, normal injectivity radius at least $i_k/2$ and the area bound (1.1). The authors insert a model near the branch surface and solve the Einstein equation by perturbation.",
+      "分歧曲面全测地且同调为零。环境单射半径 $i_k\\to\\infty$，法单射半径至少 $i_k/2$，面积满足式 (1.1)。在分歧曲面附近接入模型后通过扰动解 Einstein 方程。"
+    ],
+    "formula": "\\operatorname{Area}(\\Sigma_k)\\le C e^{5i_k/2},\\qquad \\sec_g<0",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "Joel Fine, Bruno Premoselli · Examples of compact Einstein four-manifolds with negative curvature · Prop. 1.1, (1.1) and Thm. 1.2 on p. 5 (arXiv:1802.00608v3, p. 4 · DOI 10.1090/jams/944)",
+        "url": "https://arxiv.org/pdf/1802.00608v3#page=4"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact",
+      "sectional": "negative"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ],
+      "sectional": [
+        "Every plane has negative sectional curvature.",
+        "所有切平面的截面曲率均为负。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

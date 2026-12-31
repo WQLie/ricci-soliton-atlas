@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slug": "chen-hopf-disc-cce",
+  "base": "new",
+  "change": {
+    "name": [
+      "Einstein fillings by Hopf collapse",
+      "Hopf 收缩构造的 Einstein 盘丛填充"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "n+2+2\\sum_i d_i",
+    "fits": "4+",
+    "spaceTex": "N^n\\times D_{\\mathbb C}^{d_1+1}(E),\\qquad E\\to\\prod_{i=2}^r V_i",
+    "compact": false,
+    "kahler": null,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Dezhong Chen",
+    "year": "2009",
+    "keywords": "Poincare Einstein Hopf disk disc CCE constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Take a closed Einstein factor $N^n$, $V_1=\\mathbb{CP}^{d_1}$ with normalized Fubini–Study metric, and closed Kähler–Einstein factors $V_i^{d_i}$ with $c_1(V_i)=p_i a_i$ for primitive integral $a_i$ and Einstein constant $p_i$. Blow down the Hopf fibration in the circle bundle with Euler coefficients $q_i$.",
+      "取闭 Einstein 因子 $N^n$、具有规范 Fubini–Study 度量的 $V_1=\\mathbb{CP}^{d_1}$，以及闭 Kähler–Einstein 因子 $V_i^{d_i}$。后者满足 $c_1(V_i)=p_i a_i$，$a_i$ 是本原整类，Einstein 常数为 $p_i$。在 Euler 系数为 $q_i$ 的圆丛中收缩 Hopf 纤维化。"
+    ],
+    "metric": [
+      "The disk bundle interior times $N$ carries at least a one-parameter family of pairwise nonhomothetic complete conformally compact Einstein metrics. For $R_N>0$ require $p_i>0$ for all $i\\ge2$. For $R_N=0$ keep these signs and impose the bound below. For $R_N<0$ impose the bound and allow any sign, with $[\\omega_i]=2\\pi a_i$ when $p_i=0$.",
+      "盘丛内部与 $N$ 的积上有至少一参数的两两非相似完备共形紧 Einstein 度量。$R_N>0$ 时要求所有 $i\\ge2$ 满足 $p_i>0$。$R_N=0$ 时保留正性并加下列不等式。$R_N<0$ 时保留不等式，允许各符号，$p_i=0$ 时另取 $[\\omega_i]=2\\pi a_i$。"
+    ],
+    "formula": "q_i\\in\\mathbb Z\\setminus\\{0\\},\\quad\\lvert q_1\\rvert=1,\\qquad R_N\\le0\\ \\Longrightarrow\\ (d_1+1)\\lvert q_i\\rvert>p_i\\ (i\\ge2)",
+    "end": "other",
+    "sources": [
+      {
+        "label": "Dezhong Chen · Construction of Conformally Compact Einstein Manifolds · Thms. 1.1, 1.4, 1.5 (arXiv:0908.1430v2, p. 2 · arXiv version checked / 核对预印本)",
+        "url": "https://arxiv.org/pdf/0908.1430v2#page=2"
+      }
+    ],
+    "status": "preprint",
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $n$, $R_g=-\\tfrac n2$ everywhere.",
+        "实维为 $n$ 时，处处有 $R_g=-\\tfrac n2$。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}
