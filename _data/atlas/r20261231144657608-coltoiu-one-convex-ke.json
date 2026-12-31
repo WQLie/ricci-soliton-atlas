@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "slug": "coltoiu-one-convex-ke",
+  "base": "new",
+  "change": {
+    "name": [
+      "Negative Kähler–Einstein domains on Colţoiu surfaces",
+      "Colţoiu 曲面上的负 Kähler–Einstein 区域"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "M\\Subset X=\\operatorname{Bl}_{C_1\\cap C_2}\\mathbb{CP}^2\\setminus\\widehat C_2",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "",
+    "authors": "Craig van Coevering",
+    "year": "2011",
+    "keywords": "1-convex strictly pseudoconvex non-Stein Coltoiu ddc lemma 严格拟凸 典范丛 constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Van Coevering finds complete negative Kähler–Einstein metrics on domains where the $\\partial\\bar\\partial$-lemma fails. The ambient 1-convex surfaces are due to Mihnea Colţoiu. They occur in infinitely many topological types.",
+      "van Coevering 在不满足 $\\partial\\bar\\partial$ 引理的区域上构造出完备负 Kähler–Einstein 度量。环境空间是 Mihnea Colţoiu 构造的 1-凸曲面，有无穷多种拓扑型。"
+    ],
+    "metric": [
+      "Take smooth transverse plane curves of degrees $3\\le d_1<d_2$. Blow up their $d_1d_2$ intersections to obtain $Y$ and remove the second strict transform. A sufficiently large relatively compact strictly pseudoconvex domain in $X$ contains the exceptional curve $\\widehat C_1$. Positivity of $K_Y+2\\widehat C_2$ gives a positive canonical bundle on the domain. Solve the complex Monge–Ampère equation there.",
+      "取次数 $3\\le d_1<d_2$ 的光滑横截平面曲线，爆破全部 $d_1d_2$ 个交点得到 $Y$，再去掉第二条曲线的严格变换。在 $X$ 中取充分大的相对紧严格拟凸区域，包含例外曲线 $\\widehat C_1$。由 $K_Y+2\\widehat C_2$ 的正性可得区域的典范丛为正，再求解复 Monge–Ampère 方程。"
+    ],
+    "formula": "\\widehat C_1^2=d_1(d_1-d_2)<0,\\qquad g(\\widehat C_1)=\\tfrac12(d_1-1)(d_1-2)",
+    "end": "other",
+    "sources": [
+      {
+        "label": "C. van Coevering · Kähler–Einstein metrics on strictly pseudoconvex domains · Prop. 3.9, construction and (39)–(46), pp. 10–11, after M. Colţoiu (arXiv:1101.0186v2, p. 11 · 2012 · DOI 10.1007/s10455-012-9313-5)",
+        "url": "https://arxiv.org/pdf/1101.0186v2#page=11"
+      },
+      {
+        "label": "C. van Coevering · Kähler–Einstein metrics on strictly pseudoconvex domains · Thms. 1.1 and 3.1, §§3.1–3.2 (arXiv:1101.0186v2, p. 6 · 2012 · DOI 10.1007/s10455-012-9313-5)",
+        "url": "https://arxiv.org/pdf/1101.0186v2#page=6"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=-\\tfrac N2$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=-\\tfrac N2$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "uniqueness": [
+        "On each fixed complex domain the complete negative Kähler–Einstein metric is unique after its Einstein constant is fixed.",
+        "固定复区域和 Einstein 常数后，完备负 Kähler–Einstein 度量唯一。",
+        [
+          2
+        ]
+      ]
+    }
+  }
+}

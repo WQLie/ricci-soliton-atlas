@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slug": "chrysikos-sakane-g2",
+  "base": "new",
+  "change": {
+    "name": [
+      "A non-naturally reductive Einstein metric on $G_2$",
+      "紧群 $G_2$ 上的非自然约化 Einstein 度量"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "14",
+    "fits": "14",
+    "spaceTex": "G_2",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$G_2\\times U(2)$",
+    "authors": "I. Chrysikos & Y. Sakane",
+    "year": "2015",
+    "keywords": "G2 compact group non naturally reductive homogeneous exceptional Lie group 例外李群 左不变 constant potential 常势 positive Einstein 正 Einstein",
+    "summary": [
+      "Chrysikos and Sakane construct a complete left-invariant Einstein metric on the compact simple group itself, invariant on the right by the long-root $U(2)$ subgroup. Its five weights exclude every naturally reductive case in Proposition 4.6.",
+      "Chrysikos 与 Sakane 在紧单群本身构造完备的左不变 Einstein 度量，同时在长根对应的 $U(2)$ 子群的右作用下不变。五个权重排除了命题 4.6 中的全部自然约化情形。"
+    ],
+    "metric": [
+      "Use the orthogonal summands $\\mathfrak k_0,\\mathfrak k_1,\\mathfrak p_1,\\mathfrak p_2,\\mathfrak p_3$ in (4.1). Multiply the negative Killing form on them by $u_0,u_1,x_1,x_2,x_3$, respectively. Set $x_3=1$. The displayed tuple locates a positive zero of (4.7) for the first four weights.",
+      "取式 (4.1) 的正交分块 $\\mathfrak k_0,\\mathfrak k_1,\\mathfrak p_1,\\mathfrak p_2,\\mathfrak p_3$，各块的负 Killing 型依次乘 $u_0,u_1,x_1,x_2,x_3$。置 $x_3=1$，下列中心定位了式 (4.7) 关于前四个权重的一个正解。"
+    ],
+    "formula": "c=(1.0851960640,0.6992948563,0.9324595091,1.0225068872)",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "I. Chrysikos & Y. Sakane · Non-naturally reductive Einstein metrics on exceptional Lie groups · Thm. 1.1(a), (4.1)–(4.2), Prop. 4.6 and (4.7) (arXiv:1511.03993v1, p. 10 · 2017 · DOI 10.1016/j.geomphys.2017.01.030)",
+        "url": "https://arxiv.org/pdf/1511.03993v1#page=10"
+      }
+    ],
+    "ric": "positive",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=\\tfrac N2$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=\\tfrac N2$。",
+        [
+          1
+        ]
+      ],
+      "extensionCheck": [
+        "Atlas check on the four equations (4.7) on p. 10. Let $F$ denote the printed polynomials and $A=F^\\prime(c)^{-1}$ at each displayed centre $c$. On the closed max-norm box of radius $10^{-8}$, rational monomial bounds give $\\lVert AF(c)\\rVert_\\infty<10^{-10}$ and $\\lVert I-AF^\\prime\\rVert_\\infty<10^{-4}$. Thus $x\\mapsto x-AF(x)$ is a contraction into the box. This verifies the indicated roots only.",
+        "图谱复核第 10 页式 (4.7) 的四个方程。记原文多项式组为 $F$，在所列中心 $c$ 取 $A=F^\\prime(c)^{-1}$。在半径 $10^{-8}$ 的闭立方体上，逐项用有理数估算得 $\\lVert AF(c)\\rVert_\\infty<10^{-10}$ 且 $\\lVert I-AF^\\prime\\rVert_\\infty<10^{-4}$。故 $x\\mapsto x-AF(x)$ 将立方体压缩映入自身。此验算只确认所列根。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

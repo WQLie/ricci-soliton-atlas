@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "slug": "acs-g2-full-flag",
+  "base": "new",
+  "change": {
+    "name": [
+      "Two non-Kähler Einstein metrics on the full flag of $G_2$",
+      "$G_2$ 全旗流形上的两个非 Kähler Einstein 度量"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "12",
+    "fits": "12",
+    "spaceTex": "G_2/T^2",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$G_2$",
+    "authors": "A. Arvanitoyeorgos, I. Chrysikos & Y. Sakane",
+    "year": "2010",
+    "keywords": "exceptional G2 flag homogeneous full flag invariant Einstein 非凯勒 旗流形 constant potential 常势 positive Einstein 正 Einstein",
+    "summary": [
+      "The full flag of the compact group $G_2$ has two distinct invariant non-Kähler Einstein metrics in this branch. Both are complete. The six invariant Kähler–Einstein presentations are isometric and are excluded here.",
+      "紧群 $G_2$ 的全旗流形在这一分支有两个不同的不变非 Kähler Einstein 度量，二者均完备。六个不变 Kähler–Einstein 表示彼此等距，这里不计入。"
+    ],
+    "metric": [
+      "Scale the negative Killing form on the six real root planes in the order of (19) by $(1,a,b,b,1,t)$. Equating the four distinct Ricci components gives (27). The two triples below are centres of isolating boxes for $(a,b,t)$.",
+      "按式 (19) 的次序，在六个实根平面上用 $(1,a,b,b,1,t)$ 缩放负 Killing 型。令四个不同的 Ricci 分量相等，得到式 (27)。下列三元组给出 $(a,b,t)$ 的两个隔离区间的中心。"
+    ],
+    "formula": "\\begin{aligned}c_1&=(0.2173703808,1.0234269081,0.7440347799)\\\\c_2&=(0.2762400489,1.0347253080,1.7896006223)\\end{aligned}",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "A. Arvanitoyeorgos, I. Chrysikos & Y. Sakane · Homogeneous Einstein metrics on G₂/T · Thm. 2.2, Prop. 2.5, (19), (26)–(30), Thm. 3.1, pp. 12–14 (arXiv:1010.3661v1, p. 14 · 2013 · DOI 10.1090/S0002-9939-2013-11682-5)",
+        "url": "https://arxiv.org/pdf/1010.3661v1#page=14"
+      }
+    ],
+    "ric": "positive",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=\\tfrac N2$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=\\tfrac N2$。",
+        [
+          1
+        ]
+      ],
+      "extensionCheck": [
+        "Atlas check on the three equations below (27) on p. 13. Let $F$ denote the printed polynomials and $A=F^\\prime(c)^{-1}$ at each displayed centre $c$. On the closed max-norm box of radius $10^{-8}$, rational monomial bounds give $\\lVert AF(c)\\rVert_\\infty<10^{-10}$ and $\\lVert I-AF^\\prime\\rVert_\\infty<10^{-4}$. Thus $x\\mapsto x-AF(x)$ is a contraction into the box. This verifies the indicated roots only.",
+        "图谱复核第 13 页式 (27) 下的三个方程。记原文多项式组为 $F$，在所列中心 $c$ 取 $A=F^\\prime(c)^{-1}$。在半径 $10^{-8}$ 的闭立方体上，逐项用有理数估算得 $\\lVert AF(c)\\rVert_\\infty<10^{-10}$ 且 $\\lVert I-AF^\\prime\\rVert_\\infty<10^{-4}$。故 $x\\mapsto x-AF(x)$ 将立方体压缩映入自身。此验算只确认所列根。",
+        [
+          1
+        ]
+      ],
+      "extensionProof": [
+        "If $k$ is the Einstein constant before rescaling, $k^6ab^2t$ is the volume at Einstein constant one divided by the reference volume. The two bounds are $(0.0010254,0.0010255)$ and $(0.0010777,0.0010778)$. These disjoint intervals exclude homothety.",
+        "设缩放前的 Einstein 常数为 $k$。归一到 Einstein 常数为一时，体积与参考体积之比为 $k^6ab^2t$。两组界分别为 $(0.0010254,0.0010255)$ 和 $(0.0010777,0.0010778)$，互不相交，故相差尺度后也不等距。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

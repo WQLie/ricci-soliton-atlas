@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "slug": "van-coevering-negative-disks",
+  "base": "new",
+  "change": {
+    "name": [
+      "Negative vector bundle disk domains",
+      "负向量丛中的圆盘域"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2(m+r)",
+    "fits": "4+even",
+    "spaceTex": "M_c=\\{v\\in E:h(v,v)<c\\}\\longrightarrow B^m",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "$S^1$",
+    "authors": "Craig van Coevering",
+    "year": "2011",
+    "keywords": "Griffiths negative bundle strictly pseudoconvex disk normal CR negative KE 负丛 拟凸 constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Let $B$ be compact complex of dimension $m\\ge1$ and $E$ a holomorphic bundle of rank $r\\ge1$ with a Griffiths-negative Hermitian metric $h$. If $c_1(B)+c_1(E)<0$, each disk domain carries a complete negative Kähler–Einstein metric. The domain retracts to the zero section and has the sphere bundle as its normal CR infinity.",
+      "设 $B$ 是复维 $m\\ge1$ 的紧复流形，$E$ 是秩 $r\\ge1$ 的全纯向量丛，带 Griffiths 负的 Hermitian 度量 $h$。若 $c_1(B)+c_1(E)<0$，各圆盘域都有完备负 Kähler–Einstein 度量。圆盘域形变收缩到零截面，无穷远处的正规 CR 流形是相应球面丛。"
+    ],
+    "metric": [
+      "Negativity makes every level $h(v,v)=c>0$ strictly pseudoconvex. On the projective compactification, twisting the canonical bundle by a sufficiently large multiple of the divisor at infinity establishes the positivity required for the Monge–Ampère construction.",
+      "负性使每个正水平集 $h(v,v)=c$ 严格拟凸。在射影紧化中，给典范丛加上充分多倍的无穷远除子，即可验证 Monge–Ampère 构造所需的正性。"
+    ],
+    "formula": "X=\\mathbb P(E\\oplus\\mathbb C),\\qquad K_X+kD_\\infty>0\\quad(k>r+1)",
+    "end": "other",
+    "sources": [
+      {
+        "label": "C. van Coevering · Kähler–Einstein metrics on strictly pseudoconvex domains · Def. 5.2, Props. 5.3–5.5 and Cor. 5.6, pp. 19–20 (arXiv:1101.0186v2, p. 20 · 2012 · DOI 10.1007/s10455-012-9313-5)",
+        "url": "https://arxiv.org/pdf/1101.0186v2#page=20"
+      },
+      {
+        "label": "C. van Coevering · Kähler–Einstein metrics on strictly pseudoconvex domains · Thm. 1.1 and Cor. 1.3, with the base Chern class as in §5.1 (arXiv:1101.0186v2, p. 2 · 2012 · DOI 10.1007/s10455-012-9313-5)",
+        "url": "https://arxiv.org/pdf/1101.0186v2#page=2"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=-\\tfrac N2$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=-\\tfrac N2$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "uniqueness": [
+        "For fixed $(E,h)$ the map $v\\mapsto\\sqrt{c^\\prime/c}\\,v$ identifies the domains biholomorphically. Uniqueness at fixed Einstein constant makes this an isometry. Radius is not a metric modulus.",
+        "固定 $(E,h)$ 后，纤维伸缩 $v\\mapsto\\sqrt{c^\\prime/c}\\,v$ 给出区域间的双全纯映射。固定 Einstein 常数时由唯一性知它是等距，半径并不产生新的度量模参数。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

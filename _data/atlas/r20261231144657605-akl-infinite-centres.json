@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "slug": "akl-infinite-centres",
+  "base": "new",
+  "change": {
+    "name": [
+      "Infinite-centre hyperkähler four-manifolds",
+      "无限多中心的四维超凯勒流形"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "4",
+    "fits": "4",
+    "spaceTex": "X_\\lambda,\\quad \\mu:X_\\lambda\\longrightarrow\\mathbb R^3",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "$S^1$",
+    "authors": "M. T. Anderson, P. B. Kronheimer & C. LeBrun",
+    "year": "1989",
+    "keywords": "A infinity A∞ infinite topology Gibbons Hawking Goto Hattori 体积增长 无穷远切锥 constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Anderson, Kronheimer and LeBrun put infinitely many centres in the Gibbons–Hawking construction. The resulting complete hyperkähler manifolds are simply connected with infinite second Betti number. Goto uses a Hilbert space quotient. Hattori treats general centre sets and prescribes volume growth.",
+      "Anderson、Kronheimer 与 LeBrun 把 Gibbons–Hawking 构造推广到无限多个中心，所得完备四维超凯勒流形单连通，第二 Betti 数无穷。Goto 用 Hilbert 空间上的商重获此构造，Hattori 处理一般中心集并用中心间距指定体积增长。"
+    ],
+    "metric": [
+      "Use pairwise distinct centres $-\\lambda_j$ in $\\mathbb R^3$. In Hattori’s convention the circle fibration off the centres is determined by the harmonic function $\\Phi$. The summability condition controls the infinite tail. A unit charge at each centre allows a smooth filling by a single fixed point.",
+      "在 $\\mathbb R^3$ 中选两两不同的中心 $-\\lambda_j$。按 Hattori 的约定，中心外的圆丛由调和函数 $\\Phi$ 决定。可和条件控制级数尾部，每个中心取单位荷，补入一个不动点即得光滑延拓。"
+    ],
+    "formula": "\\sum_{j\\in\\mathbb Z}\\frac{1}{1+\\lVert\\lambda_j\\rVert}<\\infty,\\qquad\\Phi(x)=\\frac14\\sum_{j\\in\\mathbb Z}\\frac{1}{\\lVert x+\\lambda_j\\rVert}",
+    "end": "other",
+    "sources": [
+      {
+        "label": "M. T. Anderson, P. B. Kronheimer & C. LeBrun · Complete Ricci-flat Kähler manifolds of infinite topological type · Comm. Math. Phys. 125 (1989), 637–642 · DOI 10.1007/BF01228345",
+        "url": "https://doi.org/10.1007/BF01228345"
+      },
+      {
+        "label": "R. Goto · On hyper-Kähler manifolds of type A∞ · Geom. Funct. Anal. 4 (1994), 424–454 · DOI 10.1007/BF01896403",
+        "url": "https://doi.org/10.1007/BF01896403"
+      },
+      {
+        "label": "K. Hattori · The volume growth of hyper-Kähler manifolds of type A∞ · §2, Def. 2.6, Thm. 2.7 and pp. 8–9 (arXiv:1006.5504v1, p. 7 · J. Geom. Anal. 21 (2011), 920–949)",
+        "url": "https://arxiv.org/pdf/1006.5504v1#page=7"
+      },
+      {
+        "label": "K. Hattori · The volume growth of hyper-Kähler manifolds of type A∞ · Thm. 1.2, §6, Thm. 6.1 and Prop. 6.2, pp. 25–26 (arXiv:1006.5504v1, p. 26 · J. Geom. Anal. 21 (2011), 920–949)",
+        "url": "https://arxiv.org/pdf/1006.5504v1#page=26"
+      },
+      {
+        "label": "K. Hattori · The nonuniqueness of the tangent cones at infinity of Ricci-flat manifolds · Thm. 1.2, §§2, 8–9 (arXiv:1503.07278v2, p. 2 · 2017 · DOI 10.2140/gt.2017.21.2683)",
+        "url": "https://arxiv.org/pdf/1503.07278v2#page=2"
+      },
+      {
+        "label": "A. S. Dancer & A. F. Swann · Hypertoric manifolds and hyperKähler moment maps · Thm. 2 and remarks after (3), pp. 4–5 (arXiv:1607.04078v1, p. 5 · 2017 · DOI 10.1007/978-3-319-67519-0_5)",
+        "url": "https://arxiv.org/pdf/1607.04078v1#page=5"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=0$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "volume": [
+        "Enumerate the centres on one ray at distances $j^a$ for integers $j\\ge1$, $a>1$. Then $V(R)\\asymp R^{4-2/(a+1)}$. Each exponent in $(3,4)$ occurs and different exponents rule out homothety. Exponential spacing $e^{aj}$ with $a>0$ gives $V(R)\\asymp R^4/\\log R$.",
+        "沿一条射线依次在距离 $j^a$ 处放置中心，$j\\ge1$ 为整数，$a>1$。这时 $V(R)\\asymp R^{4-2/(a+1)}$。增长阶遍历 $(3,4)$，不同增长阶排除了相差常数倍后的等距。若距离改为 $e^{aj}$，$a>0$，则 $V(R)\\asymp R^4/\\log R$。",
+        [
+          4
+        ]
+      ],
+      "tangent": [
+        "For a separate choice of centres, Hattori proves that the space of pointed tangent cones at infinity is homeomorphic to $S^1$. This is an existence statement for a particular configuration.",
+        "Hattori 另选一组中心，证明其无穷远处所有带基点切锥组成的空间同胚于 $S^1$。该结论只针对特定构型。",
+        [
+          5
+        ]
+      ],
+      "extensionFamily": [
+        "Anderson, Kronheimer and LeBrun’s original model uses centres at $j^2$ on a ray. The summability hypothesis above is the general version. We describe the infinite-centre branch with zero constant term in $\\Phi$.",
+        "Anderson、Kronheimer 与 LeBrun 的原例在一条射线上按 $j^2$ 放置中心。上列可和条件对应一般构型。这里取调和函数 $\\Phi$ 的常数项为零的无限中心分支。",
+        [
+          1,
+          3,
+          6
+        ]
+      ]
+    }
+  }
+}

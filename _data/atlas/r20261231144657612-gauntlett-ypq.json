@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slug": "gauntlett-ypq",
+  "base": "new",
+  "change": {
+    "name": [
+      "The Sasaki–Einstein spaces $Y^{p,q}$",
+      "Sasaki–Einstein 空间 $Y^{p,q}$"
+    ],
+    "type": "shrinking",
+    "family": "einstein",
+    "dim": "5",
+    "fits": "5",
+    "spaceTex": "Y^{p,q}\\cong S^2\\times S^3",
+    "compact": true,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$\\mathfrak{su}(2)\\oplus\\mathfrak u(1)^2$",
+    "authors": "J. P. Gauntlett, D. Martelli, J. Sparks & D. Waldram",
+    "year": "2004",
+    "keywords": "Ypq Sasaki Einstein cohomogeneity one irregular rank two 非正则 余维一 constant potential 常势 positive Einstein 正 Einstein",
+    "summary": [
+      "For coprime integers $p>q>0$, the total space of the circle bundle over $S^2\\times S^2$ with primitive Chern data $(p,q)$ is diffeomorphic to $S^2\\times S^3$. These complete cohomogeneity-one metrics are quasi-regular if $4p^2-3q^2$ is a square and irregular of rank two otherwise.",
+      "对互素整数 $p>q>0$，在 $S^2\\times S^2$ 上取 Chern 数为 $(p,q)$ 的圆丛，总空间微分同胚于 $S^2\\times S^3$。所得完备度量的作用余维为一。若 $4p^2-3q^2$ 是完全平方数，则为拟正则型，否则为秩二的非正则型。"
+    ],
+    "metric": [
+      "In (2.1) take $c=1$ and choose $0<a<1$ so the two adjacent roots $y_1<0<y_2$ of $a-3y^2+2y^3$ have the stated separation. The interval closes smoothly at both ends. Give the fibre angle period $2\\pi\\ell$. The original metric $h$ has $\\operatorname{Ric}_h=4h$, so use $g=8h$.",
+      "在式 (2.1) 中取 $c=1$，选取 $0<a<1$ 使 $a-3y^2+2y^3$ 的相邻两根 $y_1<0<y_2$ 满足下述间距。区间两端光滑闭合，纤维角的周期为 $2\\pi\\ell$。原度量 $h$ 满足 $\\operatorname{Ric}_h=4h$，图谱取 $g=8h$。"
+    ],
+    "formula": "y_2-y_1=\\frac{3q}{2p},\\quad\\Delta=\\sqrt{4p^2-3q^2},\\quad\\ell=\\frac{q}{3q^2-2p^2+p\\Delta}",
+    "end": "compact",
+    "sources": [
+      {
+        "label": "J. P. Gauntlett, D. Martelli, J. Sparks & D. Waldram · Sasaki–Einstein metrics on S² × S³ · §§2–4, (2.1), (2.18)–(2.23), (3.4)–(3.7), (4.8), Appendix A (arXiv:hep-th/0403002v3, p. 9 · 2004 · DOI 10.4310/ATMP.2004.v8.n4.a3)",
+        "url": "https://arxiv.org/pdf/hep-th/0403002v3#page=9"
+      }
+    ],
+    "ric": "positive",
+    "signs": {
+      "scalar": "positive",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=\\tfrac12g$。",
+        [
+          1
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=\\tfrac N2$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=\\tfrac N2$。",
+        [
+          1
+        ]
+      ],
+      "rigidity": [
+        "For $\\operatorname{Ric}_h=4h$, $\\operatorname{Vol}(h)/\\pi^3=q\\ell(2p+\\Delta)/(3p^2)$. Taking $q=1$ and $p\\to\\infty$ gives volumes tending to zero. Hence there are infinitely many homothety classes, without requiring a pairwise classification of the parameters.",
+        "在 $\\operatorname{Ric}_h=4h$ 的尺度下，$\\operatorname{Vol}(h)/\\pi^3=q\\ell(2p+\\Delta)/(3p^2)$。固定 $q=1$，令 $p\\to\\infty$，体积趋于零。因此相差尺度意义下有无穷多个等距类，无需对全部参数作逐对分类。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "slug": "goto-dancer-infinite-hypertoric",
+  "base": "new",
+  "change": {
+    "name": [
+      "Hypertoric quotients of infinite topological type",
+      "无限拓扑型的环面超凯勒商"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "4n,\\ n\\ge2",
+    "fits": "8+4",
+    "spaceTex": "M(\\beta,\\lambda)=\\mu_{\\ker\\beta}^{-1}(0)/\\ker\\beta",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "$T^n$",
+    "authors": "R. Goto · A. Dancer & A. Swann",
+    "year": "1994",
+    "keywords": "Goto Dancer Swann infinite hypertoric 无限维商 超凯勒 constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "Goto’s higher-dimensional construction uses infinitely many translates of one face of a simplex. Dancer and Swann give the smooth quotient criterion for countable arrangements. Dancer describes the metric and its completeness. Here the quotient has finite real dimension although the flat ambient space is a Hilbert manifold.",
+      "Goto 的高维构造把单形的一个面作无穷多次平移。Dancer 与 Swann 给出可数构型的光滑商判据，Dancer 再描述度量并论证完备性。平坦母空间是 Hilbert 流形，商的实维数仍有限。"
+    ],
+    "metric": [
+      "Take countably many distinct flats $H_j$ in $(\\mathbb R^3)^n$ with primitive normals $u_j$ spanning $\\mathbb R^n$. Require no common point of $n+1$ flats and a lattice basis at every intersection of $n$ flats. Reduce the affine quaternionic Hilbert space by the torus kernel induced by $\\beta(e_j)=u_j$.",
+      "在 $(\\mathbb R^3)^n$ 取可数无穷个互异的仿射子空间 $H_j$，其本原法向量 $u_j$ 张成 $\\mathbb R^n$。要求任意 $n+1$ 个无公共点，每组相交的 $n$ 个所对应的法向量构成整格基。用 $\\beta(e_j)=u_j$ 诱导的环面同态之核约化仿射四元数 Hilbert 空间。"
+    ],
+    "formula": "H_j=\\{a:a(u_j)=\\lambda_j\\},\\quad\\sum_j(1+\\lVert\\lambda_j\\rVert)^{-1}<\\infty,\\quad\\Phi=\\sum_j\\frac{u_j\\otimes u_j}{2\\lVert a(u_j)-\\lambda_j\\rVert}",
+    "end": "other",
+    "sources": [
+      {
+        "label": "R. Goto · On hyper-Kähler manifolds of type A∞ · Geom. Funct. Anal. 4 (1994), 424–454 · DOI 10.1007/BF01896403",
+        "url": "https://doi.org/10.1007/BF01896403"
+      },
+      {
+        "label": "A. S. Dancer & A. F. Swann · Hypertoric manifolds and hyperKähler moment maps · Thm. 6 (arXiv:1607.04078v1, p. 8 · 2017 · DOI 10.1007/978-3-319-67519-0_5)",
+        "url": "https://arxiv.org/pdf/1607.04078v1#page=8"
+      },
+      {
+        "label": "A. Dancer · Hypertoric manifolds of infinite topological type · Thm. 2.1, Rmk. 2.3 and Ex. 5.1, p. 11 (arXiv:1811.09826v1, p. 4 · 2019 · DOI 10.1016/j.geomphys.2019.04.013)",
+        "url": "https://arxiv.org/pdf/1811.09826v1#page=4"
+      },
+      {
+        "label": "A. Dancer · Hypertoric manifolds of infinite topological type · §6, (15)–(19), Rmk. 6.1 (arXiv:1811.09826v1, p. 13 · 2019 · DOI 10.1016/j.geomphys.2019.04.013)",
+        "url": "https://arxiv.org/pdf/1811.09826v1#page=13"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=0$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "extensionTopology": [
+        "For the simplex example the fixed normals $\\sum_i e_i,-e_2,\\ldots,-e_n$ have zero offset. Repeat $e_1$ at offsets $\\pm j^2/2$ along one real axis, $j=1,2,\\ldots$. The compact toric pieces include two copies of $\\mathbb{CP}^n$ and infinitely many one-point blow-ups of $\\mathbb{CP}^n$.",
+        "单形例子中，法向量 $\\sum_i e_i,-e_2,\\ldots,-e_n$ 的偏移量为零。沿一条实轴取偏移量 $\\pm j^2/2$，$j=1,2,\\ldots$，反复使用法向量 $e_1$。紧环面簇中有两个 $\\mathbb{CP}^n$ 和无穷多个在一点爆破的 $\\mathbb{CP}^n$。",
+        [
+          3
+        ]
+      ],
+      "extensionProof": [
+        "Off the flats $\\Phi$ is the matrix potential of the metric. Comparison with a spanning finite subsum confines projections of Cauchy sequences to compact sets. Properness of the moment map then gives completeness.",
+        "在这些仿射子空间以外，$\\Phi$ 是度量的矩阵势。用法向量张成全空间的有限部分和作比较，可将柯西列的投影限制在紧集内。再由矩映射的固有性得到完备性。",
+        [
+          4
+        ]
+      ]
+    }
+  }
+}

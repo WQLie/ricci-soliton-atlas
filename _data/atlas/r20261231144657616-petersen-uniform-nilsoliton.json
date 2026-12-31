@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "slug": "petersen-uniform-nilsoliton",
+  "base": "r20261231065908547-petersen-uniform-nilsoliton",
+  "change": {
+    "keywords": "Petersen Kneser uniform graph coloring 着色 nilsoliton nilpotent Lie group 非梯度 幂零群 Kneser graphs disjoint m-subsets 一致着色 不交子集",
+    "sources": [
+      {
+        "label": "Tracy L. Payne, Matthew Schroeder · Uniform Lie Algebras and Uniformly Colored Graphs · Example 5.2 and Thm. 3.2, p. 8. Ricci normalization computed from the brackets (arXiv:1603.00803v1, p. 20 · DOI 10.1515/advgeom-2017-0036)",
+        "url": "https://arxiv.org/pdf/1603.00803v1#page=20"
+      },
+      {
+        "label": "T. L. Payne & M. Schroeder · Uniform Lie algebras and uniformly colored graphs · Prop. 5.1, pp. 19–20, Thm. 3.2 and Prop. 4.9. Ricci computation from the uniform brackets (arXiv:1603.00803v1, p. 19 · 2017 · DOI 10.1515/advgeom-2017-0036)",
+        "url": "https://arxiv.org/pdf/1603.00803v1#page=19"
+      },
+      {
+        "label": "J. Lauret · Ricci soliton solvmanifolds · §2, (5)–(6), pp. 3–4 and Thm. 5.1, p. 13 (arXiv:1002.0384v1, p. 3 · 2011 · DOI 10.1515/crelle.2011.001)",
+        "url": "https://arxiv.org/pdf/1002.0384v1#page=3"
+      }
+    ],
+    "fields": {
+      "extensionFamily": [
+        "Payne and Schroeder’s construction works for all Kneser graphs $K_{n,m}$ with $n>2m$ and $m\\ge2$. The Petersen case above is $(n,m)=(5,2)$. There are $q=\\binom nm$ horizontal and $p=\\binom n{2m}$ central directions. Each simply connected group is diffeomorphic to $\\mathbb R^{p+q}$.",
+        "Payne 与 Schroeder 的构造适用于 $n>2m$、$m\\ge2$ 的 Kneser 图 $K_{n,m}$。主条目的 Petersen 图对应 $(n,m)=(5,2)$。水平维数 $q=\\binom nm$，中心维数 $p=\\binom n{2m}$，各单连通群微分同胚于 $\\mathbb R^{p+q}$。",
+        [
+          2,
+          3
+        ]
+      ],
+      "extensionModel": [
+        "Label horizontal vectors by $m$-subsets of $\\{1,\\ldots,n\\}$. Only disjoint pairs bracket, with output labelled by the complement of their union and sign given by an orientation. Each vertex has degree $s=\\binom{n-m}m$. Each colour occurs $r=\\frac12\\binom{2m}m$ times. No inequivalence of sign choices is assumed.",
+        "用 $\\{1,\\ldots,n\\}$ 的 $m$ 元子集标记水平基向量。仅不交子集对有非零括号，中心输出由并集的补集标记，正负由定向决定。各顶点的度为 $s=\\binom{n-m}m$，每色出现 $r=\\frac12\\binom{2m}m$ 次。不按定向选择给等距类计数。",
+        [
+          2,
+          3
+        ]
+      ],
+      "extensionProof": [
+        "For the orthonormal basis metric $h$, each colour is a matching. Counting brackets gives $\\operatorname{Ric}_h^\\sharp=(-s/2)I_q\\oplus(r/2)I_p$ with no off-diagonal terms. Set $g=(2s+r)h$. Then $\\operatorname{Ric}_g^\\sharp+I/2=\\frac{s+r}{2(2s+r)}(I_q\\oplus2I_p)$ is a derivation. This calculation gives a complete expanding nilsoliton and recovers $9h$ in the Petersen case.",
+        "对基向量正交规范的度量 $h$，每色的边形成匹配。按括号计数得 $\\operatorname{Ric}_h^\\sharp=(-s/2)I_q\\oplus(r/2)I_p$，非对角项为零。取 $g=(2s+r)h$，则 $\\operatorname{Ric}_g^\\sharp+I/2=\\frac{s+r}{2(2s+r)}(I_q\\oplus2I_p)$ 是导子。由此得到完备扩张幂零孤立子，在 Petersen 情形恰为 $9h$。",
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  }
+}

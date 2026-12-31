@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "slug": "khuri-periodic-kasner",
+  "base": "new",
+  "change": {
+    "name": [
+      "Periodic Ricci-flat manifolds with Kasner ends",
+      "具有 Kasner 型端的周期 Ricci 平坦流形"
+    ],
+    "type": "steady",
+    "family": "ricciflat",
+    "dim": "n+2,\\ n\\ge2",
+    "fits": "4+",
+    "spaceTex": "M^{n+2},\\quad b_n(M)=\\infty",
+    "compact": false,
+    "kahler": false,
+    "gradient": true,
+    "symmetry": "$T^n$",
+    "authors": "M. Khuri, M. Reiris, G. Weinstein & S. Yamada",
+    "year": "2022",
+    "keywords": "static vacuum infinite topology Kasner rod space-periodic 静态真空 无限拓扑型 constant potential 常势 Ricci flat Ricci 平坦",
+    "summary": [
+      "These simply connected Riemannian manifolds have infinite topological type, generic holonomy and a cohomogeneity-two torus action. In dimension four the topology is an infinite connected sum of copies of $S^2\\times S^2$. Khuri, Weinstein and Yamada constructed the original four-dimensional spatial example.",
+      "这组单连通黎曼流形具有无限拓扑型、一般完整群及余维二的环面作用。四维情形是无穷多个 $S^2\\times S^2$ 的连通和，原始四维空间切片来自 Khuri、Weinstein 与 Yamada 的构造。"
+    ],
+    "metric": [
+      "For $L>0$ divide the axis into intervals of length $L/n$. Collapse the successive coordinate circles in the order $e_1,\\ldots,e_n$ and repeat. Periodic harmonic potentials $u_i$ determine the metric. The constants cancel all angle defects. The lapse is constant, so a spatial slice is complete and Ricci-flat. The displayed metric is Riemannian and $z$ ranges over the entire line.",
+      "取 $L>0$，将轴分为长 $L/n$ 的区间，按 $e_1,\\ldots,e_n$ 的顺序循环收缩相应的圆。周期调和势 $u_i$ 决定度量，调整常数消去所有锥角缺陷。静态势为常数，空间切片完备且 Ricci 平坦。下式只取黎曼部分，$z$ 不按周期取商。"
+    ],
+    "formula": "h=e^{2\\alpha}(d\\rho^2+dz^2)+\\sum_{i=1}^n e^{u_i}d\\phi_i^2",
+    "end": "other",
+    "sources": [
+      {
+        "label": "M. Khuri, M. Reiris, G. Weinstein & S. Yamada · Gravitational solitons and complete Ricci flat Riemannian manifolds of infinite topological type · Thms. 1–5, (3.2), §§4.1, 6 (arXiv:2204.08048v2, p. 5 · 2024 · DOI 10.4310/PAMQ.2024.v20.n4.a12)",
+        "url": "https://arxiv.org/pdf/2204.08048v2#page=5"
+      },
+      {
+        "label": "M. Khuri, G. Weinstein & S. Yamada · 5-dimensional space-periodic solutions of the static vacuum Einstein equations · Thm. 2 and (3.4)–(3.5) (arXiv:2009.01999v2, p. 4 · 2020 · DOI 10.1007/JHEP12(2020)002)",
+        "url": "https://arxiv.org/pdf/2009.01999v2#page=4"
+      }
+    ],
+    "ric": "flat",
+    "signs": {
+      "scalar": "flat",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "$\\operatorname{Ric}_g=0$ at every scale. With constant potential the Ricci flow is stationary.",
+        "任意尺度下 $\\operatorname{Ric}_g=0$。取常势，对应的 Ricci 流静止。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=0$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=0$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "infinity": [
+        "In a radial coordinate $\\tau$, the end has Kasner powers $2p_0$ along $z$ and $2p_i$ along the circles, with $\\sum_{i=0}^n p_i=\\sum_{i=0}^n p_i^2=1$. No classification up to scale by the period is used.",
+        "取径向坐标 $\\tau$，端上沿 $z$ 及各圆方向的 Kasner 幂次分别为 $2p_0$ 和 $2p_i$，满足 $\\sum_{i=0}^n p_i=\\sum_{i=0}^n p_i^2=1$。不按周期断言度量在相差尺度意义下互异。",
+        [
+          1
+        ]
+      ],
+      "extensionTopology": [
+        "Identifying periods also yields complete examples of finite topological type. The two four-dimensional cases in Theorem 2(i) have topology $S^4$ or $S^2\\times S^2$ with a tubular neighbourhood of a two-torus removed. The infinite Betti number above refers to the unquotiented spaces.",
+        "沿周期作离散商还得到有限拓扑型的完备度量。定理 2(i) 中两个四维商的拓扑分别是从 $S^4$ 或 $S^2\\times S^2$ 去掉一个二维环面的管状邻域。上面的无穷 Betti 数针对取商前的空间。",
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "slug": "wang-yin-zhang-roos-hartogs",
+  "base": "new",
+  "change": {
+    "name": [
+      "Cartan–Hartogs domains over higher-rank bases",
+      "高秩底空间上的 Cartan–Hartogs 域"
+    ],
+    "type": "expanding",
+    "family": "einstein",
+    "dim": "2(d+k)",
+    "fits": "8+even",
+    "spaceTex": "D_\\mu=\\{(z,w)\\in\\Omega\\times\\mathbb C^k:\\lVert w\\rVert^2<N(z,z)^\\mu\\}",
+    "compact": false,
+    "kahler": true,
+    "gradient": true,
+    "symmetry": "$U(k)$",
+    "authors": "An Wang, Weiping Yin, Liyou Zhang & Guy Roos",
+    "year": "2005",
+    "keywords": "Cartan Hartogs bounded symmetric domains exceptional EIII EVII generic norm 临界指数 华罗庚域 constant potential 常势 negative Einstein 负 Einstein",
+    "summary": [
+      "Let $\\Omega$ be a bounded irreducible symmetric domain of complex dimension $d$ and genus $\\gamma$, in its circled realization, with generic norm $N$. Take $k\\ge1$ and $\\mu>0$. We record bases of rank at least two, including both exceptional domains. The total domain is contractible.",
+      "设 $\\Omega$ 是复维 $d$、亏格 $\\gamma$ 的不可约有界对称域，取其圆形实现，记一般范数为 $N$。取 $k\\ge1$、$\\mu>0$。这里收录秩至少为二的底空间，包含两个例外型对称域。总空间可缩。"
+    ],
+    "metric": [
+      "Following earlier work on the classical domains, the authors treat arbitrary fibre dimension and both exceptional bases. The authors reduce the complex Monge–Ampère equation for the complete negative Kähler–Einstein metric to an ordinary differential equation in $X=\\lVert w\\rVert^2/N(z,z)^\\mu$. At the critical exponent below, the solution gives the displayed potential up to an additive constant. Its complex Hessian is the metric before rescaling.",
+      "在经典域早期工作的基础上，作者处理了任意纤维维数以及两类例外底空间。作者将完备负 Kähler–Einstein 度量的复 Monge–Ampère 方程化为关于 $X=\\lVert w\\rVert^2/N(z,z)^\\mu$ 的常微分方程。在下述临界指数处，解给出所示势函数，略去加法常数。其复 Hessian 给出缩放前的度量。"
+    ],
+    "formula": "\\mu_0=\\frac{\\gamma}{d+1},\\qquad\\varphi=-\\log\\!\\left(N(z,z)^{\\mu_0}-\\lVert w\\rVert^2\\right)",
+    "end": "other",
+    "sources": [
+      {
+        "label": "A. Wang, W. Yin, L. Zhang & G. Roos · The Kähler–Einstein metric for some Hartogs domains over bounded symmetric domains · Thms. 1–2, §§2.2–2.3, initial normalization p. 1 (arXiv:math/0501223v1, p. 19 · 2006 · DOI 10.1007/s11425-006-0230-6)",
+        "url": "https://arxiv.org/pdf/math/0501223v1#page=19"
+      },
+      {
+        "label": "A. Wang, W. Yin, L. Zhang & G. Roos · The Kähler–Einstein metric for some Hartogs domains over bounded symmetric domains · §§2.3–3, explicit potential, exceptional domains and Appendix B (arXiv:math/0501223v1, p. 20 · 2006 · DOI 10.1007/s11425-006-0230-6)",
+        "url": "https://arxiv.org/pdf/math/0501223v1#page=20"
+      }
+    ],
+    "ric": "negative",
+    "signs": {
+      "scalar": "negative",
+      "precision": "exact"
+    },
+    "fields": {
+      "ricci": [
+        "For $\\operatorname{Ric}_h=\\lambda h$ set $g=2\\lvert\\lambda\\rvert h$. Then $\\operatorname{Ric}_g=-\\tfrac12g$ with constant potential.",
+        "若 $\\operatorname{Ric}_h=\\lambda h$，取 $g=2\\lvert\\lambda\\rvert h$ 及常势，则 $\\operatorname{Ric}_g=-\\tfrac12g$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "scalar": [
+        "In real dimension $N$, $R_g=-\\tfrac N2$ everywhere.",
+        "实维为 $N$ 时，处处有 $R_g=-\\tfrac N2$。",
+        [
+          1,
+          2
+        ]
+      ],
+      "uniqueness": [
+        "For a fixed domain the complete solution is unique after fixing the Einstein constant. The explicit critical solution is one member of this same family. We do not count the values of $\\mu$ as classified isometry classes.",
+        "固定区域及 Einstein 常数时完备解唯一。临界指数的显式解属于同一例族。这里不按参数 $\\mu$ 的取值给等距类计数。",
+        [
+          1
+        ]
+      ]
+    }
+  }
+}
