@@ -145,7 +145,7 @@ const refRow=(i,r={})=>`<div class="sourceRow"><span>[${i+1}]</span>${inp('label
 const urlFor=x=>/^(?:arxiv:\s*)?(?:\d{4}\.\d{4,5}|[a-z-]+\/\d{7})(?:v\d+)?$/i.test(x)?'https://arxiv.org/abs/'+x.replace(/^arxiv:\s*/i,''):/^10\.\d{4,9}\/.+/.test(x)?'https://doi.org/'+x:x;
 const slugify=x=>x.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,85).replace(/-$/,'');
 function open(target){
- const d=get(target),old=extract(d),key='ars-edit-v1-'+(d?.slug||'new'),base=seq[d?.slug]||(d?'original':'new');
+ const d=get(target),old=extract(d),key='ars-edit-v1-'+(d?.slug||'new'),base=window.AtlasPages?.meta.get(d?.slug)?.base||seq[d?.slug]||(d?'original':'new');
  let cached;
  try{cached=JSON.parse(localStorage.getItem(key));}catch{}
  const restored=cached?.base===base&&(!cached.slug||d||!get(cached.slug));
@@ -405,5 +405,5 @@ function open(target){
  $('publish-link').onclick=()=>act('publish');
  $('extra').onclick=()=>act('json');
 }
-return {open,apply,recent};
+return {open,apply,recent,base:slug=>seq[slug]};
 };

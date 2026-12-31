@@ -156,6 +156,8 @@ Use the ODE subsection under Curvature in the editor to enter the same fields. T
 Open `index.html` in a browser. It includes a snapshot of the entries available at build time, scripts and KaTeX 0.16.22 with embedded fonts. External references need internet access. No package installation is required.
 
 - `node build.cjs` regenerates the self-contained page. Commit it alongside source changes.
+- `node export.cjs` builds the deployed site in `_site/`. Serve that directory over HTTP to test the lightweight homepage, search index, individual entries and auxiliary tables. The root `index.html` remains usable offline.
+- `subfamilies.json` groups large families for browsing. Add each new slug to the appropriate subgroup when applicable. Unassigned entries remain visible in the directory. Search and pagination operate on the full set of matching entries.
 - `node verify.cjs` reconstructs all 8,635 polytopes from the normals and checks the tabulated data with an order-40 calculation. To split the work, run `node verify.cjs i 4` for each integer i from 0 through 3.
 - `node toric.js` evaluates the original independent surface integrations.
 - `shrink.js`, `solitons.js` and `properties.js` hold the initial bilingual entries. `models.js` and the `census-*.js` files contain the extended catalogue. `registry.js` joins them and supplies deformation data. `steady-add.js`, `steady-more.js`, `expanding-add.js` and `expanding-more.js` contain the extended steady and expanding lists. `flow-limits.js` and `curvature.js` add curvature data, spatial limits, measured limits and the conventions used in the editor.

@@ -1,0 +1,886 @@
+{
+  "shrinking/closed": [
+    {
+      "key": "toric",
+      "name": [
+        "Classical models and toric Fano manifolds",
+        "经典模型与环面 Fano 流形"
+      ],
+      "slugs": [
+        "koiso-cao",
+        "wang-zhu",
+        "wang-zhu-toric-fano",
+        "ou-toric-shrinker"
+      ]
+    },
+    {
+      "key": "mori-mukai",
+      "name": [
+        "Mori–Mukai threefolds",
+        "Mori–Mukai 三维簇"
+      ],
+      "slugs": [
+        "mm-toric-threefolds",
+        "mm-2-30",
+        "mm-2-31",
+        "mm-3-18",
+        "mm-3-21",
+        "mm-3-22",
+        "mm-3-23",
+        "mm-3-24",
+        "mm-4-5",
+        "mm-4-8",
+        "mm-2-28",
+        "mm-3-14"
+      ]
+    },
+    {
+      "key": "projective",
+      "name": [
+        "Projective bundles and compactifications",
+        "射影丛与紧化"
+      ],
+      "slugs": [
+        "koiso-cao-projective",
+        "admissible-projective-bundles",
+        "chi-li-compactification",
+        "dw-compact-3-31",
+        "dw-compact-3-33",
+        "dw-compact-3-34"
+      ]
+    },
+    {
+      "key": "fibrations",
+      "name": [
+        "Toric fibrations and KSM manifolds",
+        "环面纤维化与 KSM 流形"
+      ],
+      "slugs": [
+        "homogeneous-toric-bundles",
+        "nakagawa-ksm",
+        "semisimple-toric-fibrations"
+      ]
+    },
+    {
+      "key": "spherical",
+      "name": [
+        "Spherical Fano and Pasquier varieties",
+        "球面 Fano 簇与 Pasquier 簇"
+      ],
+      "slugs": [
+        "spherical-fano",
+        "pasquier-bn",
+        "pasquier-b3",
+        "pasquier-cn",
+        "pasquier-f4",
+        "pasquier-g2",
+        "pasquier-closed-blowup"
+      ]
+    },
+    {
+      "key": "flags",
+      "name": [
+        "Bundles over Grassmannians and flags",
+        "Grassmann 流形与旗流形上的丛"
+      ],
+      "slugs": [
+        "grassmann-compact",
+        "symplectic-flag-compact",
+        "orthogonal-flag-compact",
+        "g2-flag-compact",
+        "f4-flag-compact"
+      ]
+    }
+  ],
+  "shrinking/open": [
+    {
+      "key": "fik",
+      "name": [
+        "Feldman–Ilmanen–Knopf families",
+        "Feldman–Ilmanen–Knopf 族"
+      ],
+      "slugs": [
+        "fik",
+        "fik-p2-1",
+        "fik-p2-2",
+        "fik-higher"
+      ]
+    },
+    {
+      "key": "dancer-wang",
+      "name": [
+        "Dancer–Wang families",
+        "Dancer–Wang 族"
+      ],
+      "slugs": [
+        "dw-conifold",
+        "dw-flag-threefold",
+        "dw-product-line",
+        "dw-product-vectors"
+      ]
+    },
+    {
+      "key": "line-bundles",
+      "name": [
+        "Line bundles and direct sums",
+        "线丛及其直和"
+      ],
+      "slugs": [
+        "ke-quadric-lines",
+        "ke-root-lines",
+        "li-p2-rank-two",
+        "li-equal-sums",
+        "yang-flag-line",
+        "cifarelli-unequal"
+      ]
+    },
+    {
+      "key": "blowups",
+      "name": [
+        "Blowups and resolutions",
+        "爆破与消解"
+      ],
+      "slugs": [
+        "bccd",
+        "ccd-cubic",
+        "chtx-double-blowup-three",
+        "chtx-double-blowup",
+        "chtx-plane-point",
+        "chtx-linear-centres",
+        "wz-quadric"
+      ]
+    },
+    {
+      "key": "toric",
+      "name": [
+        "Toric fibrations and split bundles",
+        "环面纤维化与分裂丛"
+      ],
+      "slugs": [
+        "chtx-split-vectors",
+        "chtx-toric",
+        "toric-projective-lift",
+        "toric-crossed-degrees"
+      ]
+    },
+    {
+      "key": "incidence",
+      "name": [
+        "Incidence varieties and twisted bundles",
+        "关联簇与扭曲丛"
+      ],
+      "slugs": [
+        "segre-incidence-shrinker",
+        "grassmann-incidence",
+        "grassmann-twisted-shrinker",
+        "symplectic-flag-incidence",
+        "symplectic-flag-twisted-shrinker",
+        "orthogonal-flag-incidence",
+        "orthogonal-flag-twisted-shrinker",
+        "g2-flag-incidence",
+        "f4-flag-incidence"
+      ]
+    }
+  ],
+  "einstein/positive": [
+    {
+      "key": "classical",
+      "name": [
+        "Classical models",
+        "经典模型"
+      ],
+      "slugs": [
+        "positive-einstein",
+        "sphere",
+        "spherical-space-form",
+        "complex-projective",
+        "quaternionic-projective",
+        "cayley-plane",
+        "sphere-product"
+      ]
+    },
+    {
+      "key": "fano",
+      "name": [
+        "Fano manifolds and del Pezzo surfaces",
+        "Fano 流形与 del Pezzo 曲面"
+      ],
+      "slugs": [
+        "fano-ke",
+        "del-pezzo-6",
+        "del-pezzo-5",
+        "del-pezzo-4",
+        "del-pezzo-3",
+        "del-pezzo-2",
+        "del-pezzo-1"
+      ]
+    },
+    {
+      "key": "four-dimensional",
+      "name": [
+        "Four-dimensional constructions",
+        "四维构造"
+      ],
+      "slugs": [
+        "page",
+        "clw",
+        "toric-einstein-four",
+        "kerr-four-sphere",
+        "circle-instanton-four"
+      ]
+    },
+    {
+      "key": "homogeneous",
+      "name": [
+        "Homogeneous and symmetric spaces",
+        "齐性空间与对称空间"
+      ],
+      "slugs": [
+        "homogeneous",
+        "einstein-real-matrix-compact",
+        "einstein-real-grassmann-compact",
+        "einstein-complex-matrix-compact",
+        "einstein-complex-grassmann-compact",
+        "einstein-quaternionic-matrix-compact",
+        "einstein-quaternionic-grassmann-compact"
+      ]
+    },
+    {
+      "key": "bundles",
+      "name": [
+        "Sphere bundles and inhomogeneous metrics",
+        "球丛与非齐性度量"
+      ],
+      "slugs": [
+        "bohm",
+        "double-bundles",
+        "hopf-sphere-join",
+        "hsy-chen-sphere-bundles",
+        "cao-labora-rodriguez-projective",
+        "lu-page-pope-positive-bundles"
+      ]
+    },
+    {
+      "key": "structures",
+      "name": [
+        "Sasaki–Einstein, nearly Kähler and G₂",
+        "Sasaki–Einstein、近 Kähler 与 G₂"
+      ],
+      "slugs": [
+        "sasakian",
+        "nearly-kahler",
+        "ball-eschenburg",
+        "ball-aloff-wallach",
+        "egaps-seven",
+        "zhou-nearly-kahler",
+        "qu-toric-links"
+      ]
+    }
+  ],
+  "einstein/zero": [
+    {
+      "key": "classical",
+      "name": [
+        "Basic models and warped products",
+        "基本模型与翘曲积"
+      ],
+      "slugs": [
+        "steady-compact-flat-ricci",
+        "bohm-ricci-flat",
+        "euclidean-constant"
+      ]
+    },
+    {
+      "key": "instantons",
+      "name": [
+        "Gravitational instantons and Schwarzschild metrics",
+        "引力瞬子与 Schwarzschild 度量"
+      ],
+      "slugs": [
+        "gh-ale",
+        "gh-alf",
+        "euclidean-schwarzschild",
+        "taub-bolt",
+        "tangherlini-steady",
+        "kronheimer-de",
+        "atiyah-hitchin",
+        "dihedral-alf",
+        "li-sun-af-instantons",
+        "biquard-minerbe-kummer-alh",
+        "salm-collapsing-instantons"
+      ]
+    },
+    {
+      "key": "bundles",
+      "name": [
+        "Bundles and hyperkähler quotients",
+        "丛与超 Kähler 商"
+      ],
+      "slugs": [
+        "stenzel-cotangent",
+        "calabi-canonical",
+        "biquard-gauduchon-cotangent",
+        "bielawski-dancer-hypertoric",
+        "chen-solid-torus-ricci-flat",
+        "cifarelli-ricci-flat-sums",
+        "chi-jensen-ricci-flat",
+        "achmed-zade-bykov-roots"
+      ]
+    },
+    {
+      "key": "calabi-yau",
+      "name": [
+        "Calabi–Yau constructions",
+        "Calabi–Yau 构造"
+      ],
+      "slugs": [
+        "liu-prescribed-cone",
+        "ma-honeycomb",
+        "shen-jacobian-flop",
+        "apostolov-cifarelli-flat-nut",
+        "candelas-de-la-ossa-resolution",
+        "szekelyhidi-product-cones",
+        "conlon-hein-divisor-ac",
+        "hhn-anticanonical-cylinder",
+        "nghiem-horospherical-rank-two"
+      ]
+    },
+    {
+      "key": "g2",
+      "name": [
+        "G₂ metrics",
+        "G₂ 度量"
+      ],
+      "slugs": [
+        "fhn-g2",
+        "tops-g2",
+        "bryant-salamon-g2",
+        "b7-d7-alc",
+        "fhn-circle-over-cy",
+        "kovalev-nordstrom-eac-g2"
+      ]
+    },
+    {
+      "key": "spin7",
+      "name": [
+        "Spin(7) metrics",
+        "Spin(7) 度量"
+      ],
+      "slugs": [
+        "bryant-salamon-spin7",
+        "lehmann-spin7-transition",
+        "foscolo-alc-spin7",
+        "cavalleri-torus-spin7"
+      ]
+    }
+  ],
+  "einstein/negative": [
+    {
+      "key": "classical",
+      "name": [
+        "Basic, hyperbolic and Kähler–Einstein models",
+        "基本模型、双曲空间与 Kähler–Einstein 度量"
+      ],
+      "slugs": [
+        "negative-einstein",
+        "real-hyperbolic-expander",
+        "einstein-complex-hyperbolic",
+        "einstein-quaternionic-hyperbolic",
+        "einstein-cayley-hyperbolic",
+        "lee-stein-negative-ke"
+      ]
+    },
+    {
+      "key": "duals",
+      "name": [
+        "Noncompact duals of symmetric spaces",
+        "对称空间的非紧对偶"
+      ],
+      "slugs": [
+        "einstein-real-matrix-dual",
+        "einstein-real-grassmann-dual",
+        "einstein-complex-matrix-dual",
+        "einstein-complex-grassmann-dual",
+        "einstein-quaternionic-matrix-dual",
+        "einstein-quaternionic-grassmann-dual"
+      ]
+    },
+    {
+      "key": "ads",
+      "name": [
+        "AdS and Kottler families",
+        "AdS 与 Kottler 族"
+      ],
+      "slugs": [
+        "toral-ads",
+        "taub-nut-ads",
+        "taub-bolt-ads",
+        "kottler-positive",
+        "kottler-hyperbolic",
+        "kottler-extremal"
+      ]
+    },
+    {
+      "key": "fillings",
+      "name": [
+        "Fillings, gluing and branched covers",
+        "填充、粘合与分歧覆叠"
+      ],
+      "slugs": [
+        "calderbank-singer-sde",
+        "li-bolt-sums",
+        "chen-solid-torus-cce",
+        "fine-premoselli-branched",
+        "anderson-bamler-dehn",
+        "matsumoto-berger-filling",
+        "bahuaud-lee-low-regularity",
+        "chen-hopf-disc-cce"
+      ]
+    },
+    {
+      "key": "solvable",
+      "name": [
+        "Solvmanifolds and Einstein extensions",
+        "可解流形与 Einstein 扩张"
+      ],
+      "slugs": [
+        "damek-ricci-expander",
+        "lafuente-thompson-affine-einstein",
+        "lauret-einstein-extensions",
+        "tamaru-parabolic-einstein",
+        "gordon-kerr-solvmanifolds"
+      ]
+    },
+    {
+      "key": "warped",
+      "name": [
+        "Warped products and deformations",
+        "翘曲积与形变"
+      ],
+      "slugs": [
+        "thompson-einstein-branch",
+        "bohm-negative",
+        "cortes-saha-one-loop"
+      ]
+    }
+  ],
+  "steady/cohom": [
+    {
+      "key": "ivey",
+      "name": [
+        "Multiple warping and Ivey quotients",
+        "多重翘曲与 Ivey 商空间"
+      ],
+      "slugs": [
+        "ivey-dancer-wang",
+        "bdgw-steady",
+        "steady-ivey-explicit",
+        "ivey-diagonal-quotient",
+        "ivey-bundle-twist"
+      ]
+    },
+    {
+      "key": "circle",
+      "name": [
+        "Circle bundles and Taub–NUT models",
+        "圆丛与 Taub–NUT 型"
+      ],
+      "slugs": [
+        "appleton-steady-four",
+        "appleton-steady-bundle",
+        "appleton-steady-nut",
+        "stolarski-steady",
+        "buttsworth-steady",
+        "steady-bolt-one"
+      ]
+    },
+    {
+      "key": "wink",
+      "name": [
+        "Wink families",
+        "Wink 族"
+      ],
+      "slugs": [
+        "wink-hp",
+        "wink-twistor",
+        "wink-cayley",
+        "wink-many-fano",
+        "wink-lpp",
+        "wink-twistor-low"
+      ]
+    },
+    {
+      "key": "chi",
+      "name": [
+        "Chi families",
+        "Chi 族"
+      ],
+      "slugs": [
+        "chi-quaternion",
+        "chi-octonion",
+        "chi-steady-line",
+        "chi-acp-point",
+        "chi-acp-quaternion",
+        "chi-acp-line"
+      ]
+    },
+    {
+      "key": "cigar",
+      "name": [
+        "Cigar bundles",
+        "雪茄丛"
+      ],
+      "slugs": [
+        "zhang-cigar-holonomy",
+        "cigar-klein-bottle"
+      ]
+    }
+  ],
+  "expanding/homogeneous": [
+    {
+      "key": "two-step",
+      "name": [
+        "Heisenberg, H-type and two-step families",
+        "Heisenberg 群、H 型与二步幂零族"
+      ],
+      "slugs": [
+        "heisenberg-expander",
+        "quaternionic-heisenberg-expander",
+        "centre-two-h-type",
+        "mixed-quaternionic-nilsoliton",
+        "lauret-oscari-pencil",
+        "lo-quadratic-product",
+        "lo-quartic-pencil",
+        "lo-quartic-square",
+        "clifford-higher-centre",
+        "will-nine-nilsoliton"
+      ]
+    },
+    {
+      "key": "graphs",
+      "name": [
+        "Graphs, free algebras and representations",
+        "图、自由代数与表示"
+      ],
+      "slugs": [
+        "graph-nilsoliton",
+        "free-two-step",
+        "free-high-step",
+        "quiver-nilsoliton",
+        "su2-odd-nilsoliton",
+        "su2-even-nilsoliton",
+        "adjoint-nilsoliton",
+        "nikolayevsky-central-relation",
+        "petersen-uniform-nilsoliton"
+      ]
+    },
+    {
+      "key": "filiform",
+      "name": [
+        "Filiform algebras, Witt algebras and Jordan chains",
+        "丝状代数、Witt 代数与 Jordan 链"
+      ],
+      "slugs": [
+        "nil-four-expander",
+        "filiform-standard",
+        "filiform-central",
+        "truncated-witt",
+        "filiform-a2",
+        "filiform-b2",
+        "jordan-nilsoliton",
+        "arroyo-filiform-eight"
+      ]
+    },
+    {
+      "key": "low-dimensional",
+      "name": [
+        "Nilsolitons in dimensions 5–7",
+        "五至七维幂零孤立子"
+      ],
+      "slugs": [
+        "nil-seven-qrs",
+        "lauret-nil-seven",
+        "closed-g2-n4",
+        "closed-g2-n12",
+        "gong-147e",
+        "gong-147e1",
+        "gong-1357s",
+        "will-five-lambda3",
+        "will-six-high-step",
+        "gong-1357m",
+        "gong-1357n"
+      ]
+    },
+    {
+      "key": "solvable",
+      "name": [
+        "Solvable extensions and Sol geometry",
+        "可解扩张与 Sol 几何"
+      ],
+      "slugs": [
+        "sol-three-expander",
+        "diagonal-solv-expander",
+        "lauret-solv-extension",
+        "diagonal-negative-expander",
+        "heisenberg-solv-four",
+        "complex-hyperbolic-subgroup",
+        "a2-rank-one-extension",
+        "mixed-diagonal-expander",
+        "higher-rank-diagonal"
+      ]
+    },
+    {
+      "key": "lie-theoretic",
+      "name": [
+        "Iwasawa, parabolic and representation constructions",
+        "Iwasawa、抛物子代数与表示构造"
+      ],
+      "slugs": [
+        "murphy-nagy-representations",
+        "three-symmetric-expander",
+        "parabolic-nilradical",
+        "iwasawa-division",
+        "iwasawa-quadric",
+        "iwasawa-outer"
+      ]
+    }
+  ],
+  "steady/kahler": [
+    {
+      "key": "cao",
+      "name": [
+        "Cao and Apostolov–Cifarelli models",
+        "Cao 与 Apostolov–Cifarelli 模型"
+      ],
+      "slugs": [
+        "cao-steady",
+        "cao-steady-canonical",
+        "ac-steady-cao",
+        "ac-steady-nut"
+      ]
+    },
+    {
+      "key": "wings",
+      "name": [
+        "Flying wings and sectors",
+        "飞翼与扇形"
+      ],
+      "slugs": [
+        "kahler-flying-wing",
+        "zhang-acute-sector",
+        "zhang-obtuse-sector"
+      ]
+    },
+    {
+      "key": "sums",
+      "name": [
+        "Direct sums and the conifold",
+        "直和丛与锥的小消解"
+      ],
+      "slugs": [
+        "dw-steady-bundle",
+        "steady-conifold",
+        "cifarelli-steady-two",
+        "cifarelli-steady-three"
+      ]
+    },
+    {
+      "key": "resolutions",
+      "name": [
+        "Resolutions of cones and quotients",
+        "锥与商空间的消解"
+      ],
+      "slugs": [
+        "conlon-deruelle-steady",
+        "biquard-macbeth-steady",
+        "steady-cyclic-toric",
+        "steady-du-val-de",
+        "steady-cyclic-triples"
+      ]
+    },
+    {
+      "key": "acyl",
+      "name": [
+        "Cylindrical ends and coverings",
+        "圆柱型端与覆盖"
+      ],
+      "slugs": [
+        "schafer-acyl",
+        "schafer-elliptic",
+        "schafer-torus-cube",
+        "schafer-k3",
+        "schafer-cyclic-cover"
+      ]
+    },
+    {
+      "key": "schafer",
+      "name": [
+        "Schäfer’s bundle constructions",
+        "Schäfer 的丛构造"
+      ],
+      "slugs": [
+        "schafer-canonical",
+        "schafer-vector",
+        "schafer-cotangent"
+      ]
+    },
+    {
+      "key": "flag-bundles",
+      "name": [
+        "Grassmannian and flag bundles",
+        "Grassmann 流形与旗流形上的丛"
+      ],
+      "slugs": [
+        "grassmann-steady",
+        "symplectic-flag-steady",
+        "orthogonal-flag-steady",
+        "g2-flag-steady",
+        "f4-flag-steady"
+      ]
+    }
+  ],
+  "expanding/kahler": [
+    {
+      "key": "cone-models",
+      "name": [
+        "Cao, FIK and cone models",
+        "Cao、FIK 与锥模型"
+      ],
+      "slugs": [
+        "fik-expander",
+        "cao-kahler-expander",
+        "cao-wide-kahler",
+        "kahler-canonical-expander"
+      ]
+    },
+    {
+      "key": "sums",
+      "name": [
+        "Line bundles and direct sums",
+        "线丛与直和丛"
+      ],
+      "slugs": [
+        "negative-sum-expander",
+        "projective-sum-expander",
+        "expander-curve-line",
+        "cifarelli-unequal-expander"
+      ]
+    },
+    {
+      "key": "resolutions",
+      "name": [
+        "Resolutions of quotients",
+        "商空间的消解"
+      ],
+      "slugs": [
+        "hirzebruch-jung-expander",
+        "quotient-curve-expander",
+        "cyclic-chain-expander"
+      ]
+    },
+    {
+      "key": "domains",
+      "name": [
+        "Stein and convex domains",
+        "Stein 域与凸域"
+      ],
+      "slugs": [
+        "stein-current-expander",
+        "stein-surface-expander",
+        "convex-domain-expander"
+      ]
+    },
+    {
+      "key": "orbits",
+      "name": [
+        "Futaki–Wang and Maschler–Ream",
+        "Futaki–Wang 与 Maschler–Ream 构造"
+      ],
+      "slugs": [
+        "futaki-wang-expander",
+        "maschler-ream"
+      ]
+    },
+    {
+      "key": "flag-bundles",
+      "name": [
+        "Grassmannian and flag bundles",
+        "Grassmann 流形与旗流形上的丛"
+      ],
+      "slugs": [
+        "grassmann-expander",
+        "symplectic-flag-expander",
+        "orthogonal-flag-expander",
+        "g2-flag-expander",
+        "f4-flag-expander"
+      ]
+    }
+  ],
+  "expanding/cohom": [
+    {
+      "key": "warped",
+      "name": [
+        "Warped products and four-dimensional cores",
+        "翘曲积与四维核模型"
+      ],
+      "slugs": [
+        "positive-warped-expander",
+        "s1-r3-expander",
+        "s2-r2-expander",
+        "ricci-flat-link-expander",
+        "negative-warped-expander"
+      ]
+    },
+    {
+      "key": "donovan",
+      "name": [
+        "Donovan families",
+        "Donovan 族"
+      ],
+      "slugs": [
+        "donovan-r4",
+        "donovan-line"
+      ]
+    },
+    {
+      "key": "wink",
+      "name": [
+        "Wink families",
+        "Wink 族"
+      ],
+      "slugs": [
+        "wink-line-expander",
+        "wink-sphere-line",
+        "wink-cayley-expander",
+        "wink-twistor-expander"
+      ]
+    },
+    {
+      "key": "chi",
+      "name": [
+        "Chi families",
+        "Chi 族"
+      ],
+      "slugs": [
+        "chi-hp-expander",
+        "chi-quaternion-expander",
+        "chi-spin9-expander",
+        "chi-expander-line"
+      ]
+    },
+    {
+      "key": "orbits",
+      "name": [
+        "Orbit geometry and cusps",
+        "轨道几何与尖点"
+      ],
+      "slugs": [
+        "thompson-solv-expander",
+        "thompson-isometric-orbits",
+        "thompson-flat-cusp",
+        "ricci-flat-cusp",
+        "akbar-woolgar"
+      ]
+    }
+  ]
+}

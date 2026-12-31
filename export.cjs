@@ -39,9 +39,10 @@ function json(name,payload){
 // Never keep deleted entries in successive builds, or follow a link to an older directory.
 if(!check&&fs.existsSync(site))throw Error('Use a clean checkout or move the old _site directory before building.');
 for(const f of fs.readdirSync(__dirname)){
- if(/^[a-zA-Z0-9_-]+\.(js|cjs|py|html|css|json|txt|md)$/.test(f)&&f!=='changes.json')save(f,read(f));
+ if(/^[a-zA-Z0-9_-]+\.(js|cjs|py|html|css|json|txt|md)$/.test(f)&&!['index.html','changes.json'].includes(f))save(f,read(f));
 }
 save('changes.json',JSON.stringify(scope.ATLAS_SNAPSHOT)+'\n');
+require('./pages.cjs')({read,save,scope,catalogue,release});
 const norm={shrinking:0.5,steady:0,expanding:-0.5};
 const local=(pair,lang)=>!Array.isArray(pair)?pair:lang?pair[lang==='zh'?1:0]:{en:pair[0],zh:pair[1]};
 const index=[],inverted={},stats={};
