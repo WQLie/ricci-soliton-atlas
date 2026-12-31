@@ -1,8 +1,8 @@
 {
  "round-cylinder": {
   "note": [
-   "Put $q=n-k$. For $n\\ge4$ a single flat direction forces strict PIC. Two flat vectors give equality if $q\\ge2$. With one flat vector in the third slot and $a=0$ the PIC1 test vanishes. The curvature operator is nonnegative, so weak PIC2 holds. In dimension three use the Ricci and sectional conventions.",
-   "令 $q=n-k$。当 $n\\ge4$ 时，仅一个平坦方向则严格 PIC 成立，至少两个时前两向量取平坦方向可达等号。第三个向量取平坦方向且 $a=0$ 可使 PIC1 取等号。曲率算子非负蕴含弱 PIC2。三维按 Ricci 和截面曲率约定处理。"
+   "Put $q=n-k$. For $n\\ge4$ a single flat direction forces strict PIC. Two flat vectors give equality if $q\\ge2$. With one flat vector in the third slot and $a=0$ the PIC1 test vanishes. The curvature operator is nonnegative, so weak PIC2 holds. In dimension three use the Ricci and sectional conventions. A parallel complex structure preserves the two distinct Ricci eigenspaces. The round sphere admits one only for $k=2$, and the flat factor must be even-dimensional.",
+   "令 $q=n-k$。当 $n\\ge4$ 时，仅一个平坦方向则严格 PIC 成立，至少两个时前两向量取平坦方向可达等号。第三个向量取平坦方向且 $a=0$ 可使 PIC1 取等号。曲率算子非负蕴含弱 PIC2。三维按 Ricci 和截面曲率约定处理。 平行复结构保持两个不同的 Ricci 特征空间。圆球只有在 $k=2$ 时容许平行复结构，同时平坦因子须为偶数维。"
   ],
   "basis": [
    "pic",
@@ -24,7 +24,8 @@
     },
     "dims": [
      3
-    ]
+    ],
+    "kahler": false
    },
    {
     "id": "line-four",
@@ -37,7 +38,8 @@
     },
     "dims": [
      4
-    ]
+    ],
+    "kahler": false
    },
    {
     "id": "plane-four",
@@ -50,7 +52,8 @@
     },
     "dims": [
      4
-    ]
+    ],
+    "kahler": true
    },
    {
     "id": "line",
@@ -61,18 +64,46 @@
     "signs": {
      "pic": "strict"
     },
-    "min": 5
+    "min": 5,
+    "kahler": false
    },
    {
     "id": "higher",
     "label": [
-     "$2\\le q\\le n-2$",
-     "$2\\le q\\le n-2$"
+     "$k\\ge3,\\ q\\ge2$",
+     "$k\\ge3,\\ q\\ge2$"
     ],
     "signs": {
      "pic": "weak"
     },
-    "min": 5
+    "min": 5,
+    "kahler": false
+   },
+   {
+    "id": "surface-even",
+    "label": [
+     "$k=2,\\ q=4,6,\\ldots$",
+     "$k=2,\\ q=4,6,\\ldots$"
+    ],
+    "signs": {
+     "pic": "weak"
+    },
+    "min": 6,
+    "step": 2,
+    "kahler": true
+   },
+   {
+    "id": "surface-odd",
+    "label": [
+     "$k=2,\\ q=3,5,\\ldots$",
+     "$k=2,\\ q=3,5,\\ldots$"
+    ],
+    "signs": {
+     "pic": "weak"
+    },
+    "min": 5,
+    "step": 2,
+    "kahler": false
    }
   ]
  },
@@ -176,7 +207,10 @@
      "pic2": "fails",
      "ric": "nonnegative"
     },
-    "conditional": true
+    "conditional": true,
+    "zeros": [
+     "ric"
+    ]
    }
   ],
   "refs": [
@@ -251,7 +285,10 @@
      "pic2": "fails",
      "ric": "nonnegative"
     },
-    "conditional": true
+    "conditional": true,
+    "zeros": [
+     "ric"
+    ]
    }
   ],
   "refs": [
@@ -446,7 +483,6 @@
      "平坦圆周"
     ],
     "signs": {
-     "operator": "flat",
      "pic": "na",
      "pic1": "na",
      "pic2": "na"
@@ -561,7 +597,11 @@
      "sectional": "nonpositive",
      "operator": "nonpositive",
      "ric": "negative"
-    }
+    },
+    "zeros": [
+     "sectional",
+     "operator"
+    ]
    },
    {
     "id": "below-ricci",
@@ -587,7 +627,10 @@
      "sectional": "mixed",
      "operator": "mixed",
      "ric": "nonpositive"
-    }
+    },
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "below-scalar",
@@ -613,7 +656,10 @@
      "sectional": "mixed",
      "operator": "mixed",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -685,7 +731,10 @@
     "signs": {
      "scalar": "negative",
      "ric": "nonpositive"
-    }
+    },
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "negative-scalar",
@@ -707,7 +756,10 @@
     "signs": {
      "scalar": "nonpositive",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -776,7 +828,10 @@
     "signs": {
      "scalar": "negative",
      "ric": "nonpositive"
-    }
+    },
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "negative-scalar",
@@ -798,7 +853,10 @@
     "signs": {
      "scalar": "nonpositive",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -875,7 +933,11 @@
      "sectional": "nonpositive",
      "operator": "nonpositive",
      "ric": "negative"
-    }
+    },
+    "zeros": [
+     "sectional",
+     "operator"
+    ]
    },
    {
     "id": "below-ricci",
@@ -901,7 +963,10 @@
      "sectional": "mixed",
      "operator": "mixed",
      "ric": "nonpositive"
-    }
+    },
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "below-scalar",
@@ -927,7 +992,10 @@
      "sectional": "mixed",
      "operator": "mixed",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1004,7 +1072,11 @@
      "sectional": "nonpositive",
      "operator": "nonpositive",
      "ric": "negative"
-    }
+    },
+    "zeros": [
+     "sectional",
+     "operator"
+    ]
    },
    {
     "id": "below-ricci",
@@ -1030,7 +1102,10 @@
      "sectional": "mixed",
      "operator": "mixed",
      "ric": "nonpositive"
-    }
+    },
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "below-scalar",
@@ -1056,7 +1131,10 @@
      "sectional": "mixed",
      "operator": "mixed",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1109,7 +1187,10 @@
     ],
     "signs": {
      "scalar": "nonpositive"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1168,7 +1249,10 @@
     ],
     "signs": {
      "scalar": "nonpositive"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1241,7 +1325,10 @@
     "signs": {
      "scalar": "nonpositive",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1320,7 +1407,10 @@
     "signs": {
      "scalar": "nonpositive",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1386,7 +1476,10 @@
     ],
     "signs": {
      "scalar": "nonpositive"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1451,7 +1544,10 @@
     ],
     "signs": {
      "scalar": "nonpositive"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1511,7 +1607,10 @@
     ],
     "signs": {
      "scalar": "nonpositive"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1570,7 +1669,10 @@
     ],
     "signs": {
      "scalar": "nonpositive"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1637,7 +1739,10 @@
     "signs": {
      "scalar": "negative",
      "ric": "nonpositive"
-    }
+    },
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "negative-scalar",
@@ -1659,7 +1764,10 @@
     "signs": {
      "scalar": "nonpositive",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1719,7 +1827,10 @@
     "signs": {
      "scalar": "nonpositive"
     },
-    "min": 15
+    "min": 15,
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1797,7 +1908,10 @@
     "signs": {
      "scalar": "nonpositive",
      "ric": "mixed"
-    }
+    },
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "scalar-crossing",
@@ -1853,6 +1967,10 @@
     },
     "dims": [
      4
+    ],
+    "zeros": [
+     "sectional",
+     "operator"
     ]
    },
    {
@@ -1913,6 +2031,9 @@
     },
     "dims": [
      4
+    ],
+    "zeros": [
+     "sectional"
     ]
    },
    {
@@ -1941,6 +2062,9 @@
     },
     "dims": [
      4
+    ],
+    "zeros": [
+     "operator"
     ]
    },
    {
@@ -1996,7 +2120,10 @@
      "sectional": "nonpositive"
     },
     "min": 10,
-    "step": 4
+    "step": 4,
+    "zeros": [
+     "sectional"
+    ]
    },
    {
     "id": "above",
@@ -2064,7 +2191,11 @@
      "sectional": "nonpositive",
      "operator": "nonpositive"
     },
-    "min": 5
+    "min": 5,
+    "zeros": [
+     "sectional",
+     "operator"
+    ]
    },
    {
     "id": "above",
@@ -2124,6 +2255,9 @@
      7,
      13,
      25
+    ],
+    "zeros": [
+     "ric"
     ]
    },
    {
@@ -2219,7 +2353,10 @@
      "scalar": "negative",
      "ric": "nonpositive"
     },
-    "min": 12
+    "min": 12,
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "negative",
@@ -2243,7 +2380,10 @@
      "scalar": "nonpositive",
      "ric": "mixed"
     },
-    "min": 12
+    "min": 12,
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "mixed",
@@ -2315,7 +2455,10 @@
      "scalar": "negative",
      "ric": "nonpositive"
     },
-    "min": 18
+    "min": 18,
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "negative",
@@ -2339,7 +2482,10 @@
      "scalar": "nonpositive",
      "ric": "mixed"
     },
-    "min": 18
+    "min": 18,
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "mixed",
@@ -2411,7 +2557,10 @@
      "scalar": "negative",
      "ric": "nonpositive"
     },
-    "min": 18
+    "min": 18,
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "negative",
@@ -2435,7 +2584,10 @@
      "scalar": "nonpositive",
      "ric": "mixed"
     },
-    "min": 18
+    "min": 18,
+    "zeros": [
+     "scalar"
+    ]
    },
    {
     "id": "mixed",
@@ -2511,6 +2663,9 @@
     },
     "dims": [
      14
+    ],
+    "zeros": [
+     "ric"
     ]
    },
    {
@@ -2539,6 +2694,9 @@
     },
     "dims": [
      14
+    ],
+    "zeros": [
+     "scalar"
     ]
    },
    {
@@ -2623,6 +2781,9 @@
     },
     "dims": [
      46
+    ],
+    "zeros": [
+     "ric"
     ]
    },
    {
@@ -2651,6 +2812,9 @@
     },
     "dims": [
      46
+    ],
+    "zeros": [
+     "scalar"
     ]
    },
    {
@@ -2719,7 +2883,11 @@
      "sectional": "nonpositive",
      "operator": "nonpositive"
     },
-    "min": 5
+    "min": 5,
+    "zeros": [
+     "sectional",
+     "operator"
+    ]
    },
    {
     "id": "negative-ricci",
@@ -2745,7 +2913,10 @@
      "sectional": "mixed",
      "operator": "mixed"
     },
-    "min": 5
+    "min": 5,
+    "zeros": [
+     "ric"
+    ]
    },
    {
     "id": "indefinite",
@@ -2771,5 +2942,1143 @@
     "url": "https://arxiv.org/pdf/1309.6017#page=19"
    }
   ]
+ },
+ "koiso-cao-projective": {
+  "note": [
+   "Write $n=2m$ with $m\\ge3$. For each integer $1\\le k<m$, the horizontal eigenvalues are positive. The normal minimum $(1-k\\alpha)/2$ is positive for $k=1$ and negative for $k\\ge2$ by the moment estimate below.",
+   "实维 $n=2m$，$m\\ge3$，$1\\le k<m$ 为整数。水平特征值为正。由下方矩估计，法向最小值 $(1-k\\alpha)/2$ 在 $k=1$ 时为正，在 $k\\ge2$ 时为负。"
+  ],
+  "basis": [
+   "ricci",
+   "odeSigns",
+   "odeSystem"
+  ],
+  "refs": [
+   {
+    "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · (3.24), Prop. 3.25, Rem. 3.26, Thm. 3.30, Ex. 3.31–3.34",
+    "url": "https://arxiv.org/pdf/0802.0759#page=19"
+   }
+  ],
+  "cases": [
+   {
+    "id": "unit",
+    "label": [
+     "$k=1$",
+     "$k=1$"
+    ],
+    "signs": {
+     "ric": "positive"
+    },
+    "min": 6,
+    "step": 2
+   },
+   {
+    "id": "higher",
+    "label": [
+     "$2\\le k<m$",
+     "$2\\le k<m$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    },
+    "min": 6,
+    "step": 2
+   }
+  ]
+ },
+ "pasquier-bn": {
+  "note": [
+   "Here $l$ is the rank, denoted by $n$ in the entry. The real dimension is $l(l+3)$. The moment test puts $|c|$ below one up to rank five and above one thereafter. At the negative endpoint a tangential eigenvalue remains positive.",
+   "这里用 $l$ 表示正文中的秩 $n$，实维是 $l(l+3)$。矩判别给出前面三个秩有 $|c|<1$，从秩六起有 $|c|>1$，出现负特征值的端点仍有正切向特征值。"
+  ],
+  "basis": [
+   "ricci",
+   "odeThreshold",
+   "odeRicciSigns"
+  ],
+  "refs": [
+   {
+    "label": "Hwang–Kim–Park · Greatest Ricci lower bounds of projective horospherical manifolds · Thms. 1.1–2, Table 1 and §3",
+    "url": "https://arxiv.org/pdf/2107.09555#page=2"
+   },
+   {
+    "label": "Delgove · Kähler-Ricci solitons on horospherical manifolds · Thm. 1.1 and Cor. 1.2",
+    "url": "https://arxiv.org/pdf/1710.05623#page=2"
+   }
+  ],
+  "cases": [
+   {
+    "id": "low",
+    "label": [
+     "$3\\le l\\le5$",
+     "$3\\le l\\le5$"
+    ],
+    "signs": {
+     "ric": "positive"
+    },
+    "dims": [
+     18,
+     28,
+     40
+    ]
+   },
+   {
+    "id": "high",
+    "label": [
+     "$l\\ge6$",
+     "$l\\ge6$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    },
+    "min": 54
+   }
+  ]
+ },
+ "fik-expander": {
+  "note": [
+   "For each $m\\ge2$ and integer $k>m$ all cone exponents $p>0$ occur. On the zero section the horizontal eigenvalue is $-1/2$, the normal eigenvalue is $(k/p-1)/2$ and $R=k/p-m$. The profile bounds below determine the global signs. Zero is approached but not attained for $p>k/m$, and attained on the zero section for $p=k/m$.",
+   "对每个 $m\\ge2$ 及整数 $k>m$，所有锥指数 $p>0$ 均可取。零截面的水平特征值为 $-1/2$，法向为 $(k/p-1)/2$，且 $R=k/p-m$。由下方剖面估计判定全局符号。$p>k/m$ 时标量曲率趋零但不取零，$p=k/m$ 时在零截面取零。"
+  ],
+  "basis": [
+   "ricci",
+   "odeRicciSigns",
+   "range",
+   "odeRange"
+  ],
+  "refs": [
+   {
+    "label": "Feldman, Ilmanen & Knopf · Rotationally Symmetric Shrinking and Expanding Gradient Kähler-Ricci Solitons · Eqs. (7), (8), (19), (23), (25), Lemma 4.3 and §5",
+    "url": "https://doi.org/10.4310/jdg/1090511686"
+   },
+   {
+    "label": "Feldman, Ilmanen & Knopf · Cone density after Eq. (6), Thm. 1.4 and §5, pp. 174–175, 193–195",
+    "url": "https://projecteuclid.org/journals/journal-of-differential-geometry/volume-65/issue-2/Rotationally-Symmetric-Shrinking-and-Expanding-Gradient-K%C3%A4hler-Ricci-Solitons/10.4310/jdg/1090511686.pdf#page=6"
+   }
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$0<p\\le1$",
+     "$0<p\\le1$"
+    ],
+    "signs": {
+     "ric": "mixed",
+     "scalar": "positive"
+    }
+   },
+   {
+    "id": "both",
+    "label": [
+     "$1<p<k/m$",
+     "$1<p<k/m$"
+    ],
+    "signs": {
+     "ric": "mixed",
+     "scalar": "mixed"
+    }
+   },
+   {
+    "id": "scalar-zero",
+    "label": [
+     "$p=k/m$",
+     "$p=k/m$"
+    ],
+    "signs": {
+     "ric": "mixed",
+     "scalar": "nonpositive"
+    },
+    "zeros": [
+     "scalar"
+    ]
+   },
+   {
+    "id": "below",
+    "label": [
+     "$k/m<p<k$",
+     "$k/m<p<k$"
+    ],
+    "signs": {
+     "ric": "mixed",
+     "scalar": "negative"
+    }
+   },
+   {
+    "id": "normal-zero",
+    "label": [
+     "$p=k$",
+     "$p=k$"
+    ],
+    "signs": {
+     "ric": "nonpositive",
+     "scalar": "negative"
+    },
+    "zeros": [
+     "ric"
+    ]
+   },
+   {
+    "id": "above",
+    "label": [
+     "$p>k$",
+     "$p>k$"
+    ],
+    "signs": {
+     "ric": "negative",
+     "scalar": "negative"
+    }
+   }
+  ]
+ },
+ "ac-steady-nut": {
+  "note": [
+   "The Ricci-flat subfamily of Theorem 1.4 has dimension $\\ell-2$ for every allowed partition. In the complement only the positive scalar sign is used here. The full Ricci sign does not follow from the trace.",
+   "定理 1.4 对每个允许的分拆给出 $\\ell-2$ 维 Ricci 平坦子族。其余成员只据现有估计标注正标量曲率，不能由迹判定 Ricci 正定。"
+  ],
+  "basis": [
+   "range",
+   "operator"
+  ],
+  "refs": [
+   {
+    "label": "V. Apostolov & C. Cifarelli · Hamiltonian 2-forms and new explicit Calabi–Yau metrics and gradient steady Kähler–Ricci solitons · Theorems 1.2, 1.4",
+    "url": "https://arxiv.org/pdf/2305.15626#page=2"
+   },
+   {
+    "label": "D. Min · The asymptotic behavior of the Taub–NUT type soliton of Apostolov and Cifarelli · Theorem 1.1",
+    "url": "https://arxiv.org/pdf/2411.04553#page=1"
+   },
+   {
+    "label": "B.-L. Chen · Strong uniqueness of the Ricci flow · Corollary 2.5 (ancient solutions)",
+    "url": "https://arxiv.org/pdf/0706.3081#page=9"
+   }
+  ],
+  "cases": [
+   {
+    "id": "flat",
+    "label": [
+     "Ricci-flat subfamily",
+     "Ricci 平坦子族"
+    ],
+    "signs": {
+     "ric": "flat",
+     "scalar": "flat"
+    }
+   },
+   {
+    "id": "nontrivial",
+    "label": [
+     "Non-Ricci-flat members",
+     "非 Ricci 平坦成员"
+    ],
+    "signs": {
+     "scalar": "positive"
+    }
+   }
+  ]
+ },
+ "heisenberg-solv-four": {
+  "note": [
+   "Write $x=(a+b)^2$. Then $(a-b)^2=1-3x>0$ and all $0\\le x<1/3$ occur. The largest horizontal eigenvalue is $-1/6-x+\\sqrt{x(1-3x)}\\le0$ since $(1/6+x)^2-x(1-3x)=(2x-1/6)^2$. The central eigenvalue $1/6-2x$ changes sign at $1/12$.",
+   "置 $x=(a+b)^2$。因 $(a-b)^2=1-3x>0$，任意 $0\\le x<1/3$ 均可取。最大水平特征值 $-1/6-x+\\sqrt{x(1-3x)}\\le0$，因为 $(1/6+x)^2-x(1-3x)=(2x-1/6)^2$。中心特征值 $1/6-2x$ 在 $1/12$ 变号。"
+  ],
+  "basis": [
+   "ricci",
+   "range"
+  ],
+  "refs": [
+   {
+    "label": "Lauret · Ricci soliton solvmanifolds · Proposition 4.3 and Theorem 4.8",
+    "url": "https://arxiv.org/pdf/1002.0384"
+   }
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$0\\le x<1/12$",
+     "$0\\le x<1/12$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$x=1/12$",
+     "$x=1/12$"
+    ],
+    "signs": {
+     "ric": "nonpositive"
+    },
+    "zeros": [
+     "ric"
+    ]
+   },
+   {
+    "id": "large",
+    "label": [
+     "$1/12<x<1/3$",
+     "$1/12<x<1/3$"
+    ],
+    "signs": {
+     "ric": "negative"
+    }
+   }
+  ]
+ },
+ "lauret-solv-extension": {
+  "note": [
+   "Let $L$ be the largest eigenvalue of $\\mathrm{Ric}_N^\\sharp-H$. Since the extension block is negative, the sign is negative, nonpositive with kernel or mixed according as $L<0$, $L=0$ or $L>0$. All three occur for $H_3$ with $A=\\mathrm{diag}(a,b,a+b)$, $2\\mathrm{tr}(A^2)=1$. The listed witnesses use this four-dimensional subfamily. Write $x=(a+b)^2$. Then $(a-b)^2=1-3x>0$ and all $0\\le x<1/3$ occur. The largest horizontal eigenvalue is $-1/6-x+\\sqrt{x(1-3x)}\\le0$ since $(1/6+x)^2-x(1-3x)=(2x-1/6)^2$. The central eigenvalue $1/6-2x$ changes sign at $1/12$.",
+   "设 $L$ 是 $\\mathrm{Ric}_N^\\sharp-H$ 的最大特征值。扩张块负定，故 $L<0,=0,>0$ 分别对应负定、非正有核、同点正负兼有。三种符号均在 $H_3$ 的四维扩张实现，以下列出该子族，$A=\\mathrm{diag}(a,b,a+b)$，$2\\mathrm{tr}(A^2)=1$。置 $x=(a+b)^2$。因 $(a-b)^2=1-3x>0$，任意 $0\\le x<1/3$ 均可取。最大水平特征值 $-1/6-x+\\sqrt{x(1-3x)}\\le0$，因为 $(1/6+x)^2-x(1-3x)=(2x-1/6)^2$。中心特征值 $1/6-2x$ 在 $1/12$ 变号。"
+  ],
+  "basis": [
+   "ricci",
+   "range"
+  ],
+  "refs": [
+   {
+    "label": "Lauret · Ricci soliton solvmanifolds · Proposition 4.3 and Theorem 4.8",
+    "url": "https://arxiv.org/pdf/1002.0384"
+   }
+  ],
+  "cases": [
+   {
+    "id": "small",
+    "label": [
+     "$H_3$ · $0\\le x<1/12$",
+     "$H_3$ · $0\\le x<1/12$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    },
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "kernel",
+    "label": [
+     "$H_3$ · $x=1/12$",
+     "$H_3$ · $x=1/12$"
+    ],
+    "signs": {
+     "ric": "nonpositive"
+    },
+    "zeros": [
+     "ric"
+    ],
+    "dims": [
+     4
+    ]
+   },
+   {
+    "id": "large",
+    "label": [
+     "$H_3$ · $1/12<x<1/3$",
+     "$H_3$ · $1/12<x<1/3$"
+    ],
+    "signs": {
+     "ric": "negative"
+    },
+    "dims": [
+     4
+    ]
+   }
+  ]
+ },
+ "zhang-obtuse-sector": {
+  "note": [
+   "When $B>\\min(A,D)$ the origin already has both Ricci signs. For example take $(A,B,D)=(1,2,5)$ and rescale $P$ by $4e^tP^{-1}e$. For $B=\\min(A,D)$ or $B<\\min(A,D)$ the rank-two or positive test is local to the origin. Neither certifies a global lower bound.",
+   "$B>\\min(A,D)$ 时，原点已经有正负两种 Ricci 特征值。例如取 $(A,B,D)=(1,2,5)$，再将 $P$ 乘以 $4e^tP^{-1}e$。$B=\\min(A,D)$ 或 $B<\\min(A,D)$ 时，秩二或正定结论仅限原点，不据此标记全局非负或正定。"
+  ],
+  "basis": [
+   "ricci",
+   "scalar",
+   "bisectional"
+  ],
+  "refs": [
+   {
+    "label": "W. Zhang · Complete Kähler Steady Solitons on Complex Surfaces with Nonnegative Bisectional Curvature · Definitions 6.1–6.2 and Theorem 6.3 (preprint, v2)",
+    "url": "https://arxiv.org/pdf/2612.24669v2#page=53"
+   },
+   {
+    "label": "W. Zhang · Complete Kähler Steady Solitons on Complex Surfaces with Nonnegative Bisectional Curvature · Proposition 6.9 and its proof, pp. 60–64 (preprint, v2)",
+    "url": "https://arxiv.org/pdf/2612.24669v2#page=60"
+   }
+  ],
+  "cases": [
+   {
+    "id": "opposite",
+    "label": [
+     "$B>\\min(A,D)$",
+     "$B>\\min(A,D)$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    }
+   }
+  ]
+ },
+ "g2-flag-compact": {
+  "note": [
+   "The certified intervals give $\\alpha\\in(0.700222,0.700223)$ and $(0.392207,0.392208)$ respectively. Compare with $1/2$. For the first projection the zero section has both signs.",
+   "经有理数区间核验，两投影的 $\\alpha$ 分别落在 $(0.700222,0.700223)$ 和 $(0.392207,0.392208)$。与 $1/2$ 比较，第一种投影在零截面即有正负两种特征值。"
+  ],
+  "basis": [
+   "odeParameters",
+   "odeThreshold",
+   "ricci"
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   },
+   {
+    "label": "E. Fatighenti, M. Kapustka, G. Mongardi & M. Rampazzo · Generalized homogeneous roofs · Proposition 2.5 and Table 1",
+    "url": "https://cris.unibo.it/retrieve/58cf8c2d-3701-407c-a2ea-f283ea8017c3/Algebr-Represent-Theor22.pdf#page=6"
+   }
+  ],
+  "cases": [
+   {
+    "id": "first",
+    "label": [
+     "$(i,j)=(1,2)$",
+     "$(i,j)=(1,2)$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    }
+   },
+   {
+    "id": "second",
+    "label": [
+     "$(i,j)=(2,1)$",
+     "$(i,j)=(2,1)$"
+    ],
+    "signs": {
+     "ric": "positive"
+    }
+   }
+  ]
+ },
+ "direct-products": {
+  "note": [
+   "The Ricci spectrum is the multiset union of the factor spectra. The examples use the four-dimensional Koiso–Cao and FIK shrinkers. The sphere has $\\mathrm{Ric}=g/2$, a Gaussian direction has zero Ricci curvature, and the FIK zero section has both signs. These witnesses do not classify every possible factor or action. The two four-dimensional factors are Kähler. A flat factor admits a parallel complex structure in even dimension, and a round sphere only in dimension two. This follows from independent holonomy on the nonflat factors.",
+   "Ricci 谱为各因子谱的重集并。下列例子取四维 Koiso–Cao 与 FIK 收缩子。圆球满足 $\\mathrm{Ric}=g/2$，高斯方向 Ricci 为零，FIK 零截面有两种符号。只列可实现的组合，不穷举所有因子和作用。 上述两个四维因子都是 Kähler 的。非平坦因子的和乐群独立，欧氏因子在偶数维时有平行复结构，圆球因子仅在二维时有。"
+  ],
+  "basis": [
+   "ricci",
+   "scalar"
+  ],
+  "refs": [
+   {
+    "label": "Petersen & Wylie · Rigidity of gradient Ricci solitons",
+    "url": "https://arxiv.org/pdf/0710.3174"
+   }
+  ],
+  "cases": [
+   {
+    "id": "line",
+    "label": [
+     "$S^{n-1}\\times\\mathbb R$",
+     "$S^{n-1}\\times\\mathbb R$"
+    ],
+    "signs": {
+     "sectional": "nonnegative",
+     "operator": "nonnegative",
+     "ric": "nonnegative",
+     "scalar": "positive"
+    },
+    "min": 3,
+    "compact": false,
+    "kahler": false,
+    "zeros": [
+     "operator",
+     "sectional",
+     "ric"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": [
+     "Koiso–Cao $\\times S^{n-4}$",
+     "Koiso–Cao $\\times S^{n-4}$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "positive",
+     "scalar": "positive"
+    },
+    "min": 6,
+    "compact": true,
+    "max": 6,
+    "kahler": true
+   },
+   {
+    "id": "closed-higher",
+    "label": [
+     "Koiso–Cao $\\times S^{n-4}$",
+     "Koiso–Cao $\\times S^{n-4}$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "positive",
+     "scalar": "positive"
+    },
+    "min": 7,
+    "compact": true,
+    "kahler": false
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "FIK $\\times \\mathbb R^{n-4}$",
+     "FIK $\\times \\mathbb R^{n-4}$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed",
+     "scalar": "positive"
+    },
+    "min": 5,
+    "compact": false,
+    "step": 2,
+    "kahler": false
+   },
+   {
+    "id": "mixed-even",
+    "label": [
+     "FIK $\\times \\mathbb R^{n-4}$",
+     "FIK $\\times \\mathbb R^{n-4}$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed",
+     "scalar": "positive"
+    },
+    "min": 6,
+    "compact": false,
+    "step": 2,
+    "kahler": true
+   },
+   {
+    "id": "gaussian",
+    "label": [
+     "$\\mathbb R\\times\\mathbb R^{n-1}$",
+     "$\\mathbb R\\times\\mathbb R^{n-1}$"
+    ],
+    "signs": {
+     "sectional": "flat",
+     "operator": "flat",
+     "ric": "flat",
+     "scalar": "flat"
+    },
+    "min": 2,
+    "compact": false,
+    "step": 2,
+    "kahler": true
+   },
+   {
+    "id": "gaussian-odd",
+    "label": [
+     "$\\mathbb R\\times\\mathbb R^{n-1}$",
+     "$\\mathbb R\\times\\mathbb R^{n-1}$"
+    ],
+    "signs": {
+     "sectional": "flat",
+     "operator": "flat",
+     "ric": "flat",
+     "scalar": "flat"
+    },
+    "min": 3,
+    "compact": false,
+    "step": 2,
+    "kahler": false
+   },
+   {
+    "id": "kahler-cylinder",
+    "label": [
+     "$S^2\\times\\mathbb R^{n-2}$",
+     "$S^2\\times\\mathbb R^{n-2}$"
+    ],
+    "signs": {
+     "sectional": "nonnegative",
+     "operator": "nonnegative",
+     "ric": "nonnegative",
+     "scalar": "positive"
+    },
+    "min": 4,
+    "step": 2,
+    "compact": false,
+    "kahler": true,
+    "zeros": [
+     "operator",
+     "sectional",
+     "ric"
+    ]
+   }
+  ]
+ },
+ "finite-quotients": {
+  "note": [
+   "A free antipodal action on the round factor preserves the potential. Ricci eigenvalues descend by local isometry. The examples use the four-dimensional Koiso–Cao and FIK shrinkers. The sphere has $\\mathrm{Ric}=g/2$, a Gaussian direction has zero Ricci curvature, and the FIK zero section has both signs. These witnesses do not classify every possible factor or action. The projective factor has no parallel complex structure. In dimension two the antipodal map reverses orientation, and in higher dimension even the covering sphere admits none. Independent holonomy prevents mixing with the other factor.",
+   "只在圆球因子上作对径作用，自由且保持势函数。局部等距保证 Ricci 谱下降。下列例子取四维 Koiso–Cao 与 FIK 收缩子。圆球满足 $\\mathrm{Ric}=g/2$，高斯方向 Ricci 为零，FIK 零截面有两种符号。只列可实现的组合，不穷举所有因子和作用。 射影因子没有平行复结构。二维时对径作用反向，高维时连圆球覆盖也没有平行复结构。各非平坦因子的和乐独立，不能用另一因子混合补足。"
+  ],
+  "basis": [
+   "ricci",
+   "scalar"
+  ],
+  "refs": [
+   {
+    "label": "Petersen & Wylie · Rigidity of gradient Ricci solitons",
+    "url": "https://arxiv.org/pdf/0710.3174"
+   }
+  ],
+  "cases": [
+   {
+    "id": "line",
+    "label": [
+     "$\\mathbb{RP}^{n-1}\\times\\mathbb R$",
+     "$\\mathbb{RP}^{n-1}\\times\\mathbb R$"
+    ],
+    "signs": {
+     "sectional": "nonnegative",
+     "operator": "nonnegative",
+     "ric": "nonnegative",
+     "scalar": "positive"
+    },
+    "min": 3,
+    "compact": false,
+    "kahler": false,
+    "zeros": [
+     "operator",
+     "sectional",
+     "ric"
+    ]
+   },
+   {
+    "id": "closed",
+    "label": [
+     "Koiso–Cao $\\times \\mathbb{RP}^{n-4}$",
+     "Koiso–Cao $\\times \\mathbb{RP}^{n-4}$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "positive",
+     "scalar": "positive"
+    },
+    "min": 6,
+    "compact": true,
+    "kahler": false
+   },
+   {
+    "id": "mixed",
+    "label": [
+     "FIK $\\times \\mathbb{RP}^{n-4}$",
+     "FIK $\\times \\mathbb{RP}^{n-4}$"
+    ],
+    "signs": {
+     "sectional": "mixed",
+     "operator": "mixed",
+     "ric": "mixed",
+     "scalar": "positive"
+    },
+    "min": 6,
+    "compact": false,
+    "kahler": false
+   }
+  ]
+ },
+ "grassmann-compact": {
+  "note": [
+   "$I=r+d,\\ h=rd$. $X=2(r+1),\\ W=P/x^{r-1},\\ L=W^\\prime/W$. At trial slope $1/2$, integration by parts against $x^r(X-x)$ shows that the sign of the mean minus $2r$ is the sign of $\\int_0^X x^r(X-x)We^{-x/2}(L-1/2)\\,dx$. For $a\\ge1$, every nonradial slope is at least $a$, some strictly larger. Thus $2L(x)> ah/(I-1+a)\\ge1$. For $a=0$, $L$ strictly decreases and $2L(0)=d/(r+d-1)$ is less than one. The mean decreases with slope, so the normal minimum $1/2-\\alpha$ is positive for $a=0$ and negative otherwise. The horizontal value at zero is $1/2$. Both $a=0,1$ are admissible for every allowed base.",
+   "$I=r+d,\\ h=rd$。$X=2(r+1),\\ W=P/x^{r-1},\\ L=W^\\prime/W$. 在试探斜率 $1/2$ 处，用 $x^r(X-x)$ 分部积分，均值与 $2r$ 之差同号于 $\\int_0^X x^r(X-x)We^{-x/2}(L-1/2)\\,dx$。若 $a\\ge1$，各非径向因子的斜率至少为 $a$，部分严格更大，故 $2L(x)> ah/(I-1+a)\\ge1$。若 $a=0$，$L$ 严格递减，且 $2L(0)=d/(r+d-1)$ 小于一。均值随斜率递减，所以法向最小值 $1/2-\\alpha$ 在 $a=0$ 时为正，其余为负。零截面水平值为 $1/2$。每个允许的底空间都容许 $a=0,1$。"
+  ],
+  "basis": [
+   "odeParameters",
+   "odeSystem",
+   "ricci"
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   }
+  ],
+  "cases": [
+   {
+    "id": "untwisted",
+    "label": [
+     "$a=0$",
+     "$a=0$"
+    ],
+    "signs": {
+     "ric": "positive"
+    }
+   },
+   {
+    "id": "twisted",
+    "label": [
+     "$a\\ge1,\\ ar<I-1$",
+     "$a\\ge1,\\ ar<I-1$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    }
+   }
+  ]
+ },
+ "symplectic-flag-compact": {
+  "note": [
+   "$I=r+d+1,\\ h=rd+r(r+1)/2$. $X=2(r+1),\\ W=P/x^{r-1},\\ L=W^\\prime/W$. At trial slope $1/2$, integration by parts against $x^r(X-x)$ shows that the sign of the mean minus $2r$ is the sign of $\\int_0^X x^r(X-x)We^{-x/2}(L-1/2)\\,dx$. For $a\\ge1$, every nonradial slope is at least $a$, some strictly larger. Thus $2L(x)> ah/(I-1+a)\\ge1$. For $a=0$, $L$ strictly decreases and $2L(0)=(d+1+(r-1)/2)/(r+d)$ is less than one. The mean decreases with slope, so the normal minimum $1/2-\\alpha$ is positive for $a=0$ and negative otherwise. The horizontal value at zero is $1/2$. Both $a=0,1$ are admissible for every allowed base.",
+   "$I=r+d+1,\\ h=rd+r(r+1)/2$。$X=2(r+1),\\ W=P/x^{r-1},\\ L=W^\\prime/W$. 在试探斜率 $1/2$ 处，用 $x^r(X-x)$ 分部积分，均值与 $2r$ 之差同号于 $\\int_0^X x^r(X-x)We^{-x/2}(L-1/2)\\,dx$。若 $a\\ge1$，各非径向因子的斜率至少为 $a$，部分严格更大，故 $2L(x)> ah/(I-1+a)\\ge1$。若 $a=0$，$L$ 严格递减，且 $2L(0)=(d+1+(r-1)/2)/(r+d)$ 小于一。均值随斜率递减，所以法向最小值 $1/2-\\alpha$ 在 $a=0$ 时为正，其余为负。零截面水平值为 $1/2$。每个允许的底空间都容许 $a=0,1$。"
+  ],
+  "basis": [
+   "odeParameters",
+   "odeSystem",
+   "ricci"
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   }
+  ],
+  "cases": [
+   {
+    "id": "untwisted",
+    "label": [
+     "$a=0$",
+     "$a=0$"
+    ],
+    "signs": {
+     "ric": "positive"
+    }
+   },
+   {
+    "id": "twisted",
+    "label": [
+     "$a\\ge1,\\ ar<I-1$",
+     "$a\\ge1,\\ ar<I-1$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    }
+   }
+  ]
+ },
+ "orthogonal-flag-compact": {
+  "note": [
+   "$I=r+d-1,\\ h=rd+r(r-1)/2$. $X=2(r+1),\\ W=P/x^{r-1},\\ L=W^\\prime/W$. At trial slope $1/2$, integration by parts against $x^r(X-x)$ shows that the sign of the mean minus $2r$ is the sign of $\\int_0^X x^r(X-x)We^{-x/2}(L-1/2)\\,dx$. For $a\\ge1$, every nonradial slope is at least $a$, some strictly larger. Thus $2L(x)> ah/(I-1+a)\\ge1$. For $a=0$, $L$ strictly decreases and $2L(0)=(d+(r-1)/2)/(r+d-2)$ is at most one when $r\\ge3$. For $r=2$, after cancellation the sign is the mean sign of $4d+(2-4d)x-x^2$ with weight $x^2(6-x)e^{-x/2}(2d+x)^{d-1}$. The mean of $x$ exceeds two even without the increasing last factor, since the centered integral is $4224e^{-3}-192>0$. Hence the sign is negative. The mean decreases with slope, so the normal minimum $1/2-\\alpha$ is positive for $a=0$ and negative otherwise. The horizontal value at zero is $1/2$. Both $a=0,1$ are admissible for every allowed base.",
+   "$I=r+d-1,\\ h=rd+r(r-1)/2$。$X=2(r+1),\\ W=P/x^{r-1},\\ L=W^\\prime/W$. 在试探斜率 $1/2$ 处，用 $x^r(X-x)$ 分部积分，均值与 $2r$ 之差同号于 $\\int_0^X x^r(X-x)We^{-x/2}(L-1/2)\\,dx$。若 $a\\ge1$，各非径向因子的斜率至少为 $a$，部分严格更大，故 $2L(x)> ah/(I-1+a)\\ge1$。若 $a=0$，$L$ 严格递减，且 $2L(0)=(d+(r-1)/2)/(r+d-2)$ 在 $r\\ge3$ 时至多为一。$r=2$ 时约去公因子后只需判断 $4d+(2-4d)x-x^2$ 在权 $x^2(6-x)e^{-x/2}(2d+x)^{d-1}$ 下的均值符号。即使去掉递增的最后一项，$x$ 的均值也大于二，因为减二后的积分为 $4224e^{-3}-192>0$。故所求符号为负。均值随斜率递减，所以法向最小值 $1/2-\\alpha$ 在 $a=0$ 时为正，其余为负。零截面水平值为 $1/2$。每个允许的底空间都容许 $a=0,1$。"
+  ],
+  "basis": [
+   "odeParameters",
+   "odeSystem",
+   "ricci"
+  ],
+  "refs": [
+   {
+    "label": "J. Schäfer · Existence and uniqueness of S¹-invariant Kähler–Ricci solitons · Section 3, (28)–(33) and Theorem 1.2 (steady case)",
+    "url": "https://arxiv.org/pdf/2001.09858#page=11"
+   },
+   {
+    "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Sections 3–4 (related bundle and flag profiles)",
+    "url": "https://arxiv.org/pdf/0802.0759#page=15"
+   }
+  ],
+  "cases": [
+   {
+    "id": "untwisted",
+    "label": [
+     "$a=0$",
+     "$a=0$"
+    ],
+    "signs": {
+     "ric": "positive"
+    }
+   },
+   {
+    "id": "twisted",
+    "label": [
+     "$a\\ge1,\\ ar<I-1$",
+     "$a\\ge1,\\ ar<I-1$"
+    ],
+    "signs": {
+     "ric": "mixed"
+    }
+   }
+  ]
+ },
+ "gaussian-shrinker": {
+  "note": [
+   "The remaining Euclidean directions admit a constant orthogonal complex structure precisely in even dimension. Odd real dimension rules out any complex structure.",
+   "欧氏方向恰在偶数维可两两配对，得到平行正交复结构。奇数实维不可能有复结构。"
+  ],
+  "basis": [
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "even",
+    "label": [
+     "$n=2j$",
+     "$n=2j$"
+    ],
+    "signs": {},
+    "kahler": true,
+    "min": 2,
+    "step": 2
+   },
+   {
+    "id": "odd",
+    "label": [
+     "$n=2j+1$",
+     "$n=2j+1$"
+    ],
+    "signs": {},
+    "kahler": false,
+    "min": 1,
+    "step": 2
+   }
+  ],
+  "geometryRule": "parity"
+ },
+ "gaussian-expander": {
+  "note": [
+   "The remaining Euclidean directions admit a constant orthogonal complex structure precisely in even dimension. Odd real dimension rules out any complex structure.",
+   "欧氏方向恰在偶数维可两两配对，得到平行正交复结构。奇数实维不可能有复结构。"
+  ],
+  "basis": [
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "even",
+    "label": [
+     "$n=2j$",
+     "$n=2j$"
+    ],
+    "signs": {},
+    "kahler": true,
+    "min": 2,
+    "step": 2
+   },
+   {
+    "id": "odd",
+    "label": [
+     "$n=2j+1$",
+     "$n=2j+1$"
+    ],
+    "signs": {},
+    "kahler": false,
+    "min": 1,
+    "step": 2
+   }
+  ],
+  "geometryRule": "parity"
+ },
+ "steady-euclidean": {
+  "note": [
+   "The remaining Euclidean directions admit a constant orthogonal complex structure precisely in even dimension. Odd real dimension rules out any complex structure.",
+   "欧氏方向恰在偶数维可两两配对，得到平行正交复结构。奇数实维不可能有复结构。"
+  ],
+  "basis": [
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "even",
+    "label": [
+     "$n=2j$",
+     "$n=2j$"
+    ],
+    "signs": {},
+    "kahler": true,
+    "min": 2,
+    "step": 2
+   },
+   {
+    "id": "odd",
+    "label": [
+     "$n=2j+1$",
+     "$n=2j+1$"
+    ],
+    "signs": {},
+    "kahler": false,
+    "min": 1,
+    "step": 2
+   }
+  ],
+  "geometryRule": "parity"
+ },
+ "euclidean-constant": {
+  "note": [
+   "The remaining Euclidean directions admit a constant orthogonal complex structure precisely in even dimension. Odd real dimension rules out any complex structure.",
+   "欧氏方向恰在偶数维可两两配对，得到平行正交复结构。奇数实维不可能有复结构。"
+  ],
+  "basis": [
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "even",
+    "label": [
+     "$n=2j$",
+     "$n=2j$"
+    ],
+    "signs": {},
+    "kahler": true,
+    "min": 2,
+    "step": 2
+   },
+   {
+    "id": "odd",
+    "label": [
+     "$n=2j+1$",
+     "$n=2j+1$"
+    ],
+    "signs": {},
+    "kahler": false,
+    "min": 1,
+    "step": 2
+   }
+  ],
+  "geometryRule": "parity"
+ },
+ "steady-cigar-line": {
+  "note": [
+   "Use the complex structure of the cigar on the first two directions. The remaining Euclidean directions admit a constant orthogonal complex structure precisely in even dimension. Odd real dimension rules out any complex structure.",
+   "前两维取雪茄的复结构。欧氏方向恰在偶数维可两两配对，得到平行正交复结构。奇数实维不可能有复结构。"
+  ],
+  "basis": [
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "even",
+    "label": [
+     "$n=2j$",
+     "$n=2j$"
+    ],
+    "signs": {},
+    "kahler": true,
+    "min": 4,
+    "step": 2
+   },
+   {
+    "id": "odd",
+    "label": [
+     "$n=2j+1$",
+     "$n=2j+1$"
+    ],
+    "signs": {},
+    "kahler": false,
+    "min": 3,
+    "step": 2
+   }
+  ],
+  "geometryRule": "parity"
+ },
+ "sphere": {
+  "note": [
+   "The oriented round surface is Kähler. In higher dimensions the full restricted holonomy group of a nonflat real space form preserves no complex structure.",
+   "定向圆球面为 Kähler。更高维的非平坦实空间形式具有完整的限制和乐群，不保持复结构。"
+  ],
+  "basis": [
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "surface",
+    "label": [
+     "$S^2$",
+     "$S^2$"
+    ],
+    "signs": {},
+    "dims": [
+     2
+    ],
+    "kahler": true
+   },
+   {
+    "id": "higher",
+    "label": [
+     "$S^n$",
+     "$S^n$"
+    ],
+    "signs": {},
+    "min": 3,
+    "kahler": false
+   }
+  ],
+  "geometryRule": "surface"
+ },
+ "sphere-product": {
+  "note": [
+   "The factors have independent holonomy. Every factor must be a surface. Any even dimension at least six also admits a non-Kähler decomposition.",
+   "各因子的和乐群独立作用，每个因子都须为二维球面。从实六维开始，偶数维也可取含高维球面的分解。"
+  ],
+  "basis": [
+   "sectional",
+   "ricci"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "surfaces",
+    "label": [
+     "$p_i=2\\ (\\forall i)$",
+     "$p_i=2\\ (\\forall i)$"
+    ],
+    "signs": {},
+    "min": 4,
+    "step": 2,
+    "kahler": true
+   },
+   {
+    "id": "higher",
+    "label": [
+     "$\\max p_i>2$",
+     "$\\max p_i>2$"
+    ],
+    "signs": {},
+    "min": 5,
+    "kahler": false
+   }
+  ],
+  "geometryRule": "spheres"
+ },
+ "general-cylinder": {
+  "note": [
+   "Parallel complex structures preserve the flat and positive Einstein factors separately. Thus $N$ must be Kähler and $q$ even. The round choices give explicit witnesses.",
+   "平行复结构分别保持平坦与正 Einstein 因子。故条件为 $N$ 是 Kähler 且 $q$ 为偶数。以下选圆球因子给出实例。"
+  ],
+  "basis": [
+   "ricci",
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "surface",
+    "label": [
+     "$S^2\\times\\mathbb R^{n-2}$",
+     "$S^2\\times\\mathbb R^{n-2}$"
+    ],
+    "signs": {},
+    "min": 4,
+    "step": 2,
+    "kahler": true
+   },
+   {
+    "id": "line",
+    "label": [
+     "$S^{n-1}\\times\\mathbb R$",
+     "$S^{n-1}\\times\\mathbb R$"
+    ],
+    "signs": {},
+    "min": 3,
+    "kahler": false
+   }
+  ]
+ },
+ "twisted-cylinder": {
+  "note": [
+   "A parallel complex structure must descend from an invariant one on each Ricci block. In particular a one-dimensional flat block rules this out. The simultaneous antipodal action is free.",
+   "平行复结构须由各 Ricci 块上群不变的平行复结构下降而来。一维平坦块即排除这种可能。下列同时取反的作用是自由的。"
+  ],
+  "basis": [
+   "ricci",
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "line",
+    "label": [
+     "$(S^{n-1}\\times\\mathbb R)/\\{\\pm1\\}$",
+     "$(S^{n-1}\\times\\mathbb R)/\\{\\pm1\\}$"
+    ],
+    "signs": {},
+    "min": 3,
+    "kahler": false
+   }
+  ]
+ },
+ "real-hyperbolic-expander": {
+  "note": [
+   "In dimension two a quotient is Kähler exactly when orientable. A reflection combined with translation along its axis gives a free orientation-reversing glide. In higher dimensions the restricted holonomy is $\\mathrm{SO}(n)$.",
+   "二维商恰在可定向时为 Kähler。沿测地线的平移与关于该线的反射复合，给出自由的滑移反射。高维限制和乐群是 $\\mathrm{SO}(n)$。"
+  ],
+  "basis": [
+   "sectional"
+  ],
+  "refs": [],
+  "cases": [
+   {
+    "id": "oriented",
+    "label": [
+     "Orientable surface",
+     "可定向曲面"
+    ],
+    "signs": {},
+    "dims": [
+     2
+    ],
+    "kahler": true
+   },
+   {
+    "id": "glide",
+    "label": [
+     "Glide reflection quotient",
+     "滑移反射商"
+    ],
+    "signs": {},
+    "dims": [
+     2
+    ],
+    "kahler": false,
+    "compact": false
+   },
+   {
+    "id": "higher",
+    "label": [
+     "$n\\ge3$",
+     "$n\\ge3$"
+    ],
+    "signs": {},
+    "min": 3,
+    "kahler": false
+   }
+  ],
+  "geometryRule": "hyperbolic"
  }
 }

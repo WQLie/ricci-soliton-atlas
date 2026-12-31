@@ -166,6 +166,10 @@ window.AtlasPages=(()=>{
  async function prepare(slug,target,selection){
   if(!slug||slug==='atlas')return;
   const requests=[index()];
+  if(slug==='guide'){
+   typeset();
+   await Promise.all([...requests,once('guide',async()=>{api.guide=await json('guide')})]);return;
+  }
   if(slug==='references'){
    typeset();
    await Promise.all([...requests,once('bibliography',async()=>{api.references=await json('bibliography')})]);return;

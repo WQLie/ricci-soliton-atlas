@@ -117,6 +117,7 @@ ${init}
 window.ATLAS_FANO_COUNT=${fanoCount};
 window.ATLAS_HISTORY=${safe(history)};
 window.ATLAS_SNAPSHOT=${safe(snapshot)};
+window.ATLAS_GUIDE=${safe(JSON.parse(read('research-guide.json')))};
 window.ATLAS_REVIEWS=${safe(JSON.parse(read('parameter-reviews.json')))};
 window.ATLAS_EVIDENCE=${safe(reviewed)};
 ${js}

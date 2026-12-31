@@ -669,3 +669,21 @@ nav a,nav button{white-space:nowrap}
 .citation-box pre{font:14px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:.4em 0}
 .citation-box [role=status]{display:block;color:#365a38}
 @media print{.cite-button,.citation-box,.usage{display:none!important}}
+
+#filters #real-dim{box-sizing:border-box;min-width:0;width:100%;padding:3px 5px;background:inherit;border:1px solid #aaa;border-radius:2px;color:inherit;font:inherit}
+#filters #real-dim:invalid{border-color:#943622}
+
+.guide-links,.guide-filter{display:flex;align-items:baseline;gap:.45em 1.45em;flex-wrap:wrap;margin:.75em 0 1em;line-height:1.45}
+.guide-links a[aria-current]{color:inherit;text-decoration:underline;text-underline-offset:.22em}
+.research-guide{max-width:53em;margin:1.4rem auto 3.2rem;overflow-wrap:anywhere}
+.research-guide h1{font-size:1.5em;margin:.8em 0 .3em}
+.research-guide article{border-top:1px solid #ddd;padding:.9em 0 1em}
+.research-guide article h2{border:0;font-size:1.12em;margin:.25em 0;line-height:1.45;padding:0}
+.research-guide article h2 a{color:inherit}
+.research-guide article p{margin:.45em 0;line-height:1.62}
+.research-guide article small,.guide-filter small{color:#666}
+.guide-evidence{font-size:.92em;line-height:1.65}
+.guide-evidence a{display:inline}
+.guide-filter input,.guide-filter select{font:inherit;max-width:100%;min-width:0;padding:.27em .42em;border:1px solid #aaa;border-radius:2px;background:inherit;color:inherit}
+.guide-filter input{flex:1 1 14em}
+.research-guide .katex{font-size:1.06em}

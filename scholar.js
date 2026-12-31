@@ -3,19 +3,125 @@ window.AtlasScholar=(()=>{
  'use strict';
  const base='https://wqlie.github.io/ricci-soliton-atlas/';
  const keys=['ric','sectional','operator','scalar','pic','pic1','pic2','precision'];
- function inRange(c,n){
-  return !n||(!c.anyDimOnly&&(!c.dims||c.dims.includes(n))&&(!c.min||n>=c.min)&&
-   (!c.max||n<=c.max)&&(!c.step||(n-c.min)%c.step===0));
+ // Compact dimension descriptors travel with the public index. Compare decimal
+ // integers exactly, including values outside the JS safe integer range.
+ function dimensionRule(d){
+  const s=d.slug,cartan=s.match(/^einstein-(real|complex|quaternionic)-(matrix|grassmann)-/);
+  // Nghiem, Theorem A and Table 2. AI gives 10, BDI gives 4(r-2) for r >= 5.
+  if(s==='nghiem-horospherical-rank-two')return {kind:'range',min:12,step:4,extra:[10]};
+  if(cartan)return {kind:cartan[2],a:{real:1,complex:2,quaternionic:4}[cartan[1]]};
+  if(/^(symplectic|orthogonal)-flag-/.test(s)||s.startsWith('grassmann-'))
+   return {kind:'flag',e:s.startsWith('symplectic-')?1:s.startsWith('orthogonal-')?-1:0,steady:d.type==='steady'};
+  if(['free-two-step','nikolayevsky-central-relation','pasquier-closed-blowup','pasquier-bn','pasquier-cn'].includes(s))return {kind:s};
+  const rule=d.fits||(/^\d+$/.test(d.dim)?d.dim:d.dim.includes('2m')?'4+even':d.dim.match(/\d+$/)[0]+'+');
+  if(!rule.includes('+'))return {kind:'list',values:rule.split(',').map(Number)};
+  const [min,step]=rule.split('+');
+  return {kind:'range',min:+min,step:!step?1:['even','odd'].includes(step)?2:4};
  }
- function accepts(key,actual,want){
+ function root(x){
+  if(x<2n)return x;
+  let a=1n<<BigInt(Math.ceil(x.toString(2).length/2)),b=(a+x/a)/2n;
+  while(b<a){a=b;b=(a+x/a)/2n}
+  return a;
+ }
+ let lastN,divs,partial;
+ function factors(n){
+  if(lastN===n)return divs;
+  lastN=n;divs=[];
+  // Bound trial division for pathological inputs. An incomplete test is
+  // displayed separately and can never serve as a witness.
+  const m=root(n);partial=m>100000n;
+  for(let r=2n;r<=m&&r<=100000n;r++)if(n%r===0n)divs.push(r);
+  return divs;
+ }
+ function dimension(rule,n){
+  if(!n)return true;
+  n=BigInt(n);
+  if(n<1n)return false;
+  const k=rule.kind;
+  if(k==='list')return rule.values.some(v=>n===BigInt(v));
+  if(k==='range')return !!rule.extra?.some(v=>n===BigInt(v))||n>=rule.min&&(n-BigInt(rule.min))%BigInt(rule.step)===0n;
+  if(k==='free-two-step'||k==='nikolayevsky-central-relation'){
+   const t=k==='free-two-step'?n:n+1n;
+   return t>=(k==='free-two-step'?6:10)&&root(8n*t+1n)**2n===8n*t+1n;
+  }
+  if(k==='matrix'){
+   const a=BigInt(rule.a),r=(a-2n+root((a-2n)**2n+8n*a*(n+1n)))/(2n*a);
+   return r>=3n&&r-1n+a*r*(r-1n)/2n===n;
+  }
+  if(k==='pasquier-bn'||k==='pasquier-closed-blowup'){
+   const l=(root(9n+4n*n)-3n)/2n;
+   if(l>=3n&&l*(l+3n)===n)return true;
+   if(k==='pasquier-bn')return false;
+   if([14n,18n,46n].includes(n))return true;
+  }
+  if(k==='grassmann'){
+   const a=BigInt(rule.a);
+   if(n%a)return false;
+   return factors(n).some(r=>r>=(a===1n?3n:2n)&&(n/r)%a===0n&&n/r/a>=r)||(partial?null:false);
+  }
+  if(k==='flag'){
+   const e=BigInt(rule.e);
+   return factors(n).some(r=>{
+    const u=n/r-(e?r+e:0n)-2n;
+    if(u%2n)return false;
+    const q=u/2n;
+    return q>=(e===-1n?3:2)&&!(e===1n&&q%2n)&&(!rule.steady||(q+e-1n)%r===0n);
+   })||(partial?null:false);
+  }
+  if(k!=='pasquier-cn'&&k!=='pasquier-closed-blowup')throw Error('Unknown dimension rule');
+  return factors(n).some(r=>{const t=n/r+3n*r-3n;return !(t%4n)&&t>=4n*r})||(partial?null:false);
+ }
+ function profile(d,r){
+  const s=d.slug,zeros=[];
+  const cartan=/^einstein-(real|complex|quaternionic)-(matrix|grassmann)-/.test(s);
+  const product=['round-cylinder','sphere-product','cigar-product','steady-cigar-line','steady-bryant-product','cigar-screw','cigar-klein-bottle','zhang-cigar-holonomy'].includes(s);
+  if(cartan||product)zeros.push('sectional','operator');
+  if(d.kahler===true||['quaternionic-projective','cayley-plane','einstein-quaternionic-hyperbolic','einstein-cayley-hyperbolic'].includes(s))zeros.push('operator');
+  if(['nonnegative','nonpositive'].includes(r.ric))zeros.push('ric');
+  return {geometryRule:r.review?.geometryRule,zeros:[...new Set(zeros)],status:d.status||'standard',
+   needsVerification:Object.keys(r.evidence||{}).filter(k=>r.evidence[k].kind==='review')};
+ }
+ function inRange(c,n){
+  return !n||(!c.anyDimOnly&&(!c.dims||c.dims.some(x=>n===BigInt(x)))&&(!c.min||n>=c.min)&&
+   (!c.max||n<=c.max)&&(!c.step||(n-BigInt(c.min))%BigInt(c.step)===0n));
+ }
+ function accepts(key,actual,want,zeros){
   if(!want||actual===want)return true;
-  if(key==='ric'&&want==='semipositive')return ['flat','positive','nonnegative'].includes(actual);
+  if(want==='nonnegative'||want==='semipositive')return ['flat','positive','nonnegative','semipositive'].includes(actual);
+  if(want==='nonpositive')return ['flat','negative','nonpositive'].includes(actual);
+  if(want==='nonnegative_zero'||want==='nonpositive_zero')
+   return actual==='flat'||(zeros.includes(key)&&actual===want.split('_')[0]);
   return key.startsWith('pic')&&want==='atleast'&&['weak','strict'].includes(actual);
  }
- // Do not take unions across cases. Unknown values cannot witness a sign.
+ function geometry(row,n){
+  if(!n)return row.kahler;
+  if(n%2n)return false;
+  const rule=row.geometryRule;
+  if(rule==='parity')return true;
+  if(rule==='surface')return n===2n;
+  if(rule==='spheres'&&n===4n)return true;
+  if(rule==='hyperbolic'&&n>2n)return false;
+  return row.kahler;
+ }
  function match(row,f){
-  const signs={...row.signs,ric:row.ric},n=Number(f.dim);
-  const ok=c=>keys.every(k=>!f[k]||accepts(k,c?.signs[k]??signs[k]??'unlisted',f[k]));
+  const n=f.dim?BigInt(f.dim):0n;
+  if(n&&n<2n&&(f.sectional||f.operator))return null;
+  const signs={...row.signs,ric:row.ric};
+  const ka=geometry(row,n);
+  if(f.evidence==='screened'&&(['unpublished','candidate'].includes(row.status)||row.needsVerification?.length))return null;
+  if(f.evidence&&f.evidence!=='screened'&&row.status!==f.evidence)return null;
+  if(f.kahler==='null'&&ka!=null)return null;
+  const ok=c=>{
+   if(f.kahler&&f.kahler!=='null'&&String(c?.kahler??ka)!==f.kahler)return false;
+   if(f.compact&&String(c?.compact??row.compact)!==f.compact)return false;
+   const zeros=[...(row.zeros||[]),...(c?.zeros||[])];
+   return keys.every(k=>{
+    if(!f[k])return true;
+    const low=n&&((k==='pic'&&n<4n)||(k==='pic1'&&n<3n)||(k==='pic2'&&n<2n));
+    return accepts(k,low?'na':c?.signs[k]??signs[k]??'unlisted',f[k],zeros);
+   });
+  };
   if(ok())return {scope:'family',cases:[]};
   if(f.scope==='family'||!row.review)return null;
   const cases=row.review.cases.filter(c=>!c.conditional&&inRange(c,n)&&ok(c));
@@ -99,5 +205,5 @@ window.AtlasScholar=(()=>{
   }
   return [...map.values()].sort((a,b)=>a.label.localeCompare(b.label,'en')||a.id.localeCompare(b.id));
  }
- return {keys,match,source,links,origin,citation,bibliography,base};
+ return {dimensionRule,dimension,profile,geometry,keys,match,source,links,origin,citation,bibliography,base};
 })();

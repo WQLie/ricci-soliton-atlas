@@ -53,7 +53,7 @@ const refsIndex=catalogue.references.map(({id,label,url,uses})=>{
 });
 json('references',{schema,release,references:refsIndex});
 const members=[];
-const dims=Array.from({length:64},(_,i)=>i+1);
+const dims=Array.from({length:256},(_,i)=>i+1);
 const ledger=JSON.parse(read('parameter-reviews.json'));
 const localized=(v,lang)=>lang?v[lang==='zh'?1:0]:{en:v[0],zh:v[1]};
 function parameters(r,lang){
@@ -72,7 +72,7 @@ for(const {d,r,shelf} of entries){
    assert(/^[a-z0-9-]+$/.test(c.id)&&!ids.has(c.id)&&c.label.length===2,slug+'/'+c.id);
    ids.add(c.id);
    assert(!c.step||c.min&&c.step>0,slug);
-   assert(Object.keys(c.signs).length&&Object.keys(c.signs).every(k=>scholar.keys.includes(k)),slug);
+   assert((Object.keys(c.signs).length||typeof c.kahler==='boolean')&&Object.keys(c.signs).every(k=>scholar.keys.includes(k)),slug);
   }
   for(const k of [...a.basis,...a.cases.flatMap(c=>c.basis||[])])assert(Object.hasOwn(r.fields,k),slug+'/'+k+' unknown parameter basis');
   for(const text of [...a.note,...a.cases.flatMap(c=>c.label)]){
@@ -80,11 +80,44 @@ for(const {d,r,shelf} of entries){
    text.split('$').forEach((s,i)=>{if(i%2)scope.katex.renderToString(s,{throwOnError:true})});
   }
  }
- members.push({slug,name:localized(d.name),shelf,dimensions,ric:r.ric,signs:r.signs,
+ members.push({slug,name:localized(d.name),shelf,dimensions,dimensionRule:scholar.dimensionRule(d),
+  ...scholar.profile(d,r),compact:d.compact??null,kahler:d.kahler??null,dim:d.dim,ric:r.ric,signs:r.signs,
   url:base+'#'+slug+(a?'/parameters':''),cases:parameters(r)?.cases.filter(c=>!c.conditional).map(({basis,...c})=>c)||[]});
 }
 assert.equal(Object.keys(ledger).length,entries.filter(e=>e.r.review).length,'Unknown parameter family');
-json('members',{schema,release,dimensionLimit:64,entries:members});
+json('members',{schema,release,dimensionLimit:null,previewThrough:256,entries:members});
+const bySlug=new Map(entries.map(({d,r})=>[d.slug,{d,r}]));
+const guideReverse=new Map(),seenGuide=new Set();
+const guide=scope.ATLAS_GUIDE.map(row=>{
+ const {id,section,kind,status,asOf,source}=row;
+ assert(/^[a-z0-9-]+$/.test(id)&&!seenGuide.has(id),id);
+ seenGuide.add(id);
+ assert(['counterexamples','relations','classification'].includes(section)&&row.links.length,id);
+ assert(!source||source.label&&new URL(source.url).protocol==='https:',id);
+ for(const pair of [row.title,row.note]){
+  assert(pair.length===2,id);
+  for(const text of pair){
+   assert(text.trim()&&text.split('$').length%2===1,id);
+   text.split('$').forEach((s,i)=>{if(i%2)scope.katex.renderToString(s,{throwOnError:true})});
+  }
+ }
+ const url=base+'#guide/'+section+'/'+id;
+ const links=row.links.map(path=>{
+  const [slug,field,...rest]=path.split('/');
+  assert(!rest.length&&bySlug.has(slug),id+' '+path);
+  const {d,r}=bySlug.get(slug);
+  assert(!field||(field==='parameters'?r.review:Object.hasOwn(r.fields,field)),id+' '+path);
+  if(section==='counterexamples')assert(d.status!=='candidate',id);
+  const back=guideReverse.get(slug)||[];
+  if(!back.some(o=>o.id===id))back.push({id,section,kind,url,api:base+'data/guide/'+id+'.json'});
+  guideReverse.set(slug,back);
+  return {slug,field,name:localized(d.name),status:d.status||'standard',needsVerification:r.needsVerification,url:base+'#'+path,api:base+'data/'+path+'.json'};
+ });
+ const item={id,section,kind,title:localized(row.title),note:localized(row.note),links,source,status,asOf,url};
+ json('guide/'+id,{schema,release,...item});
+ return item;
+});
+json('guide',{schema,release,items:guide});
 require('./pages.cjs')({read,save,scope,catalogue,release});
 const norm={shrinking:0.5,steady:0,expanding:-0.5};
 const local=(pair,lang)=>!Array.isArray(pair)?pair:lang?pair[lang==='zh'?1:0]:{en:pair[0],zh:pair[1]};
@@ -157,7 +190,7 @@ for(const {d,r,refs,briefs,shelf,group,stability,avr,computed} of entries){
  const {slug,type,dim}=d;
  assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)&&Object.hasOwn(norm,type),slug);
  const status=d.status||'standard';
- const core={slug,name:local(d.name),type,shelf,dim,compact:d.compact??null,kahler:d.kahler??null,status};
+ const core={slug,name:local(d.name),type,shelf,dim,compact:d.compact??null,kahler:d.kahler??null,status,needsVerification:r.needsVerification,geometryRule:r.geometryRule};
  index.push({...core,group,ric:r.ric});
  const credit=credits(d);
  const allSources=refs.map((ref,i)=>({id:i+1,label:ref.label,url:ref.url,referenceId:scholar.source(ref.url).id}));
@@ -169,12 +202,12 @@ for(const {d,r,refs,briefs,shelf,group,stability,avr,computed} of entries){
    lambda:norm[type],spaceTex:d.spaceTex,gradient:d.gradient!==false,credit,url:base+'#'+slug};
   const review=parameters(r,lang);
   if(review)json(p+'/parameters',{...header,url:header.url+'/parameters',field:'parameters',review,citation:scholar.citation(d,r,'parameters','Parameter ranges',release)});
-  const full={...header,group,review,fits:d.fits||null,symmetry:d.symmetry||null,
+  const full={...header,group,review,guide:guideReverse.get(slug),dimensionRule:scholar.dimensionRule(d),fits:d.fits||null,symmetry:d.symmetry||null,
    summary:local(d.summary,lang),metric:local(d.metric,lang),formula:d.formula||null,avr,
    filters:{ric:r.ric,end:r.end,stability,signs:r.signs},properties,sources:allSources};
   if(computed)full.calculation={evidence:'numerical',values:computed,certified:false};
   json(p,full);
-  json(p+'/fields',{schema,release,slug,name:header.name,status,parameters:review?base+'data/'+p+'/parameters.json':undefined,fields:Object.fromEntries(names.map(k=>[k,properties[k].label]))});
+  json(p+'/fields',{schema,release,slug,name:header.name,status,needsVerification:r.needsVerification,parameters:review?base+'data/'+p+'/parameters.json':undefined,fields:Object.fromEntries(names.map(k=>[k,properties[k].label]))});
   for(const key of names){
    const citation=scholar.citation(d,r,key,terms[key][0],release);
    assert.equal(citation.origin,properties[key].origin,slug+'/'+key);
@@ -224,8 +257,8 @@ for(const row of catalogue.nil8){
  json('nil8/'+row.key,{schema,release,url:base+'#nil8/'+row.key,lambda:-0.5,...row});
 }
 json('nil8/index',{schema,release,codes:nil8});
-json('manifest',{schema,release,base,version:'1.0',terms:base+'#notes/terms',corrections:base+'#notes/credits',author:'Wen-Qi Li',languages:['en','zh'],lambda:norm,
- members:base+'data/members.json',references:base+'data/references.json',referenceCount:refsIndex.length,reviewedFamilies:Object.keys(ledger).length,citationId:'ars-{slug}-{field}',
+json('manifest',{schema,release,base,guide:base+'data/guide.json',guideRecords:guide.length,version:'1.0',terms:base+'#notes/terms',corrections:base+'#notes/credits',author:'Wen-Qi Li',languages:['en','zh'],lambda:norm,
+ dimensionRule:'members.json',members:base+'data/members.json',references:base+'data/references.json',referenceCount:refsIndex.length,reviewedFamilies:Object.keys(ledger).length,citationId:'ars-{slug}-{field}',
  entries:index.length,propertyRecords:Object.values(stats).reduce((a,b)=>a+b,0),
  origins:stats,fano:fano.length,nil7:nil7.length,nil8:nil8.length,docs:base+'api.html',index:base+'data/index.json'});
 for(const item of ['fik','fik/sectional','fik/stability','fik/fields','zh/fik/sectional','en/fik/stability','index','fano/P2','nil7/37A']){

@@ -19,7 +19,7 @@ const math=(s,b=false)=>web&&!web.mathReady
  :katex.renderToString(s,{displayMode:b,throwOnError:true,output:typeof window.collectAtlas==="function"?"mathml":"htmlAndMathml"});
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let chosen=web?(pref('compare')||'').split(',').filter(id=>/^[a-z0-9-]+$/.test(id)).slice(0,3):selection(pref('compare')||'');
-const empty=()=>({...Object.fromEntries(signKeys.map(k=>[k,''])),scope:'',group:'',branch:'',gradient:'',topic:'',list:false,page:1,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
+const empty=()=>({...Object.fromEntries(signKeys.map(k=>[k,''])),scope:'',evidence:'',group:'',branch:'',gradient:'',topic:'',list:false,page:1,ric:'',end:'',mode:'',type:'all',q:'',dim:'',compact:'',kahler:'',calc:''});
 const {curvKeys,decayKeys,flowKeys,signKeys,scales,signValue,signNames,extraTerms}=window.Curvature;
 
 let f=empty(), lastScroll=0, lastPage='', timer;
@@ -27,13 +27,11 @@ let f=empty(), lastScroll=0, lastPage='', timer;
 const icon=k=>({open:'',arrow:'',back:'',plus:'',close:'×',down:'',filter:''})[k]||'';
 const catalog=()=>tr('Catalogue','目录'), compare=()=>tr('Compare','比较'), methods=()=>tr('Conventions','约定');
 function curvatureMatch(d){
- if(f.dim&&+f.dim<4&&f.pic&&f.pic!=='na'&&f.pic!=='unlisted')return null;
- if(f.dim&&+f.dim<3&&f.pic1&&f.pic1!=='na'&&f.pic1!=='unlisted')return null;
- return scholar.match(facts(d),f);
+ return scholar.match({...facts(d),kahler:d.kahler,compact:d.compact},f);
 }
 function memberRange(c){
  const rule=c.dims?'n ∈ {'+c.dims.join(', ')+'}':c.step?'n = '+c.min+' + '+c.step+'j, j ≥ 0':
-    c.min&&c.max?c.min+' ≤ n ≤ '+c.max:c.min?'n ≥ '+c.min:c.max?'n ≤ '+c.max:'';
+    c.min&&c.min===c.max?'n = '+c.min:c.min&&c.max?c.min+' ≤ n ≤ '+c.max:c.min?'n ≥ '+c.min:c.max?'n ≤ '+c.max:'';
  return textMath(t(c.label))+(rule?' <small>('+esc(rule)+')</small>':'');
 }
 function memberLabel(d){
@@ -48,11 +46,12 @@ function caseTable(d,target){
  const review=facts(d).review;
  if(!review)return '';
  const jump=k=>`<a href="#${d.slug}/${k}">${t(terms[k])}</a>`;
+ const display=c=>[...Object.entries(c.signs).map(label),...(c.kahler==null?[]:['Kähler '+yesno(c.kahler)]),...(c.compact==null?[]:[compact(c)])].join(' · ');
  const label=([key,val])=>esc(tagName(key))+' '+esc(t((key==='ric'?ricLabels:scales[key])[val]));
  return `<details class="parameter-note" id="field-parameters" ${target==='parameters'?'open':''}>
   <summary>${tr('Parameter ranges and evidence','参数范围与依据')}</summary>
   <p>${textMath(t(review.note))}</p>
-  ${review.cases.map(c=>`<p><strong>${c.conditional?tr('Conditional · ','条件推论 · '):''}${memberRange(c)}</strong><br>${Object.entries(c.signs).map(label).join(' · ')} </p>`).join('')}
+  ${review.cases.map(c=>`<p><strong>${c.conditional?tr('Conditional · ','条件推论 · '):''}${memberRange(c)}</strong><br>${display(c)} </p>`).join('')}
   <p class="note">${tr('Basis','依据')} · ${[...new Set([...review.basis,...review.cases.flatMap(c=>c.basis||[])])].map(jump).join(' · ')} ${(review.refs||[]).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a> ${paperLink(r)}`).join(' · ')}</p>
   ${d.slug==='a2-rank-one-extension'?`<a href="${repo}/blob/${window.ATLAS_SEED?.release?.length===40?window.ATLAS_SEED.release:'main'}/check-a2-planes.py">${tr('Symbolic check','符号计算核验')}</a>`:''}
   ${citeButton('parameters',false)}
@@ -142,11 +141,70 @@ function bibliography(id){
  finder.oninput=()=>refresh(true);
  refresh(false);
 }
+const guideNames={counterexamples:['Counterexamples','反例索引'],relations:['Construction relations','构造关系'],classification:['Classification and coverage','分类与收录']};
+const guideKinds={counterexample:['Counterexample','反例'],specialization:['Special case','特例'],quotient:['Quotient','商空间'],product:['Product','直积'],limit:['Limit','极限'],same:['Same metric','相同度量'],distinct:['Distinct constructions','不同构造'],branches:['Branches','分支'],exists:['Examples known','已有构造'],classified:['Classification','已有分类'],excluded:['Nonexistence','不存在性定理'],open:['Open in the cited source','文献列为开放问题'],missing:['Atlas coverage gap','本站尚未收录']};
+function guideLinks(section='',entry='',topics=Object.keys(guideNames)){
+ const suffix=entry?'?entry='+encodeURIComponent(entry):'';
+ return `<div class="guide-links">${topics.map(k=>`<a href="#guide/${k}${suffix}"${k===section?' aria-current="page"':''}>${t(guideNames[k])}</a>`).join('')}</div>`;
+}
+function guidePage(section,id){
+ if(!Object.hasOwn(guideNames,section))section='counterexamples';
+ const rows=web?web.guide:window.ATLAS_GUIDE;
+ const params=new URLSearchParams(location.hash.split('?')[1]||'');
+ const item=get(params.get('entry')||''),focus=item?.slug;
+ const includes=(r,s)=>r.links.some(k=>k.split('/')[0]===s);
+ const all=rows.filter(r=>r.section===section&&(!focus||includes(r,focus)));
+ const types=[...new Set(all.map(r=>r.kind))];
+ const field=k=>{const [s,x]=k.split('/'),d=get(s);
+  return `<a href="#${k}">${displayTitle(d)}${x?' · '+(x==='parameters'?tr('Parameters','参数'):t(terms[x])):''}${statusName(d)?' · '+statusName(d):''}</a>`;
+ };
+ const render=r=>{
+  const link='#guide/'+section+'/'+r.id;
+  const source=r.source?`<a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.label)} ↗</a>`:'';
+  return `<article>
+  <small>${t(guideKinds[r.kind])}${r.status==='preprint'?tr(' · Preprint',' · 预印本'):''}${r.asOf?' · '+r.asOf:''}</small>
+  <h2><a href="${link}">${textMath(t(r.title))}</a></h2><p>${textMath(t(r.note))}</p>
+  <div class="guide-evidence">${r.links.map(field).join(' · ')}${source?'<br>'+source:''}</div>
+  </article>`;
+ };
+ const title=t(guideNames[section]);
+ const intro={counterexamples:tr('Each question is answered in the negative. Follow the links for the metric, normalization and proof.','下列问题的答案均为否。点开相关性质可核对度量、归一化和依据。'),
+  relations:tr('The same dimension or symmetry group need not identify the same metric.','相同维数或对称群不足以判定两个度量相同。'),
+  classification:tr('Check the hypotheses and source date. An empty search or a gap in the catalogue does not imply nonexistence.','请留意适用条件和来源日期。检索无结果或本站未收录均不代表不存在。')};
+ const one=id&&all.find(r=>r.id===id);
+ $('#main').innerHTML=`<section class="research-guide">
+  ${guideLinks(section)}
+  ${item?`<p><a href="#${focus}">${displayTitle(item)}</a> · <a href="#guide/${section}">${tr('Clear entry filter','取消条目限定')}</a></p>`:''}
+  <h1>${title}</h1><p class="note">${intro[section]}</p>
+  ${id?`<a href="#guide/${section}">← ${tr('All records','全部记录')}</a>${one?render(one):tr('Record not found.','没有找到此记录。')}`:
+   `<div class="guide-filter"><input type="search" id="guide-q" aria-label="${tr('Search this section','搜索本栏')}" placeholder="${tr('Keyword or entry','关键词或条目')}" value="${esc(params.get('q')||'')}">
+    <select id="guide-kind" aria-label="${tr('Type','类型')}" ${types.length<2?'hidden':''}><option value="">${tr('All types','全部类型')}</option>${types.map(k=>`<option value="${k}" ${params.get('kind')===k?'selected':''}>${t(guideKinds[k])}</option>`).join('')}</select>
+    <small id="guide-count" role="status"></small></div><div id="guide-list"></div>`}
+ </section>`;
+ if(id)return;
+ const input=$('#guide-q'),select=$('#guide-kind');
+ function update(change){
+  const words=input.value.trim().split(/\s+/).map(norm);
+  const items=all.filter(r=>{
+   if(select.value&&select.value!==r.kind)return false;
+   const text=norm([r.id,...r.title,...r.note,r.source?.label,...r.links.flatMap(k=>[k,...get(k.split('/')[0]).name])].join(' '));
+   return words.every(w=>text.includes(w));
+  });
+  $('#guide-count').textContent=tr(items.length+' records',items.length+' 条');
+  $('#guide-list').innerHTML=items.map(render).join('')||`<p>${tr('No record in this index.','本栏暂无匹配记录。')}</p>`;
+  if(change){
+   for(const [k,v] of [['q',input.value],['kind',select.value]])if(v)params.set(k,v);else params.delete(k);
+   history.replaceState(null,'','#guide/'+section+(params.size?'?'+params:''));
+  }
+ }
+ input.oninput=select.onchange=()=>update(true);
+ update(false);
+}
 function nav(page){
  const items=[['atlas',catalog()],['atlas/properties',tr('By property','按性质查找')],
   ['compare',compare()+`<span id="count">${chosen.length?' ('+chosen.length+')':''}</span>`],
   ['atlas/tables',tr('Tables &amp; calculations','专题表与计算')],['references',tr('Bibliography','参考文献')],['notes',tr('About','关于本站')]];
- const active=page==='entry'?'atlas':['fano','nil7','nil8'].includes(page)?'atlas/tables':
+ const active=page==='guide'?'atlas/properties':page==='entry'?'atlas':['fano','nil7','nil8'].includes(page)?'atlas/tables':
   page==='atlas'&&['#atlas/properties','#atlas/tables'].includes(location.hash)?location.hash.slice(1):page;
  $('#nav').innerHTML=`<div class="mast"><h1><a href="#atlas">${title}</a></h1>
  <div>by <a href="${home}">Wen-Qi Li</a></div></div>
@@ -167,13 +225,26 @@ function nav(page){
 function button(op,name,ico,more=''){
  return `<button class="btn" data-op="${op}" ${more}>${ico?icon(ico):''}${name}</button>`;
 }
+function signChoices(k,obj){
+ if(!['ric','operator','sectional','scalar'].includes(k))return choices(obj);
+ const list=[];
+ for(const [v,label] of choices(obj)){
+  if(k==='ric'&&v==='semipositive')continue;
+  const zero=tr(k==='operator'||k==='ric'?' with kernel':' with a zero',k==='operator'||k==='ric'?'且有核':'且可取零');
+  if(v==='nonnegative'||v==='nonpositive'){
+   const name=v==='nonnegative'?tr('Nonnegative','非负'):tr('Nonpositive','非正');
+   list.push([v,name],[v+'_zero',name+zero]);
+  }else list.push([v,label]);
+ }
+ return list;
+}
 function options(key,lab,pairs){
  return `<label>${lab}<select data-filter="${key}"><option value="">${tr('Any','不限')}</option>${pairs.map(([v,l])=>`<option value="${v}" ${f[key]===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
 }
-function filterCount(){return [...signKeys,'scope','gradient','topic','dim','kahler','compact','calc','ric','end','mode'].filter(k=>f[k]).length;}
+function filterCount(){return [...signKeys,'scope','evidence','gradient','topic','dim','kahler','compact','calc','ric','end','mode'].filter(k=>f[k]).length;}
 const compact=d=>d.compact==null?tr('Varies','依参数而定'):d.compact?tr('Compact','紧致'):tr('Noncompact','非紧');
 const yesno=v=>v?tr('Yes','是'):tr('No','否');
-const kahler=d=>d.kahler==null?tr('Varies with parameters','依参数而定'):yesno(d.kahler);
+const kahler=d=>d.kahler==null?tr('Varies or not recorded','依参数而定或未标注'):yesno(d.kahler);
 const category=d=>`<span class="kind ${d.type}"><i></i>${labels()[types.indexOf(d.type)]}</span>`;
 const sections={
  classic:['Gaussian and round cylinders','高斯与圆柱'],
@@ -186,41 +257,7 @@ const sections={
  steady:['Steady Ricci solitons','稳态 Ricci 孤立子'],
  expanding:['Expanding Ricci solitons','膨胀型 Ricci 孤立子']
 };
-function fits(d,n){
- const cartan=d.slug.match(/^einstein-(real|complex|quaternionic)-(matrix|grassmann)-/);
- if(cartan){
-  const a={real:1,complex:2,quaternionic:4}[cartan[1]];
-  if(cartan[2]==='matrix'){
-   for(let r=3;r<=n;r++)if(r-1+a*r*(r-1)/2===n)return true;
-  }else for(let p=a===1?3:2;a*p*p<=n;p++)if(n%(a*p)===0)return true;
-  return false;
- }
- if(/^(symplectic|orthogonal)-flag-/.test(d.slug)){
-  const e=d.slug.startsWith('symplectic-')?1:-1;
-  for(let r=2;r*(r+e+2)<=n;r++){
-   const q=(n/r-r-e-2)/2; // dim = 2(rq + r(r+e)/2 + r)
-   if(!Number.isInteger(q)||q<(e===1?2:3)||(e===1&&q%2))continue;
-   if(d.type==='steady'&&(r+q+e-1)%r)continue;
-   return true;
-  }
-  return false;
- }
- if(d.slug.startsWith('grassmann-')){
-  for(let r=2;6*r<=n;r++){
-   const q=n/(2*r)-1;
-   if(Number.isInteger(q)&&(d.slug!=='grassmann-steady'||(r+q-1)%r===0))return true;
-  }
-  return false;
- }
- if(d.slug==='free-two-step')return n>=6&&Number.isInteger((Math.sqrt(8*n+1)-1)/2);
- if(d.slug==='pasquier-closed-blowup')return n===14||n===18||n===46||fits({slug:'pasquier-bn'},n)||fits({slug:'pasquier-cn'},n);
- if(d.slug==='pasquier-bn'){for(let m=3;m*(m+3)<=n;m++)if(m*(m+3)===n)return true;return false}
- if(d.slug==='pasquier-cn'){for(let k=2;k*(k+3)<=n;k++){const m=(n/k+3*k-3)/4;if(Number.isInteger(m)&&m>=k)return true}return false}
- if(!d.fits)return d.dim==='4'||d.dim==='2'? d.dim==n : d.dim.includes('2m')? n>=4&&n%2===0:n>=+d.dim.slice(-1);
- if(!d.fits.includes('+'))return d.fits.split(',').includes(String(n));
- const [start,rule]=d.fits.split('+');
- return n>=Number(start)&&(!rule||(rule==='even'?n%2===0:rule==='odd'?n%2===1:rule==='2mod4'?n%4===2:rule==='3mod4'?n%4===3:n%4===0));
-}
+const fits=(d,n)=>scholar.dimension(scholar.dimensionRule(d),n);
 const displayTitle=d=>textMath(t(d.name));
 const compactNum=d=>d.compact==null?tr('Varies','不定'):yesno(d.compact);
 function creditsHTML(d){
@@ -362,6 +399,12 @@ function attachEvidence(){
     if(d.slug==='ac-steady-nut'&&k==='range')r.signs.scalar='nonnegative';
    }
   }
+ }
+ for(const d of data)Object.assign(facts(d),scholar.profile(d,facts(d)));
+ for(const a of window.ATLAS_GUIDE||[])for(const k of a.links){
+  const d=get(k.split('/')[0]);if(!d)continue;
+  const topics=facts(d).guideTopics??=[];
+  if(!topics.includes(a.section))topics.push(a.section);
  }
 }
 const evidenceNames={reference:['Source','原文'],derived:['Derivation','推导'],definition:['Definition','定义'],calculation:['Calculation','计算'],review:['Needs verification','待核实']};
@@ -645,7 +688,7 @@ const crumbs=d=>`<span class="path"><a href="#atlas">${catalog()}</a> / <a href=
 let directoryURL='#atlas', returnedFrom='', resultList=[];
 const pageSize=40;
 let queryTimer;
-const filterKeys=['type','q','group','dim','compact','kahler','gradient','calc','ric','end','mode','topic','scope',...signKeys];
+const filterKeys=['type','q','group','dim','compact','kahler','gradient','calc','ric','end','mode','topic','scope','evidence',...signKeys];
 function encodeSearch(page=f.page){
  let path=f.type==='all'?'#atlas':classLink(f.type,f.group)+(f.branch?'/'+f.branch:'');
  let q=new URLSearchParams();
@@ -665,6 +708,7 @@ function fromAddress(){
  if(f.type!=='all'&&fam&&Object.hasOwn(shelfGroups(f.type),fam))f.group=fam;
  if(branch&&branchAt(f.type,f.group,branch))f.branch=branch;
  for(const k of filterKeys.slice(2))if(k!=='group')f[k]=p.get(k)||'';
+ if(f.ric==='semipositive')f.ric='nonnegative';
  f.q=p.get('q')||'';f.list=p.get('list')==='1';
  const page=Number(p.get('page'));
  if(Number.isSafeInteger(page)&&page>1)f.page=page;
@@ -702,7 +746,7 @@ function propertyIndex(){
    ['#atlas/expanding/homogeneous','Homogeneous expanders','齐性膨胀子']]]
  ];
  return `<section class="home-section" aria-labelledby="properties"><h2 id="properties" tabindex="-1">${tr('Browse by property','按性质查找')}</h2>
- <dl class="property-links">${groups.map(([en,cn,links])=>`<div><dt>${tr(en,cn)}</dt><dd>${links.map(([url,a,b])=>`<a href="${url}">${tr(a,b)}</a>`).join(' · ')}</dd></div>`).join('')}</dl></section>`;
+ ${guideLinks()}<dl class="property-links">${groups.map(([en,cn,links])=>`<div><dt>${tr(en,cn)}</dt><dd>${links.map(([url,a,b])=>`<a href="${url}">${tr(a,b)}</a>`).join(' · ')}</dd></div>`).join('')}</dl></section>`;
 }
 function tablesIndex(){
  const odeCount=countText(data.filter(d=>facts(d).fields.odeSystem).length);
@@ -833,13 +877,14 @@ function catalogue(replace=false){
  <div id="filters" ${filtersVisible?'':'hidden'}>
  ${options('type',tr('Type','类型'),shelves.slice(1).map(k=>[k,kindName(k)]))}
  ${f.type==='all'?'':options('group',tr('Family','构造族'),Object.entries(shelfGroups(f.type)).filter(([k])=>web?web.tree[f.type]?.groups[k]:data.some(d=>shelf(d)===f.type&&shelfGroup(d)===k)).map(([k,p])=>[k,t(p)]))}
- ${options('dim',tr('Real dimension','实维数'),Array.from({length:64},(_,i)=>[String(i+1),i+1]))}
+ <label>${tr('Real dimension','实维数')}<input data-filter="dim" id="real-dim" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="${tr('Any','不限')}" value="${esc(f.dim)}"></label>
  ${options('compact',tr('Compactness','紧致性'),[true,false].map(v=>[String(v),compact({compact:v})]))}
  ${options('kahler','Kähler',[true,false,null].map(v=>[String(v),kahler({kahler:v})]))}
  ${options('gradient',tr('Soliton field','孤立子向量场'),[['yes',tr('Gradient','梯度')],['no',tr('General vector field','一般向量场')]])}
  <label>${tr('Curvature filters','曲率筛选范围')}<select data-filter="scope"><option value="">${tr('Include matching members','含满足条件的成员')}</option><option value="family" ${f.scope==='family'?'selected':''}>${tr('Whole family only','仅整族成立')}</option></select></label>
- ${options('ric',tr('Ricci curvature','Ricci 曲率'),choices(ricLabels))}
- ${signKeys.map(k=>options(k,t(signNames[k]),(k.startsWith('pic')?[[ 'atleast',tr('Weak or strict','满足弱条件（含严格）')]]:[]).concat(choices(scales[k])))).join('')}
+ ${options('evidence',tr('Source status','资料状态'),[['screened',tr('Exclude candidates, unpublished and flagged entries','排除候选、未发表和待核项')],['preprint',tr('Preprints','预印本')],['unpublished',tr('Unpublished','未发表')],['candidate',tr('Candidates','候选')]])}
+ ${options('ric',tr('Ricci curvature','Ricci 曲率'),signChoices('ric',ricLabels))}
+ ${signKeys.map(k=>options(k,t(signNames[k]),(k.startsWith('pic')?[[ 'atleast',tr('Weak or strict','满足弱条件（含严格）')]]:[]).concat(signChoices(k,scales[k])))).join('')}
  ${options('end',tr('Geometry at infinity','无穷远几何'),choices(endLabels))}
  ${options('mode',tr('Stability result','稳定性结论'),choices(stabilityLabels))}
  ${options('topic',tr('Recorded property','已有性质'),handbook().flatMap(s=>s.keys.map(k=>[k,(AtlasODE.keys.includes(k)?'ODE · ':'')+t(terms[k])])))}
@@ -866,10 +911,13 @@ function catalogue(replace=false){
  find.oninput=e=>{if(!composing&&!e.isComposing)search()};
  document.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{
    f.q=find.value;f.page=1;
-   const k=el.dataset.filter;f[k]=el.value;
+   const k=el.dataset.filter;f[k]=k==='dim'?el.value.trim():el.value;
    if(k==='type'||k==='group'){f.branch='';f.list=true;if(k==='type'){if(!f.type)f.type='all';f.group=''}catalogue(true)}
    else results(true);
  });
+ const dim=$('#real-dim');
+ dim.oninput=()=>{clearTimeout(queryTimer);queryTimer=setTimeout(()=>{f.dim=dim.value.trim();f.page=1;results(true)},180)};
+ dim.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();dim.onchange()}};
  results(replace);tray();
 }
 function pick(d,full=false){
@@ -881,7 +929,7 @@ function section(type,key,set,offset) {
  const label=f.type==='all'?kindName(type)+' · '+name:name;
  return `<section class="group">
  <div class="row head"><h2>${f.group?name:`<a href="${classLink(type,key)}">${label}</a>`}</h2><span>${tr('Manifold','流形')}</span><span>${tr('Dimension','实维数')}</span><span>${tr('Compact','紧致')}</span><span>${compare()}</span></div>
- <ol start="${offset+1}" style="counter-reset:idx ${offset}">${set.map(d=>`<li class="row item"><a href="#${d.slug}${curvatureMatch(d)?.scope==='member'?'/parameters':''}">${displayTitle(d)}${d.status==='candidate'?' *':d.status==='unpublished'?tr(' · unpublished',' · 未发表'):''}${memberLabel(d)}</a><span class="space">${math(d.spaceTex.split(/,\\q+uad/)[0].replace(/\\operatorname\{Tot\}/g,'').replace(/\\longrightarrow/g,'\\to'))}</span><span class="dim">${math(dimension(d).split(',')[0])}</span><span class="compact"><span>${compactNum(d)}</span><span>${compact(d)}</span></span>${pick(d)}</li>`).join('')}</ol></section>`;
+ <ol start="${offset+1}" style="counter-reset:idx ${offset}">${set.map(d=>`<li class="row item"><a href="#${d.slug}${curvatureMatch(d)?.scope==='member'?'/parameters':''}">${displayTitle(d)}${d.status==='candidate'?' *':d.status==='unpublished'?tr(' · unpublished',' · 未发表'):''}${d.status==='preprint'?tr(' · preprint',' · 预印本'):''}${facts(d).needsVerification?.length?tr(' · verification pending',' · 有性质待核实'):''}${memberLabel(d)}</a><span class="space">${math(d.spaceTex.split(/,\\q+uad/)[0].replace(/\\operatorname\{Tot\}/g,'').replace(/\\longrightarrow/g,'\\to'))}</span><span class="dim">${math(dimension(d).split(',')[0])}</span><span class="compact"><span>${compactNum(d)}</span><span>${compact(d)}</span></span>${pick(d)}</li>`).join('')}</ol></section>`;
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2010-\u2015\s·_-]/g,'');
 function searchText(d){
@@ -914,6 +962,9 @@ function results(replace=false){
  const subject=subjectLabel();
  $('#subject-label').hidden=!subject;
  $('#subject-label').textContent=subject;
+ if(f.dim&&(!/^[0-9]+$/.test(f.dim)||!/[1-9]/.test(f.dim))){
+  resultList=[];$('#results').innerHTML='';$('#status').hidden=false;$('#status').textContent=tr('Enter a positive integer.','请输入正整数维数。');return;
+ }
  const list=f.list||!!filterCount()||f.q.trim()||f.type!=='all';
  $('#fc').textContent=filterCount()?' ('+filterCount()+')':'';
  $('#showall').hidden=!!list;
@@ -947,8 +998,14 @@ function results(replace=false){
   console.warn(e);
   if(web)web.recover();
  });
- const rows=data.filter(d=>(f.type==='all'||shelf(d)===f.type)&&(!f.group||shelfGroup(d)===f.group)&&(!f.branch||d.branch===f.branch)&&(!f.dim||fits(d,+f.dim))&&(!f.kahler||String(d.kahler)===f.kahler)&&
-   (!f.compact||String(d.compact)===f.compact)&&(!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic)||!!flagsFor(facts(d),f.topic,false))&&
+ let partial=false;
+ const dimensionFits=d=>{
+  const hit=fits(d,f.dim);
+  if(hit===null)partial=true;
+  return hit;
+ };
+ const rows=data.filter(d=>(f.type==='all'||shelf(d)===f.type)&&(!f.group||shelfGroup(d)===f.group)&&(!f.branch||d.branch===f.branch)&&(!f.dim||dimensionFits(d))&&
+   (!f.calc||hasCalc(d))&&(!f.gradient||f.gradient===(d.gradient===false?'no':'yes'))&&(!f.topic||Object.hasOwn(facts(d).fields,f.topic)||!!flagsFor(facts(d),f.topic,false))&&
    curvatureMatch(d)&&(!f.end||facts(d).end===f.end)&&(!f.mode||tags(d).includes(f.mode))&&
    (!f.q.trim()||(matches?matches.has(d.slug):parts.every(q=>searchText(d).includes(q)))));
  const query=norm(f.q),rank=new Map();
@@ -961,6 +1018,7 @@ function results(replace=false){
   rows.sort((a,b)=>rank.get(a)-rank.get(b));
  }
  $('#status').innerHTML=(searching?tr('Searching full text…','正在检索全文…'):tr(rows.length+' entries',rows.length+' 个条目'))+' &nbsp; '+button('reset',tr('Reset','重置'));
+ if(partial)$('#status').innerHTML+=' · '+tr('Partial results. Some factor tests for this large dimension are inconclusive.','结果不全，部分例族在该大维数下的因子判定未完成。');
  // Keep the complete ordering for the previous and next links in each entry.
  const pages=Math.max(1,Math.ceil(rows.length/pageSize)),page=Math.min(f.page,pages);
  const pager=pagination(page,pages),start=(page-1)*pageSize,end=start+pageSize;
@@ -985,8 +1043,8 @@ function results(replace=false){
   resultList.push(...set);
  }
  if(resultList.slice(start,end).some(d=>d.status==='candidate'))content+=`<p class="note">* ${tr('Proposed example, unverified.','候选例子，尚待核验。')}</p>`;
- $('#results').innerHTML=rows.length?facets(rows)+pager+content+pager:searching?'':`<div class="empty"><h2>${tr('No matching solitons','没有匹配的孤立子')}</h2>${button('reset',tr('Reset search and filters','清除搜索与筛选'))}</div>`;
- if((f.type==='expanding'||f.type==='all')&&!f.branch&&(!f.group||f.group==='homogeneous')&&!f.compact&&!f.kahler&&!f.gradient&&!f.topic&&!f.mode&&!f.ric&&!f.end&&!f.calc&&(!f.dim||+f.dim===7)&&!signKeys.some(k=>f[k])){
+ $('#results').innerHTML=rows.length?facets(rows)+pager+content+pager:searching?'':`<div class="empty"><h2>${tr('No recorded match','暂无匹配记录')}</h2><p>${tr('A missing record does not imply nonexistence.','没有匹配记录不能推出不存在。')}</p>${button('reset',tr('Reset search and filters','清除搜索与筛选'))}</div>`;
+ if((f.type==='expanding'||f.type==='all')&&!f.branch&&(!f.group||f.group==='homogeneous')&&!f.compact&&!f.kahler&&!f.evidence&&!f.gradient&&!f.topic&&!f.mode&&!f.ric&&!f.end&&!f.calc&&(!f.dim||+f.dim===7)&&!signKeys.some(k=>f[k])){
   const q=f.q.trim(),raw=q.replace(/^[\s(]*Gong\s*/i,'');
   const hits=/^[\d(][A-Za-z0-9()= −-]+$/.test(raw)?NilSeven.rows.filter(r=>NilSeven.match(raw,r)):[];
   if(hits.length||(!q&&f.type==='expanding'&&f.group==='homogeneous')){
@@ -996,7 +1054,7 @@ function results(replace=false){
    else $('#results').insertAdjacentHTML('afterbegin',entry);
   }
  }
- if((f.type==='expanding'||f.type==='all')&&!f.branch&&(!f.group||f.group==='homogeneous')&&!f.compact&&!f.kahler&&!f.gradient&&!f.topic&&!f.mode&&!f.ric&&!f.end&&!f.calc&&(!f.dim||+f.dim===8)&&!signKeys.some(k=>f[k])){
+ if((f.type==='expanding'||f.type==='all')&&!f.branch&&(!f.group||f.group==='homogeneous')&&!f.compact&&!f.kahler&&!f.evidence&&!f.gradient&&!f.topic&&!f.mode&&!f.ric&&!f.end&&!f.calc&&(!f.dim||+f.dim===8)&&!signKeys.some(k=>f[k])){
   const q=f.q.trim(),key=q.replace(/^(?:nil8|Kadıoğlu|Kadioglu)\s*/i,'');
   const hits=/^\d+\.\d+$/.test(key)?NilEight.rows.filter(r=>r.key===key):[];
   const table=/^(?:nil8|Kadıoğlu|Kadioglu|8d nilsolitons?|eight-dimensional nilsolitons?|八维幂零孤立子?)$/i.test(q);
@@ -1096,6 +1154,7 @@ function detail(d,target){
  ${picture?`<figure><canvas id="drawing" aria-hidden="true"></canvas><figcaption>${caption(d)}</figcaption></figure>`:''}</section>
  <section class="text handbook">
  ${plan?.html||contents(d.slug,[first,...pages,last])}
+ ${facts(d).guideTopics?.length?guideLinks('',d.slug,facts(d).guideTopics):''}
  ${caseTable(d,target)}
  ${geometry?`${sectionTitle(first,d.type==='shrinking'&&!(plan?.limits??pages.some(p=>p.id==='limits'))?` <a class="how" href="#notes/limits">${tr('Tangent flow','无穷远切流')}</a>`:'')}
  <dl class="facts">${properties().map(([k,v])=>`<div><dt>${k}</dt><dd>${v(d)}</dd></div>`).join('')}</dl>
@@ -1295,15 +1354,15 @@ async function route(keep=false){
   compareTopic=topic||'all';
   if(target){chosen=selection(target);pref('compare',chosen.join(','));}
  }
- const page=['compare','references','notes','fano','nil7','nil8','admin'].includes(slug)?slug:d?'entry':'atlas';
+ const page=['compare','guide','references','notes','fano','nil7','nil8','admin'].includes(slug)?slug:d?'entry':'atlas';
  if(lastPage==='atlas'&&!keep){lastScroll=window.scrollY;returnedFrom=directoryURL}
  if(page==='atlas'&&!keep){fromAddress();if(returnedFrom!==encodeSearch())lastScroll=0;}
  const scroll=keep?window.scrollY:page==='atlas'?lastScroll:0;
  lastPage=page;
  document.documentElement.lang=zh?'zh-Hans':'en';
- document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='references'?tr('Bibliography · ','参考文献 · '):page==='notes'?methods()+' · ':page==='nil8'?tr('Eight-dimensional nilsolitons · ','八维幂零孤立子 · '):page==='nil7'?(NilSeven.rows.find(r=>r.code===target)?.code||tr('Seven-dimensional nilsolitons','七维幂零孤立子'))+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
+ document.title=(d?t(d.name)+' · ':page==='compare'?compare()+' · ':page==='guide'?tr('Research guide · ','研究索引 · '):page==='references'?tr('Bibliography · ','参考文献 · '):page==='notes'?methods()+' · ':page==='nil8'?tr('Eight-dimensional nilsolitons · ','八维幂零孤立子 · '):page==='nil7'?(NilSeven.rows.find(r=>r.code===target)?.code||tr('Seven-dimensional nilsolitons','七维幂零孤立子'))+' · ':page==='fano'?'Toric Fano · ':page==='admin'?tr('Editor · ','录入后台 · '):page==='atlas'&&f.type!=='all'?kindName(f.type)+' · ':'')+title;
  nav(page);
- if(page==='references')bibliography(target);else if(page==='admin')(editor??=makeEditor()).open(target);else if(page==='entry'){
+ if(page==='guide')guidePage(target,topic);else if(page==='references')bibliography(target);else if(page==='admin')(editor??=makeEditor()).open(target);else if(page==='entry'){
    const same=$('.reader[data-slug]')?.dataset.slug===slug;
    if(!same||keep||longArticle(d))detail(d,target);
   }else if(page==='nil8')NilEight.render({target,tr,math,esc,exportFile});else if(page==='nil7')NilSeven.render({target,tr,math,esc,exportFile});else if(page==='compare')comparison();else if(page==='notes')notes();else if(page==='fano'){
@@ -1682,7 +1741,7 @@ function start(){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
  const task=fetch(new URL('changes.json',location.href),{signal:controller.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
  const target=location.hash.slice(1).split('/')[0];
- const first=target!=='admin'&&(!target||['atlas','compare','fano','nil7','nil8','notes','references'].includes(target)||get(target));
+ const first=target!=='admin'&&(!target||['atlas','compare','fano','nil7','nil8','notes','references','guide'].includes(target)||get(target));
  if(first)route();
  task.then(log=>{
   clearTimeout(timer);

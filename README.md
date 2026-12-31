@@ -13,7 +13,9 @@ The 1.0 evidence register covers 1,492 previously unclassified properties. An ex
 
 [Browse the atlas](https://wqlie.github.io/ricci-soliton-atlas/) · [Coverage](https://wqlie.github.io/ricci-soliton-atlas/#notes/scope) · [Toric Fano tables](https://wqlie.github.io/ricci-soliton-atlas/#fano)
 
-The directory has four sections. The 31 December 2026 update lists 84 [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), 66 [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady), 121 [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) and 114 [Einstein](https://wqlie.github.io/ricci-soliton-atlas/#atlas/einstein) entries. The Einstein section is reserved for constant potentials. It has 39 positive, 41 Ricci-flat and 34 negative entries. Gaussian potentials and nonconstant affine potentials remain with their respective soliton types. Each entry appears once in the directory. Families may overlap, and the 385 entries include one separately marked candidate.
+The directory has four sections covering [shrinking](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking), [steady](https://wqlie.github.io/ricci-soliton-atlas/#atlas/steady), [expanding](https://wqlie.github.io/ricci-soliton-atlas/#atlas/expanding) and [Einstein](https://wqlie.github.io/ricci-soliton-atlas/#atlas/einstein) entries. The Einstein section is reserved for constant potentials. Gaussian potentials and nonconstant affine potentials remain with their respective soliton types. Each entry appears once in the directory. Families can overlap. Unverified candidates are marked separately. See the [current counts and revision](https://wqlie.github.io/ricci-soliton-atlas/data/manifest.json).
+
+主目录分为收缩、稳态、膨胀和常势 Einstein 四类。每条记录只列一次，例族之间可能有交集。候选例单独标记。[当前条目数与修订号](https://wqlie.github.io/ricci-soliton-atlas/data/manifest.json)随发布更新。
 
 [Jianyu Ou](https://math.xmu.edu.cn/info/1082/41380.htm) (Xiamen University) supplied two unpublished constructions. Each entry groups extensions by Wen-Qi Li that use the same construction as the original. Similar curvature bounds alone do not determine membership. The manuscripts remain private. Attribution here does not establish publication priority or peer review.
 
@@ -64,18 +66,32 @@ A spatial tangent cone, a backward tangent flow and a forward initial cone invol
 
 [四维严格 PIC 收缩子](https://wqlie.github.io/ricci-soliton-atlas/#atlas/shrinking?dim=4&pic=strict&list=1)默认包含已核实的符合条件的成员。选择“仅整族成立”可按整个例族的曲率标签筛选。多个符号必须在同一分支同时成立。每个例族只计一次。尚未核实存在性的判据以条件推论列出，不参与确定性检索。部分范围只给出了充分条件，未命中不代表不存在。
 
+[Counterexamples](https://wqlie.github.io/ricci-soliton-atlas/#guide/counterexamples), [construction relations](https://wqlie.github.io/ricci-soliton-atlas/#guide/relations) and [classification](https://wqlie.github.io/ricci-soliton-atlas/#guide/classification) link individual questions to entries and properties. Keep the hypotheses and source status. A catalogue gap does not settle a mathematical question.
+
+研究索引按反例、构造关系和分类组织。每条记录指向相应的例子或具体性质。请区分已知存在、已分类、已排除、未决和本站缺资料，并保留结论的适用条件及来源状态。
+
+Use any positive integer for the real dimension. `nonnegative` and `nonpositive` include strict signs and zero. The suffix `_zero` requires an attained zero. `evidence=screened` omits candidates, unpublished work and records with flagged fields. Preprints may remain. For paged responses, read `items`, `next_page`, `total` and `partial`. A partial result at a very large dimension can omit undetermined cases.
+
+实维数可输入任意正整数。非负和非正包含严格符号和恒零，加 `_zero` 表示还要求取到零。`screened` 排除候选、未发表及带待核验字段的条目，仍可包含预印本。按 `next_page` 翻页，极大维数下 `partial` 为真时可能遗漏尚未判定的情形。
+
 [Browse the bibliography](https://wqlie.github.io/ricci-soliton-atlas/#references) by author, title, DOI or arXiv number. Each source links to the relevant properties. Distinct passages and versions retain their own locators. An input to a derivation may not contain its conclusion. Cite a property from the **Cite** control beside it. Save the revision and date of access. The stable ID uses the entry slug and field key, independent of language or position.
 
 [参考文献](https://wqlie.github.io/ricci-soliton-atlas/#references)可按作者、标题、DOI 或 arXiv 编号检索。各处引用保留版本和页码，并区分文献陈述、计算依据和相关资料。性质旁的“引用”可复制直链、BibTeX 和 LaTeX 引用命令。建议保留修订号和访问日期。中英文共用同一编号。
 
 ```sh
+python atlas_client.py guide counterexamples --lang zh
+python atlas_client.py guide relations --slug round-cylinder
+python atlas_client.py guide classification --kind excluded
+python atlas_client.py members --dim 4 --kahler true --sectional nonnegative --page 1
 python atlas_client.py members --dim 4 --pic strict --shelf shrinking --lang zh
 python atlas_client.py get round-cylinder parameters --lang zh
 python atlas_client.py references arxiv-2509.05470
 python atlas_client.py get fik sectional
 ```
 
-For maintainers, edit `parameter-reviews.json` with a bilingual note, supporting field keys and individual cases. Document the existence assumption and include each case’s actual real dimensions or a progression with min and step. Set `conditional` for implications without an existence check. Keep `universal` for proved family-wide corrections. New references and property citations are generated at build time. Run `node export.cjs` from a clean checkout, then `node check-reader.cjs` and `node check-scholar.cjs`. The independent A₂ curvature computation is in `check-a2-planes.py`.
+Edit `research-guide.json` to update the guide. The build checks bilingual labels and mathematical markup, resolves entry and property links and generates backlinks for the reader and data API.
+
+For maintainers, edit `parameter-reviews.json` with a bilingual note, supporting field keys and individual cases. Document the existence assumption and include each case’s actual real dimensions or a progression with min and step. Set `conditional` for implications without an existence check. Keep `universal` for proved family-wide corrections. New references and property citations are generated at build time. Run `node export.cjs` from a clean checkout, then `node check-reader.cjs` and `node check-scholar.cjs`. Run `python check-parameter-signs.py` to check sample flag bundle moments with rational exponential bounds and the Heisenberg eigenvalue threshold. The independent A₂ curvature computation is in `check-a2-planes.py`.
 
 维护时在 `parameter-reviews.json` 记录双语判据、依据字段及每个分支可实现的实维数。存在性待核实的判据标为 `conditional`。只有全族成立的更正才可写入 `universal`。文献反查和性质引用随构建自动更新。修改参数假设或度量后请同步复核相应分支。
 

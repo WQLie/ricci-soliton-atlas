@@ -30,6 +30,7 @@ module.exports=({read,save,scope,catalogue,release})=>{
   else assets[name]=id;
  }
  pack('bibliography',catalogue.references);
+ pack('guide',scope.ATLAS_GUIDE);
  const index=[],text=Object.create(null);
  const keys='id slug type group family name dim fits compact kahler gradient status spaceTex authors extensionBy submittedBy recordedBy'.split(' ');
  for(const {d,r,shelf} of entries){
@@ -37,7 +38,7 @@ module.exports=({read,save,scope,catalogue,release})=>{
   if(bySlug.has(d.slug))meta.branch=bySlug.get(d.slug);
   const {ric,end,mode,signs,review}=r;
   const quick=view.summary(d);
-  index.push([meta,shelf,view.calculator(d),quick,{ric,end,mode,signs,review:review?{cases:review.cases.filter(c=>!c.conditional).map(({basis,...c})=>c)}:undefined},Object.keys(r.fields)]);
+  index.push([meta,shelf,view.calculator(d),quick,{ric,end,mode,signs,...scope.AtlasScholar.profile(d,r),review:review?{cases:review.cases.filter(c=>!c.conditional).map(({basis,...c})=>c)}:undefined},Object.keys(r.fields)]);
   const en=view.search(d,false),zh=view.search(d,true);
   text[d.slug]=en===zh?en:[en,zh];
   pack('entries/'+d.slug,[d,r,scope.AtlasBriefs[d.slug]||{},view.base(d.slug)]);
