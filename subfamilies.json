@@ -242,7 +242,9 @@
         "einstein-complex-matrix-compact",
         "einstein-complex-grassmann-compact",
         "einstein-quaternionic-matrix-compact",
-        "einstein-quaternionic-grassmann-compact"
+        "einstein-quaternionic-grassmann-compact",
+        "acs-g2-full-flag",
+        "chrysikos-sakane-g2"
       ]
     },
     {
@@ -273,7 +275,8 @@
         "ball-aloff-wallach",
         "egaps-seven",
         "zhou-nearly-kahler",
-        "qu-toric-links"
+        "qu-toric-links",
+        "gauntlett-ypq"
       ]
     }
   ],
@@ -287,7 +290,8 @@
       "slugs": [
         "steady-compact-flat-ricci",
         "bohm-ricci-flat",
-        "euclidean-constant"
+        "euclidean-constant",
+        "khuri-periodic-kasner"
       ]
     },
     {
@@ -307,7 +311,8 @@
         "dihedral-alf",
         "li-sun-af-instantons",
         "biquard-minerbe-kummer-alh",
-        "salm-collapsing-instantons"
+        "salm-collapsing-instantons",
+        "akl-infinite-centres"
       ]
     },
     {
@@ -324,7 +329,8 @@
         "chen-solid-torus-ricci-flat",
         "cifarelli-ricci-flat-sums",
         "chi-jensen-ricci-flat",
-        "achmed-zade-bykov-roots"
+        "achmed-zade-bykov-roots",
+        "goto-dancer-infinite-hypertoric"
       ]
     },
     {
@@ -390,7 +396,11 @@
         "lee-stein-negative-ke",
         "kobayashi-log-ample-ke",
         "chen-sha-ke-cusps",
-        "yin-ricci-pinched-ke"
+        "yin-ricci-pinched-ke",
+        "coltoiu-one-convex-ke",
+        "van-coevering-negative-disks",
+        "van-coevering-hj-ke",
+        "wang-yin-zhang-roos-hartogs"
       ]
     },
     {
@@ -574,7 +584,8 @@
         "su2-even-nilsoliton",
         "adjoint-nilsoliton",
         "nikolayevsky-central-relation",
-        "petersen-uniform-nilsoliton"
+        "petersen-uniform-nilsoliton",
+        "payne-schroeder-k5"
       ]
     },
     {
