@@ -90,6 +90,16 @@
         "g2-flag-compact",
         "f4-flag-compact"
       ]
+    },
+    {
+      "key": "weighted-linear-sections",
+      "name": [
+        "Weighted K-stability of Grassmannian sections",
+        "Grassmann 流形线性截面的加权 K 稳定性"
+      ],
+      "slugs": [
+        "liu-wang-quintic-fourfold"
+      ]
     }
   ],
   "shrinking/open": [

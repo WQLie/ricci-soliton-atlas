@@ -47,6 +47,9 @@ python atlas_client.py references arxiv-2509.05470</pre>
 <pre>python atlas_client.py members --dim 4 --kahler true --sectional nonnegative --page 1 --lang zh
 python atlas_client.py guide relations --slug round-cylinder --lang zh
 python atlas_client.py guide classification --kind excluded</pre>
+<p data-zh="用例族关系查找可用的底空间。部分熵记录在 computation 中给出十进制字符串区间 [下界, 上界]。samples 只适用于所列参数。核验范围限于矩积分及相应数值，不为存在性定理作证。">Follow the guide to find eligible bases. Selected entropy records provide [lower, upper] decimal strings in computation. Samples apply only to the listed parameters. The bounds check moment integrals and numerical consequences only.</p>
+<pre data-zh="python atlas_client.py guide relations --slug fano-ke --lang zh&#10;python atlas_client.py get liu-wang-quintic-fourfold entropy --lang zh">python atlas_client.py guide relations --slug fano-ke --lang en
+python atlas_client.py get liu-wang-quintic-fourfold entropy --lang en</pre>
 <p data-zh="kahler、compact 可取 true 或 false。Ricci、截面曲率、曲率算子和标量曲率的 nonnegative 与 nonpositive 都包含严格符号和恒零。加后缀 _zero 还要求实际取到零。">Use true or false for kahler and compact. For Ricci, sectional, curvature operator and scalar conditions, nonnegative and nonpositive include strict signs and identically zero. Append _zero to require a zero attained somewhere.</p>
 <p data-zh="用 evidence 区分 standard、preprint、candidate 和 unpublished。screened 排除候选、未发表及带待核验字段的条目，仍可包含预印本。needsVerification 列出待核验字段。">Use evidence to select standard, preprint, candidate or unpublished entries. screened excludes candidates, unpublished work and records with flagged fields in needsVerification. Preprints can remain.</p>
 <p data-zh="guide 可按条目查询反例、构造关系与分类。分类中 excluded 指在所列假设下已排除，open 指未决，missing 只表示本站缺资料。">Use guide to find counterexamples, related constructions and classifications. An exclusion holds under the stated hypotheses. Distinguish an open question from a missing catalogue record.</p>

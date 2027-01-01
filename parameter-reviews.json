@@ -148,15 +148,17 @@
  },
  "admissible-projective-bundles": {
   "note": [
-   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples. For $D(t)=(d+1-jt)^d$ on $[-1,1]$, $d=n/2-1$, pair $t$ and $-t$ at $c=-1$. The derivative of $d\\log((d+1+jt)/(d+1-jt))$ is below 2 for $j=1$ and above 2 for $j=d$. The moment decreases strictly in $c$. This proves both ranges occur. The boundary requires a separate existence check.",
-   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。 取 $d=n/2-1$，在 $[-1,1]$ 上用 $D(t)=(d+1-jt)^d$。在 $c=-1$ 处配对 $t,-t$。函数 $d\\log((d+1+jt)/(d+1-jt))$ 的导数在 $j=1$ 时小于 2，在 $j=d$ 时大于 2。矩积分关于 $c$ 严格递减，故两个区间均有例子。等号处的存在性须另核。"
+   "On the compact non-Einstein branch, adding both frame tests $(X,JX,Y,\\pm JY)$ would give nonnegative orthogonal bisectional curvature under weak PIC. Li–Ni, Theorem 1.2 then forces a symmetric cover without a flat factor, hence an Einstein metric. A negative bisectional value and positive scalar curvature give both sectional signs. The bundles $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ over $\\mathbb{CP}^{n/2-1}$ give examples. For $D(t)=(d+1-jt)^d$ on $[-1,1]$, $d=n/2-1$, pair $t$ and $-t$ at $c=-1$. The derivative of $d\\log((d+1+jt)/(d+1-jt))$ is below 2 for $j=1$ and above 2 for $j=d$. The moment decreases strictly in $c$. This proves both ranges occur. The boundary requires a separate existence check. Another mixed branch has $a=b=1$, one KE base of complex dimension $d$, $1\\le k<p\\le d-1$. The bound $c>dk/(p+k)\\ge1$ applies to all these twists.",
+   "紧非 Einstein 分支上，若有弱 PIC，将 $(X,JX,Y,\\pm JY)$ 两项相加可得正交双截曲率非负。由 Li–Ni 定理 1.2，万有覆盖为无平坦因子的对称空间，从而是 Einstein 度量，矛盾。负正交双截曲率和正标量曲率给出正负两种截面。以 $\\mathbb{CP}^{n/2-1}$ 上的 $\\mathbb P(\\mathcal O\\oplus\\mathcal O(-1))$ 为例。 取 $d=n/2-1$，在 $[-1,1]$ 上用 $D(t)=(d+1-jt)^d$。在 $c=-1$ 处配对 $t,-t$。函数 $d\\log((d+1+jt)/(d+1-jt))$ 的导数在 $j=1$ 时小于 2，在 $j=d$ 时大于 2。矩积分关于 $c$ 严格递减，故两个区间均有例子。等号处的存在性须另核。 另有一整族混合符号的例子。取 $a=b=1$，单个复维 $d$ 的 KE 底空间，$1\\le k<p\\le d-1$，则每个这样的扭数都满足 $c>dk/(p+k)\\ge1$。"
   ],
   "basis": [
    "sectional",
    "pic",
    "operator",
    "odeRange",
-   "odeRicci"
+   "odeRicci",
+   "ricci",
+   "odeBounds"
   ],
   "cases": [
    {

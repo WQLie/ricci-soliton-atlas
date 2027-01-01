@@ -276,6 +276,36 @@
     "在矩坐标中对标量曲率公式求导。剖面的凹性给出标量曲率的凸性。先检验端点斜率，适用时再解内部方程 F′ = 1/c。"
    ],
    "stamp": "198de743f9ed6cbb1309431da261db9b"
+  },
+  "ricci": {
+   "kind": "derived",
+   "basis": [
+    "odeBounds",
+    "odeRange"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Take $a=b=1$. The logarithmic derivative $J=nk/(p+kt)$ strictly decreases. Its weighted mean $c$ exceeds $J(1)$ and $(n-1)k\\ge p$.",
+    "取 $a=b=1$。对数导数 $J=nk/(p+kt)$ 严格递减，加权平均 $c$ 严格大于 $J(1)$，且 $(n-1)k\\ge p$。"
+   ],
+   "stamp": "01d6ecf6c89503e738d6d290cdc0da14"
+  },
+  "entropy": {
+   "kind": "derived",
+   "basis": [
+    "volume",
+    "ricci"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "The moment equation centers $f=ct$ for $e^{-f}dV_g$. Remove the exponential for volume.",
+    "矩方程使 $f=ct$ 关于 $e^{-f}dV_g$ 的均值为零。去掉指数因子积分即得体积。"
+   ],
+   "stamp": "8a6253fc6c2f13248b6ba8296c3864f0"
   }
  },
  "ak-bundle-twist": {
@@ -4056,6 +4086,22 @@
     }
    ],
    "stamp": "c98be7a17f731c593fbf906f3d62e91e"
+  },
+  "extensionFamily": {
+   "kind": "derived",
+   "basis": [
+    "use"
+   ],
+   "refs": [
+    1,
+    9,
+    10
+   ],
+   "note": [
+    "Apply Theorem A(ii) with one copy of each line. Restrict $c_1(TB\\oplus L^2\\oplus L)$ to the zero section.",
+    "每种线丛各取一份，使用定理 A(ii)。在零截面上计算 $c_1(TB\\oplus L^2\\oplus L)$。"
+   ],
+   "stamp": "5728e1aa4492e8922eba6170ce93e570"
   }
  },
  "cigar-calabi-yau": {
@@ -6321,7 +6367,7 @@
      "url": "https://arxiv.org/pdf/2403.04089#page=19"
     }
    ],
-   "stamp": "ae9a5a8e6ffb2d469608af386af1f7e3"
+   "stamp": "731a51be671fc69411d787ee1f4e7329"
   },
   "range": {
    "kind": "derived",
@@ -6339,7 +6385,56 @@
     "Differentiate the scalar trace in the moment coordinate. Concavity of the profile makes the scalar trace convex. Test the endpoint slopes first, then the interior equation F′ = 1/c when it applies.",
     "在矩坐标中对标量曲率公式求导。剖面的凹性给出标量曲率的凸性。先检验端点斜率，适用时再解内部方程 F′ = 1/c。"
    ],
-   "stamp": "040f7a13f90ce2885b7311f5bed01649"
+   "stamp": "a598c928f8b6f7436c0f1619ffe77b0f"
+  },
+  "extensionJets": {
+   "kind": "derived",
+   "basis": [
+    "extensionFamily"
+   ],
+   "refs": [
+    1,
+    4,
+    8
+   ],
+   "note": [
+    "$2(\\binom{7}{3}-1-\\dim\\mathrm{PGL}_5)=20$. The stabilizers are finite. This counts base parameters only.",
+    "$2(\\binom{7}{3}-1-\\dim\\mathrm{PGL}_5)=20$。稳定子有限，此处只计底空间模参数。"
+   ],
+   "stamp": "bc78efcc715d1d851aadcbcb9cf08b04"
+  },
+  "volume": {
+   "kind": "derived",
+   "basis": [
+    "extensionFamily",
+    "odeSystem"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "The two cubic factors contribute $(3/3!)^2$.",
+    "两个三次因子的系数为 $(3/3!)^2$。"
+   ],
+   "stamp": "9be94aff7783df67314390580a810ebf"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "volume",
+    "odeRange",
+    "odeSystem"
+   ],
+   "refs": [
+    1,
+    9
+   ],
+   "note": [
+    "Bracket the first moment using rational Taylor remainders. Bracket the interior solution of $F^\\prime_x=1/c$ by the same method and use $R=7+ct-c^2F/2$.",
+    "用有理 Taylor 余项界夹逼加权一阶矩的根。再以同法夹逼内部方程 $F^\\prime_x=1/c$ 的根，代入 $R=7+ct-c^2F/2$。"
+   ],
+   "check": "fano-moments",
+   "stamp": "81829b231feca73be37925732de53bd7"
   }
  },
  "dw-compact-3-34": {
@@ -6359,7 +6454,7 @@
      "url": "https://arxiv.org/pdf/2403.04089#page=19"
     }
    ],
-   "stamp": "37b419167e8c43d2c5144d12f92236d9"
+   "stamp": "64eb9f24d195a15f3e97a88d9f67a22b"
   },
   "range": {
    "kind": "derived",
@@ -6377,7 +6472,56 @@
     "Differentiate the scalar trace in the moment coordinate. Concavity of the profile makes the scalar trace convex. Test the endpoint slopes first, then the interior equation F′ = 1/c when it applies.",
     "在矩坐标中对标量曲率公式求导。剖面的凹性给出标量曲率的凸性。先检验端点斜率，适用时再解内部方程 F′ = 1/c。"
    ],
-   "stamp": "c754e4c52fcfd051e60b18cfa99a7dd8"
+   "stamp": "b80b1e19de1e524bb444c19f3e9dd8f9"
+  },
+  "extensionJets": {
+   "kind": "derived",
+   "basis": [
+    "extensionFamily"
+   ],
+   "refs": [
+    1,
+    4,
+    8
+   ],
+   "note": [
+    "$\\binom{8}{3}-1-\\dim\\mathrm{PGL}_6=20$. The stabilizers are finite. This counts base parameters only.",
+    "$\\binom{8}{3}-1-\\dim\\mathrm{PGL}_6=20$。稳定子有限，此处只计底空间模参数。"
+   ],
+   "stamp": "c6adff6dce8d711e401fd7a31b6e43bd"
+  },
+  "volume": {
+   "kind": "derived",
+   "basis": [
+    "extensionFamily",
+    "odeSystem"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "The base contributes $3/4!$ and the two projective lines each contribute $1$.",
+    "三次底空间贡献 $3/4!$，两条射影直线各贡献 $1$。"
+   ],
+   "stamp": "5f09663bf8ac3bf6877a8e4d3ddc5e19"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "volume",
+    "odeRange",
+    "odeSystem"
+   ],
+   "refs": [
+    1,
+    9
+   ],
+   "note": [
+    "Bracket the first moment using rational Taylor remainders. Bracket the interior solution of $F^\\prime_x=1/c$ by the same method and use $R=7+ct-c^2F/2$.",
+    "用有理 Taylor 余项界夹逼加权一阶矩的根。再以同法夹逼内部方程 $F^\\prime_x=1/c$ 的根，代入 $R=7+ct-c^2F/2$。"
+   ],
+   "check": "fano-moments",
+   "stamp": "48a2dd519ca2fe99a6117ff6d6798115"
   }
  },
  "dw-conifold": {
@@ -6492,6 +6636,37 @@
     }
    ],
    "stamp": "479429edc4d154368b5a3724b8dbd425"
+  },
+  "extensionFamily": {
+   "kind": "derived",
+   "basis": [
+    "odeSystem",
+    "odeRange"
+   ],
+   "refs": [
+    1,
+    9
+   ],
+   "note": [
+    "Both shifts equal two. Integrating $((x+2)P e^{-\\mu x})^\\prime$ gives $\\mu(2r+2)>m$ from the boundary term for $r=1$ or the positive inverse moment for $r=2$. Hence $2L>C$ in the ODE criterion.",
+    "两个平移量均为二。积分 $((x+2)P e^{-\\mu x})^\\prime$，由 $r=1$ 的边界项或 $r=2$ 的严格为正的负一次矩得 $\\mu(2r+2)>m$。故在方程判据中 $2L>C$。"
+   ],
+   "stamp": "203938d5ce65f54d9cc11a187c909243"
+  },
+  "extensionProof": {
+   "kind": "derived",
+   "basis": [
+    "odeRange",
+    "odeSystem"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Integrate $((x+T)P e^{-\\mu x})^\\prime$. Relative to $m$, the mean $\\mu(2r+T)$ gains nonnegative terms $n_i\\mathbb E[(T-t_i)/(x+t_i)]$ and either a positive boundary term or $(r-1)T\\mathbb E[1/x]>0$. Hence $LT>C$.",
+    "积分 $((x+T)P e^{-\\mu x})^\\prime$。相对 $m$，均值 $\\mu(2r+T)$ 多出非负项 $n_i\\mathbb E[(T-t_i)/(x+t_i)]$，另加正边界项或 $(r-1)T\\mathbb E[1/x]>0$。因此 $LT>C$。"
+   ],
+   "stamp": "76c98b0a9327c1b2835a1508641d8696"
   }
  },
  "dw-product-vectors": {
@@ -6530,6 +6705,37 @@
     }
    ],
    "stamp": "2272ac3a96465a8f16b8684cb74ecb5c"
+  },
+  "extensionFamily": {
+   "kind": "derived",
+   "basis": [
+    "odeSystem",
+    "odeRange"
+   ],
+   "refs": [
+    1,
+    8
+   ],
+   "note": [
+    "Both shifts equal two. Integrating $((x+2)P e^{-\\mu x})^\\prime$ gives $\\mu(2r+2)>m$ from the boundary term for $r=1$ or the positive inverse moment for $r=2$. Hence $2L>C$ in the ODE criterion.",
+    "两个平移量均为二。积分 $((x+2)P e^{-\\mu x})^\\prime$，由 $r=1$ 的边界项或 $r=2$ 的严格为正的负一次矩得 $\\mu(2r+2)>m$。故在方程判据中 $2L>C$。"
+   ],
+   "stamp": "2496a2aa3fe81bb2ccb02db6e54b6f03"
+  },
+  "extensionProof": {
+   "kind": "derived",
+   "basis": [
+    "odeRange",
+    "odeSystem"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Integrate $((x+T)P e^{-\\mu x})^\\prime$. Relative to $m$, the mean $\\mu(2r+T)$ gains nonnegative terms $n_i\\mathbb E[(T-t_i)/(x+t_i)]$ and either a positive boundary term or $(r-1)T\\mathbb E[1/x]>0$. Hence $LT>C$.",
+    "积分 $((x+T)P e^{-\\mu x})^\\prime$。相对 $m$，均值 $\\mu(2r+T)$ 多出非负项 $n_i\\mathbb E[(T-t_i)/(x+t_i)]$，另加正边界项或 $(r-1)T\\mathbb E[1/x]>0$。因此 $LT>C$。"
+   ],
+   "stamp": "7fbdfbc57831bd4162022dd1508199cb"
   }
  },
  "dw-steady-bundle": {
@@ -8798,6 +9004,69 @@
     }
    ],
    "stamp": "2503d0efbe9e207983a06945feaefae5"
+  },
+  "extensionTopology": {
+   "kind": "derived",
+   "basis": [
+    "extensionModel",
+    "extensionCheck"
+   ],
+   "refs": [
+    1,
+    5,
+    8
+   ],
+   "note": [
+    "Use the primitive ample class. The branch divisor in the special cover has class twice the hyperplane.",
+    "取本原丰沛类。特殊型二重覆盖的分支除子为二倍超平面类。"
+   ],
+   "stamp": "12857fadffff9816867a03b086aa1ca2"
+  },
+  "weightedVolume": {
+   "kind": "derived",
+   "basis": [
+    "extensionFamily",
+    "extensionTopology"
+   ],
+   "refs": [
+    4,
+    10
+   ],
+   "note": [
+    "In the odd-determinant Verlinde sum put $N=k+1$, divide by $N^n$ and pair $j,2N-j$. For $j\\le N$, $\\sin(\\pi j/2N)\\ge j/N$, so dominated convergence gives twice the alternating zeta sum times $(2/\\pi)^s$. Compare the Hilbert leading coefficient.",
+    "在奇数次行列式的 Verlinde 和式中令 $N=k+1$，除以 $N^n$ 后配对 $j,2N-j$。对 $j\\le N$ 有 $\\sin(\\pi j/2N)\\ge j/N$，由控制收敛得到交错 zeta 和乘以 $2(2/\\pi)^s$。再比较 Hilbert 首项。"
+   ],
+   "stamp": "e143a45e1dc2af443aa2475ad1734a1c"
+  },
+  "extensionVertices": {
+   "kind": "derived",
+   "basis": [
+    "use"
+   ],
+   "refs": [
+    9
+   ],
+   "note": [
+    "The normal bundle is $\\mathcal O(1)^{\\oplus c}$. On $E=Q^k\\times\\mathbb P^{c-1}$ restrict $E$ to $H-h_{\\mathbb P}$. Only the power $h_{\\mathbb P}^{c-1}$ contributes. The connected center adds one divisor class.",
+    "法丛为 $\\mathcal O(1)^{\\oplus c}$。在 $E=Q^k\\times\\mathbb P^{c-1}$ 上，$E$ 限制为 $H-h_{\\mathbb P}$。仅 $h_{\\mathbb P}^{c-1}$ 项有贡献。连通的吹起中心增加一个除子类。"
+   ],
+   "stamp": "5721972fd48e734c470fc98425c2de0f"
+  },
+  "extensionCheck": {
+   "kind": "reference",
+   "basis": [],
+   "refs": [
+    6,
+    7,
+    8,
+    11,
+    12
+   ],
+   "note": [
+    "Use the stated range and smoothness assumptions of each theorem.",
+    "按各定理注明的维数、光滑性及一般性条件使用。"
+   ],
+   "stamp": "b585671710264939d98d527b9286bb49"
   }
  },
  "fhn-g2": {
@@ -13034,6 +13303,104 @@
     }
    ],
    "stamp": "85e990f64e1af3cc15182c4a25a4258c"
+  },
+  "volume": {
+   "kind": "derived",
+   "basis": [
+    "odeEnd",
+    "odeSystem"
+   ],
+   "refs": [
+    1,
+    3
+   ],
+   "note": [
+    "The leading term of $P$ is $d^nx^n$, $x\\sim s^2/(4\\mu)$. Integrate the radial density and divide by the Euclidean ball volume.",
+    "$P$ 的首项为 $d^nx^n$，$x\\sim s^2/(4\\mu)$。积分径向体积密度后除以欧氏球体积。"
+   ],
+   "stamp": "61cf642b565b27797aacceb2ff22b0b3"
+  },
+  "extensionProof": {
+   "kind": "derived",
+   "basis": [
+    "odeSystem"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Use $P=x^{r-1}(A+dx)^n$. For $r=1$ the boundary term is positive. For $r>1$ the inverse moment is finite and positive. Using $xP$ instead gives $2r\\mu=r+n\\mathbb E[x/(x+T)]$.",
+    "取 $P=x^{r-1}(A+dx)^n$。$r=1$ 时边界项严格正。$r>1$ 时负一次矩有限且严格正。改用 $xP$ 得 $2r\\mu=r+n\\mathbb E[x/(x+T)]$。"
+   ],
+   "stamp": "3520555f7519881e26ee6f7d8e7c1591"
+  },
+  "ricci": {
+   "kind": "derived",
+   "basis": [
+    "extensionProof",
+    "odeRange",
+    "odeBounds"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Here $\\mu>1/2$ and $\\mu(2r+T)>m$. In the notation of the ODE range, $LT>C$. Thus every horizontal branch decreases from $1/2$ to zero. The normal and zero-shift branches increase from $1/2-\\mu$ to zero.",
+    "此处 $\\mu>1/2$ 且 $\\mu(2r+T)>m$。按方程值域中的记号即 $LT>C$，故水平分支从 $1/2$ 递减到零。法向及零平移分支从 $1/2-\\mu$ 递增到零。"
+   ],
+   "stamp": "47563711eba368423f79558f15f07e23"
+  },
+  "extensionModel": {
+   "kind": "derived",
+   "basis": [
+    "extensionProof"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Expand the polynomial in the integral for $Z$. The derivative of the tilted mean is minus the variance. Its limiting values are infinity and zero.",
+    "展开 $Z$ 中的多项式并逐项积分。加权均值的导数是方差的负值，两端极限分别为无穷大和零。"
+   ],
+   "stamp": "636a7a4784afce3443d27e3f9121bfb1"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "scalar",
+    "extensionModel",
+    "extensionFamily",
+    "volume"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Use $f=\\mu x$, $R+|\\nabla f|^2-f=m-2r\\mu$. The scaled radial measure is $hP(x)dx/(2^m(r-1)!n!)$. Sample intervals use polynomial sign checks and rational Taylor remainders.",
+    "取 $f=\\mu x$，则 $R+|\\nabla f|^2-f=m-2r\\mu$。归一化径向测度为 $hP(x)dx/(2^m(r-1)!n!)$。样例区间由多项式符号和有理 Taylor 余项界得到。"
+   ],
+   "check": "fano-moments",
+   "stamp": "c81245aa54265b68bb3e364a85f43861"
+  },
+  "extensionCheck": {
+   "kind": "calculation",
+   "basis": [
+    "entropy",
+    "odeRange",
+    "volume"
+   ],
+   "refs": [
+    1,
+    9,
+    10,
+    11,
+    12
+   ],
+   "note": [
+    "Insert the base indices and degrees in the polynomial. Take the positive root only.",
+    "代入底空间的指数与次数，仅取所得多项式的正根。"
+   ],
+   "stamp": "3afaf5ddea53f6ed762a9049c7b0fe9c"
   }
  },
  "koiso-cao": {
@@ -13998,6 +14365,87 @@
     }
    ],
    "stamp": "4c7f396993f0a3f97edf2b5dc9565cb1"
+  },
+  "extensionProof": {
+   "kind": "derived",
+   "basis": [
+    "odeSystem"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Use $P=x^{r-1}(A+dx)^n$. For $r=1$ the boundary term is positive. For $r>1$ the inverse moment is finite and positive. Using $xP$ instead gives $2r\\mu=r+n\\mathbb E[x/(x+T)]$.",
+    "取 $P=x^{r-1}(A+dx)^n$。$r=1$ 时边界项严格正。$r>1$ 时负一次矩有限且严格正。改用 $xP$ 得 $2r\\mu=r+n\\mathbb E[x/(x+T)]$。"
+   ],
+   "stamp": "f74a32cc9c2aa27c7b079ded78a019a6"
+  },
+  "ricci": {
+   "kind": "derived",
+   "basis": [
+    "extensionProof",
+    "odeRange",
+    "odeBounds"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Here $\\mu>1/2$ and $\\mu(2r+T)>m$. In the notation of the ODE range, $LT>C$. Thus every horizontal branch decreases from $1/2$ to zero. The normal and zero-shift branches increase from $1/2-\\mu$ to zero.",
+    "此处 $\\mu>1/2$ 且 $\\mu(2r+T)>m$。按方程值域中的记号即 $LT>C$，故水平分支从 $1/2$ 递减到零。法向及零平移分支从 $1/2-\\mu$ 递增到零。"
+   ],
+   "stamp": "07447c0128f3fb37ddc0ed2a01cfd0c0"
+  },
+  "extensionModel": {
+   "kind": "derived",
+   "basis": [
+    "extensionProof"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Expand the polynomial in the integral for $Z$. The derivative of the tilted mean is minus the variance. Its limiting values are infinity and zero.",
+    "展开 $Z$ 中的多项式并逐项积分。加权均值的导数是方差的负值，两端极限分别为无穷大和零。"
+   ],
+   "stamp": "b61142020cdd76b3681ac62cf949e13f"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "scalar",
+    "extensionModel",
+    "extensionFamily",
+    "volume"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Use $f=\\mu x$, $R+|\\nabla f|^2-f=m-2r\\mu$. The scaled radial measure is $hP(x)dx/(2^m(r-1)!n!)$. Sample intervals use polynomial sign checks and rational Taylor remainders.",
+    "取 $f=\\mu x$，则 $R+|\\nabla f|^2-f=m-2r\\mu$。归一化径向测度为 $hP(x)dx/(2^m(r-1)!n!)$。样例区间由多项式符号和有理 Taylor 余项界得到。"
+   ],
+   "check": "fano-moments",
+   "stamp": "010c71bb84d2f6b18f6456d15808889d"
+  },
+  "extensionCheck": {
+   "kind": "calculation",
+   "basis": [
+    "entropy",
+    "odeRange",
+    "volume"
+   ],
+   "refs": [
+    1,
+    9,
+    10,
+    11
+   ],
+   "note": [
+    "Insert the base indices and degrees in the polynomial. Take the positive root only.",
+    "代入底空间的指数与次数，仅取所得多项式的正根。"
+   ],
+   "stamp": "9ce3edf0f9da54d367aa04da26662cb3"
   }
  },
  "li-p2-rank-two": {
@@ -14649,6 +15097,23 @@
     }
    ],
    "stamp": "ae0c32c9c137b174db9c8c094815604c"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "scalar",
+    "volume"
+   ],
+   "refs": [
+    2,
+    3
+   ],
+   "note": [
+    "Integrate the two quadratic pieces separately at zero. Rational remainder bounds enclose the moment root and the weighted mass.",
+    "在零点分开积分两段二次多项式，用有理余项界夹逼矩方程的根及加权质量。"
+   ],
+   "check": "fano-moments",
+   "stamp": "fb730d33bce09badc8a601ac7ca47165"
   }
  },
  "mm-2-30": {
@@ -14709,6 +15174,23 @@
     }
    ],
    "stamp": "c1fd71d0c692b232f9533d16f1825a4d"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "scalar",
+    "volume"
+   ],
+   "refs": [
+    2,
+    3
+   ],
+   "note": [
+    "Integrate the two quadratic pieces separately at zero. Rational remainder bounds enclose the moment root and the weighted mass.",
+    "在零点分开积分两段二次多项式，用有理余项界夹逼矩方程的根及加权质量。"
+   ],
+   "check": "fano-moments",
+   "stamp": "7aa0b32829ead49c54d35069a27f41a0"
   }
  },
  "mm-3-18": {
@@ -14909,6 +15391,25 @@
     }
    ],
    "stamp": "894a15281927a26e7fc776325d6e6da8"
+  },
+  "extensionFamily": {
+   "kind": "derived",
+   "basis": [
+    "use"
+   ],
+   "refs": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "note": [
+    "All curvature vectors equal $k/p$. Pair $x,-x$, put $y=\\langle k,x\\rangle/p$ and project the unweighted moment onto $k$. The integrand is proportional to $y((1+y)^d-(1-y)^d)>0$ off $y=0$.",
+    "所有曲率向量均为 $k/p$。配对 $x,-x$，令 $y=\\langle k,x\\rangle/p$，将未加权矩投影到 $k$ 方向，所得被积函数正比于 $y((1+y)^d-(1-y)^d)$，在 $y\\ne0$ 时严格为正。"
+   ],
+   "stamp": "7eefb4687daece6830cdca1e9c001b76"
   }
  },
  "narrow-cone-surface": {
@@ -16478,6 +16979,38 @@
     "径向特征值为 (1−cF′)/2。端点斜率和 Fhⱼ 的界给出整个区间。用矩条件与 |c| = 1 比较确定符号。"
    ],
    "stamp": "d6e0e7c1578631b5bc50fb056411bdb7"
+  },
+  "volume": {
+   "kind": "derived",
+   "basis": [
+    "extensionModel"
+   ],
+   "refs": [
+    1,
+    7
+   ],
+   "note": [
+    "Use adjunction, degree five and $\\int_{-2}^2 D(t)\\,dt=64$.",
+    "使用伴随公式、次数五及 $\\int_{-2}^2 D(t)\\,dt=64$。"
+   ],
+   "stamp": "ce44ea628bda3b35fef5fa50b69086f0"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "volume",
+    "odeSystem"
+   ],
+   "refs": [
+    7,
+    8
+   ],
+   "note": [
+    "Bound the exponential Taylor remainder and bracket the decreasing first moment. In Liu–Wang coordinates the root is $-c$. Their v5 prints $0.1693945440\\ldots$ to numerical precision. The independent Plücker Hilbert series check matches moments of orders zero through five.",
+    "对指数函数作 Taylor 余项估计，以严格递减的一阶矩夹逼根。Liu–Wang 坐标下根为 $-c$，原文 v5 给出的数值近似为 $0.1693945440\\ldots$。 另由 Plücker 坐标环的 Hilbert 级数独立核对，零至五阶矩均吻合。"
+   ],
+   "check": "fano-moments",
+   "stamp": "2c380715408949dcf4908665046ed968"
   }
  },
  "pasquier-f4": {
@@ -23626,6 +24159,183 @@
     "只有迹块的零频率能达到零能量。逆用基态变换后得到一条实直线。"
    ],
    "stamp": "5395792382b11e05adb74c05888c61ec"
+  }
+ },
+ "liu-wang-quintic-fourfold": {
+  "extensionTopology": {
+   "kind": "derived",
+   "basis": [
+    "extensionModel"
+   ],
+   "refs": [
+    3
+   ],
+   "note": [
+    "Add $(z^2+z^4)P_{\\mathbb P^1}$ to $P_{\\mathbb P^4}$ and subtract $z^2P_{\\mathbb P^2}$.",
+    "由吹起公式，在 $P_{\\mathbb P^4}$ 上加 $(z^2+z^4)P_{\\mathbb P^1}$，再减 $z^2P_{\\mathbb P^2}$。"
+   ],
+   "stamp": "65de73ee629b41721c15763256a0cda2"
+  },
+  "volume": {
+   "kind": "derived",
+   "basis": [
+    "extensionModel"
+   ],
+   "refs": [
+    2,
+    3
+   ],
+   "note": [
+    "For $V=\\mathrm{vol}(H-uE)$ use $H^3E=HE^3=0$, $H^2E^2=-1$ and $(H-E)^4=1$. Adjunction gives $c_1(N_S)=0$. Thus $V=5-6u^2+2u^4$ up to one, then $(2-u)^4$. Take $w=-V^\\prime/4$.",
+    "取 $V=\\mathrm{vol}(H-uE)$。由伴随公式 $c_1(N_S)=0$，故 $H^3E=HE^3=0$，又 $H^2E^2=-1$、$(H-E)^4=1$。于是前段 $V=5-6u^2+2u^4$，后段 $V=(2-u)^4$。取 $w=-V^\\prime/4$。"
+   ],
+   "stamp": "f69628e67baeef0e71f66407fb03382e"
+  },
+  "entropy": {
+   "kind": "calculation",
+   "basis": [
+    "volume"
+   ],
+   "refs": [
+    2,
+    5
+   ],
+   "note": [
+    "$\\int sw\\,du=3/5$ and the tilted first moment has negative derivative. Rational Taylor bounds applied separately on both pieces give the interval. Section 6 of v5 prints $0.1683866531\\ldots$ as a numerical approximation. Only the integrals are checked here. The independent Plücker Hilbert series check matches moments of orders zero through five.",
+    "$\\int sw\\,du=3/5$，加权一阶矩的导数为负。分段作有理 Taylor 余项估计得上述区间。原文 v5 第 6 节的近似值为 $0.1683866531\\ldots$。这里独立核验的范围限于积分计算。 另由 Plücker 坐标环的 Hilbert 级数独立核对，零至五阶矩均吻合。"
+   ],
+   "check": "fano-moments",
+   "stamp": "21297da2b6f3ec8c666231346cd93462"
+  },
+  "scalar": {
+   "kind": "derived",
+   "basis": [
+    "entropy"
+   ],
+   "refs": [
+    1,
+    2
+   ],
+   "note": [
+    "Integrate the trace $R+\\Delta f=4$ against $e^{-f}dV$. The moment condition sets the weighted mean of $f$ to zero, fixing the constant in Hamilton’s identity. Integrate without the weight for the mean scalar curvature.",
+    "将迹方程 $R+\\Delta f=4$ 对 $e^{-f}dV$ 积分。矩条件使 $f$ 的加权均值为零，从而确定 Hamilton 恒等式的常数。去掉权重积分得到平均标量曲率。"
+   ],
+   "stamp": "255f582a50d541a19596eac53523208a"
+  },
+  "functionSpectrum": {
+   "kind": "derived",
+   "basis": [
+    "scalar"
+   ],
+   "refs": [
+    2
+   ],
+   "note": [
+    "Subtraction from the trace equation yields $\\Delta_f f=-f$. Here $a\\ne0$.",
+    "由迹方程相减得 $\\Delta_f f=-f$，此处 $a\\ne0$。"
+   ],
+   "stamp": "5f4927f5555fc897ed3ba68346db14a5"
+  },
+  "ricci": {
+   "kind": "derived",
+   "basis": [
+    "scalar"
+   ],
+   "refs": [
+    2,
+    3
+   ],
+   "note": [
+    "Give $\\mathbb C^3\\oplus\\mathbb C^2$ weights $0,1$. For a fixed plane $U$ meeting the second block in dimension $j$, remove two weights $1-j$ from $\\operatorname{Hom}(U,\\mathbb C^5/U)$ using the two cross-term Plücker equations. Here $s=3j-2$ is the moment for $g/2$, hence $\\nabla^2_g s$ has eigenvalues $z/2$ with one index raised.",
+    "给 $\\mathbb C^3\\oplus\\mathbb C^2$ 赋权 $0,1$。若不变二平面 $U$ 与第二块交于 $j$ 维，则两个混合 Plücker 方程从 $\\operatorname{Hom}(U,\\mathbb C^5/U)$ 中去掉两个权 $1-j$。$s=3j-2$ 是 $g/2$ 的矩坐标，故用 $g$ 升指标后其 Hessian 特征值为 $z/2$。"
+   ],
+   "stamp": "b4ae1b1fecbda7a002a166fbd9ef9ed4"
+  },
+  "bisectional": {
+   "kind": "derived",
+   "basis": [
+    "range"
+   ],
+   "refs": [
+    4
+   ],
+   "note": [
+    "Otherwise Li–Ni gives a symmetric cover. Lefschetz gives simple connectivity and $b_2=1$, forcing an irreducible compact Hermitian symmetric metric, contrary to the KE obstruction.",
+    "否则由 Li–Ni 得到对称的万有覆盖。由 Lefschetz 定理，流形单连通且 $b_2=1$，故为不可约紧 Hermitian 对称空间，与 KE 障碍矛盾。"
+   ],
+   "stamp": "9aa7c005e84789e2e6c8c1192e7026eb"
+  },
+  "sectional": {
+   "kind": "derived",
+   "basis": [
+    "bisectional",
+    "scalar"
+   ],
+   "refs": [
+    4
+   ],
+   "note": [
+    "A negative bisectional value is a sum of two real sectional values. Positive scalar curvature somewhere follows from its mean.",
+    "负的双截曲率是两个实截面曲率之和。平均标量曲率为正保证存在正截面曲率。"
+   ],
+   "stamp": "f75136fb1d4fcc05ea453fcbc40679ad"
+  },
+  "operator": {
+   "kind": "derived",
+   "basis": [
+    "sectional"
+   ],
+   "refs": [
+    4
+   ],
+   "note": [
+    "Use sectional Rayleigh quotients and the kernel on real anti-invariant two-forms of a Kähler metric.",
+    "用简单二向量的 Rayleigh 商。Kähler 曲率算子消去实反不变二形式。"
+   ],
+   "stamp": "3a1ea2a56fa5a54cddd58eef7af15f75"
+  },
+  "pic": {
+   "kind": "derived",
+   "basis": [
+    "bisectional"
+   ],
+   "refs": [
+    4
+   ],
+   "note": [
+    "Add the two isotropic tests on $(X,JX,Y,\\pm JY)$ to obtain a positive multiple of the orthogonal bisectional curvature.",
+    "将 $(X,JX,Y,\\pm JY)$ 的两个迷向曲率检验相加得到正交双截曲率的正倍数。"
+   ],
+   "stamp": "8a1a3761d3563e6d5d1a3db201f034cb"
+  },
+  "extensionModel": {
+   "kind": "reference",
+   "basis": [],
+   "refs": [
+    3
+   ],
+   "note": [
+    "The two morphisms and the fixed part are from the proof in §3 of Liu–Wang.",
+    "两个态射和固定部分见 Liu–Wang 第 3 节的证明。"
+   ],
+   "stamp": "8dc3d9a508811017d05be86921f1179c"
+  }
+ },
+ "cifarelli-unequal-expander": {
+  "extensionFamily": {
+   "kind": "derived",
+   "basis": [],
+   "refs": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "note": [
+    "Theorem A(iii) applies since $2+1>2$. Restrict the expander equation to cohomology with $\\lambda=-1/2$.",
+    "$2+1>2$，可用定理 A(iii)。将 $\\lambda=-1/2$ 的扩张子方程限制到零截面的上同调。"
+   ],
+   "stamp": "12b9f3de32ec6d6360c7335661d5f314"
   }
  }
 }

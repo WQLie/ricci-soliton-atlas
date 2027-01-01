@@ -31,5 +31,1262 @@
         ]
       }
     }
+  },
+  "r20270101131436000-fano-ke": {
+    "schema": 1,
+    "slug": "fano-ke",
+    "base": "original",
+    "change": {
+      "keywords": "K-polystable Fano manifold projective KE Cheltsov Ross Keller SU fixed odd determinant Prym 曲线向量丛模空间 Liu Wang Gushel Mukai 加权 K 稳定性",
+      "sources": [
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        },
+        {
+          "label": "Hall & Murphy · On the linear stability of Kähler–Ricci solitons · Theorem 1.1",
+          "url": "https://arxiv.org/pdf/1008.1023"
+        },
+        {
+          "label": "Cao & He · Linear stability of Perelman’s ν-entropy on symmetric spaces of compact type · Theorems 1.1, 4.3 and tables",
+          "url": "https://arxiv.org/pdf/1304.2697"
+        },
+        {
+          "label": "I. Cheltsov & J. Ross · K-stability of moduli spaces of rank-two bundles over curves · preprint v1, Thm 1.1, p. 1 and proof in §6",
+          "url": "https://arxiv.org/pdf/2612.49442v1#page=1"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "For every smooth projective complex curve $C$ of genus $g\\ge3$ and line bundle $L$ of odd degree, Cheltsov and Ross prove K-stability of $X=SU_C(2,L)$ (v1, Thm 1.1). Semistability equals stability. This smooth compact Fano manifold has real dimension $6(g-1)$ and $-K_X=2H$ for the ample generator $H$. Keller's earlier theorem concerned a general curve (as recalled on p. 1). Tensoring by a line bundle identifies the spaces for different odd determinants on the same curve.",
+          "Cheltsov 与 Ross 的预印本 v1 定理 1.1 证明，对任意亏格 $g\\ge3$ 的光滑复射影曲线 $C$ 和奇数次线丛 $L$，固定行列式的秩二丛模空间 $X=SU_C(2,L)$ 都 K 稳定。此时半稳定即稳定，$X$ 是实维 $6(g-1)$ 的光滑紧 Fano 流形，丰沛生成元 $H$ 满足 $-K_X=2H$。据该文第 1 页回顾，Keller 先前处理了一般曲线。同一曲线上用线丛作张量积即可对换不同奇数次行列式，不重复计数。",
+          [
+            4
+          ]
+        ],
+        "extensionModel": [
+          "Liu and Wang prove K-stability for a general special Gushel–Mukai $n$-fold and then, by openness, for a general smooth Gushel–Mukai $n$-fold, $n=4,5,6$ (real dimensions $8,10,12$). The special model double covers a quintic del Pezzo $n$-fold, branched along an ordinary Gushel–Mukai $(n-1)$-fold. This does not assert stability of every member.",
+          "Liu 与 Wang 先证明一般的特殊型 Gushel–Mukai $n$ 维簇 K 稳定，再由开性推广到一般光滑成员，$n=4,5,6$，实维分别为 $8,10,12$。特殊型为五次 del Pezzo $n$ 维簇的二重覆盖，分支沿普通型 Gushel–Mukai $(n-1)$ 维簇。结论不涵盖所有成员。",
+          [
+            5
+          ]
+        ],
+        "extensionProof": [
+          "In both families the positive Kähler–Einstein metric follows from the smooth Fano existence theorem of Chen, Donaldson and Sun (III, Thm 1). The inputs from the two papers are K-stability results. We count neither the normalization nor the overlap between special and general families again.",
+          "两族的正 Kähler–Einstein 度量均由 Chen、Donaldson 与 Sun 的光滑 Fano 存在定理（III，定理 1）推出。两篇构造文献提供的是 K 稳定性结论。归一化尺度以及特殊型与一般族的重叠部分均不另计。",
+          [
+            1,
+            4,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "r20270101131436003-liu-wang-quintic-fourfold": {
+    "schema": 1,
+    "slug": "liu-wang-quintic-fourfold",
+    "base": "new",
+    "change": {
+      "name": [
+        "Kähler–Ricci shrinker on the quintic del Pezzo fourfold",
+        "五次 del Pezzo 四维簇上的 Kähler–Ricci 收缩子"
+      ],
+      "type": "shrinking",
+      "family": "closed",
+      "dim": "8",
+      "fits": "8",
+      "spaceTex": "M_4=\\operatorname{Gr}(2,5)\\cap H_1\\cap H_2\\subset\\mathbb P^9",
+      "compact": true,
+      "kahler": true,
+      "gradient": true,
+      "symmetry": "$S^1$",
+      "authors": "Yuchen Liu & Linsheng Wang",
+      "year": "2024",
+      "keywords": "del Pezzo Grassmannian Plücker weighted K-polystability soliton M4 quintic degree 5 Picard one 四维簇 加权 K 多稳定性",
+      "summary": [
+        "Every smooth quintic del Pezzo fourfold admits a nontrivial gradient Kähler–Ricci shrinker. This compact Fano manifold has Picard number one and index three. All smooth codimension-two linear sections of the Plücker Grassmannian above are isomorphic.",
+        "任意光滑五次 del Pezzo 四维簇都存在非平凡梯度 Kähler–Ricci 收缩子。这是 Picard 数为一、指数为三的紧 Fano 流形。上式中 Plücker 嵌入的 Grassmann 流形的光滑余维二线性截面彼此同构。"
+      ],
+      "metric": [
+        "Liu and Wang use the filtration attached to a distinguished plane and prove weighted K-polystability for the minimizing soliton vector. With moment coordinate $s=3u-2$, $0\\le u\\le2$, and Duistermaat–Heckman measure $d\\nu$, the minimum is characterized by the equation below. Existence follows from Corollary 1.8.",
+        "Liu 与 Wang 利用特殊平面对应的滤过，对极小化的孤立子向量证明加权 K 多稳定性。取矩坐标 $s=3u-2$，$0\\le u\\le2$，记 Duistermaat–Heckman 测度为 $d\\nu$，则极小值点满足下式。存在性见推论 1.8。"
+      ],
+      "formula": "\\int_{-2}^{4}s\\,e^{-s\\xi_0}\\,d\\nu(s)=0,\\qquad\\operatorname{Ric}_g+\\nabla^2 f=\\tfrac12g",
+      "end": "compact",
+      "ric": "unlisted",
+      "signs": {
+        "scalar": "positive",
+        "precision": "exact"
+      },
+      "fields": {
+        "range": [
+          "Real dimension eight. Theorem 1.3 gives $\\delta(M_4)=25/27<1$, excluding a Kähler–Einstein metric. The fivefold in the same corollary is the odd symplectic Grassmannian $\\operatorname{SGr}(2,5)$ already recorded separately.",
+          "实维八。定理 1.3 给出 $\\delta(M_4)=25/27<1$，排除了 Kähler–Einstein 度量。同一推论中的五维簇即另已收录的奇辛 Grassmann 流形 $\\operatorname{SGr}(2,5)$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "The existence assertion is the published corollary. The cited proof of Theorem 6.1 uses numerical evaluations. The parameter is specified by minimization, without interpreting a decimal approximation as a proof or a second solution.",
+          "存在性依据已发表的推论。所核原稿定理 6.1 的证明使用数值计算。这里以极小化刻画参数，近似数值不作为证明或另一个解。",
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Y. Liu & L. Wang · v5, Def.–Thm 2.2, Thm 2.4, p. 5 and §6, pp. 29–30",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=29"
+        }
+      ]
+    }
+  },
+  "r20270101151220000-ke-root-lines": {
+    "schema": 1,
+    "slug": "ke-root-lines",
+    "base": "original",
+    "change": {
+      "keywords": "regular Sasaki Einstein smooth extension Calabi 根线丛 正则 Fano complete intersection cubic quartic Gushel Mukai fixed odd determinant SU 曲线模空间 三次 四次 完全交 volume ratio",
+      "sources": [
+        {
+          "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · §3, Thm. 3.36",
+          "url": "https://arxiv.org/pdf/0802.0759#page=22"
+        },
+        {
+          "label": "Futaki–Wang · Sasaki–Einstein metrics and Kähler–Ricci solitons · Thm. 1.1",
+          "url": "https://arxiv.org/pdf/0910.3723#page=2"
+        },
+        {
+          "label": "Chi Li · On rotationally symmetric Kähler–Ricci solitons · Thm. 2.1, §§3–5",
+          "url": "https://sites.math.rutgers.edu/~cl1412/papers/soliton.pdf#page=4"
+        },
+        {
+          "label": "Yudowitz · Semi-continuity of the Morse index for Ricci shrinkers · Thm. 3.3, Eq. (3.4)",
+          "url": "https://doi.org/10.1007/s12220-025-01999-1"
+        },
+        {
+          "label": "Fei He · Topology of gradient Ricci shrinkers via weighted L² cohomology · Thm. 1.4",
+          "url": "https://arxiv.org/pdf/2605.04476#page=4"
+        },
+        {
+          "label": "Naff–Ozuch · Linear stability and instability of Kähler Ricci solitons · Prop. 12 and proof",
+          "url": "https://arxiv.org/pdf/2511.15885#page=8"
+        },
+        {
+          "label": "Esparza–Zhang · Uniqueness and K-polystability · Thms. 1.2–1.3",
+          "url": "https://arxiv.org/pdf/2610.03592#page=2"
+        },
+        {
+          "label": "Li & Ni · Kähler-Ricci shrinkers and ancient solutions with nonnegative orthogonal bisectional curvature · Theorem 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        },
+        {
+          "label": "K. Liu & H. Xu · Kähler–Einstein metrics on quartic hypersurfaces · preprint, Thm 1.1, pp. 7–8",
+          "url": "https://arxiv.org/pdf/2611.38927#page=7"
+        },
+        {
+          "label": "I. Cheltsov & J. Ross · K-stability of moduli spaces of rank-two bundles over curves · preprint v1, Thm 1.1, p. 1 and proof in §6",
+          "url": "https://arxiv.org/pdf/2612.49442v1#page=1"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "Write $p=i_B$ and $h=\\int_B c_1(L^*)^n$. Take $r=1$. Any smooth cubic threefold gives $(n,p,h)=(3,2,3)$, a smooth quartic fourfold gives $(4,2,4)$. For $SU_C(2,L_0)$ of odd determinant and $g\\ge3$ the cited preprint gives $(n,p)=(3g-3,2)$. All three allow just $d=1$.",
+          "记 $p=i_B$、$h=\\int_B c_1(L^*)^n$，取 $r=1$。任意光滑三次三维簇给出 $(n,p,h)=(3,2,3)$，光滑四次四维簇给出 $(4,2,4)$。对奇数次行列式、$g\\ge3$ 的 $SU_C(2,L_0)$，所引预印本给出 $(n,p)=(3g-3,2)$。三者都只有 $d=1$。",
+          [
+            1,
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        "volume": [
+          "$\\mathrm{AVR}=h d^n/(2\\mu)^{n+1}$. Here $h$ is the degree of the primitive ample class and $d$ the twist.",
+          "$\\mathrm{AVR}=h d^n/(2\\mu)^{n+1}$，其中 $h$ 是本原丰沛类的次数，$d$ 是扭数。",
+          []
+        ],
+        "extensionProof": [
+          "Put $m=n+r$, $A=2(p-rd)$, $T=A/d$. Normalize $P e^{-\\mu x}$ to probability, so $\\mathbb E x=2r$. Integration of $((x+T)P e^{-\\mu x})^\\prime$ gives $\\mu(2r+T)=m+(r-1)T\\mathbb E(1/x)+TP(0)/Z$, $Z=\\int_0^\\infty P e^{-\\mu x}dx$. Omit the inverse moment for $r=1$. Thus $\\mu>md/(2p)$.",
+          "令 $m=n+r$、$A=2(p-rd)$、$T=A/d$。将 $P e^{-\\mu x}$ 归一化成概率测度，则 $\\mathbb E x=2r$。积分 $((x+T)P e^{-\\mu x})^\\prime$ 得 $\\mu(2r+T)=m+(r-1)T\\mathbb E(1/x)+TP(0)/Z$，其中 $Z=\\int_0^\\infty P e^{-\\mu x}dx$。$r=1$ 时省略负一次矩。因此 $\\mu>md/(2p)$。",
+          []
+        ],
+        "ricci": [
+          "For one base with a common twist, Ricci has $2n$ positive horizontal and $2r$ negative vertical eigenvalues everywhere. The union of eigenvalues is $[1/2-\\mu,0)\\cup(0,1/2]$. Both endpoints occur on the zero section. Zero is approached only at infinity.",
+          "对单底空间、相同扭数的情形，Ricci 处处有 $2n$ 个水平正特征值和 $2r$ 个垂直负特征值。全部特征值之并为 $[1/2-\\mu,0)\\cup(0,1/2]$。两个端值均在零截面达到，零仅在无穷远趋近。",
+          []
+        ],
+        "extensionModel": [
+          "For $0\\le j\\le n$ put $b_j=\\binom nj A^{n-j}d^j(r+j-1)!$. The unique positive root of $\\sum_j b_j(2r\\mu-r-j)\\mu^{n-j}=0$ satisfies $\\max(1/2,md/(2p))<\\mu<m/(2r)$.",
+          "对 $0\\le j\\le n$ 令 $b_j=\\binom nj A^{n-j}d^j(r+j-1)!$。方程 $\\sum_j b_j(2r\\mu-r-j)\\mu^{n-j}=0$ 有唯一正根，且 $\\max(1/2,md/(2p))<\\mu<m/(2r)$。",
+          []
+        ],
+        "entropy": [
+          "$e^\\nu=\\frac{h e^{-m+2r\\mu}}{2^m(r-1)!\\,n!}\\sum_{j=0}^n b_j\\mu^{-(r+j)}$.",
+          "高斯密度 $e^\\nu=\\frac{h e^{-m+2r\\mu}}{2^m(r-1)!\\,n!}\\sum_{j=0}^n b_j\\mu^{-(r+j)}$。",
+          []
+        ],
+        "extensionCheck": [
+          "Over any smooth cubic threefold, $2\\mu^3=3$, $(R_{\\max},\\mathrm{AVR},e^\\nu)\\approx(1.710572,0.109198,0.156137)$. The quartic fourfold gives $\\mu\\approx1.371616$, $\\mathrm{AVR}\\approx0.025748$.",
+          "任意光滑三次三维簇上有 $2\\mu^3=3$，$(R_{\\max},\\mathrm{AVR},e^\\nu)\\approx(1.710572,0.109198,0.156137)$。光滑四次四维簇上有 $\\mu\\approx1.371616$、$\\mathrm{AVR}\\approx0.025748$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220001-dw-product-line": {
+    "schema": 1,
+    "slug": "dw-product-line",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · §3, Thm. 3.36",
+          "url": "https://arxiv.org/pdf/0802.0759#page=22"
+        },
+        {
+          "label": "Bo Yang · A characterization of Koiso’s typed solitons · Thm. 1.1(1)",
+          "url": "https://arxiv.org/pdf/0802.0300#page=1"
+        },
+        {
+          "label": "Fong–Tran · Singularity models of finite-time Kähler–Ricci flows · Thm. C1",
+          "url": "https://arxiv.org/abs/2609.03332"
+        },
+        {
+          "label": "Yudowitz · Semi-continuity of the Morse index for Ricci shrinkers · Thm. 3.3, Eq. (3.4)",
+          "url": "https://doi.org/10.1007/s12220-025-01999-1"
+        },
+        {
+          "label": "Fei He · Topology of gradient Ricci shrinkers via weighted L² cohomology · Thm. 1.4",
+          "url": "https://arxiv.org/pdf/2605.04476#page=4"
+        },
+        {
+          "label": "Naff–Ozuch · Linear stability and instability of Kähler Ricci solitons · Prop. 12 and proof",
+          "url": "https://arxiv.org/pdf/2511.15885#page=8"
+        },
+        {
+          "label": "Esparza–Zhang · Uniqueness and K-polystability · Thms. 1.2–1.3",
+          "url": "https://arxiv.org/pdf/2610.03592#page=2"
+        },
+        {
+          "label": "Li & Ni · Kähler-Ricci shrinkers and ancient solutions with nonnegative orthogonal bisectional curvature · Theorem 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        }
+      ],
+      "keywords": "Dancer Wang product base cohomogeneity one Calabi 正 KE 底 乘积 cubic smooth 三次超曲面",
+      "fields": {
+        "extensionFamily": [
+          "Take two independently chosen smooth cubic 3-folds with $k_1=k_2=1$. Then $r=1$, $m=7$, $P=(2+x)^6$. Ricci is positive on both horizontal factors and negative on the vertical space.",
+          "任取两个光滑三次三维簇作底，取 $k_1=k_2=1$，则 $r=1$，$m=7$，$P=(2+x)^6$。两个水平方向的 Ricci 均为正，垂直方向为负。",
+          []
+        ],
+        "extensionProof": [
+          "For arbitrary factors put $T=\\max_i 2(p_i-rk_i)/k_i$. Every factor of shift $T$ has positive Ricci everywhere. Smaller shifts still require the individual test.",
+          "任意多个底因子时取 $T=\\max_i 2(p_i-rk_i)/k_i$。平移量为 $T$ 的因子上 Ricci 处处为正。较小平移量仍需分别检验。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220002-dw-product-vectors": {
+    "schema": 1,
+    "slug": "dw-product-vectors",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · §3, Thm. 3.36",
+          "url": "https://arxiv.org/pdf/0802.0759#page=22"
+        },
+        {
+          "label": "Fong–Tran · Singularity models of finite-time Kähler–Ricci flows · Thm. C1",
+          "url": "https://arxiv.org/abs/2609.03332"
+        },
+        {
+          "label": "Yudowitz · Semi-continuity of the Morse index for Ricci shrinkers · Thm. 3.3, Eq. (3.4)",
+          "url": "https://doi.org/10.1007/s12220-025-01999-1"
+        },
+        {
+          "label": "Fei He · Topology of gradient Ricci shrinkers via weighted L² cohomology · Thm. 1.4",
+          "url": "https://arxiv.org/pdf/2605.04476#page=4"
+        },
+        {
+          "label": "Naff–Ozuch · Linear stability and instability of Kähler Ricci solitons · Prop. 12 and proof",
+          "url": "https://arxiv.org/pdf/2511.15885#page=8"
+        },
+        {
+          "label": "Esparza–Zhang · Uniqueness and K-polystability · Thms. 1.2–1.3",
+          "url": "https://arxiv.org/pdf/2610.03592#page=2"
+        },
+        {
+          "label": "Li & Ni · Kähler-Ricci shrinkers and ancient solutions with nonnegative orthogonal bisectional curvature · Theorem 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        }
+      ],
+      "keywords": "Dancer Wang product base cohomogeneity one Calabi 正 KE 底 乘积 cubic smooth 三次超曲面",
+      "fields": {
+        "extensionFamily": [
+          "Take two independently chosen smooth cubic 4-folds with $k_1=k_2=1$. Then $r=2$, $m=10$, $P=x(2+x)^8$. Ricci is positive on both horizontal factors and negative on the vertical space.",
+          "任取两个光滑三次四维簇作底，取 $k_1=k_2=1$，则 $r=2$，$m=10$，$P=x(2+x)^8$。两个水平方向的 Ricci 均为正，垂直方向为负。",
+          []
+        ],
+        "extensionProof": [
+          "For arbitrary factors put $T=\\max_i 2(p_i-rk_i)/k_i$. Every factor of shift $T$ has positive Ricci everywhere. Smaller shifts still require the individual test.",
+          "任意多个底因子时取 $T=\\max_i 2(p_i-rk_i)/k_i$。平移量为 $T$ 的因子上 Ricci 处处为正。较小平移量仍需分别检验。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220003-cifarelli-unequal": {
+    "schema": 1,
+    "slug": "cifarelli-unequal",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Cifarelli · Explicit complete metrics on direct sum bundles · Thm. A(ii), Lem. 4.10",
+          "url": "https://arxiv.org/pdf/2410.23645#page=38"
+        },
+        {
+          "label": "Cifarelli · Theorem A and Conjecture 1.8",
+          "url": "https://arxiv.org/pdf/2410.23645#page=3"
+        },
+        {
+          "label": "Tongxin Xu–Zhenlei Zhang · Shrinkers with nonnegative Ricci curvature · Thm. 1.2",
+          "url": "https://arxiv.org/abs/2610.28238"
+        },
+        {
+          "label": "Yudowitz · Semi-continuity of the Morse index for Ricci shrinkers · Thm. 3.3, Eq. (3.4)",
+          "url": "https://doi.org/10.1007/s12220-025-01999-1"
+        },
+        {
+          "label": "Fei He · Topology of gradient Ricci shrinkers via weighted L² cohomology · Thm. 1.4",
+          "url": "https://arxiv.org/pdf/2605.04476#page=4"
+        },
+        {
+          "label": "Naff–Ozuch · Linear stability and instability of Kähler Ricci solitons · Prop. 12 and proof",
+          "url": "https://arxiv.org/pdf/2511.15885#page=8"
+        },
+        {
+          "label": "Esparza–Zhang · Uniqueness and K-polystability · Thms. 1.2–1.3",
+          "url": "https://arxiv.org/pdf/2610.03592#page=2"
+        },
+        {
+          "label": "Li & Ni · Kähler-Ricci shrinkers and ancient solutions with nonnegative orthogonal bisectional curvature · Theorem 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        }
+      ],
+      "keywords": "unequal powers Hamiltonian 2-form 二次型 哈密顿二形式 非等次 向量丛 Gushel Mukai sixfold index four 六维簇",
+      "fields": {
+        "extensionFamily": [
+          "For a general Gushel–Mukai sixfold $B$, $-K_B=4H$. Among unequal positive pairs $a>b$ only $(2,1)$ satisfies $a+b<4$. The resulting AC shrinker has real dimension $16$ and $[\\omega_g|_B]=4\\pi H$.",
+          "一般 Gushel–Mukai 六维簇 $B$ 满足 $-K_B=4H$。正整数 $a>b$ 中仅 $(2,1)$ 满足 $a+b<4$。所得渐近锥形收缩子实维 $16$，$[\\omega_g|_B]=4\\pi H$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220004-li-equal-sums": {
+    "schema": 1,
+    "slug": "li-equal-sums",
+    "base": "original",
+    "change": {
+      "keywords": "Chi Li vector bundle Calabi equal summands 等次向量丛 Fano complete intersection cubic quartic Gushel Mukai fixed odd determinant SU 曲线模空间 三次 四次 完全交 volume ratio",
+      "sources": [
+        {
+          "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · §3, Thm. 3.36",
+          "url": "https://arxiv.org/pdf/0802.0759#page=22"
+        },
+        {
+          "label": "Chi Li · On rotationally symmetric Kähler–Ricci solitons · Thm. 2.1, §§3–5",
+          "url": "https://sites.math.rutgers.edu/~cl1412/papers/soliton.pdf#page=4"
+        },
+        {
+          "label": "Fong–Tran · Singularity models of finite-time Kähler–Ricci flows · Thm. C1",
+          "url": "https://arxiv.org/abs/2609.03332"
+        },
+        {
+          "label": "Yudowitz · Semi-continuity of the Morse index for Ricci shrinkers · Thm. 3.3, Eq. (3.4)",
+          "url": "https://doi.org/10.1007/s12220-025-01999-1"
+        },
+        {
+          "label": "Fei He · Topology of gradient Ricci shrinkers via weighted L² cohomology · Thm. 1.4",
+          "url": "https://arxiv.org/pdf/2605.04476#page=4"
+        },
+        {
+          "label": "Naff–Ozuch · Linear stability and instability of Kähler Ricci solitons · Prop. 12 and proof",
+          "url": "https://arxiv.org/pdf/2511.15885#page=8"
+        },
+        {
+          "label": "Esparza–Zhang · Uniqueness and K-polystability · Thms. 1.2–1.3",
+          "url": "https://arxiv.org/pdf/2610.03592#page=2"
+        },
+        {
+          "label": "Li & Ni · Kähler-Ricci shrinkers and ancient solutions with nonnegative orthogonal bisectional curvature · Theorem 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "Write $p=i_B$ and $h=\\int_B c_1(L^*)^n$. A smooth cubic fourfold has $(n,p,h)=(4,3,3)$, hence $(r,d)=(2,1)$. A general Gushel–Mukai base has $p=n-2,h=10$. In dimensions $4,5,6$ the lists for $r\\ge2$ are respectively empty, $(2,1)$, and $(2,1),(3,1)$.",
+          "记 $p=i_B$、$h=\\int_B c_1(L^*)^n$。任意光滑三次四维簇有 $(n,p,h)=(4,3,3)$，故 $(r,d)=(2,1)$。一般 Gushel–Mukai 底空间满足 $p=n-2,h=10$。在复维 $4,5,6$ 时，$r\\ge2$ 的列表依次为空、$(2,1)$ 和 $(2,1),(3,1)$。",
+          [
+            1,
+            2,
+            9,
+            10,
+            11
+          ]
+        ],
+        "extensionProof": [
+          "Put $m=n+r$, $A=2(p-rd)$, $T=A/d$. Normalize $P e^{-\\mu x}$ to probability, so $\\mathbb E x=2r$. Integration of $((x+T)P e^{-\\mu x})^\\prime$ gives $\\mu(2r+T)=m+(r-1)T\\mathbb E(1/x)+TP(0)/Z$, $Z=\\int_0^\\infty P e^{-\\mu x}dx$. Omit the inverse moment for $r=1$. Thus $\\mu>md/(2p)$.",
+          "令 $m=n+r$、$A=2(p-rd)$、$T=A/d$。将 $P e^{-\\mu x}$ 归一化成概率测度，则 $\\mathbb E x=2r$。积分 $((x+T)P e^{-\\mu x})^\\prime$ 得 $\\mu(2r+T)=m+(r-1)T\\mathbb E(1/x)+TP(0)/Z$，其中 $Z=\\int_0^\\infty P e^{-\\mu x}dx$。$r=1$ 时省略负一次矩。因此 $\\mu>md/(2p)$。",
+          []
+        ],
+        "ricci": [
+          "For one base with a common twist, Ricci has $2n$ positive horizontal and $2r$ negative vertical eigenvalues everywhere. The union of eigenvalues is $[1/2-\\mu,0)\\cup(0,1/2]$. Both endpoints occur on the zero section. Zero is approached only at infinity.",
+          "对单底空间、相同扭数的情形，Ricci 处处有 $2n$ 个水平正特征值和 $2r$ 个垂直负特征值。全部特征值之并为 $[1/2-\\mu,0)\\cup(0,1/2]$。两个端值均在零截面达到，零仅在无穷远趋近。",
+          []
+        ],
+        "extensionModel": [
+          "For $0\\le j\\le n$ put $b_j=\\binom nj A^{n-j}d^j(r+j-1)!$. The unique positive root of $\\sum_j b_j(2r\\mu-r-j)\\mu^{n-j}=0$ satisfies $\\max(1/2,md/(2p))<\\mu<m/(2r)$.",
+          "对 $0\\le j\\le n$ 令 $b_j=\\binom nj A^{n-j}d^j(r+j-1)!$。方程 $\\sum_j b_j(2r\\mu-r-j)\\mu^{n-j}=0$ 有唯一正根，且 $\\max(1/2,md/(2p))<\\mu<m/(2r)$。",
+          []
+        ],
+        "entropy": [
+          "$e^\\nu=\\frac{h e^{-m+2r\\mu}}{2^m(r-1)!\\,n!}\\sum_{j=0}^n b_j\\mu^{-(r+j)}$.",
+          "高斯密度 $e^\\nu=\\frac{h e^{-m+2r\\mu}}{2^m(r-1)!\\,n!}\\sum_{j=0}^n b_j\\mu^{-(r+j)}$。",
+          []
+        ],
+        "extensionCheck": [
+          "Over a smooth cubic fourfold, $4\\mu^5+14\\mu^4+24\\mu^3+12\\mu^2-30\\mu-45=0$, $(R_{\\max},\\mathrm{AVR},e^\\nu)\\approx(1.504866,0.116363,0.136505)$. For a general Gushel–Mukai sixfold and $(r,d)=(3,1)$, $\\mu\\approx1.225809$ and $\\mathrm{AVR}\\approx0.087515$.",
+          "光滑三次四维簇上有 $4\\mu^5+14\\mu^4+24\\mu^3+12\\mu^2-30\\mu-45=0$，$(R_{\\max},\\mathrm{AVR},e^\\nu)\\approx(1.504866,0.116363,0.136505)$。对一般 Gushel–Mukai 六维簇取 $(r,d)=(3,1)$，得 $\\mu\\approx1.225809$、$\\mathrm{AVR}\\approx0.087515$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220005-nakagawa-ksm": {
+    "schema": 1,
+    "slug": "nakagawa-ksm",
+    "base": "original",
+    "change": {
+      "keywords": "KSM toric bundle Koiso Sakane nonhomogeneous Fermat cubic quartic complete intersection 三次 四次 完全交",
+      "sources": [
+        {
+          "label": "Nakagawa · Kähler-Ricci solitons on certain toric bundles · Ex. 1.1, Def. 2.4, Thms. 2.12–13",
+          "url": "https://www.jstage.jst.go.jp/article/kyushujm/73/2/73_379/_pdf"
+        },
+        {
+          "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Hall–Murphy · Linear stability of Kähler-Ricci solitons · Thm. 1.1 and proof",
+          "url": "https://arxiv.org/pdf/1008.1023#page=9"
+        },
+        {
+          "label": "L. Pan & H. Wu · K-stability and GIT for cubic hypersurfaces · preprint, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2611.38756#page=2"
+        },
+        {
+          "label": "K. Liu & H. Xu · Kähler–Einstein metrics on quartic hypersurfaces · preprint, Thm 1.1, pp. 7–8",
+          "url": "https://arxiv.org/pdf/2611.38927#page=7"
+        },
+        {
+          "label": "L. Campo, K. DeVleming & T. D. Guerreiro · K-stability of complete intersections · preprint, Thm 1.3",
+          "url": "https://arxiv.org/pdf/2608.09293#page=2"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "On a smooth KE complete intersection with $-K=pH$ take line bundles $\\mathcal O(k_iH)$. Write $k=(k_i)$ and require $-k/p\\in\\operatorname{int}P$. If $\\Delta=-\\Delta$ and $k\\ne0$, this gives a non-Einstein KSM soliton. For example, take any smooth cubic threefold with admissible nonzero $k$.",
+          "在满足 $-K=pH$ 的光滑 KE 完全交上取线丛 $\\mathcal O(k_iH)$，记 $k=(k_i)$ 并要求 $-k/p\\in\\operatorname{int}P$。若 $\\Delta=-\\Delta$ 且 $k\\ne0$，即得非 Einstein 的 KSM 孤立子。例如任意光滑三次三维簇上都可用合条件的非零 $k$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220006-mm-2-28": {
+    "schema": 1,
+    "slug": "mm-2-28",
+    "base": "original",
+    "change": {
+      "fields": {
+        "entropy": [
+          "$a\\approx0.937781559543$, $e^\\nu=e^{-3}\\int_{-1}^3e^{-aw}D(w)\\,dw\\approx0.27957546277$. Thus $R_{\\max}\\approx5.81334468$. These values are independent of $j(C)$.",
+          "$a\\approx0.937781559543$，$e^\\nu=e^{-3}\\int_{-1}^3e^{-aw}D(w)\\,dw\\approx0.27957546277$。故 $R_{\\max}\\approx5.81334468$。这些量与 $j(C)$ 无关。",
+          []
+        ]
+      }
+    },
+    "highlight": false
+  },
+  "r20270101151220007-mm-3-14": {
+    "schema": 1,
+    "slug": "mm-3-14",
+    "base": "original",
+    "change": {
+      "fields": {
+        "entropy": [
+          "$a\\approx0.526525555064$, $e^\\nu=e^{-3}\\int_{-1}^1e^{-aw}D(w)\\,dw\\approx0.25745112034$. Thus $R_{\\max}\\approx3.52652556$. These values are independent of $j(C)$.",
+          "$a\\approx0.526525555064$，$e^\\nu=e^{-3}\\int_{-1}^1e^{-aw}D(w)\\,dw\\approx0.25745112034$。故 $R_{\\max}\\approx3.52652556$。这些量与 $j(C)$ 无关。",
+          []
+        ]
+      }
+    },
+    "highlight": false
+  },
+  "r20270101151220008-pasquier-cn": {
+    "schema": 1,
+    "slug": "pasquier-cn",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Hwang–Kim–Park · Greatest Ricci lower bounds of projective horospherical manifolds · Thms. 1.1–2, Table 1 and §3",
+          "url": "https://arxiv.org/pdf/2107.09555#page=2"
+        },
+        {
+          "label": "Delgove · Kähler-Ricci solitons on horospherical manifolds · Thm. 1.1 and Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1710.05623#page=2"
+        },
+        {
+          "label": "Delcroix · K-stability of Fano spherical varieties · Thm. A",
+          "url": "https://arxiv.org/pdf/1608.01852#page=3"
+        },
+        {
+          "label": "Pasquier–Perrin · Local rigidity of quasi-regular varieties · Thm. 0.5, Prop. 2.3",
+          "url": "https://arxiv.org/pdf/0807.2327#page=3"
+        },
+        {
+          "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Hall–Murphy · Linear stability of Kähler-Ricci solitons · Thm. 1.1 and proof",
+          "url": "https://arxiv.org/pdf/1008.1023#page=9"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Hall · Computing Perelman’s ν-functional · Thms. 1.2, 1.4 and §3",
+          "url": "https://arxiv.org/pdf/0902.2805"
+        }
+      ],
+      "keywords": "horospherical spherical Fano Picard one rank 1 cn SGr odd symplectic Grassmannian Cn  M5 M_5 quintic del Pezzo fivefold Liu Wang Gr(2,5) 五次 del Pezzo 五维簇",
+      "fields": {
+        "extensionModel": [
+          "The smooth quintic del Pezzo fivefold $M_5$ is the hyperplane section of $\\operatorname{Gr}(2,5)$ cut by a rank-four alternating form. It is precisely the member $n=k=2$ here. The moment in Liu–Wang §6 has the opposite orientation, $s=-t$.",
+          "光滑五次 del Pezzo 五维簇 $M_5$ 由秩四交替形式在 $\\operatorname{Gr}(2,5)$ 中截出，正是这里 $n=k=2$ 的成员。Liu–Wang 第 6 节的矩坐标方向相反，$s=-t$。",
+          [
+            1,
+            7
+          ]
+        ],
+        "volume": [
+          "Only for $n=k=2$, $\\mathrm{Vol}(g)/(4\\pi)^5=5\\cdot4^5/5!=128/3$ and the scaled volume measure projects to $\\tfrac23(4-t^2)(6-t)\\,dt$.",
+          "仅对 $n=k=2$，$\\mathrm{Vol}(g)/(4\\pi)^5=5\\cdot4^5/5!=128/3$，归一化体积测度推前为 $\\tfrac23(4-t^2)(6-t)\\,dt$。",
+          []
+        ],
+        "entropy": [
+          "For $M_5$ alone, $c\\approx-0.169394512226$ and $e^\\nu=\\tfrac23e^{-5}\\int_{-2}^2 D(t)e^{-ct}\\,dt\\approx0.28425245980$.",
+          "仅对 $M_5$，$c\\approx-0.169394512226$，且 $e^\\nu=\\tfrac23e^{-5}\\int_{-2}^2 D(t)e^{-ct}\\,dt\\approx0.28425245980$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220009-cifarelli-steady-two": {
+    "schema": 1,
+    "slug": "cifarelli-steady-two",
+    "base": "r20261231065908545-cifarelli-steady-two",
+    "change": {
+      "sources": [
+        {
+          "label": "C. Cifarelli · Explicit complete Ricci-flat metrics and Kähler–Ricci solitons on direct sum bundles · Theorem B and Example 1.5",
+          "url": "https://arxiv.org/pdf/2410.23645#page=4"
+        },
+        {
+          "label": "L. Lavoyer & A. Thompson · Linear stability of steady and expanding Kähler–Ricci solitons · Theorem A, preprint",
+          "url": "https://arxiv.org/abs/2609.21472"
+        },
+        {
+          "label": "Charles Cifarelli · Explicit complete Ricci-flat metrics and Kähler-Ricci solitons on direct sum bundles · Thms. A and B, pp. 2–4 and Example 1.5 (arXiv:2410.23645v2, p. 2 · arXiv version checked / 核对预印本)",
+          "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        }
+      ],
+      "keywords": "Theorem A unequal multiplicities 不等次数 任意重数 Gushel Mukai fivefold cubic fourfold 三次四维簇",
+      "fields": {
+        "extensionModel": [
+          "For every smooth cubic fourfold or a general Gushel–Mukai fivefold one has $i_B=3$. Take $(a,b,u)=(2,1,1)$. The steady solutions of Theorem A(ib) have real dimensions $12,14$ respectively, with volume orders $R^6,R^7$.",
+          "任意光滑三次四维簇或一般 Gushel–Mukai 五维簇均满足 $i_B=3$。取 $(a,b,u)=(2,1,1)$。定理 A(ib) 的稳态解实维分别为 $12,14$，体积增长阶分别为 $R^6,R^7$。",
+          [
+            3,
+            4,
+            5,
+            6
+          ]
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220010-cifarelli-unequal-expander": {
+    "schema": 1,
+    "slug": "cifarelli-unequal-expander",
+    "base": "r20261231065908544-cifarelli-unequal-expander",
+    "change": {
+      "sources": [
+        {
+          "label": "Charles Cifarelli · Explicit complete Ricci-flat metrics and Kähler-Ricci solitons on direct sum bundles · Thms. A and B, pp. 2–4 and Example 1.5 (arXiv:2410.23645v2, p. 2 · arXiv version checked / 核对预印本)",
+          "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        }
+      ],
+      "keywords": "Kähler Ricci direct sum expander Cifarelli Gushel Mukai fourfold cubic threefold 三次三维簇",
+      "fields": {
+        "extensionFamily": [
+          "Both a smooth cubic threefold and a general Gushel–Mukai fourfold have index two. Take $L^2\\oplus L$ with $L^2=K_B$. This gives complete expanders in real dimensions $10$ and $12$, respectively. On the zero section $[\\omega_g]=4\\pi c_1(L^*)$.",
+          "任意光滑三次三维簇和一般 Gushel–Mukai 四维簇的指数均为二。取 $L^2\\oplus L$，其中 $L^2=K_B$，分别得到实维 $10$ 和 $12$ 的完备扩张子。零截面上 $[\\omega_g]=4\\pi c_1(L^*)$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220011-dw-steady-bundle": {
+    "schema": 1,
+    "slug": "dw-steady-bundle",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "A. Dancer & M. Wang · On Ricci solitons of cohomogeneity one · Theorem 3.20(i)",
+          "url": "https://arxiv.org/pdf/0802.0759#page=18"
+        },
+        {
+          "label": "L. Lavoyer & A. Thompson · Linear stability of steady and expanding Kähler–Ricci solitons · Theorem A, preprint",
+          "url": "https://arxiv.org/abs/2609.21472"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        }
+      ],
+      "keywords": "cubic threefold fourfold 三次三维簇 三次四维簇",
+      "fields": {
+        "extensionFamily": [
+          "For a smooth cubic threefold of index two take $a=2$, $L=\\mathcal O(-1)$, giving real dimension $10$. A smooth cubic fourfold of index three allows $a=3$, $L=\\mathcal O(-1)$, giving real dimension $14$. In both cases $\\det(L^{\\oplus a})=K_B$.",
+          "对指数二的光滑三次三维簇取 $a=2$、$L=\\mathcal O(-1)$，实维 $10$。对指数三的光滑三次四维簇取 $a=3$、$L=\\mathcal O(-1)$，实维 $14$。两者均满足 $\\det(L^{\\oplus a})=K_B$。",
+          [
+            1,
+            3,
+            4
+          ]
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220012-negative-sum-expander": {
+    "schema": 1,
+    "slug": "negative-sum-expander",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Conlon & Deruelle · Expanding Kähler-Ricci solitons coming out of Kähler cones · Theorem A and Corollary B",
+          "url": "https://arxiv.org/pdf/1607.03546#page=2"
+        },
+        {
+          "label": "Lavoyer & Thompson · Linear Stability of Steady and Expanding Kähler-Ricci Solitons · preprint",
+          "url": "https://arxiv.org/abs/2609.21472"
+        },
+        {
+          "label": "Chi Li · On rotationally symmetric Kähler–Ricci solitons · Theorem 2.1 and Section 5",
+          "url": "https://sites.math.rutgers.edu/~cl1412/papers/soliton.pdf#page=4"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        }
+      ],
+      "keywords": "cubic threefold fourfold 三次三维簇 三次四维簇",
+      "fields": {
+        "extensionFamily": [
+          "For a smooth cubic of complex dimension $n=3,4$ take $L=\\mathcal O(-1)$. Then $c_1(K_B)-k c_1(L)=(k-n+1)H$. The expander criterion holds exactly for $k\\ge n$. At equality $k=n-1$ in the determinant condition the steady construction applies instead.",
+          "对复维 $n=3,4$ 的光滑三次超曲面取 $L=\\mathcal O(-1)$。此时 $c_1(K_B)-k c_1(L)=(k-n+1)H$，扩张子判据恰在 $k\\ge n$ 成立。行列式条件的等号 $k=n-1$ 对应稳态构造。",
+          [
+            1,
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220013-cifarelli-ricci-flat-sums": {
+    "schema": 1,
+    "slug": "cifarelli-ricci-flat-sums",
+    "base": "r20261231065908564-cifarelli-ricci-flat-sums",
+    "change": {
+      "sources": [
+        {
+          "label": "Charles Cifarelli · Explicit complete Ricci-flat metrics and Kähler-Ricci solitons on direct sum bundles · Thms. A and B, pp. 2–4 and Example 1.5 (arXiv:2410.23645v2, p. 2 · arXiv version checked / 核对预印本)",
+          "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+        },
+        {
+          "label": "D. Martelli & J. Sparks · Resolutions of non-regular Ricci-flat Kähler cones · Thm. 1.1, p = 1 · arXiv:0707.1674v2, p. 7",
+          "url": "https://arxiv.org/pdf/0707.1674v2#page=7"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        }
+      ],
+      "keywords": "AC ALF direct sums conifold constant potential 常势 Ricci flat Ricci 平坦 Gushel Mukai fivefold cubic fourfold 三次四维簇",
+      "fields": {
+        "extensionFamily": [
+          "For any smooth cubic fourfold or a general Gushel–Mukai fivefold, $L^3=K_B$ makes the sum $L^2\\oplus L$ eligible for Theorem A(ia). The AC Ricci-flat metrics have volume orders $R^{12}$ and $R^{14}$ respectively.",
+          "在任意光滑三次四维簇或一般 Gushel–Mukai 五维簇上，取 $L^3=K_B$，则 $L^2\\oplus L$ 满足定理 A(ia)。渐近锥形 Ricci 平坦度量的体积增长阶分别为 $R^{12}$ 和 $R^{14}$。",
+          [
+            1,
+            3,
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220014-admissible-projective-bundles": {
+    "schema": 1,
+    "slug": "admissible-projective-bundles",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · (3.24), Prop. 3.25, Rem. 3.26, Thm. 3.30, Ex. 3.31–3.34",
+          "url": "https://arxiv.org/pdf/0802.0759#page=19"
+        },
+        {
+          "label": "Apostolov–Calderbank–Gauduchon–Tønnesen-Friedman · Hamiltonian 2-forms IV · Thm. 1, Cor. 1",
+          "url": "https://arxiv.org/pdf/math/0511119#page=7"
+        },
+        {
+          "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Hall–Murphy · Linear stability of Kähler-Ricci solitons · Thm. 1.1 and proof",
+          "url": "https://arxiv.org/pdf/1008.1023#page=9"
+        },
+        {
+          "label": "L. Pan & H. Wu · K-stability and GIT for cubic hypersurfaces · preprint, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2611.38756#page=2"
+        },
+        {
+          "label": "K. Liu & H. Xu · Kähler–Einstein metrics on quartic hypersurfaces · preprint, Thm 1.1, pp. 7–8",
+          "url": "https://arxiv.org/pdf/2611.38927#page=7"
+        },
+        {
+          "label": "L. Campo, K. DeVleming & T. D. Guerreiro · K-stability of complete intersections · preprint, Thm 1.3",
+          "url": "https://arxiv.org/pdf/2608.09293#page=2"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "I. Cheltsov & J. Ross · K-stability of moduli spaces of rank-two bundles over curves · preprint v1, Thm 1.1, p. 1 and proof in §6",
+          "url": "https://arxiv.org/pdf/2612.49442v1#page=1"
+        },
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        }
+      ],
+      "keywords": "ACGTF Hamiltonian 2-form projectivization Calabi ansatz blowdown Fano Koiso KE Hodge Fano complete intersection cubic quartic Gushel Mukai fixed odd determinant SU 曲线模空间 三次 四次 完全交",
+      "fields": {
+        "extensionFamily": [
+          "Use smooth KE bases $B^n$ with $-K_B=pH$, $p\\ge2$. Examples are smooth cubics and quartics, general Fano complete intersections of index at least two, general Gushel–Mukai varieties of dimensions $4,5,6$ and $SU_C(2,L)$ for odd determinant and $g\\ge3$. Some inputs are preprints. See the KE Fano entry for ranges.",
+          "取 $-K_B=pH$、$p\\ge2$ 的光滑 KE 底空间 $B^n$。可用光滑三次、四次超曲面，指数至少二的一般 Fano 完全交，一般四、五、六维 Gushel–Mukai 簇及 $g\\ge3$、行列式奇数次的 $SU_C(2,L)$。部分结果来自预印本，具体范围见 KE Fano 条目。",
+          [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ],
+        "ricci": [
+          "For $\\mathbb P_B(\\mathcal O\\oplus\\mathcal O(kH))$, $1\\le k<p\\le n-1$, one has $c>nk/(p+k)\\ge1$. Ricci takes both signs. The scalar minimum is interior and $R_{\\max}=n+1+c$.",
+          "对 $\\mathbb P_B(\\mathcal O\\oplus\\mathcal O(kH))$，若 $1\\le k<p\\le n-1$，则 $c>nk/(p+k)\\ge1$。Ricci 正负兼有，标量曲率最小值在内部取得，$R_{\\max}=n+1+c$。",
+          []
+        ],
+        "entropy": [
+          "On that projective line bundle put $h=\\int_B H^n$, $m=n+1$. Then $e^\\nu=e^{-m}\\frac{h}{n!}\\int_{-1}^1(p+kt)^n e^{-ct}\\,dt$. The scaled volume is $h((p+k)^m-(p-k)^m)/(k\\,m!)$.",
+          "对上述射影直线丛取 $h=\\int_B H^n$、$m=n+1$，则 $e^\\nu=e^{-m}\\frac{h}{n!}\\int_{-1}^1(p+kt)^n e^{-ct}\\,dt$。体积除以 $(4\\pi)^m$ 得 $h((p+k)^m-(p-k)^m)/(k\\,m!)$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220015-fano-ke": {
+    "schema": 1,
+    "slug": "fano-ke",
+    "base": "r20270101131436000-fano-ke",
+    "change": {
+      "sources": [
+        {
+          "label": "Chen, Donaldson & Sun · Kähler–Einstein metrics on Fano manifolds III",
+          "url": "https://arxiv.org/pdf/1302.0282"
+        },
+        {
+          "label": "Hall & Murphy · On the linear stability of Kähler–Ricci solitons · Theorem 1.1",
+          "url": "https://arxiv.org/pdf/1008.1023"
+        },
+        {
+          "label": "Cao & He · Linear stability of Perelman’s ν-entropy on symmetric spaces of compact type · Theorems 1.1, 4.3 and tables",
+          "url": "https://arxiv.org/pdf/1304.2697"
+        },
+        {
+          "label": "I. Cheltsov & J. Ross · K-stability of moduli spaces of rank-two bundles over curves · preprint v1, Thm 1.1, p. 1 and proof in §6",
+          "url": "https://arxiv.org/pdf/2612.49442v1#page=1"
+        },
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "L. Pan & H. Wu · K-stability and GIT for cubic hypersurfaces · preprint, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2611.38756#page=2"
+        },
+        {
+          "label": "K. Liu & H. Xu · Kähler–Einstein metrics on quartic hypersurfaces · preprint, Thm 1.1, pp. 7–8",
+          "url": "https://arxiv.org/pdf/2611.38927#page=7"
+        },
+        {
+          "label": "L. Campo, K. DeVleming & T. D. Guerreiro · K-stability of complete intersections · preprint, Thm 1.3",
+          "url": "https://arxiv.org/pdf/2608.09293#page=2"
+        },
+        {
+          "label": "T. Delcroix · Thm 1.2, §§3–4 · linear subquadrics",
+          "url": "https://arxiv.org/pdf/1911.08300#page=3"
+        },
+        {
+          "label": "Equivariant Verlinde algebra for Higgs bundles · slide 2, fixed determinant, rank 2 and degree 1",
+          "url": "https://media.qgm.au.dk/Conf_Hitchin/Tuesday1.pdf#page=2"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        }
+      ],
+      "keywords": "K-polystable Fano manifold projective KE Cheltsov Ross Keller SU fixed odd determinant Prym 曲线向量丛模空间 Liu Wang Gushel Mukai 加权 K 稳定性 cubic quartic quintic complete intersections subquadric Delcroix Verlinde Grassmannian 交叉数 三次 四次 完全交 子二次曲面",
+      "fields": {
+        "extensionCheck": [
+          "For smooth complex hypersurfaces of degree $d$ and dimension $n$, the cited preprints give K-stability for all members when $d=3,\\ n\\ge3$ or $d=4,\\ n\\ge4$. The second also covers $d=5,\\ 5\\le n\\le11$ and $d\\ge6,\\ d\\le n\\le2d$. For cubics in dimensions three and four one can use Liu–Xu and Liu directly. For arbitrary Fano complete intersections the general-member theorem gives K-polystability. We restrict here to index at least two for bundle constructions.",
+          "设光滑复超曲面的次数为 $d$、复维为 $n$。所引预印本给出全体光滑成员的 K 稳定性，范围包括 $d=3,\\ n\\ge3$ 和 $d=4,\\ n\\ge4$。第二篇还包括 $d=5,\\ 5\\le n\\le11$ 及 $d\\ge6,\\ d\\le n\\le2d$。三次三维簇和四维簇可直接用 Liu–Xu 与 Liu 的定理。任意多次数的 Fano 完全交有一般成员的 K 多稳定性定理。为用于丛构造，这里只列指数至少为二的范围。",
+          [
+            6,
+            7,
+            8,
+            11,
+            12
+          ]
+        ],
+        "extensionTopology": [
+          "Write $-K_B=pH$ and $h=\\int_B H^n$. For a smooth KE complete intersection of degrees $d_j$ in $\\mathbb P^{n+l}$, $n\\ge3$, adjunction and Lefschetz give $p=n+l+1-\\sum_{j=1}^l d_j$, $h=\\prod_j d_j$. For a general Gushel–Mukai base of dimension $4,5,6$, $(p,h)=(n-2,10)$ by the degree-two cover and deformation. Then $\\mathrm{Vol}(g)/(4\\pi)^n=p^nh/n!$.",
+          "记 $-K_B=pH$，$h=\\int_B H^n$。对 $\\mathbb P^{n+l}$ 内多次数为 $d_j$ 的光滑 KE 完全交，$n\\ge3$ 时由伴随公式和 Lefschetz 定理得 $p=n+l+1-\\sum_{j=1}^l d_j$，$h=\\prod_j d_j$。一般的四、五、六维 Gushel–Mukai 底空间由二重覆盖及变形得 $(p,h)=(n-2,10)$。因此 $\\mathrm{Vol}(g)/(4\\pi)^n=p^nh/n!$。",
+          []
+        ],
+        "weightedVolume": [
+          "For $B=SU_C(2,L)$ put $h=\\int_B H^n$, $n=3g-3$, $s=2g-2$. Then $h/n!=2(2/\\pi)^s(1-2^{1-s})\\zeta(s)$, in particular $h=224$ at $g=3$. With $p=2$ the Gaussian density is $e^{-n}2^nh/n!$.",
+          "对 $B=SU_C(2,L)$ 取 $h=\\int_B H^n$、$n=3g-3$、$s=2g-2$，则 $h/n!=2(2/\\pi)^s(1-2^{1-s})\\zeta(s)$，特别地 $g=3$ 时 $h=224$。取 $p=2$ 得高斯密度 $e^{-n}2^nh/n!$。",
+          []
+        ],
+        "use": [
+          "Blow up a smooth linear $Q^k\\subset Q^n$, $1\\le k\\le n-2$. Delcroix gives a KE metric for $k=1$ or $k=n-2$, and excludes every Kähler–Ricci soliton for $2\\le k\\le n-3$. The excluded cases are recorded only as obstructions.",
+          "沿光滑线性子二次曲面 $Q^k\\subset Q^n$ 吹起，取 $1\\le k\\le n-2$。Delcroix 证明 $k=1$ 或 $k=n-2$ 时有 KE 度量，$2\\le k\\le n-3$ 时则不存在任何 Kähler–Ricci 孤立子。后者只列为障碍。",
+          [
+            9
+          ]
+        ],
+        "extensionVertices": [
+          "On the KE branches put $c=n-k$, $H=\\pi^*\\mathcal O(1)$ and let $E$ be the exceptional divisor. Then $-K=nH-(c-1)E$, $b_2=2$, and $D=2\\left[n^n-\\sum_{j=c}^n(-1)^{j-c}\\binom{n}{j}\\binom{j-1}{c-1}n^{n-j}(c-1)^j\\right]$. For $(n,k)=(3,1)$ this gives $D=40$. The density is $e^{-n}D/n!$.",
+          "在有 KE 度量的分支取 $c=n-k$、$H=\\pi^*\\mathcal O(1)$，记例外除子为 $E$。则 $-K=nH-(c-1)E$、$b_2=2$，且 $D=2\\left[n^n-\\sum_{j=c}^n(-1)^{j-c}\\binom{n}{j}\\binom{j-1}{c-1}n^{n-j}(c-1)^j\\right]$。例如 $(n,k)=(3,1)$ 时 $D=40$。高斯密度为 $e^{-n}D/n!$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220016-dw-compact-3-34": {
+    "schema": 1,
+    "slug": "dw-compact-3-34",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · (3.24), Prop. 3.25, Rem. 3.26, Thm. 3.30, Ex. 3.31–3.34",
+          "url": "https://arxiv.org/pdf/0802.0759#page=19"
+        },
+        {
+          "label": "Futaki · Deformations of Fano manifolds with weighted solitons · Thm. 1.1 and proof in §§2–4",
+          "url": "https://arxiv.org/pdf/2305.03544"
+        },
+        {
+          "label": "Cao–Sun–Zhang · A Weil–Petersson type metric on the space of Fano Kähler-Ricci solitons · Thms. 2.2, 3.1",
+          "url": "https://arxiv.org/pdf/2210.15627#page=5"
+        },
+        {
+          "label": "Fatighenti–Rizzi–Zucconi · Weighted Fano varieties and infinitesimal Torelli · §2.1",
+          "url": "https://arxiv.org/pdf/1611.05355#page=5"
+        },
+        {
+          "label": "Kröncke · Rigidity and infinitesimal deformability of Ricci solitons · §4, Def. 4.2",
+          "url": "https://arxiv.org/pdf/1408.6751#page=4"
+        },
+        {
+          "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Hall–Murphy · Linear stability of Kähler-Ricci solitons · Thm. 1.1 and proof",
+          "url": "https://arxiv.org/pdf/1008.1023#page=9"
+        },
+        {
+          "label": "Y. Liu · K-stability of cubic fourfolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/2007.14320v2#page=2"
+        },
+        {
+          "label": "Hall · Computing Perelman’s ν-functional · Thms. 1.2, 1.4 and §3",
+          "url": "https://arxiv.org/pdf/0902.2805"
+        }
+      ],
+      "summary": [
+        "Take any smooth cubic fourfold $X\\subset\\mathbb P^5$, including the Fermat member. Both critical sets have complex codimension two.",
+        "可取任意光滑三次四维簇 $X\\subset\\mathbb P^5$，包括 Fermat 成员。两端临界集的复余维均为二。"
+      ],
+      "spaceTex": "\\mathbb P_X(\\mathcal O^{\\oplus2}\\oplus\\mathcal O(1)^{\\oplus2})",
+      "keywords": "DW 3.34 Calabi projective bundle Fermat cubic hypersurface moduli smooth KE K-stability 光滑 三次超曲面 Liu Xu",
+      "fields": {
+        "extensionFamily": [
+          "Every smooth cubic of dimension 4 admits a KE metric. Adjunction gives $-K=3H$, $H^4=3$. The normalized KE factors and integral twists suffice in Dancer–Wang. The end inequalities reduce to $2<3$.",
+          "每个光滑三次四维簇都有 KE 度量。由伴随公式 $-K=3H$，$H^4=3$。这里的 Dancer–Wang 剖面只用到归一化的 KE 因子和整扭数，两端正性条件化为 $2<3$。",
+          [
+            1,
+            8
+          ]
+        ],
+        "extensionJets": [
+          "The base data have $20$ complex moduli up to finite identifications. The moment profile and scalar range stay fixed.",
+          "底空间数据有 $20$ 个复模参数，还需作有限等同。沿这些变化，矩剖面与标量曲率范围保持不变。",
+          []
+        ],
+        "volume": [
+          "$\\mathrm{Vol}(g)/(4\\pi)^7=(1/8)\\int_{-2}^{2}D(t)\\,dt=1172/7$ for every smooth choice.",
+          "所有光滑选择均满足 $\\mathrm{Vol}(g)/(4\\pi)^7=(1/8)\\int_{-2}^{2}D(t)\\,dt=1172/7$。",
+          []
+        ],
+        "entropy": [
+          "$c\\approx1.418877302452$ and $e^\\nu=e^{-7}(1/8)\\int_{-2}^{2}D(t)e^{-ct}\\,dt\\approx0.08272794764$.",
+          "$c\\approx1.418877302452$，$e^\\nu=e^{-7}(1/8)\\int_{-2}^{2}D(t)e^{-ct}\\,dt\\approx0.08272794764$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220017-dw-compact-3-33": {
+    "schema": 1,
+    "slug": "dw-compact-3-33",
+    "base": "original",
+    "change": {
+      "sources": [
+        {
+          "label": "Dancer–Wang · On Ricci solitons of cohomogeneity one · (3.24), Prop. 3.25, Rem. 3.26, Thm. 3.30, Ex. 3.31–3.34",
+          "url": "https://arxiv.org/pdf/0802.0759#page=19"
+        },
+        {
+          "label": "Futaki · Deformations of Fano manifolds with weighted solitons · Thm. 1.1 and proof in §§2–4",
+          "url": "https://arxiv.org/pdf/2305.03544"
+        },
+        {
+          "label": "Cao–Sun–Zhang · A Weil–Petersson type metric on the space of Fano Kähler-Ricci solitons · Thms. 2.2, 3.1",
+          "url": "https://arxiv.org/pdf/2210.15627#page=5"
+        },
+        {
+          "label": "Fatighenti–Rizzi–Zucconi · Weighted Fano varieties and infinitesimal Torelli · §2.1",
+          "url": "https://arxiv.org/pdf/1611.05355#page=5"
+        },
+        {
+          "label": "Kröncke · Rigidity and infinitesimal deformability of Ricci solitons · §4, Def. 4.2",
+          "url": "https://arxiv.org/pdf/1408.6751#page=4"
+        },
+        {
+          "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Hall–Murphy · Linear stability of Kähler-Ricci solitons · Thm. 1.1 and proof",
+          "url": "https://arxiv.org/pdf/1008.1023#page=9"
+        },
+        {
+          "label": "Y. Liu & C. Xu · K-stability of cubic threefolds · Thm 1.1, Cor. 1.2",
+          "url": "https://arxiv.org/pdf/1706.01933v3#page=2"
+        },
+        {
+          "label": "Hall · Computing Perelman’s ν-functional · Thms. 1.2, 1.4 and §3",
+          "url": "https://arxiv.org/pdf/0902.2805"
+        }
+      ],
+      "summary": [
+        "Choose any two smooth cubic threefolds $X,Y\\subset\\mathbb P^4$ independently. Both critical sections have complex codimension one. The Fermat pair is a special case.",
+        "可独立选取任意两个光滑三次三维簇 $X,Y\\subset\\mathbb P^4$。两端临界截面复余维均为一。Fermat 配对是特例。"
+      ],
+      "spaceTex": "\\mathbb P_{X\\times Y}(\\mathcal O\\oplus\\mathcal O(1,1))",
+      "keywords": "DW 3.33 Calabi projective bundle Fermat cubic hypersurface moduli smooth KE K-stability 光滑 三次超曲面 Liu Xu",
+      "fields": {
+        "extensionFamily": [
+          "Every smooth cubic of dimension 3 admits a KE metric. Adjunction gives $-K=2H$, $H^3=3$. The normalized KE factors and integral twists suffice in Dancer–Wang. The end inequalities reduce to $1<2$.",
+          "每个光滑三次三维簇都有 KE 度量。由伴随公式 $-K=2H$，$H^3=3$。这里的 Dancer–Wang 剖面只用到归一化的 KE 因子和整扭数，两端正性条件化为 $1<2$。",
+          [
+            1,
+            8
+          ]
+        ],
+        "extensionJets": [
+          "The base data have $20$ complex moduli up to finite identifications. The moment profile and scalar range stay fixed.",
+          "底空间数据有 $20$ 个复模参数，还需作有限等同。沿这些变化，矩剖面与标量曲率范围保持不变。",
+          []
+        ],
+        "volume": [
+          "$\\mathrm{Vol}(g)/(4\\pi)^7=(1/4)\\int_{-1}^{1}D(t)\\,dt=1093/14$ for every smooth choice.",
+          "所有光滑选择均满足 $\\mathrm{Vol}(g)/(4\\pi)^7=(1/4)\\int_{-1}^{1}D(t)\\,dt=1093/14$。",
+          []
+        ],
+        "entropy": [
+          "$c\\approx3.150446779315$ and $e^\\nu=e^{-7}(1/4)\\int_{-1}^{1}D(t)e^{-ct}\\,dt\\approx0.02293355059$.",
+          "$c\\approx3.150446779315$，$e^\\nu=e^{-7}(1/4)\\int_{-1}^{1}D(t)e^{-ct}\\,dt\\approx0.02293355059$。",
+          []
+        ]
+      }
+    },
+    "highlight": true
+  },
+  "r20270101151220018-liu-wang-quintic-fourfold": {
+    "schema": 1,
+    "slug": "liu-wang-quintic-fourfold",
+    "base": "r20270101131436003-liu-wang-quintic-fourfold",
+    "change": {
+      "sources": [
+        {
+          "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+        },
+        {
+          "label": "Y. Liu & L. Wang · v5, Def.–Thm 2.2, Thm 2.4, p. 5 and §6, pp. 29–30",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=29"
+        },
+        {
+          "label": "Liu–Wang · v5, §3.2, Eqs. (3.3)–(3.4), §3.4, pp. 15–16 and §6",
+          "url": "https://arxiv.org/pdf/2405.10797v5#page=9"
+        },
+        {
+          "label": "Li–Ni · Kähler-Ricci shrinkers with nonnegative orthogonal bisectional curvature · Thm. 1.2",
+          "url": "https://arxiv.org/pdf/1903.02615#page=2"
+        },
+        {
+          "label": "Hall · Computing Perelman’s ν-functional · Thms. 1.2, 1.4 and §3",
+          "url": "https://arxiv.org/pdf/0902.2805"
+        }
+      ],
+      "signs": {
+        "scalar": "positive",
+        "precision": "exact",
+        "sectional": "mixed",
+        "operator": "mixed",
+        "pic": "fails",
+        "pic1": "fails",
+        "pic2": "fails"
+      },
+      "keywords": "del Pezzo Grassmannian Plücker weighted K-polystability soliton M4 quintic degree 5 Picard one 四维簇 加权 K 多稳定性 Liu Wang Hilbert Duistermaat Heckman moment density Hamilton Plucker M_4 Fano V5 fixed plane 权重 截面曲率",
+      "fields": {
+        "extensionModel": [
+          "On the blow-up of the distinguished plane $S$ write $H=\\pi^*\\mathcal O(1)$ and $E=E_S$. The second contraction blows down the strict transform of the special hyperplane, of class $H-2E$, to a twisted cubic in $\\mathbb P^4$. The divisor $H-E$ pulls back the hyperplane. For $1\\le u\\le2$ the fixed part of $H-uE$ is $(u-1)(H-2E)$.",
+          "沿特殊平面 $S$ 吹起，记 $H=\\pi^*\\mathcal O(1)$、$E=E_S$。第二个收缩将类为 $H-2E$ 的特殊超平面严格变换 吹下到 $\\mathbb P^4$ 中的扭三次曲线，$H-E$ 为超平面拉回。$1\\le u\\le2$ 时 $H-uE$ 的固定部分为 $(u-1)(H-2E)$。",
+          [
+            3
+          ]
+        ],
+        "extensionTopology": [
+          "The two blow-up descriptions give $P_{M_4}(z)=1+z^2+2z^4+z^6+z^8$ and $\\chi=6$.",
+          "两种吹起表示给出 Poincaré 多项式 $P_{M_4}(z)=1+z^2+2z^4+z^6+z^8$，Euler 数为 $6$。",
+          []
+        ],
+        "volume": [
+          "$\\mathrm{Vol}(g)/(4\\pi)^4=3^4\\cdot5/4!=135/8$. The pushforward of $dV_g/(4\\pi)^4$ in $u$ is $(81/6)w(u)\\,du$ with $w=3u-2u^3$ on $[0,1]$ and $w=(2-u)^3$ on $[1,2]$.",
+          "$\\mathrm{Vol}(g)/(4\\pi)^4=3^4\\cdot5/4!=135/8$。将 $dV_g/(4\\pi)^4$ 推到 $u$ 轴得 $(81/6)w(u)\\,du$，其中 $[0,1]$ 上 $w=3u-2u^3$，$[1,2]$ 上 $w=(2-u)^3$。",
+          []
+        ],
+        "entropy": [
+          "With $s=3u-2$, $a=\\xi_0$, $f=as$, the root lies in $(0.1683867967760,0.1683867967761)$. The density is $e^\\nu=e^{-4}(81/6)\\int_0^2 e^{-as}w(u)\\,du\\approx0.30497661842$.",
+          "取 $s=3u-2$、$a=\\xi_0$、$f=as$，则根在 $(0.1683867967760,0.1683867967761)$ 内。高斯密度为 $e^\\nu=e^{-4}(81/6)\\int_0^2 e^{-as}w(u)\\,du\\approx0.30497661842$。",
+          []
+        ],
+        "scalar": [
+          "$R+|\\nabla f|^2=4+as$. Thus $R_{\\max}=4+4a\\approx4.67354719$ and the mean scalar curvature is $4$. On the minimum plane of $f$, $R=4-2a$. This gives a critical value, with no global minimum asserted.",
+          "$R+|\\nabla f|^2=4+as$，故 $R_{\\max}=4+4a\\approx4.67354719$，平均标量曲率为 $4$。在 $f$ 取最小值的平面上 $R=4-2a$。这是临界值，未断言是全局最小值。",
+          []
+        ],
+        "functionSpectrum": [
+          "The centered moment $s$ is an eigenfunction of $-\\Delta_f$ with eigenvalue $1$. Its nodal set is $u=2/3$.",
+          "中心化的矩坐标 $s$ 是 $-\\Delta_f$ 的特征值 $1$ 对应的特征函数，零点集为 $u=2/3$。",
+          []
+        ],
+        "ricci": [
+          "At $s=-2,1,4$ the complex tangent weights are respectively $(0,0,1,1)$, $(-1,-1,0,1)$ and $(-1,-1,-1,-1)$. For each weight $z$ the real Ricci eigenvalue is $(1-az)/2$ twice. This only determines Ricci on the fixed loci.",
+          "在 $s=-2,1,4$ 的不动分支，复切权分别为 $(0,0,1,1)$、$(-1,-1,0,1)$、$(-1,-1,-1,-1)$。每个权 $z$ 贡献两个实 Ricci 特征值 $(1-az)/2$。此计算只确定不动集上的 Ricci。",
+          []
+        ],
+        "bisectional": [
+          "Some orthogonal holomorphic bisectional curvature is negative.",
+          "有一对正交复直线的全纯双截曲率为负。",
+          []
+        ],
+        "sectional": [
+          "Sectional curvature takes both signs.",
+          "截面曲率正负兼有。",
+          []
+        ],
+        "operator": [
+          "The curvature operator has both signs and a nontrivial kernel.",
+          "曲率算子有正负特征值，且有非平凡核。",
+          []
+        ],
+        "pic": [
+          "Weak PIC fails, hence so do weak PIC1 and PIC2.",
+          "不满足弱 PIC，因而也不满足弱 PIC1、PIC2。",
+          []
+        ]
+      }
+    },
+    "highlight": true
   }
 }

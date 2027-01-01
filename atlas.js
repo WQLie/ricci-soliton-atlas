@@ -414,8 +414,13 @@ function evidenceNote(d,k){
  const literature=a.refs.map(i=>`<a href="${esc(refs[i-1].url)}" title="${esc(refs[i-1].label)}" target="_blank" rel="noopener">[${i}]</a>`);
  const inputs=a.basis.map(key=>`<a href="#${d.slug}/${key}">${esc(t(terms[key]))}</a>`);
  if(!inputs.length&&a.kind!=='reference')inputs.push(`<a href="#${d.slug}/metric">${tr('Metric and assumptions','度量与假设')}</a>`);
+ if(a.check==='fano-moments'){
+  const version=window.ATLAS_SEED?.release;
+  const root=version?.length===40?version:'main';
+  inputs.push(`<a href="${repo}/blob/${root}/check-fano.py" target="_blank" rel="noopener">${tr('Verify moment bounds','复核矩积分区间')}</a>`);
+ }
  const label=t(evidenceNames[a.kind]);
- return `<details class="basis${a.kind==='review'?' pending-check':''}"><summary>${label}</summary><div>${esc(t(a.note))} ${inputs.concat(literature).join(' · ')}</div></details>`;
+ return `<details class="basis${a.kind==='review'?' pending-check':''}"><summary>${label}</summary><div>${textMath(t(a.note))} ${inputs.concat(literature).join(' · ')}</div></details>`;
 }
 function refLink(d,i,r=facts(d)){
   const src=r.sources[i-1];

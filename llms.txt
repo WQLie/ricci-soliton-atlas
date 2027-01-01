@@ -19,6 +19,12 @@
 
 Replace fik by an exact slug and sectional by a case-sensitive field. Use en or zh, or omit the language segment for both. Fetch fields.json first for unknown keys. Each table row is at data/fano/CODE.json or data/nil7/CODE.json. Filter the index locally before sending context to a model.
 
+## Fano bases and moment calculations
+
+- Query atlas_guide with section=relations and slug=fano-ke for eligible bases, or section=classification for exclusions. Keep all-member, general-member and preprint qualifications.
+- Try atlas_get with slug=liu-wang-quintic-fourfold and field=entropy. In properties.entropy.computation, rational_intervals uses pairs of decimal strings [lower, upper]. exp_nu is the Gaussian density. scaled_volume is an exact fraction in units of (4*pi)^complex_dimension. Bundle samples apply only to the stated inputs, and the pasquier-cn calculation covers n=k=2 only. These ranges enclose moments and dependent values, not existence proofs. Use the linked script with fano-moments.json from the same revision.
+- 中文可用 atlas_guide 查询 fano-ke 的构造关系。用 atlas_get 读取 entropy 的 computation 时应保留参数限制。区间按下界、上界排列，exp_nu 是高斯密度。样例不能外推至整个例族。
+
 ## Parameter cases, bibliography and citations
 
 - [Member filter index](https://wqlie.github.io/ricci-soliton-atlas/data/members.json) lists family signs, dimensionRule, source status and verified cases. dimensions is a preview through 256. Evaluate dimensionRule for larger integers and check partial for incomplete results. Intersect the requested signs in a single case with the family dimensions. Never splice separate cases. A missing or parameter-dependent sign is not a witness. The atlas_members tool performs the intersection.

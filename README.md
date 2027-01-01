@@ -203,6 +203,14 @@ Use the ODE subsection under Curvature in the editor to enter the same fields. T
 
 [Sharp bounds](https://wqlie.github.io/ricci-soliton-atlas/#s1-r3-expander/odeBounds) and the [profile calculator](https://wqlie.github.io/ricci-soliton-atlas/#s1-r3-expander/calculator) distinguish analytic global extrema from finite-radius samples. The ODE list includes reductions on covers, products and polar coordinates. Some lack a global cohomogeneity-one action. Coverage of the literature and the individual invariants is incomplete.
 
+## Fano bases and moment bounds · Fano 底空间与矩积分
+
+The guide links the KE inputs to their compact and noncompact soliton constructions. Its scope distinguishes smooth members, general members, and preprint results. Use `python atlas_client.py guide relations --slug fano-ke` and `python atlas_client.py get liu-wang-quintic-fourfold entropy --lang en` for examples.
+
+Run `python check-fano.py` with Python 3.9 or later. It compares rational interval calculations with `fano-moments.json`, including a separate Plücker Hilbert series check of moments zero through five on the two linear sections. The output under `properties.entropy.computation` is conditional on the stated geometric inputs. It verifies no existence theorem. Keep parameter-specific bounds with their parameter labels.
+
+研究索引列出 KE 底空间与孤立子构造之间的关系，区分全体光滑成员、一般成员和预印本结论。上述命令改用 `--lang zh` 可读中文。核验脚本检查矩积分、所得数值及两个线性截面的零至五阶矩。数值区间只用于所标明的参数，不代替存在性证明。
+
 ## Local use and verification
 
 Open `index.html` in a browser. It includes a snapshot of the entries available at build time, scripts and KaTeX 0.16.22 with embedded fonts. External references need internet access. No package installation is required.

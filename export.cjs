@@ -137,6 +137,7 @@ function origin(d,key,refs){
  if(d.status==='candidate')return 'candidate';
  return refs.length?'cited_statement':'unclassified';
 }
+const fanoMoments=JSON.parse(read('fano-moments.json'));
 function fieldSet(d,r,refs,briefs,lang){
  const out={};
  for(const [k,a] of Object.entries(r.fields)){
@@ -169,6 +170,14 @@ function fieldSet(d,r,refs,briefs,lang){
   if(d.slug==='ou-toric-shrinker'&&k==='extensionCensus'&&a[0].includes('Integer arithmetic verifies the signs')){
    out[k].computation={evidence:'integer_certificate',scope:'fixed_point_census_only',
     code:'https://github.com/WQLie/ricci-soliton-atlas/blob/'+(release==='local'?'main':release)+'/check-ou7.cjs'};
+  }
+  // Only attach a reproducible calculation while the audited inputs match.
+  if(audit?.check==='fano-moments'){
+   assert(k==='entropy'&&audit.kind==='calculation'&&Object.hasOwn(fanoMoments,d.slug),d.slug);
+   out[k].computation={evidence:'rational_intervals',scope:'moment_integrals_only',
+    bounds:'decimal_strings_lower_upper',scaledVolumeUnit:'(4*pi)^complex_dimension',
+    code:'https://github.com/WQLie/ricci-soliton-atlas/blob/'+(release==='local'?'main':release)+'/check-fano.py',
+    ...fanoMoments[d.slug]};
   }
   if(briefs[k])out[k].brief=local(briefs[k],lang);
   if(!lang){

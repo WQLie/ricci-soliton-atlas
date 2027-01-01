@@ -711,5 +711,262 @@
   ],
   "status": "atlas",
   "asOf": "2027-01-01"
+ },
+ {
+  "id": "quintic-sections",
+  "section": "relations",
+  "kind": "specialization",
+  "title": [
+   "Quintic del Pezzo linear sections in dimensions four and five",
+   "四维与五维五次 del Pezzo 线性截面"
+  ],
+  "note": [
+   "One Plücker hyperplane gives the already listed $\\mathrm{SGr}(2,5)$ with reversed moment coordinate. Two give $M_4$ with a different density. Both are non-Einstein shrinkers despite failure of ordinary K-semistability.",
+   "一个 Plücker 超平面给出已收录的 $\\mathrm{SGr}(2,5)$，矩坐标方向相反。两个超平面给出密度不同的 $M_4$。两者虽不满足通常的 K 半稳定性，却都有非 Einstein 收缩子。"
+  ],
+  "links": [
+   "liu-wang-quintic-fourfold/volume",
+   "pasquier-cn/extensionModel",
+   "pasquier-cn/entropy"
+  ],
+  "status": "literature",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "Y. Liu & L. Wang · K-stability of special Gushel–Mukai manifolds · Épijournal Géom. Algébrique 10 (2026), 11 · DOI 10.46298/epiga.2026.13743 · arXiv v5, Thms 1.1, 1.3, 1.7, Cor. 1.2, 1.8, §2 and Thm 6.1",
+   "url": "https://arxiv.org/pdf/2405.10797v5#page=3"
+  }
+ },
+ {
+  "id": "cubic-projective-bundles",
+  "section": "relations",
+  "kind": "specialization",
+  "title": [
+   "Dancer–Wang 3.33 and 3.34 beyond Fermat cubics",
+   "从 Fermat 三次超曲面推广 Dancer–Wang 3.33 与 3.34"
+  ],
+  "note": [
+   "Use $(a,b)=(1,1)$ with two arbitrary smooth cubic threefolds or $(2,2)$ with a smooth cubic fourfold. All twists are one. Changing the cubics changes the base data while preserving each profile and density.",
+   "取两个任意光滑三次三维簇并令 $(a,b)=(1,1)$，或取任意光滑三次四维簇并令 $(a,b)=(2,2)$。扭数都取一。改变三次方程可以改变底空间，保持各自的剖面和高斯密度。"
+  ],
+  "links": [
+   "admissible-projective-bundles",
+   "dw-compact-3-33/entropy",
+   "dw-compact-3-34/entropy"
+  ],
+  "status": "atlas",
+  "asOf": "2027-01-01"
+ },
+ {
+  "id": "ke-complete-intersections",
+  "section": "relations",
+  "kind": "specialization",
+  "title": [
+   "From a KE complete intersection to bundle shrinkers",
+   "从 KE 完全交到丛上的收缩子"
+  ],
+  "note": [
+   "With $-K=pH$, $p\\ge2$, choose $1\\le k<p$ for the projective line bundle and for the negative line. For equal negative summands of rank $r$ require $rk<p$. A general-member theorem alone does not cover a specified special member.",
+   "设 $-K=pH$、$p\\ge2$。射影直线丛及负线丛均可取 $1\\le k<p$，秩 $r$ 的等次负线丛直和须满足 $rk<p$。一般成员的存在定理不能直接用于指定的特殊成员。"
+  ],
+  "links": [
+   "fano-ke/extensionCheck",
+   "fano-ke/extensionTopology",
+   "admissible-projective-bundles/ricci",
+   "ke-root-lines/extensionFamily",
+   "li-equal-sums/extensionFamily",
+   "nakagawa-ksm/extensionFamily"
+  ],
+  "status": "preprint",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "L. Campo, K. DeVleming & T. D. Guerreiro · K-stability of complete intersections · preprint, Thm 1.3",
+   "url": "https://arxiv.org/pdf/2608.09293#page=2"
+  }
+ },
+ {
+  "id": "odd-determinant-bundles",
+  "section": "relations",
+  "kind": "specialization",
+  "title": [
+   "Two shrinkers from an odd-determinant moduli space",
+   "由奇数次行列式模空间得到两种收缩子"
+  ],
+  "note": [
+   "For $g\\ge3$ take $B=SU_C(2,L)$, $\\deg L$ odd. The preprint gives the KE input of index two. The only positive twist below the index is one. Both $\\mathbb P(\\mathcal O\\oplus\\mathcal O(H))$ and $\\operatorname{Tot}\\mathcal O(-H)$ give mixed-Ricci shrinkers in real dimension $6g-4$.",
+   "取 $g\\ge3$、$\\deg L$ 为奇数及 $B=SU_C(2,L)$。所引预印本提供指数二的 KE 底空间。低于指数的正扭数只有一。$\\mathbb P(\\mathcal O\\oplus\\mathcal O(H))$ 和 $\\operatorname{Tot}\\mathcal O(-H)$ 都给出实维 $6g-4$、Ricci 正负兼有的收缩子。"
+  ],
+  "links": [
+   "fano-ke/extensionFamily",
+   "fano-ke/weightedVolume",
+   "admissible-projective-bundles/ricci",
+   "ke-root-lines/ricci"
+  ],
+  "status": "preprint",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "I. Cheltsov & J. Ross · K-stability of moduli spaces of rank-two bundles over curves · preprint v1, Thm 1.1, p. 1 and proof in §6",
+   "url": "https://arxiv.org/pdf/2612.49442v1#page=1"
+  }
+ },
+ {
+  "id": "gm-rank-two",
+  "section": "relations",
+  "kind": "branches",
+  "title": [
+   "One pair of twists over Gushel–Mukai bases",
+   "Gushel–Mukai 底空间上的同一对扭数"
+  ],
+  "note": [
+   "For a general Gushel–Mukai $n$-fold let $L=\\mathcal O(-H)$ and $E=L^2\\oplus L$. The sum of twists is three and the index is $n-2$. At $n=4$ this yields expanders, at $n=5$ steady and Ricci-flat metrics, and at $n=6$ a shrinker. The bases and total spaces vary.",
+   "在一般 Gushel–Mukai $n$ 维簇上取 $L=\\mathcal O(-H)$、$E=L^2\\oplus L$。扭数之和为三，底空间指数为 $n-2$。$n=4$ 得扩张子，$n=5$ 得稳态孤立子和 Ricci 平坦度量，$n=6$ 得收缩子。三种情况下底空间和总空间均随之改变。"
+  ],
+  "links": [
+   "fano-ke/extensionModel",
+   "cifarelli-unequal-expander/extensionFamily",
+   "cifarelli-steady-two/extensionModel",
+   "cifarelli-ricci-flat-sums/extensionFamily",
+   "cifarelli-unequal/extensionFamily"
+  ],
+  "status": "literature",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "C. Cifarelli · Explicit complete Ricci-flat metrics and Kähler–Ricci solitons on direct sum bundles · Thm A, pp. 2–3",
+   "url": "https://arxiv.org/pdf/2410.23645v2#page=2"
+  }
+ },
+ {
+  "id": "cubic-rank-threshold",
+  "section": "relations",
+  "kind": "branches",
+  "title": [
+   "Changing the rank on a smooth cubic",
+   "光滑三次超曲面上的秩与孤立子类型"
+  ],
+  "note": [
+   "Over a smooth cubic of dimension $n=3,4$ use $r$ copies of $\\mathcal O(-1)$. For $r<n-1$ use the shrinking construction, at $r=n-1$ the steady family and for $r>n-1$ the expander criterion.",
+   "在复维 $n=3,4$ 的任意光滑三次超曲面上取 $r$ 份 $\\mathcal O(-1)$。$r<n-1$ 用收缩构造，$r=n-1$ 用稳态族，$r>n-1$ 用扩张判据。"
+  ],
+  "links": [
+   "ke-root-lines/extensionCheck",
+   "li-equal-sums/extensionCheck",
+   "dw-steady-bundle/extensionFamily",
+   "negative-sum-expander/extensionFamily"
+  ],
+  "status": "atlas",
+  "asOf": "2027-01-01"
+ },
+ {
+  "id": "cubic-products",
+  "section": "relations",
+  "kind": "product",
+  "title": [
+   "Negative bundles over products of cubics",
+   "三次超曲面乘积上的负丛"
+  ],
+  "note": [
+   "Take two smooth cubic threefolds with rank one, or two smooth cubic fourfolds with rank two. The base is a product and the total metric has a common radial profile. Both shifts are two.",
+   "底空间取两个光滑三次三维簇的乘积、丛秩为一，或两个光滑三次四维簇的乘积、丛秩为二。乘积仅指底空间，总度量使用同一个径向剖面。两种情形的平移量都为二。"
+  ],
+  "links": [
+   "dw-product-line/extensionFamily",
+   "dw-product-vectors/extensionProof",
+   "dw-product-vectors/extensionFamily"
+  ],
+  "status": "atlas",
+  "asOf": "2027-01-01"
+ },
+ {
+  "id": "linear-quadric-blowups",
+  "section": "classification",
+  "kind": "classified",
+  "title": [
+   "Blowing up a linear subquadric",
+   "沿线性子二次曲面吹起"
+  ],
+  "note": [
+   "For smooth $Q^k\\subset Q^n$, $1\\le k\\le n-2$, the blow-up is KE at $k=1,n-2$. For $2\\le k\\le n-3$ no Kähler–Ricci soliton exists, starting with $Q^2\\subset Q^5$. This exclusion is stronger than K-instability.",
+   "对光滑线性子二次曲面 $Q^k\\subset Q^n$，$1\\le k\\le n-2$，吹起在 $k=1,n-2$ 时有 KE 度量。$2\\le k\\le n-3$ 则不存在 Kähler–Ricci 孤立子，首例为 $Q^2\\subset Q^5$。该排除结论强于 K 不稳定。"
+  ],
+  "links": [
+   "fano-ke/use",
+   "fano-ke/extensionVertices",
+   "spherical-fano"
+  ],
+  "status": "literature",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "T. Delcroix · Thm 1.2, §§3–4 · linear subquadrics",
+   "url": "https://arxiv.org/pdf/1911.08300#page=3"
+  }
+ },
+ {
+  "id": "mm-2-23",
+  "section": "classification",
+  "kind": "excluded",
+  "title": [
+   "MM 2.23 and two plane-cubic blow-ups",
+   "MM 2.23 与两种沿平面三次曲线的吹起"
+  ],
+  "note": [
+   "Blowing up a smooth quadric threefold along a smooth elliptic quartic gives no Kähler–Ricci soliton (MM 2.23). In contrast MM 2.28 and 3.14 start from a plane cubic in projective space and both admit solitons.",
+   "沿光滑椭圆四次曲线吹起光滑三维二次曲面所得 MM 2.23 不存在 Kähler–Ricci 孤立子。MM 2.28 与 3.14 的构造从射影空间内的平面三次曲线出发，二者均有解。"
+  ],
+  "links": [
+   "mm-2-28/use",
+   "mm-2-28/entropy",
+   "mm-3-14/entropy"
+  ],
+  "status": "literature",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "Miao–Tian · A note on Kähler-Ricci flow on Fano threefolds · Thm. 1.2",
+   "url": "https://arxiv.org/pdf/2210.15263#page=2"
+  }
+ },
+ {
+  "id": "mm-2-26-good-line",
+  "section": "classification",
+  "kind": "excluded",
+  "title": [
+   "MM 2.26 with a good line in the degree-five threefold",
+   "沿五次三维簇的好直线吹起的 MM 2.26"
+  ],
+  "note": [
+   "For a good line with trivial normal bundle the blow-up is strictly K-semistable. Opposite product tests force the ordinary Futaki character to vanish. On a Kähler–Ricci soliton pairing with its soliton vector then forces a constant potential, contradicting failure of K-polystability. For the bad line the cited K-instability alone does not decide soliton existence.",
+   "若好直线的法丛平凡，则吹起严格 K 半稳定。正反两个乘积检验迫使普通 Futaki 特征消失。若有 Kähler–Ricci 孤立子，将其作用于孤立子向量便得势函数为常数，与不满足 K 多稳定性矛盾。坏直线情形仅凭所引 K 不稳定性无法判定孤立子存在性。"
+  ],
+  "links": [
+   "fano-ke",
+   "liu-wang-quintic-fourfold/range"
+  ],
+  "status": "atlas",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "Araujo et al. · The Calabi Problem for Fano Threefolds · §5.10, Lemma 5.56 and Cor. 5.58",
+   "url": "https://webhomes.maths.ed.ac.uk/cheltsov/pdf/Fanos.pdf#page=207"
+  }
+ },
+ {
+  "id": "mm-3-16-coverage",
+  "section": "classification",
+  "kind": "missing",
+  "title": [
+   "MM 3.16 and the bad-line case of MM 2.26",
+   "MM 3.16 与 MM 2.26 的坏直线情形"
+  ],
+  "note": [
+   "The cited list of complexity-two actions motivates a comparison with MM 2.28 and 3.14. A smooth soliton construction for these remaining cases has not been verified in this atlas. No nonexistence claim follows.",
+   "所引文献的复杂度二作用列表可与 MM 2.28、3.14 对照。本站未在这些剩余情形核实光滑孤立子构造，不据此断言不存在。"
+  ],
+  "links": [
+   "mm-2-28",
+   "mm-3-14"
+  ],
+  "status": "atlas",
+  "asOf": "2027-01-01",
+  "source": {
+   "label": "Miao & Wang · §6, p. 20, list of complexity-two actions",
+   "url": "https://arxiv.org/pdf/2309.14212#page=20"
+  }
  }
 ]
