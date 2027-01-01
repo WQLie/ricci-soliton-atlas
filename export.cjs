@@ -124,8 +124,8 @@ const local=(pair,lang)=>!Array.isArray(pair)?pair:lang?pair[lang==='zh'?1:0]:{e
 const index=[],inverted={},stats={};
 const extras={
  sectional:['odeSource','odeSystem','odePlanes','odeRange','odeBounds'],
- ricci:['odeSource','odeRicci','odeRange','odeRicciSigns'],
- scalar:['range','odeSource','odeRange'],operator:['odeSource','odeOperator'],
+ ricci:['ricciHorizontal','ricciVertical','odeSource','odeRicci','odeRange','odeRicciSigns'],
+ scalar:['range','scalarMean','odeSource','odeRange'],operator:['odeSource','odeOperator'],
  stability:['linear','dynamical','index','nullity'],spectrum:['functionSpectrum','tensorSpectrum','gap']
 };
 // Reference numbers identify cited inputs. A citation alone does not establish that
@@ -146,6 +146,7 @@ function fieldSet(d,r,refs,briefs,lang){
   const citations=[...new Set(a.slice(2).flat())];
   for(const n of citations)assert(Number.isInteger(n)&&n>0&&refs[n-1]?.url,d.slug+'/'+k+' reference '+n);
   out[k]={label:local(terms[k],lang),statement:local(a,lang),origin:origin(d,k,citations),citations};
+  if(citations.some(n=>refs[n-1].url.startsWith('https://github.com/WQLie/ricci-soliton-manuscripts/blob/')))out[k].manuscriptStatus='unpublished';
   const audit=r.evidence?.[k];
   if(audit){
    const item=out[k];
@@ -230,7 +231,7 @@ for(const {d,r,refs,briefs,shelf,group,stability,avr,computed} of entries){
     for(const id of properties.odeSource.citations)if(!sourceIds.has(id))sources.push(allSources[id-1]);
    }
    const inputs=properties[key].evidence;
-   const model=inputs?.basis.some(t=>t.field==='metric')?{metric:full.metric,formula:full.formula,assumptions:full.summary}:undefined;
+   const model=(inputs?.basis.some(t=>t.field==='metric')||d.manuscript&&['ricciHorizontal','ricciVertical','ricci','scalar','hamiltonian'].includes(key))?{metric:full.metric,formula:full.formula,assumptions:full.summary}:undefined;
    json(p+'/'+key,{...header,model,url:header.url+'/'+key,field:key,citation,parameters:review?base+'data/'+p+'/parameters.json':undefined,properties:subset,sources});
   }
  }

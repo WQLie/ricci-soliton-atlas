@@ -16505,8 +16505,8 @@
     2
    ],
    "note": [
-    "The reported leading potential term yields the first scalar correction through the shrinker identity. The private manuscript’s uniform error bound is not certified by the public finite checks.",
-    "由所述势函数主项经收缩子恒等式得到标量曲率的一阶修正。私稿的一致余项界尚未由公开的有限检验认证。"
+    "The reported leading potential term yields the first scalar correction through the shrinker identity. The unpublished manuscript’s uniform error bound is not certified by the public finite checks.",
+    "由所述势函数主项经收缩子恒等式得到标量曲率的一阶修正。未发表原稿的一致余项界尚未由公开的有限检验认证。"
    ],
    "stamp": "823331b375a763b243c53968a81a58f1"
   },
@@ -16521,8 +16521,8 @@
     2
    ],
    "note": [
-    "The endpoint comparison presupposes uniform derivative control of the branch expansion. Its full analytic estimate in the private manuscript remains unverified here.",
-    "端点比较以分支展开具有一致导数控制为前提，私稿中的完整解析估计尚待核验。"
+    "The endpoint comparison presupposes uniform derivative control of the branch expansion. Its full analytic estimate in the unpublished manuscript remains unverified here.",
+    "端点比较以分支展开具有一致导数控制为前提，未发表原稿中的完整解析估计尚待核验。"
    ],
    "stamp": "9ec108c8f01e4302983b21022b290c07"
   },
@@ -16536,8 +16536,8 @@
     2
    ],
    "note": [
-    "These are conditional first-order eigenvalue expansions from the reported Hopf ansatz. The public branch checks do not establish the private manuscript’s full metric and remainder estimates.",
-    "这是依据所述 Hopf 构造的一阶特征值展开。公开分支检验未核实私稿中的完整度量与余项估计。"
+    "These are conditional first-order eigenvalue expansions from the reported Hopf ansatz. The public branch checks do not establish the unpublished manuscript’s full metric and remainder estimates.",
+    "这是依据所述 Hopf 构造的一阶特征值展开。公开分支检验未核实未发表原稿中的完整度量与余项估计。"
    ],
    "stamp": "4df0026fc22bf24af5c499367d7c6644"
   },
@@ -24336,6 +24336,204 @@
     "$2+1>2$，可用定理 A(iii)。将 $\\lambda=-1/2$ 的扩张子方程限制到零截面的上同调。"
    ],
    "stamp": "12b9f3de32ec6d6360c7335661d5f314"
+  }
+ },
+ "li-direct-sums": {
+  "sectional": {
+   "kind": "derived",
+   "basis": [
+    "ricci"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Trace the sectional curvatures through a tangent and a normal eigenvector separately.",
+    "分别对经过切向与法向特征向量的截面曲率求和。"
+   ],
+   "stamp": "ad0196ff881996a48bc77f575a49103b"
+  },
+  "operator": {
+   "kind": "derived",
+   "basis": [
+    "sectional"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Test the quadratic form on the two planes of opposite signs.",
+    "取符号相反的两个平面检验二次型。"
+   ],
+   "stamp": "6e0e6a1c2aec0d63b1e6fedfcd1b2b20"
+  }
+ },
+ "li-quadrics-20": {
+  "sectional": {
+   "kind": "derived",
+   "basis": [
+    "ricci"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Trace the sectional curvatures through a tangent and a normal eigenvector separately.",
+    "分别对经过切向与法向特征向量的截面曲率求和。"
+   ],
+   "stamp": "c6b272b3b86deff560425020a46c1d69"
+  },
+  "operator": {
+   "kind": "derived",
+   "basis": [
+    "sectional"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Test the quadratic form on the two planes of opposite signs.",
+    "取符号相反的两个平面检验二次型。"
+   ],
+   "stamp": "b4e09c972de631e5fcf821149bc0e398"
+  },
+  "ricciHorizontal": {
+   "kind": "calculation",
+   "basis": [],
+   "refs": [
+    1,
+    3
+   ],
+   "note": [
+    "Use factorial moments at rational corners and the axis identity of Corollary 2.6. The signs refer to the two horizontal blocks far along the indicated axes.",
+    "在有理端点用阶乘矩计算，再用推论 2.6 的轴恒等式。符号只指所列坐标轴远端的两个水平块。"
+   ],
+   "stamp": "9137e16c71b1c0e3e5df3745115924ec"
+  },
+  "scalar": {
+   "kind": "calculation",
+   "basis": [],
+   "refs": [
+    1,
+    3
+   ],
+   "note": [
+    "Subtract the two rate intervals from the complex dimension to bound scalar curvature at the zero section.",
+    "从复维数中减去两个权重区间，得到零截面标量曲率界。"
+   ],
+   "stamp": "599be22e77cf4ef59045b957d8a88046"
+  }
+ },
+ "li-vertical-32": {
+  "sectional": {
+   "kind": "derived",
+   "basis": [
+    "ricci"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Trace the sectional curvatures through a tangent and a normal eigenvector separately.",
+    "分别对经过切向与法向特征向量的截面曲率求和。"
+   ],
+   "stamp": "6a61465c7f267bd5abd38391982fae0e"
+  },
+  "operator": {
+   "kind": "derived",
+   "basis": [
+    "sectional"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Test the quadratic form on the two planes of opposite signs.",
+    "取符号相反的两个平面检验二次型。"
+   ],
+   "stamp": "39db70fa0a5c00226368d94f1e74f56d"
+  },
+  "ricciHorizontal": {
+   "kind": "calculation",
+   "basis": [],
+   "refs": [
+    1,
+    3
+   ],
+   "note": [
+    "Use factorial moments at rational corners and the axis identity of Corollary 2.6. The signs refer to the two horizontal blocks far along the indicated axes.",
+    "在有理端点用阶乘矩计算，再用推论 2.6 的轴恒等式。符号只指所列坐标轴远端的两个水平块。"
+   ],
+   "stamp": "b756a6686b29a745fab9d444bee2cffc"
+  },
+  "scalar": {
+   "kind": "calculation",
+   "basis": [],
+   "refs": [
+    1,
+    3
+   ],
+   "note": [
+    "Subtract the two rate intervals from the complex dimension to bound scalar curvature at the zero section.",
+    "从复维数中减去两个权重区间，得到零截面标量曲率界。"
+   ],
+   "stamp": "16c5f11fd3010d6b75de9bbf5836fbf0"
+  }
+ },
+ "li-quadrics-34": {
+  "sectional": {
+   "kind": "derived",
+   "basis": [
+    "ricci"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Trace the sectional curvatures through a tangent and a normal eigenvector separately.",
+    "分别对经过切向与法向特征向量的截面曲率求和。"
+   ],
+   "stamp": "a613aad0e77fb90af2e4d7ccb45892a2"
+  },
+  "operator": {
+   "kind": "derived",
+   "basis": [
+    "sectional"
+   ],
+   "refs": [
+    1
+   ],
+   "note": [
+    "Test the quadratic form on the two planes of opposite signs.",
+    "取符号相反的两个平面检验二次型。"
+   ],
+   "stamp": "a55e04f7c1a2d2db7d68055ec4f5e4a1"
+  },
+  "ricciHorizontal": {
+   "kind": "calculation",
+   "basis": [],
+   "refs": [
+    1,
+    3
+   ],
+   "note": [
+    "Use factorial moments at rational corners and the axis identity of Corollary 2.6. The signs refer to the two horizontal blocks far along the indicated axes.",
+    "在有理端点用阶乘矩计算，再用推论 2.6 的轴恒等式。符号只指所列坐标轴远端的两个水平块。"
+   ],
+   "stamp": "7ab8d8f4c6ef82389136e08ca7075a91"
+  },
+  "scalar": {
+   "kind": "calculation",
+   "basis": [],
+   "refs": [
+    1,
+    3
+   ],
+   "note": [
+    "Subtract the two rate intervals from the complex dimension to bound scalar curvature at the zero section.",
+    "从复维数中减去两个权重区间，得到零截面标量曲率界。"
+   ],
+   "stamp": "0755c72d40d9ff6a429bfc186f15a29b"
   }
  }
 }

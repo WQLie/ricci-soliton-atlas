@@ -111,6 +111,23 @@ function apply(log){
      }
     }else b[k]=v;
    }
+   // A saved revision numbers its own sources. Fields absent from its delta
+   // may have been added later to the built-in catalogue. Preserve their
+   // cited URLs when the replacement source array reuses those numbers.
+   if(d&&Array.isArray(change.sources)){
+    const oldRefs=record.get(d.id).sources;
+    b.sources=b.sources.slice();
+    for(const [k,row] of Object.entries(previous)){
+     if(Object.hasOwn(change.fields||{},k))continue;
+     const mapped=row[2].map(i=>{
+      const ref=oldRefs[i-1];
+      if(!ref||b.sources[i-1]?.url===ref.url)return i;
+      const same=b.sources.findIndex(x=>x.url===ref.url);
+      return same<0?b.sources.push(ref):same+1;
+     });
+     if(mapped.some((id,i)=>id!==row[2][i]))b.fields[k]=[row[0],row[1],mapped];
+    }
+   }
    // A short answer belongs to its statement. A null override suppresses
    // even the built-in answer after an edit from an older editor.
    for(const [k,x] of Object.entries(change.fields||{})){

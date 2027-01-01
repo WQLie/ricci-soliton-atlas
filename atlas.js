@@ -260,10 +260,14 @@ const sections={
 const fits=(d,n)=>scholar.dimension(scholar.dimensionRule(d),n);
 const displayTitle=d=>textMath(t(d.name));
 const compactNum=d=>d.compact==null?tr('Varies','不定'):yesno(d.compact);
+function manuscriptLink(m){
+ if(!/^https:\/\/github\.com\/WQLie\/ricci-soliton-manuscripts\/blob\/[a-f0-9]{40}\/[A-Za-z0-9_]+\.pdf$/.test(m?.url||''))return '';
+ return ' · <a href="'+esc(m.url)+'" target="_blank" rel="noopener">'+tr('Manuscript','原稿')+' PDF'+(m.version?' '+esc(m.version):'')+'</a>';
+}
 function creditsHTML(d){
  if(d.manuscript&&d.authors===d.manuscript.name){
   const m=d.manuscript;
-  return `<p class="credit">${tr('Discovered by','发现者')} <a href="${esc(m.profile)}">${esc(t(m.discoverer))}</a> · ${esc(t(m.affiliation))}</p>`;
+  return `<p class="credit">${m.version?tr('Manuscript by','文稿作者'):tr('Discovered by','发现者')} <a href="${esc(m.profile)}">${esc(t(m.discoverer))}</a> · ${esc(t(m.affiliation))}${manuscriptLink(m)}</p>`;
  }
  const who=d.authors==='Classical'?tr('Classical','经典例子'):d.authors&&d.authors!=='—'?((d.status==='unpublished'||d.permission||d.submittedBy||d.creditDate||d.review||!/(·|Various authors|Product construction|Atlas specialization)/.test(d.authors))?tr('Constructed by ','构造者 '):'')+esc(d.authors):'';
  const primary=[who,esc(d.year||'')].filter(x=>x&&x!=='—').join(' · ');
@@ -276,7 +280,7 @@ function creditsHTML(d){
  return `<p class="credit">${primary}</p>${detail?`<p class="note attribution">${detail} · <a href="#notes/credits">${tr('Attribution','署名说明')}</a></p>`:''}`;
 }
 function citeConstruction(d){
- if(d.manuscript&&d.authors===d.manuscript.name&&d.status==='unpublished')return `<p class="attribution">${tr('Original construction','原始构造')} · ${esc(t(d.manuscript.discoverer))} · <i>${esc(t(d.manuscript.title))}</i>${tr(' (unpublished manuscript).','（未发表原稿）。')} <a href="#notes/credits">${tr('Attribution','署名说明')}</a></p>`;
+ if(d.manuscript&&d.authors===d.manuscript.name&&d.status==='unpublished')return `<p class="attribution">${d.manuscript.version?tr('Source manuscript','来源文稿'):tr('Original construction','原始构造')} · ${esc(t(d.manuscript.discoverer))} · <i>${esc(t(d.manuscript.title))}</i>${tr(' (unpublished manuscript)','（未发表原稿）')}${manuscriptLink(d.manuscript)} · <a href="#notes/credits">${tr('Attribution','署名说明')}</a></p>`;
  if(d.status!=='unpublished')return '';
  return `<p class="attribution">${tr('Suggested citation','建议引用')} · ${esc(d.authors)}${d.year?' ('+esc(d.year)+')':''}. <i>${textMath(t(d.name))}</i>. ${tr('Unpublished construction communicated to','未发表构造，收录于')} <a href="https://wqlie.github.io/ricci-soliton-atlas/#${esc(d.slug)}">Atlas of Ricci Solitons</a>${d.creditDate?', '+esc(d.creditDate):''}.</p>`;
 }
@@ -296,6 +300,8 @@ const values=(id,k)=>window.ShrinkerValues.values(id,k)||data.find(o=>o.id===id)
 const textMath=s=>s.split('$').map((v,i)=>i%2?math(v):esc(v)).join('');
 // A common order for the catalogue, the editor, deep links and comparisons.
 const terms={
+ ricciVertical:['Vertical Ricci curvature','竖直 Ricci 曲率'],ricciHorizontal:['Horizontal Ricci curvature','水平 Ricci 曲率'],
+ hamiltonian:['Hamiltonian two-forms','Hamilton 二形式'],isometryCount:['Isometry classes','等距类计数'],scalarMean:['Mean scalar curvature on levels','等势面标量曲率均值'],
  extensionLow:["Lower dimension","降维构造"],
  extensionVertices:["Geometry","几何验证"],
  extensionFinite:["Finite cases","有限维核验"],
@@ -320,13 +326,13 @@ const terms={
 function handbook(d){
  return [
   ['geometry',tr('Geometry','几何'),[]],
-  ['curvature',tr('Curvature','曲率'),[...curvKeys,...AtlasODE.keys]],
+  ['curvature',tr('Curvature','曲率'),[...curvKeys,'ricciHorizontal','ricciVertical','scalarMean',...AtlasODE.keys]],
   ['asymptotics',tr('Asymptotic Geometry','渐近几何'),['infinity','cone',...decayKeys,'volume']],
   ['limits',tr('Tangent Flows','无穷远切流'),flowKeys],
   ['entropy',tr('Entropy','熵'),['entropy','density','weightedVolume']],
   ['spectrum',tr('Spectrum','谱'),['functionSpectrum','spectrum','tensorSpectrum','gap']],
   ['stability',tr('Stability','稳定性'),['stability','linear','dynamical','index','fullIndex']],
-  ['deformations',tr('Deformations and Rigidity','变形与刚性'),['nullity','fullNullity','infinitesimal','integrability','obstruction','rigidity','uniqueness']],
+  ['deformations',tr('Deformations and Rigidity','变形与刚性'),['nullity','fullNullity','infinitesimal','integrability','obstruction','rigidity','uniqueness','hamiltonian','isometryCount']],
   ['applications',tr('Applications','应用'),['use']],
   ['extensions',tr('Extensions of this construction','同法推广'),["extensionLow","extensionVertices","extensionFinite","extensionUniform","extensionFamily","extensionModel","extensionBranches","extensionGauge","extensionLinear","extensionProof","extensionJets","extensionCheck","extensionFactors","extensionTopology","extensionCensus"]],
   ['sources',tr('References','参考文献'),[]]
@@ -1266,6 +1272,7 @@ function notes(){
  <h2 id="field-credits">${tr('Submissions and attribution','投稿与署名')}</h2>
  ${submissionNotice()}
  <p>${tr('Send the maintainer the agreed names of the constructors in order, a public description, a normalization, and the argument for existence and completeness. Specify which parts may appear online. The submitter can be credited separately. “Entered by” credits the person who recorded the calculations. Atlas derivations are presented without any claim of priority.','请将构造者的约定署名及次序、可公开的描述、归一化，以及存在性和完备性依据交给维护者，并指明哪些部分可以上网。投稿人可另行署名。“录入者”指将计算结果整理入库的人。本站推导不主张首创。')}</p>
+ <p><a href="https://github.com/WQLie/ricci-soliton-manuscripts" target="_blank" rel="noopener">${tr('Public manuscript archive','未发表文稿公开库')}</a> · ${tr('References link to the exact PDF revision used in each entry.','条目引用指向所据 PDF 的具体版本。')}</p>
  <p>${tr('An unpublished construction can be listed with permission and cited by its entry link. The date records communication to the atlas. The verification label records whether an independent check has been reported. Neither establishes priority or peer review.','未发表的构造经授权可收录，并可引用条目链接。来稿日期记录向本站提供材料的时间，核验标签记录是否已有独立检查。两者均不裁定优先权，也不代表同行评审。')}</p>
  <p>${tr('Use private correspondence for confidential material. The repository and its history are public. Editor drafts are stored locally in the current browser.','保密材料请通过私人通信交给维护者。仓库及其历史公开，录入草稿保存在当前浏览器。')} <a href="https://wqlie.github.io/">Wen-Qi Li</a> · <a href="#admin">${tr('Entry editor','录入后台')}</a></p>
  <h2 id="field-normalization">${tr('Normalization','归一化')}</h2>
