@@ -1,0 +1,35 @@
+{
+  "r20270101015302000-conlon-hein-divisor-ac": {
+    "schema": 1,
+    "slug": "conlon-hein-divisor-ac",
+    "base": "r20261231151935273-conlon-hein-divisor-ac",
+    "change": {
+      "keywords": "Tian Yau Calabi cone divisor constant potential 常势 Ricci flat Ricci 平坦 Tian Yau II Conlon Hein Bando Kobayashi BK90 irregular tangent cone blowup quadric van Coevering 不规则渐近锥 二次曲面 爆破",
+      "sources": [
+        {
+          "label": "Ronan J. Conlon, Hans-Joachim Hein · Asymptotically conical Calabi-Yau metrics on quasi-projective varieties · Thm. A, (1.1)–(1.2) and scaling law (arXiv:1301.5312v3, p. 2 · DOI 10.1007/s00039-015-0319-6)",
+          "url": "https://arxiv.org/pdf/1301.5312v3#page=2"
+        },
+        {
+          "label": "G. Tian & S.-T. Yau · Complete Kähler manifolds with zero Ricci curvature II · Invent. Math. 106 (1991), 27–60, Cor. 1.1 as restated by Conlon–Hein, p. 1 · DOI 10.1007/bf01243902",
+          "url": "https://doi.org/10.1007/bf01243902"
+        },
+        {
+          "label": "Shigetoshi Bando & Ryoichi Kobayashi · Ricci-flat Kähler metrics on affine algebraic manifolds. II · Math. Ann. 287 (1990), 175–180, theorem and proof, pp. 175–180 · DOI 10.1007/BF01446884",
+          "url": "https://doi.org/10.1007/BF01446884"
+        }
+      ],
+      "fields": {
+        "extensionCheck": [
+          "The original Tian–Yau II result for neat, almost ample divisors with positive Kähler–Einstein metric is recorded here through its restatement in Conlon–Hein §1.1. It gives Euclidean volume growth for $\\alpha>1$. Bando and Kobayashi also prove the smooth Fano case: if $c_1(X)=\\alpha[D]$ with rational $\\alpha>1$ and $D$ admits a positive Kähler–Einstein metric, then $X\\setminus D$ carries a complete Ricci-flat Kähler metric (BK90, pp. 175–180). This is the same Tian–Yau construction branch, not a separate family. Theorem A above refines the asymptotically conical statement. The simple-pole case $\\alpha=1$ with positive normal bundle belongs to the Calabi end family.",
+          "Tian–Yau II 关于 neat、几乎丰沛、承载正 Kähler–Einstein 度量的除子的原结论据 Conlon–Hein 第 1.1 节复述核对。$\\alpha>1$ 时有欧氏阶体积增长。Bando 与 Kobayashi 也证明了光滑 Fano 特例：若 $c_1(X)=\\alpha[D]$，其中有理数 $\\alpha>1$，且 $D$ 承载正 Kähler–Einstein 度量，则 $X\\setminus D$ 承载完备 Ricci 平坦 Kähler 度量（BK90，第 175–180 页）。这与 Tian–Yau 构造属于同一分支，不另立例族。上文定理 A 加强了渐近锥形结论。$\\alpha=1$ 且法丛为正的单极点情形归入 Calabi 型端族。",
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  }
+}
