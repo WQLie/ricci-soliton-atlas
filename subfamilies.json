@@ -330,7 +330,8 @@
         "li-sun-af-instantons",
         "biquard-minerbe-kummer-alh",
         "salm-collapsing-instantons",
-        "akl-infinite-centres"
+        "akl-infinite-centres",
+        "toric-alf-four-fixed"
       ]
     },
     {
@@ -395,7 +396,8 @@
         "bryant-salamon-spin7",
         "lehmann-spin7-transition",
         "foscolo-alc-spin7",
-        "cavalleri-torus-spin7"
+        "cavalleri-torus-spin7",
+        "nonformal-spin7"
       ]
     }
   ],
@@ -403,15 +405,24 @@
     {
       "key": "classical",
       "name": [
-        "Basic, hyperbolic and Kähler–Einstein models",
-        "基本模型、双曲空间与 Kähler–Einstein 度量"
+        "Basic models and hyperbolic spaces",
+        "基本模型与双曲空间"
       ],
       "slugs": [
         "negative-einstein",
         "real-hyperbolic-expander",
         "einstein-complex-hyperbolic",
         "einstein-quaternionic-hyperbolic",
-        "einstein-cayley-hyperbolic",
+        "einstein-cayley-hyperbolic"
+      ]
+    },
+    {
+      "key": "kahler-einstein",
+      "name": [
+        "Complete Kähler–Einstein metrics on domains and complements",
+        "域与补空间上的完备 Kähler–Einstein 度量"
+      ],
+      "slugs": [
         "lee-stein-negative-ke",
         "kobayashi-log-ample-ke",
         "chen-sha-ke-cusps",
@@ -420,7 +431,8 @@
         "van-coevering-negative-disks",
         "van-coevering-hj-ke",
         "wang-yin-zhang-roos-hartogs",
-        "cheng-mok-yau-domains"
+        "cheng-mok-yau-domains",
+        "ganguly-stein-riemann-ke"
       ]
     },
     {
@@ -467,7 +479,8 @@
         "anderson-bamler-dehn",
         "matsumoto-berger-filling",
         "bahuaud-lee-low-regularity",
-        "chen-hopf-disc-cce"
+        "chen-hopf-disc-cce",
+        "mazzeo-pacard-maskit"
       ]
     },
     {
@@ -605,7 +618,8 @@
         "adjoint-nilsoliton",
         "nikolayevsky-central-relation",
         "petersen-uniform-nilsoliton",
-        "payne-schroeder-k5"
+        "payne-schroeder-k5",
+        "zheng-zhu-array-nilsoliton"
       ]
     },
     {

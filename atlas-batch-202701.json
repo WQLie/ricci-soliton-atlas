@@ -1288,5 +1288,606 @@
       }
     },
     "highlight": true
+  },
+  "r20270101131436001-kobayashi-log-ample-ke": {
+    "schema": 1,
+    "slug": "kobayashi-log-ample-ke",
+    "base": "r20261231151935274-kobayashi-log-ample-ke",
+    "change": {
+      "keywords": "quasi-projective Carlson Griffiths Yau log ample snc Poincaré 准射影 除子 Kähler–Einstein KE constant potential 常势 negative Einstein 负 Einstein Tian Yau 1987 quasi-projective Tian–Yau logarithmic ample 田刚 丘成桐 对数丰沛 Ganguly non-Stein finite volume codimension 非 Stein 有限体积 非紧子流形",
+      "sources": [
+        {
+          "label": "Ryoichi Kobayashi · Kähler-Einstein metric on an open algebraic manifold · Osaka J. Math. 21 (1984), 399–418, Theorem 1, pp. 399–400 and properties (i)–(iii)",
+          "url": "https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-02102-12.pdf#page=2"
+        },
+        {
+          "label": "Damin Wu · Kähler–Einstein metrics of negative Ricci curvature on general quasi-projective manifolds · Comm. Anal. Geom. 16 (2008), (1.4), Theorem 1.2(1), pp. 397–398 and §6 · DOI 10.4310/CAG.2008.v16.n2.a4",
+          "url": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/109/1096-DWuCAG08_published.pdf#page=4"
+        },
+        {
+          "label": "G. Tian & S.-T. Yau · Existence of Kähler-Einstein metrics on complete Kähler manifolds and their applications to algebraic geometry · Mathematical Aspects of String Theory (1987), 574–628 · DOI 10.1142/9789812798411_0028",
+          "url": "https://doi.org/10.1142/9789812798411_0028"
+        },
+        {
+          "label": "S. Ganguly · Kähler–Ricci Flow from Positive Closed Currents on Noncompact Complex Manifolds · preprint v1, Thm 1.18, Lem. 8.25, (461), pp. 234–240",
+          "url": "https://arxiv.org/pdf/2612.49307v1#page=234"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "Ganguly (v1, Thm 1.18) gives a non-Stein complement with a complete finite-volume negative Kähler–Einstein metric for every $2\\le k<n$. Put $\\Sigma=\\mathbb C\\setminus\\{-1,1\\}$ and $H(x,w)=1+\\sum_{j=1}^k(x_j^2+w^2a_jx_j^{2k+2})$ on $\\mathbb C^k\\times\\mathbb C$. Take $(a_1,a_2)=(1,2)$ for $k=2$ and $a_j=3^{k(j-1)}$ otherwise. The Stein domain $N=\\{H\\ne0\\}\\times\\Sigma^{n-k-1}$ contains the closed noncompact submanifold $Z=N\\cap\\{x=0\\}$ of codimension $k$. The metric lives on $N\\setminus Z$ of real dimension $2n$.",
+          "Ganguly 的预印本 v1 定理 1.18 对每个 $2\\le k<n$ 给出具有完备有限体积负 Kähler–Einstein 度量的非 Stein 补空间。记 $\\Sigma=\\mathbb C\\setminus\\{-1,1\\}$，在 $\\mathbb C^k\\times\\mathbb C$ 上取 $H(x,w)=1+\\sum_{j=1}^k(x_j^2+w^2a_jx_j^{2k+2})$。当 $k=2$ 时取 $(a_1,a_2)=(1,2)$，其余取 $a_j=3^{k(j-1)}$。Stein 域 $N=\\{H\\ne0\\}\\times\\Sigma^{n-k-1}$ 中闭的非紧子流形 $Z=N\\cap\\{x=0\\}$ 复余维为 $k$，度量定义在实维 $2n$ 的 $N\\setminus Z$ 上。",
+          [
+            4
+          ]
+        ],
+        "extensionModel": [
+          "For $n=k+1$ a projective bundle over $\\mathbb P^{k-1}$ gives a smooth compactification with simple normal crossings boundary and very ample log canonical bundle. Lemma 8.25 applies Kobayashi's theorem there. Products with the complete finite-area hyperbolic factors at the same Einstein constant give the other dimensions. Completeness here concerns the Einstein metric.",
+          "当 $n=k+1$ 时，用 $\\mathbb P^{k-1}$ 上的射影丛得到光滑紧化，边界为简单正规交叉除子，对数典范丛很丰沛。引理 8.25 在此应用 Kobayashi 定理。再与 Einstein 常数相同的完备有限面积双曲曲面作乘积，得到其余维数。此处完备性指 Einstein 度量本身。",
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "r20270101131436002-ganguly-stein-riemann-ke": {
+    "schema": 1,
+    "slug": "ganguly-stein-riemann-ke",
+    "base": "new",
+    "change": {
+      "name": [
+        "Complete Kähler–Einstein metrics on Stein Riemann domains",
+        "Stein 黎曼域上的完备 Kähler–Einstein 度量"
+      ],
+      "type": "expanding",
+      "family": "einstein",
+      "dim": "2n, n≥2",
+      "fits": "4+even",
+      "spaceTex": "\\pi:M^n\\longrightarrow X^n",
+      "compact": false,
+      "kahler": true,
+      "gradient": true,
+      "symmetry": "",
+      "authors": "Soumya Ganguly",
+      "year": "2026",
+      "status": "preprint",
+      "keywords": "Stein Riemann domain Kähler Ricci flow locally biholomorphic negative KE SNC proper affine line 负爱因斯坦 局部双全纯 常势",
+      "summary": [
+        "Let $M$ be Stein and $\\pi$ locally biholomorphic. If the target has a complete Kähler metric $b$ with holomorphic sectional curvature $H_b\\le-\\kappa<0$, then $M$ admits a complete negative Kähler–Einstein metric even when $\\pi^*b$ is incomplete. A second criterion uses a bounded strictly plurisubharmonic function.",
+        "设 $M$ 为 Stein 流形，$\\pi$ 为局部双全纯映射。若目标有完备 Kähler 度量 $b$，全纯截面曲率 $H_b\\le-\\kappa<0$，即使 $\\pi^*b$ 不完备，$M$ 仍有完备负 Kähler–Einstein 度量。另一个充分条件利用有界严格多重次调和函数。"
+      ],
+      "metric": [
+        "Ganguly exhausts $M$ by smoothly bounded strictly pseudoconvex domains. A lower bound for their Einstein metrics relative to the pulled-back metric controls the limit and yields completeness. In the second criterion require $\\pi(M)\\Subset X$, a Kähler metric $b$ near its closure and a bounded smooth real function $\\rho$ on $M$ with $i\\partial\\bar\\partial\\rho\\ge\\delta\\pi^*b$ for some $\\delta>0$.",
+        "Ganguly 用光滑边界的严格拟凸域穷竭 $M$，由各域上 Einstein 度量相对拉回度量的下界控制极限并证明完备性。第二个条件要求 $\\pi(M)\\Subset X$，其闭包附近有 Kähler 度量 $b$，且 $M$ 上有光滑有界实函数 $\\rho$ 满足 $i\\partial\\bar\\partial\\rho\\ge\\delta\\pi^*b$，其中 $\\delta>0$。"
+      ],
+      "formula": "\\operatorname{Ric}(\\eta)=-\\eta,\\qquad g=2\\eta,\\qquad f=\\mathrm{const.}",
+      "end": "other",
+      "ric": "negative",
+      "signs": {
+        "scalar": "negative",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "In real dimension $2n$ all eigenvalues for $g$ are $-1/2$ (v1, Cor. 1.14–1.15, Thm 8.1).",
+          "实维 $2n$，按本站尺度 $g$ 的 Ricci 特征值全为 $-1/2$（v1，推论 1.14、1.15 及定理 8.1）。",
+          [
+            1
+          ]
+        ],
+        "scalar": [
+          "Taking the trace gives $R_g=-n$.",
+          "取迹得 $R_g=-n$。",
+          [
+            1
+          ]
+        ],
+        "extensionFamily": [
+          "A volume comparison gives another branch. Let $D$ be a reduced simple normal crossings divisor of degree $d>n+1$ in $\\mathbb P^n$. Every Stein Riemann domain over $\\mathbb P^n\\setminus D$ admits such a complete metric. The choice of weight $(n+1)/d$ makes $dK_{\\mathbb P^n}+(n+1)D$ trivial. No separate count is made for bounded models or base complements already covered by other theorems.",
+          "另由体积比较得到一支。若 $\\mathbb P^n$ 上既约简单正规交叉除子 $D$ 的次数 $d>n+1$，则 $\\mathbb P^n\\setminus D$ 上方的每个 Stein 黎曼域都存在这种完备度量。权重取 $(n+1)/d$，此时 $dK_{\\mathbb P^n}+(n+1)D$ 平凡。与有界域和已有底空间补集定理重合的情形不另计。",
+          [
+            2
+          ]
+        ],
+        "extensionModel": [
+          "In Proposition 8.19 take $D$ defined by $z_0^d+z_2 z_1^{d-1}+\\sum_{j=2}^n z_j^d=0$. It is smooth. The line $[1:z:0:\\cdots:0]$ gives a proper copy of $\\mathbb C$ in the complement that lifts to every connected unramified holomorphic cover. This rules out a bounded realization.",
+          "命题 8.19 取光滑超曲面 $D$，方程为 $z_0^d+z_2 z_1^{d-1}+\\sum_{j=2}^n z_j^d=0$。直线 $[1:z:0:\\cdots:0]$ 给出 $\\mathbb C$ 到补空间的固有嵌入，并可提升到每个连通无分歧全纯覆盖，因而不可能实现为有界域。",
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "S. Ganguly · Kähler–Ricci Flow from Positive Closed Currents on Noncompact Complex Manifolds · preprint v1, Cor. 1.14–1.15, p. 8, Thm 8.1, pp. 211–213",
+          "url": "https://arxiv.org/pdf/2612.49307v1#page=8"
+        },
+        {
+          "label": "Ganguly · v1, Thm 8.8 and Cor. 8.9–8.10, pp. 221–223",
+          "url": "https://arxiv.org/pdf/2612.49307v1#page=221"
+        },
+        {
+          "label": "Ganguly · v1, §8.5, Prop. 8.19",
+          "url": "https://arxiv.org/pdf/2612.49307v1#page=228"
+        }
+      ]
+    }
+  },
+  "r20270101131436004-toric-alf-four-fixed": {
+    "schema": 1,
+    "slug": "toric-alf-four-fixed",
+    "base": "new",
+    "change": {
+      "name": [
+        "A non-Hermitian ALF instanton with four fixed points",
+        "四不动点非 Hermitian ALF 引力瞬子"
+      ],
+      "type": "steady",
+      "family": "ricciflat",
+      "dim": "4",
+      "fits": "4",
+      "spaceTex": "(\\mathbb{CP}^2\\#3\\,\\overline{\\mathbb{CP}}{}^2)\\setminus S^2",
+      "compact": false,
+      "kahler": false,
+      "gradient": true,
+      "symmetry": "$T^2$",
+      "authors": "Lars Andersson, Mattias Dahl & Gustav Nilsson · Alfie Jones",
+      "year": "2026",
+      "status": "preprint",
+      "keywords": "ALF gravitational instanton toric four turning points Kerr NUT rod Ricci-flat 常势 环面对称 反散射 引力瞬子",
+      "summary": [
+        "Andersson, Dahl and Nilsson and, independently, Jones constructed the same simply connected complete Ricci-flat four-manifold up to scale. Its torus has four fixed points. The metric is Hermitian for neither orientation.",
+        "Andersson、Dahl、Nilsson 与独立工作的 Jones 构造了同一个相似类的单连通完备 Ricci 平坦四维流形。环面作用有四个不动点，两种定向下度量都不是 Hermitian 度量。"
+      ],
+      "metric": [
+        "The inverse-scattering construction has chain $(-1,1,-1)$. The normalized turning points are given below. In Jones's double Kerr–NUT presentation, smoothness along the axis and positivity away from it are verified explicitly. The removed sphere is the compactifying bolt.",
+        "反散射构造的链为 $(-1,1,-1)$，下式给出归一化转折点。Jones 用双 Kerr–NUT 表示显式核对了轴上光滑性和离轴正定性。删去的二球面是紧化时在无穷远添加的固定面。"
+      ],
+      "formula": "w=\\left(0,1,\\tfrac{\\sqrt{10}}{2},1+\\tfrac{\\sqrt{10}}{2}\\right),\\qquad\\operatorname{Ric}_g=0",
+      "end": "other",
+      "ric": "flat",
+      "signs": {
+        "scalar": "flat",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "The potential is constant and the metric is Ricci-flat.",
+          "势函数取常数，Ricci 张量为零。",
+          [
+            1,
+            2
+          ]
+        ],
+        "scalar": [
+          "$R=0$.",
+          "$R=0$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "infinity": [
+          "The ALF end has cross-section $L(3,1)$ up to orientation. The Euler characteristic of the manifold is $4$.",
+          "ALF 端的截面忽略定向后为透镜空间 $L(3,1)$，流形的 Euler 示性数为 $4$。",
+          [
+            2,
+            3
+          ]
+        ],
+        "extensionCheck": [
+          "Theorem A(c) and Theorem 2.7(c) identify a single non-hyperkähler ALF solution up to homothety in the simply connected toric four-fixed-point class. The scale in the second construction is redundant. The AF family on $X_3$ in part (d) is separate.",
+          "定理 A(c) 和定理 2.7(c) 说明，在单连通、环面对称且有四个不动点的范围内，非超 Kähler 的 ALF 解在相似意义下唯一。第二个构造中的尺度不另计。(d) 中 $X_3$ 上的 AF 族另有归属。",
+          [
+            3
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "L. Andersson, M. Dahl & G. Nilsson · On the Geroch conjecture for toric gravitational instantons · preprint v1, Remark 11.5(a), pp. 77–78",
+          "url": "https://arxiv.org/pdf/2610.41875v1#page=77"
+        },
+        {
+          "label": "A. Jones · A new toric ALF gravitational instanton · preprint v2, pp. 1–4, (7) and Apps. A–B",
+          "url": "https://arxiv.org/pdf/2611.03221v2#page=2"
+        },
+        {
+          "label": "L. Andersson, M. Dahl & G. Nilsson · Toric gravitational instantons with four fixed points · preprint v1, Thm A(c), Thm 2.7(c), (2.21) and §4.4",
+          "url": "https://arxiv.org/pdf/2611.05333v1#page=12"
+        }
+      ]
+    }
+  },
+  "r20270101131436005-nonformal-spin7": {
+    "schema": 1,
+    "slug": "nonformal-spin7",
+    "base": "new",
+    "change": {
+      "name": [
+        "A nonformal compact manifold with full $\\mathrm{Spin}(7)$ holonomy",
+        "具有全 $\\mathrm{Spin}(7)$ 完整群的非形式紧流形"
+      ],
+      "type": "steady",
+      "family": "ricciflat",
+      "dim": "8",
+      "fits": "8",
+      "spaceTex": "M^8\\longrightarrow (X^7\\times S^1)/\\langle\\sigma\\times(-1)\\rangle",
+      "compact": true,
+      "kahler": false,
+      "gradient": true,
+      "symmetry": "",
+      "authors": "September 2026 manuscript (ChatGPT 5.6 Sol Ultra) · Yaroslav Bazaikin",
+      "year": "2026",
+      "status": "preprint",
+      "keywords": "nonformal Massey Joyce resolution Martín-Merchán Milivojević 非形式 特殊完整群 Ricci-flat 常势 Spin(7)",
+      "summary": [
+        "A closed simply connected resolution carries a torsion-free structure with full holonomy $\\mathrm{Spin}(7)$. A nonzero triple Massey product obstructs formality over both $\\mathbb Q$ and $\\mathbb R$. Bazaikin computes the topology and compares the construction with the earlier September manuscript.",
+        "一个闭单连通解消流形带有无挠结构，完整群恰为 $\\mathrm{Spin}(7)$。非平凡三重 Massey 积阻碍其在 $\\mathbb Q$ 和 $\\mathbb R$ 上的形式性。Bazaikin 计算了拓扑不变量，并将构造与较早的九月文稿作了比较。"
+      ],
+      "metric": [
+        "Pair an affine involution of the flat orbifold $X$ underlying Martín-Merchán's $G_2$ construction with reflection of the circle. Resolve the quotient using local crepant models, including products of Eguchi–Hanson spaces. Joyce's gluing theorem yields smooth metrics for sufficiently small gluing scale $t>0$.",
+        "在 Martín-Merchán 的 $G_2$ 构造所用平坦轨形 $X$ 上取仿射对合，配以圆周反射。用局部保典范模型解消商空间，孤立层处用两个 Eguchi–Hanson 空间的乘积。由 Joyce 粘合定理，对充分小的粘合尺度 $t>0$ 得到光滑度量。"
+      ],
+      "formula": "\\operatorname{Hol}(g_t)=\\mathrm{Spin}(7),\\qquad \\operatorname{Ric}(g_t)=0",
+      "end": "compact",
+      "ric": "flat",
+      "signs": {
+        "scalar": "flat",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "The parallel spinor implies Ricci-flatness. Take a constant potential.",
+          "平行旋量推出 Ricci 平坦性，取常势。",
+          [
+            1,
+            2
+          ]
+        ],
+        "scalar": [
+          "$R=0$.",
+          "$R=0$。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionTopology": [
+          "Bazaikin's Theorem 1.1 gives $(b_2,b_3,b_4^+,b_4^-)=(22,10,91,27)$, $\\chi=144$ and signature $64$.",
+          "据 Bazaikin 定理 1.1，$(b_2,b_3,b_4^+,b_4^-)=(22,10,91,27)$，$\\chi=144$，符号差为 $64$。",
+          [
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "The September PDF is unsigned. Its repository credits ChatGPT 5.6 Sol Ultra and Aleksandar Milivojević posted it. Bazaikin's v3 identifies the common quotient and compares the local resolutions. We list the construction once, without asserting isometry or distinctness for different gluing choices.",
+          "九月 PDF 未署名，仓库说明将构造归于 ChatGPT 5.6 Sol Ultra，发布者为 Aleksandar Milivojević。Bazaikin 的 v3 指出了共同的商空间并比较局部解消。此构造只列一次，不断言不同粘合选择给出等距或不等距度量。",
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "A nonformal compact manifold with full holonomy Spin(7) obtained from the Martín-Merchán G₂ construction · public manuscript (Sept. 2026), Thms 1.1, 3.3, 6.2",
+          "url": "https://github.com/aleksmilivojevic/nonformal-holonomy-spin7/blob/43f997df2c64fc63dfc292b7831a699473886416/nonformal_spin7_construction.pdf"
+        },
+        {
+          "label": "Y. Bazaikin · The topology of a compact nonformal manifold with holonomy Spin(7) · preprint v3, pp. 1–2, Thm 1.1, Props 4.4 and 6.2, §7",
+          "url": "https://arxiv.org/pdf/2611.29751v3#page=2"
+        },
+        {
+          "label": "Repository attribution for the September manuscript · README",
+          "url": "https://github.com/aleksmilivojevic/nonformal-holonomy-spin7/tree/43f997df2c64fc63dfc292b7831a699473886416"
+        }
+      ]
+    }
+  },
+  "r20270101131436006-homogeneous": {
+    "schema": 1,
+    "slug": "homogeneous",
+    "base": "original",
+    "change": {
+      "keywords": "Jensen squashed spheres Wallach flag Stiefel Grassmann symmetric compact Lie group bi-invariant Aloff Wallach Wang Ziller Anna Siffert detection asymmetric Sp SU diagonal exceptional symmetry breaking 齐性 非对称 对角嵌入",
+      "sources": [
+        {
+          "label": "The stability of standard homogeneous Einstein manifolds",
+          "url": "https://arxiv.org/pdf/2112.08469"
+        },
+        {
+          "label": "Cao & He · Linear stability of Perelman’s ν-entropy on symmetric spaces of compact type · Theorems 1.1, 4.3 and tables",
+          "url": "https://arxiv.org/pdf/1304.2697"
+        },
+        {
+          "label": "A. Siffert · New Homogeneous Einstein Metrics from Detection · preprint v1, Thm 1.1, pp. 1–2, Thms 3.2, 4.4, 5.2, 7.3 and 7.27",
+          "url": "https://arxiv.org/pdf/2609.03593v1#page=2"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "Siffert's asymmetric branches on compact quotients $H^m/\\Delta K$ have real dimension $m\\dim H-\\dim K$. The method keeps a parameter measuring unequal horizontal scales, eliminates the other variables and reconstructs positive Einstein metrics. For $m=2$, $H=\\mathrm{Sp}(p+q)$, $K=\\mathrm{Sp}(p)\\times\\mathrm{Sp}(q)$, $1\\le p<q$, this branch has one solution up to scale and factor exchange exactly when $q\\ge15$ for $p=1$, or $q\\ge8p^2+5p+1$ for $p\\ge2$.",
+          "Siffert 在实维 $m\\dim H-\\dim K$ 的紧齐性商 $H^m/\\Delta K$ 上，保留一个刻画水平尺度不相等的参数，消去其余变量，再重建正 Einstein 度量。当 $m=2$，$H=\\mathrm{Sp}(p+q)$，$K=\\mathrm{Sp}(p)\\times\\mathrm{Sp}(q)$，$1\\le p<q$ 时，该非对称分支在尺度及因子互换下恰有一解的充要条件是 $p=1$ 且 $q\\ge15$，或 $p\\ge2$ 且 $q\\ge8p^2+5p+1$。",
+          [
+            3
+          ]
+        ],
+        "extensionBranches": [
+          "For $m=3$ there are two inequivalent metrics in the detected branch for each of $(\\mathrm{SU}(n),\\mathrm{SO}(n))$ with $n=3$ or $n\\ge5$, $(\\mathrm{SU}(2n),\\mathrm{Sp}(n))$ with $n\\ge22$, and $(E_6,\\mathrm{Sp}(4)),(E_7,\\mathrm{SU}(8)),(E_8,\\mathrm{SO}(16))$ in the notation of Thm 1.1. The second series has none there for $2\\le n\\le21$. On $\\mathrm{SU}(18)^4/\\Delta\\mathrm{Sp}(9)$ the two $3+1$ solutions and the single $2+2$ solution are mutually inequivalent after scaling and permutations. These counts concern only the specified asymmetric families.",
+          "当 $m=3$ 时，下列每一对在所考察分支中各有两个不等价度量。按定理 1.1 的记号，分别为 $(\\mathrm{SU}(n),\\mathrm{SO}(n))$（$n=3$ 或 $n\\ge5$）、$(\\mathrm{SU}(2n),\\mathrm{Sp}(n))$（$n\\ge22$）以及 $(E_6,\\mathrm{Sp}(4)),(E_7,\\mathrm{SU}(8)),(E_8,\\mathrm{SO}(16))$。第二列在 $2\\le n\\le21$ 时无此分支。$\\mathrm{SU}(18)^4/\\Delta\\mathrm{Sp}(9)$ 上有两个 $3+1$ 解和一个 $2+2$ 解，模去缩放与置换后仍互不等价。数量只针对文中给定的非对称族。",
+          [
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "r20270101131436007-sasakian": {
+    "schema": 1,
+    "slug": "sasakian",
+    "base": "original",
+    "change": {
+      "keywords": "Gauntlett Martelli Sparks Waldram Boyer Tønnesen-Friedman weighted join Smale Jeong Kim Park Won Nakamaye 加权联结 五维连通和 Sasaki Einstein",
+      "sources": [
+        {
+          "label": "Liu, Sano & Tasin · Infinitely many families of Sasaki–Einstein metrics on spheres",
+          "url": "https://arxiv.org/pdf/2203.08468"
+        },
+        {
+          "label": "Cao & He · Linear stability of Perelman’s ν-entropy on symmetric spaces of compact type · Theorems 1.1, 4.3 and tables",
+          "url": "https://arxiv.org/pdf/1304.2697"
+        },
+        {
+          "label": "J. P. Gauntlett, D. Martelli, J. Sparks & D. Waldram · A New Infinite Class of Sasaki-Einstein Manifolds · Adv. Theor. Math. Phys. 8 (2004), 987–1000, global period conditions, v2",
+          "url": "https://arxiv.org/pdf/hep-th/0403038v2#page=9"
+        },
+        {
+          "label": "C. P. Boyer & C. W. Tønnesen-Friedman · On the topology of some Sasaki–Einstein manifolds · New York J. Math. 21 (2015), Thm 1.1, p. 58",
+          "url": "https://nyjm.albany.edu/j/2015/21-2p.pdf#page=2"
+        },
+        {
+          "label": "Boyer & Tønnesen-Friedman · The Sasaki Join, Hamiltonian 2-forms, and Sasaki-Einstein Metrics · v3, Thm 1.1, §§3.3 and 5.1",
+          "url": "https://arxiv.org/pdf/1309.7067v3#page=2"
+        },
+        {
+          "label": "C. P. Boyer & M. Nakamaye · On Sasaki-Einstein manifolds in dimension five · v2, Thm A(2), p. 2",
+          "url": "https://arxiv.org/pdf/0903.0152v2#page=2"
+        },
+        {
+          "label": "D. Jeong, I.-K. Kim, J. Park & J. Won · New Sasaki–Einstein 5-manifolds · J. Lond. Math. Soc. 107 (2023), 821–842 · DOI 10.1112/jlms.12700 · v1, Main Thm, Thm 4.1 and §5",
+          "url": "https://arxiv.org/pdf/2203.00932v1#page=2"
+        }
+      ],
+      "fields": {
+        "extensionFamily": [
+          "Gauntlett, Martelli, Sparks and Waldram construct countably many Sasaki–Einstein models over a compact positive Kähler–Einstein base of complex dimension $d$. Record $d\\ge2$ here to avoid the five-dimensional overlap. Boyer and Tønnesen-Friedman's join description starts with the regular circle bundle $P$ of the primitive Kähler class. For Fano index $I$ and coprime weights $w_1>w_2>0$, put $h=\\gcd(I,w_1+w_2)$ and $(l_1,l_2)=(I,w_1+w_2)/h$.",
+          "Gauntlett、Martelli、Sparks、Waldram 从复维 $d$ 的紧正 Kähler–Einstein 底空间构造了可数无穷族 Sasaki–Einstein 度量。此处取 $d\\ge2$，避开五维重合情形。Boyer 与 Tønnesen-Friedman 的联结构造以本原 Kähler 类对应的正则圆丛 $P$ 为起点。取 Fano 指数 $I$ 和互素权重 $w_1>w_2>0$，令 $h=\\gcd(I,w_1+w_2)$，$(l_1,l_2)=(I,w_1+w_2)/h$。",
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "extensionModel": [
+          "The circle quotient $P\\star_{l_1,l_2}S^3_w$ is smooth since $\\gcd(l_2,l_1w_1w_2)=1$. Its real dimension is $2d+3$. Some Reeb ray in the two-dimensional weighted cone gives a Sasaki–Einstein metric. No count of distinct isometry classes is inferred from the weights.",
+          "由 $\\gcd(l_2,l_1w_1w_2)=1$，圆作用商 $P\\star_{l_1,l_2}S^3_w$ 光滑，实维 $2d+3$。二维加权锥内存在给出 Sasaki–Einstein 度量的 Reeb 射线。权重的个数不直接用来计数等距类。",
+          [
+            4,
+            5
+          ]
+        ],
+        "extensionTopology": [
+          "In dimension five put $M_\\infty=S^2\\times S^3$ and let $M_2$ be the simply connected spin Smale manifold with $H_2=(\\mathbb Z/2)^2$. The connected sum $2M_\\infty\\# nM_2$ admits a Sasaki–Einstein metric. Boyer and Nakamaye include $n=1$. For $n\\ge2$ Jeong, Kim, Park and Won construct smooth links using orbifold Kähler–Einstein metrics on log del Pezzo pairs. The links have $H_2=\\mathbb Z^2\\oplus(\\mathbb Z/2)^{2n}$. Only the smooth total spaces are included.",
+          "五维时记 $M_\\infty=S^2\\times S^3$，$M_2$ 为 $H_2=(\\mathbb Z/2)^2$ 的单连通自旋 Smale 流形。连通和 $2M_\\infty\\# nM_2$ 存在 Sasaki–Einstein 度量。Boyer 与 Nakamaye 已涵盖 $n=1$。对 $n\\ge2$，Jeong、Kim、Park 与 Won 利用对数 del Pezzo 对的轨形 Kähler–Einstein 度量构造光滑链接，其 $H_2=\\mathbb Z^2\\oplus(\\mathbb Z/2)^{2n}$。仅收录光滑全空间。",
+          [
+            6,
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "r20270101131436008-lauret-solv-extension": {
+    "schema": 1,
+    "slug": "lauret-solv-extension",
+    "base": "r20261231151935269-lauret-solv-extension",
+    "change": {
+      "keywords": "algebraic Lie group solvsoliton extension Cho Hashinaga Kubo Taketomi Tamaru Domínguez-Vázquez Sanmartín-López Iwasawa rank reduction 降秩 余维一 Fumika Mizoguchi Tamaru quiver path algebra non-gradient solvsoliton 箭图 路代数 非梯度",
+      "sources": [
+        {
+          "label": "Lauret · Ricci soliton solvmanifolds · Proposition 4.3 and Theorem 4.8",
+          "url": "https://arxiv.org/pdf/1002.0384"
+        },
+        {
+          "label": "J. T. Cho, T. Hashinaga, A. Kubo, Y. Taketomi & H. Tamaru · Realizations of some contact metric manifolds as Ricci soliton real hypersurfaces · Thm. 1.3, Cor. 1.4, Props. 3.5, 3.7, 5.2, Lem. 5.3, Prop. 5.6, Thm. 5.7 (pp. 2–3, 7–8, 16–19) (arXiv:1702.07256v1, p. 18 · 2018 · DOI 10.1016/j.geomphys.2017.08.013)",
+          "url": "https://arxiv.org/pdf/1702.07256v1#page=18"
+        },
+        {
+          "label": "M. Domínguez-Vázquez, V. Sanmartín-López & H. Tamaru · Codimension one Ricci soliton subgroups of solvable Iwasawa groups · Thm. A(i), Remark 5.4 and direct proof, pp. 3, 18–19 (arXiv:2102.02236v1, p. 18 · 2021 · DOI 10.1016/j.matpur.2021.05.008)",
+          "url": "https://arxiv.org/pdf/2102.02236v1#page=18"
+        },
+        {
+          "label": "F. Mizoguchi · Solvable Lie algebras obtained by quivers and Einstein metrics · preprint v1, Lem. 3.11 and Thm 3.12, p. 5, Thm 4.10 and Ex. 4.11, p. 9",
+          "url": "https://arxiv.org/pdf/2607.06975v1#page=9"
+        },
+        {
+          "label": "P. Petersen & W. Wylie · On gradient Ricci solitons with symmetry · v2, Thm 1.1, p. 1",
+          "url": "https://arxiv.org/pdf/0710.3595v2#page=1"
+        },
+        {
+          "label": "F. Mizoguchi & H. Tamaru · Nilpotent Lie algebras obtained by quivers and Ricci solitons · Thms 1.1 and 4.10",
+          "url": "https://arxiv.org/pdf/2405.11184#page=13"
+        }
+      ],
+      "fields": {
+        "extensionModel": [
+          "For a weakly connected finite acyclic quiver $Q$, Fumika Mizoguchi extends the path nilsoliton of Mizoguchi and Tamaru by the $|V|-1$ independent vertex differences. They act on each nonempty path by the difference of its endpoint values. The sum of the vertices gives a separate flat line. In Example 4.11 take arrows $a_1,a_2:1\\to2$, $a_3:1\\to3$, $b_1:2\\to4$, $b_2:3\\to4$. The five arrows and three paths of length two give a complete left-invariant expanding soliton on a simply connected solvable group diffeomorphic to $\\mathbb R^{11}$, or $\\mathbb R^{12}$ with the flat line.",
+          "对弱连通的有限无环箭图 $Q$，Fumika Mizoguchi 用 $|V|-1$ 个独立顶点差扩张 Mizoguchi 与 Tamaru 的路径幂零孤立子。它们在每条非空路径上按起点与终点的取值之差作用，所有顶点之和另给出一条平坦直线。例 4.11 取箭 $a_1,a_2:1\\to2$，$a_3:1\\to3$，$b_1:2\\to4$，$b_2:3\\to4$。五条箭和三条长二路径给出微分同胚于 $\\mathbb R^{11}$ 的单连通可解群上的完备左不变膨胀孤立子，加上平坦直线为 $\\mathbb R^{12}$。",
+          [
+            1,
+            4,
+            6
+          ]
+        ],
+        "extensionCheck": [
+          "In the paper's scale $c=-1$, the nilsoliton derivation takes values $5/4$ on $a_1b_1$ and $4/3$ on $a_3b_2$ despite identical endpoints. Hence the extension is not Einstein. Atlas calculation using Lauret's Prop. 4.3 gives the mean-curvature vertex values $(32,13,16,0)/25$ modulo constants, from $\\operatorname{tr}((\\operatorname{ad}H)A)=\\operatorname{tr}A$ on path space. The Ricci eigenvalue on $a_1b_1$ is $-1+5/4-32/25=-103/100$. It lies outside $\\{-1,0\\}$, so homogeneous gradient rigidity rules out a gradient realization. The extra line does not change this test.",
+          "在原文尺度 $c=-1$ 下，路径 $a_1b_1$ 与 $a_3b_2$ 端点相同，但幂零孤立子导子的取值分别为 $5/4$ 与 $4/3$，故此扩张非 Einstein。本站据 Lauret 命题 4.3 在路径空间解 $\\operatorname{tr}((\\operatorname{ad}H)A)=\\operatorname{tr}A$，得到平均曲率向量的顶点值模去常数为 $(32,13,16,0)/25$。在 $a_1b_1$ 上 Ricci 特征值为 $-1+5/4-32/25=-103/100$，不属于 $\\{-1,0\\}$，由齐性梯度刚性排除梯度情形。添加平坦直线不影响此检验。",
+          [
+            1,
+            4,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "r20270102020041300-mazzeo-pacard-maskit": {
+    "schema": 1,
+    "slug": "mazzeo-pacard-maskit",
+    "base": "new",
+    "change": {
+      "name": [
+        "Mazzeo–Pacard boundary connected sums",
+        "Mazzeo–Pacard 边界连通和"
+      ],
+      "type": "expanding",
+      "family": "einstein",
+      "dim": "n+1, n≥3",
+      "fits": "4+",
+      "spaceTex": "\\operatorname{Int}(M_1\\mathbin{\\#}_{\\partial} M_2)",
+      "compact": false,
+      "kahler": null,
+      "gradient": true,
+      "symmetry": "",
+      "authors": "Rafe Mazzeo & Frank Pacard",
+      "year": "2006",
+      "status": "",
+      "keywords": "Maskit combination Poincaré Einstein AHE conformally compact Yamabe 共形紧致 无穷远 粘合 常势",
+      "summary": [
+        "Take two smooth Poincaré–Einstein fillings of the same dimension, here $n+1\\ge4$. For every sufficiently small neck parameter $\\varepsilon>0$, the interior of their boundary connected sum admits a complete negative Einstein metric. The existence theorem allows degenerate inputs.",
+        "取两个同维的光滑 Poincaré–Einstein 填充，这里收录实维 $n+1\\ge4$ 的情形。对每个充分小的颈部参数 $\\varepsilon>0$，边界连通和的内部都有完备负 Einstein 度量。存在性允许输入度量的线性化算子有非平凡核。"
+      ],
+      "metric": [
+        "Excise a half-ball at each chosen boundary point, identify the hemispheres by inversion and correct the interpolated metric in Bianchi gauge. Away from the neck the metrics and their boundary compactifications converge to the respective input data. If both inputs are nondegenerate the boundary data can be kept fixed there.",
+        "在选定的两个边界点各挖去一个半球体，以反演识别半球面，在 Bianchi 规范下修正插值度量。远离颈部，度量和紧化后的边界度量分别收敛至原数据。若两侧均非退化，可在该区域保持边界数据不变。"
+      ],
+      "formula": "\\operatorname{Ric}(g_\\varepsilon)=-n g_\\varepsilon,\\qquad g=2n g_\\varepsilon,\\quad f=\\mathrm{const.}",
+      "end": "other",
+      "ric": "negative",
+      "signs": {
+        "scalar": "negative",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "In the atlas scale $\\operatorname{Ric}(g)=-g/2$.",
+          "按本站尺度有 $\\operatorname{Ric}(g)=-g/2$。",
+          [
+            1
+          ]
+        ],
+        "extensionTopology": [
+          "The boundary is $\\partial M_1\\#\\partial M_2$. If both conformal infinities have positive Yamabe type, the glued one does too for sufficiently small $\\varepsilon$.",
+          "边界为 $\\partial M_1\\#\\partial M_2$。若两侧共形无穷远均为正 Yamabe 型，则当 $\\varepsilon$ 充分小时，粘合后的共形无穷远也为正 Yamabe 型。",
+          [
+            1
+          ]
+        ],
+        "extensionCheck": [
+          "Only smooth interiors are included. The parameter does not give an isometry classification. Gang Li’s iterated Taub–Bolt construction with uniform Yamabe control is recorded separately.",
+          "仅收光滑内部。参数不能用来直接计数等距类。Gang Li 对 Taub–Bolt 反复粘合所得的一致 Yamabe 下界另见原条目。",
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "R. Mazzeo & F. Pacard · Maskit combinations of Poincaré–Einstein metrics · arXiv v2, Theorem 1 and Corollary 1, pp. 2–3",
+          "url": "https://arxiv.org/pdf/math/0211099#page=2"
+        },
+        {
+          "label": "Mazzeo & Pacard · Advances in Mathematics (2006) · published article",
+          "url": "https://doi.org/10.1016/j.aim.2005.06.001"
+        }
+      ]
+    }
+  },
+  "r20270102020041300-zheng-zhu-array-nilsoliton": {
+    "schema": 1,
+    "slug": "zheng-zhu-array-nilsoliton",
+    "base": "new",
+    "change": {
+      "name": [
+        "Zheng–Zhu incidence nilsolitons on four columns",
+        "Zheng–Zhu 四列关联代数幂零孤立子"
+      ],
+      "type": "expanding",
+      "family": "homogeneous",
+      "dim": "4r+8, r≥2",
+      "fits": "16+4",
+      "spaceTex": "N_r\\cong_{\\rm diff}\\mathbb R^{4r+8}",
+      "compact": false,
+      "kahler": null,
+      "gradient": false,
+      "symmetry": "$N_r$",
+      "authors": "Yihao Zheng & Shenglin Zhu",
+      "year": "2026",
+      "status": "preprint",
+      "keywords": "array TAOS incidence algebra quiver relations nilsoliton 关联代数 带关系箭图 三步幂零",
+      "summary": [
+        "For each integer $r\\ge2$ take column sizes $(1,r+1,2,1)$ with target counts $(1,r,2,1)$ in Definition 1.1. The simply connected three-step nilpotent group carries a complete left-invariant expanding Ricci soliton. This is a subfamily of Theorem 1.2.",
+        "对整数 $r\\ge2$，在定义 1.1 中取各列大小 $(1,r+1,2,1)$，各列指定目标数为 $(1,r,2,1)$。所得单连通三步幂零群带有完备左不变膨胀 Ricci 孤立子。此处选取定理 1.2 的一个子族。"
+      ],
+      "metric": [
+        "Join every vertex to all designated targets in the next column and take the transitive closure. Use one matrix unit per strictly comparable pair with the commutator bracket. Paths sharing endpoints give one unit. Double the orthogonal metric of Theorem 4.12 to obtain the atlas scale.",
+        "每个顶点指向下一列的所有指定目标，再取传递闭包。每个严格可比对给出一个矩阵单位，括号取交换子。起终点相同的路径给出同一个基向量。将定理 4.12 的正交基度量乘二得到本站尺度。"
+      ],
+      "formula": "\\operatorname{Ric}^{\\sharp}_g=-\\tfrac12 I+\\tfrac12 D,\\quad D\\in\\operatorname{Der}(\\mathfrak n_r)",
+      "end": "other",
+      "ric": "mixed",
+      "signs": {
+        "scalar": "negative",
+        "precision": "exact"
+      },
+      "fields": {
+        "ricci": [
+          "The nilpotent Ricci formula gives a negative direction on a first-column arrow and a positive one on the central first-to-last unit. Mixed signs exclude a rigid expanding product, hence a gradient structure by Petersen–Wylie.",
+          "由幂零群 Ricci 公式，第一列出发的箭头给出负方向，首末列间的中心元给出正方向。正负并存排除刚性膨胀直积，由 Petersen–Wylie 定理可知该解非梯度。",
+          [
+            1,
+            2
+          ]
+        ],
+        "extensionCheck": [
+          "Atlas check. The lower central graded dimensions are $(3r+4,r+3,1)$. The bracket of grades one and two into grade three has rank $r+2$ as a scalar pairing, one pair for each intermediate vertex on a maximal chain. An unrestricted path algebra with one length-three path and no longer paths has rank two from its two cuts. The unused target in column two also gives a central degree-two unit to the last column, absent in a full four-block triangular nilradical. Different $r$ give different dimensions.",
+          "本站核算。下中心列的分次维数为 $(3r+4,r+3,1)$。一、二次层到三次层的括号作为标量配对秩为 $r+2$，每个处于最长链上的中间顶点贡献一对。无关系路径代数若只有一条长三路径且无更长路径，仅有两种切法，配对秩为二。第二列未被选作目标的顶点至末列还给出二次中心元，完整四块严格上三角幂零根基没有这种中心元。不同 $r$ 的实维数不同。",
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "Y. Zheng & S. Zhu · Nilpotent Lie algebras obtained by ordered sets and Ricci solitons · v1, Definition 1.1, Theorems 1.2 and 4.12, §4.1",
+          "url": "https://arxiv.org/pdf/2606.24569v1#page=3"
+        },
+        {
+          "label": "P. Petersen & W. Wylie · On gradient Ricci solitons with symmetry · Theorem 1.1",
+          "url": "https://arxiv.org/pdf/0710.3595#page=1"
+        },
+        {
+          "label": "F. Mizoguchi & H. Tamaru · Nilpotent Lie algebras obtained by quivers and Ricci solitons · Theorem 4.10 and path basis",
+          "url": "https://arxiv.org/pdf/2405.11184#page=13"
+        }
+      ]
+    }
   }
 }
